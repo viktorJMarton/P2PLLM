@@ -17,6 +17,11 @@
       "sha256": "06ff726e95470a01f107333c4fa119dabd7d7900e464ae7e4df7df54cca0b9a7"
     },
     {
+      "path": ".github/workflows/qwen-windows-wheel-probe.yml",
+      "bytes": 811,
+      "sha256": "2ecd61cd68c654b1bd055d4c8e8f67098b50369d3d15277f1b465ed016c29ade"
+    },
+    {
       "path": ".gitignore",
       "bytes": 591,
       "sha256": "3c9a0c85af90be6a215009b382215f773bc2355a3870686cadb3e1fb704dad24"
@@ -732,6 +737,11 @@
       "sha256": "c8e934870d3c67dbd12ac93bfb3afa544660442852d43b1252236ad0ab0f9303"
     },
     {
+      "path": "tests/test_probe_antlr_wheel.py",
+      "bytes": 1614,
+      "sha256": "ff4e96cd1ddf955930ff23961b265e99029554471fd209659bd211434e0790f6"
+    },
+    {
       "path": "tests/test_quality_pilot.py",
       "bytes": 2092,
       "sha256": "3e1fdf43edbf8116042e0893a63bcd4ce1f032b0bd8f31b92848ce3e28292b92"
@@ -810,6 +820,11 @@
       "path": "tools/prepare_android_inference.py",
       "bytes": 14812,
       "sha256": "8e372666210675e406872cc369873f323d7d4f926819694cfc7ec20bdd1e0fbd"
+    },
+    {
+      "path": "tools/probe_antlr_wheel.py",
+      "bytes": 4616,
+      "sha256": "ce992073b084327ed97aa63f557c90f61ca4e05668447e7b9fd671f2e3822e68"
     },
     {
       "path": "tools/quality_pilot.py",
@@ -958,8 +973,8 @@
     },
     {
       "path": "work/WORK-0002-model-accelerator-baseline/handoff-windows-lock-20261205.md",
-      "bytes": 2203,
-      "sha256": "c612820b52589f28040789b3df284e5ebd7afae1ac35646ecef41a3f6b30d169"
+      "bytes": 2816,
+      "sha256": "3bbcb8bef3ed132e20ac039cb9ea3712d54757e19ef770686e70873874b0d46a"
     },
     {
       "path": "work/WORK-0002-model-accelerator-baseline/journal.md",

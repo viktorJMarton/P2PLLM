@@ -43,3 +43,14 @@ separate compatibility baseline. Do not update the existing hash to bypass
 the verification gate. Then stage the other pinned wheels and model/checksum
 inputs for the two reference runs. Physical A72 and independent review remain
 separate acceptance gates.
+
+## Windows runner trial
+
+A bounded Windows 2022 workflow uses x64 CPython 3.12.0 and the equivalent
+isolated build recipe. The workflow is push-triggered only for the two probe
+paths on the dedicated goal branch, with a read-only token and a 12-minute
+limit. Inputs are hash-checked before build; the trial does not run inference,
+persist the wheel, or replace a pin. Exit 0 means the wheel hash matches;
+exit 1 records a mismatch; exit 2 records a failed prerequisite/build. A
+workflow file or successful syntax check is not execution evidence. Verify
+the exact GitHub run and job logs before using the result.
