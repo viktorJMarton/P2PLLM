@@ -852,6 +852,11 @@
       "sha256": "99af8dedd518f8340e276c2ca8a4abe508773d622193d2cca5b6818c20495197"
     },
     {
+      "path": "work/GOAL-MVP.md",
+      "bytes": 3981,
+      "sha256": "013d626ae4d16805c20654651af76beab0c5295c39dd18d604ac0ddc23dcd008"
+    },
+    {
       "path": "work/INDEX.md",
       "bytes": 5164,
       "sha256": "a65bcd3ddc5bf46c8a1992ff6c7ac0989d92d8a2b20d3563fbf66a7d928e8abd"

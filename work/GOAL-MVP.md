@@ -1,0 +1,54 @@
+# P2PLLM goal: verified MVP
+
+Status: active; review branch, not an accepted integration or release.
+Owner direction, 2026-12-05: continue development through the MVP, manage the
+backlog proactively, and commit reviewed progress without waiting for routine
+decisions. Use this file as the resumable working checkpoint, not a replacement
+for [the product contract](../PRODUCT.md) or [the work queue](INDEX.md).
+Integration baseline:
+`bd9ea2bab900d2cbd30467da1c1a2f00715d2fce` on
+`work/WORK-0015-offline-android-ai`.
+
+## Completion and evidence
+
+| Gate | Current evidence | Next verifiable exit |
+| --- | --- | --- |
+| Local model and device, WORK-0002/0015 | On-device offline A72 smoke passed with the previous APK. The production greeting repeats. Corrected INT8 CLI avoided that repetition in one case but was slow and differed from float. | Two strict, seeded reference pilot runs; compact candidate; fixed Hungarian and English quality cases, independently judged; Android and Linux x86_64 runtime and declared device performance evidence. |
+| Authenticated P2P, WORK-0004 | Synthetic bounded loopback and independent test peer exist. This is not authenticated product interoperability. | Protocol versioning and authenticated Android/desktop session with independent peer and bounded behavior evidence. |
+| Private shared compute, WORK-0003/0005 | Threat model and proposed lab experiments, no approved profile. | Review a precise security profile and run a meaningful private operation with measured utility, device feasibility and fail-closed behavior. |
+| Private learning, WORK-0003/0006 | Planned, not accepted. | Measured private learning round, meaningful evaluation, safe local activation and recoverable rollback. |
+| Operator and integration, WORK-0007/0008 | Local diagnostics exist; network operator and integration claims are open. | Observe lifecycle and resource limits, cancellation/recovery, independent conformance, provenance and qualified review on the release candidate. |
+
+The full product gate requires **both** useful private compute and learning;
+a synthetic lab or encrypted transport alone does not count. Do not select
+license/governance or publish on the owner's behalf. A pending owner release
+decision is not an implemented capability.
+
+## Next run
+
+1. WORK-0002 is first priority. Candidate tooling commit
+   `decfe07fceedb5592612c5c1d7efcb9633b28ac1` adds seed-controlled comparison.
+   Docs passed; workflow found 104 tests, 102 passed and 2 skipped. The cloud
+   model launch stopped before inference because the pinned artifacts and
+   Windows environment were unavailable. Independent review remains open.
+   Follow the [repeatability handoff](WORK-0002-model-accelerator-baseline/handoff-repeatable-pilot-20261205.md).
+2. If the pinned host is reachable, collect the two seed receipts and compare
+   all 13 cases. Keep G01 separate from aggregate quality acceptance. Do not
+   silently switch models or dependencies.
+3. Otherwise continue the first ready independent host change: reconcile the
+   WORK-0004 executable synthetic test evidence against
+   [the conformance matrix](../tests/conformance-matrix.md), then close one
+   missing bounded, defensive host validation case without changing the product
+   protocol or accepting the synthetic lab as authentication/privacy evidence.
+   If a shared design decision is needed, document the choice and continue work
+   that does not depend on it.
+
+## Working rules
+
+Capture acceptance evidence and exact revision for each slice. Keep one
+accountable journal owner. Preserve existing branches; never force-push or
+merge the default branch. Branch commits are review candidates, not sprint
+closure. Apply the repository's independent review and security/release gates.
+Only escalate a real dependency, a shared decision, or an owner-controlled
+release choice. Stop the recurring work at verified WORK-0008 completion or
+owner cancellation; pause rather than spin if all safe work is blocked.
