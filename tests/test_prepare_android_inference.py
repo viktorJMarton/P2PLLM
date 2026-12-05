@@ -65,7 +65,7 @@ class VerifiedStagingTests(unittest.TestCase):
                 raise
             subprocess.run(["cmd", "/c", "mklink", "/J", str(link), str(target)],
                            capture_output=True, check=True, timeout=10)
-        self.addCleanup(lambda: os.rmdir(link))
+        self.addCleanup(link.unlink if os.name != "nt" else lambda: os.rmdir(link))
 
     def setUp(self):
         self.temp = tempfile.TemporaryDirectory()

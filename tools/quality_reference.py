@@ -198,7 +198,9 @@ def worker(output):
         write_json(safe_path(ROOT, output / "worker-result.json"), result)
 
 
-def run(output, timeout=600, pilot=False):
+def run(output, timeout=600, pilot=False, seed=0):
+    if type(seed) is not int or seed not in (0, 1) or (not pilot and seed != 0):
+        raise CheckError("invalid_reference_seed")
     output = safe_path(ROOT, output)
     if not output.is_relative_to(ROOT / ".artifacts") or output.exists():
         raise CheckError("new_artifacts_output_required")
@@ -212,7 +214,7 @@ def run(output, timeout=600, pilot=False):
         report.update(run_kind="pinned_float_public_pilot",
                       scope="13 fixed public cases; qualitative scoring pending, not acceptance",
                       pilot_harness_sha256=guards.sha256(ROOT / "tools/quality_pilot.py"),
-                      public_corpus_sha256=CORPUS_SHA256)
+                      public_corpus_sha256=CORPUS_SHA256, seed=seed)
     process = job = None
     try:
         _, _, hashes = verified_inputs(ROOT)
@@ -226,7 +228,7 @@ def run(output, timeout=600, pilot=False):
         with open(os.devnull, "wb") as discarded:
             command = [str(python), "-I", str(Path(__file__)), "--worker", str(output)]
             if pilot:
-                command.append("--pilot")
+                command.extend(("--pilot", "--seed", str(seed)))
             process = subprocess.Popen(command,
                 cwd=ROOT, env=env, stdout=discarded, stderr=discarded, start_new_session=os.name != "nt")
             if job:
@@ -261,16 +263,20 @@ if __name__ == "__main__":
     parser.add_argument("--output")
     parser.add_argument("--worker", help=argparse.SUPPRESS)
     parser.add_argument("--pilot", action="store_true", help="Run the fixed13-case public pilot")
+    parser.add_argument("--seed", type=int, choices=(0, 1), default=0,
+                        help="Set the public pilot seed (default: 0)")
     args = parser.parse_args()
+    if args.seed and not args.pilot:
+        parser.error("--seed 1 requires --pilot")
     if args.worker:
         if args.pilot:
             from tools.quality_pilot import worker as pilot_worker
-            raise SystemExit(pilot_worker(Path(args.worker)))
+            raise SystemExit(pilot_worker(Path(args.worker), seed=args.seed))
         raise SystemExit(worker(Path(args.worker)))
     if not args.output:
         parser.error("--output is required")
     try:
-        raise SystemExit(run(args.output, pilot=args.pilot))
+        raise SystemExit(run(args.output, pilot=args.pilot, seed=args.seed))
     except CheckError:
         print("reference_output_precondition_failed", file=sys.stderr)
         raise SystemExit(1)

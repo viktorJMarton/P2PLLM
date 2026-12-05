@@ -55,11 +55,14 @@ def deterministic_check(case, answer):
         return False
 
 
-def worker(output):
+def worker(output, seed=0):
     reference.guards.install_logging_guard()
     result = {"status": "failed", "raw_answer_saved": False, "cases": [],
               "quality_gate": "not_accepted_qualitative_scores_pending"}
     try:
+        if type(seed) is not int or seed not in (0, 1):
+            raise reference.CheckError("invalid_pilot_seed")
+        result["seed"] = seed
         directory, versions, hashes = reference.verified_inputs(reference.ROOT)
         reference.guards.verify_dependency_closure(versions, reference.guards.PACKAGES)
         if Path(sys.prefix).resolve() != (reference.ROOT / ".artifacts/venvs/qwen-export").resolve():
@@ -71,6 +74,7 @@ def worker(output):
         torch.save = reference.guards.forbidden_serialization
         torch.set_num_threads(4)
         torch.set_num_interop_threads(1)
+        torch.manual_seed(seed)
         from transformers import AutoTokenizer, GenerationConfig
         tokenizer = AutoTokenizer.from_pretrained(str(directory), local_files_only=True,
                                                   trust_remote_code=False, use_fast=True)
@@ -78,8 +82,10 @@ def worker(output):
         if any(parameter.dtype != torch.float32 for parameter in model.parameters()):
             raise reference.CheckError("float_dtype_mismatch")
         result["model_state"] = reference.model_state_fingerprint(model)
-        result.update(model_revision=reference.MODEL_REVISION, checkpoint_sha256=hashes["model.safetensors"],
-                      dtype="float32", do_sample=False, max_new_tokens=128, eos_token_ids=[151645],
+        result.update(package_versions=versions, python_version=sys.version.split()[0],
+                      model_revision=reference.MODEL_REVISION, checkpoint_sha256=hashes["model.safetensors"],
+                      dtype="float32", do_sample=False, max_new_tokens=reference.MAX_NEW_TOKENS,
+                      eos_token_ids=[reference.EOS_ID],
                       cases_sha256=hashlib.sha256(json.dumps(cases, ensure_ascii=False, separators=(",", ":")).encode()).hexdigest())
         for case in cases:
             prompt = render_case(case)
@@ -87,9 +93,11 @@ def worker(output):
             inputs = torch.tensor([ids], dtype=torch.long)
             with torch.inference_mode():
                 generated = model.generate(input_ids=inputs, attention_mask=torch.ones_like(inputs),
-                    generation_config=GenerationConfig(do_sample=False, max_new_tokens=128,
-                        eos_token_id=[151645], pad_token_id=151643, use_cache=True))
+                    generation_config=GenerationConfig(do_sample=False, max_new_tokens=reference.MAX_NEW_TOKENS,
+                        eos_token_id=[reference.EOS_ID], pad_token_id=151643, use_cache=True))
             new_ids = generated[0, len(ids):].tolist()
+            if not 0 < len(new_ids) <= reference.MAX_NEW_TOKENS:
+                raise reference.CheckError("invalid_pilot_generation_length")
             decoded = tokenizer.decode(new_ids, skip_special_tokens=False, clean_up_tokenization_spaces=False)
             answer = reference.re.split(r"<\|(?:im_end|endoftext)\|>", decoded, maxsplit=1)[0]
             result["cases"].append({"id": case["id"], "fixture_sha256": reference.text_digest(prompt),

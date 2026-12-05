@@ -105,6 +105,34 @@ class ReferenceBoundaryTests(unittest.TestCase):
         self.assertEqual(reference.token_digest([1, 20]), reference.text_digest("[1,20]"))
         self.assertNotEqual(reference.token_digest([1, 20]), reference.token_digest([12, 0]))
 
+    def test_pilot_seed_is_explicit_and_reference_does_not_accept_seed_one(self):
+        with self.assertRaisesRegex(reference.CheckError, "invalid_reference_seed"):
+            reference.run("unused", seed=1)
+        with tempfile.TemporaryDirectory() as temporary:
+            root = Path(temporary)
+            output = root / ".artifacts/pilot"
+            process = MagicMock()
+            process.wait.return_value = process.poll.return_value = 0
+
+            def launch(command, **_):
+                self.assertEqual(command[-3:], ["--pilot", "--seed", "1"])
+                (output / "worker-result.json").write_text('{"status":"observed"}', encoding="utf-8")
+                return process
+
+            from tools import quality_pilot
+            cases = quality_pilot.load_cases(reference.ROOT)
+            (root / "tools").mkdir()
+            (root / "tools/quality_pilot.py").write_text("# synthetic harness", encoding="utf-8")
+            with patch.object(reference, "ROOT", root), \
+                 patch.object(quality_pilot, "load_cases", return_value=cases), \
+                 patch.object(reference, "rendered_greeting", return_value="synthetic fixture"), \
+                 patch.object(reference, "verified_inputs", return_value=(output, {}, {})), \
+                 patch.object(reference.subprocess, "Popen", side_effect=launch), \
+                 patch.object(reference.os, "killpg", create=True):
+                self.assertEqual(reference.run(output, pilot=True, seed=1), 0)
+            report = json.loads((output / "report.json").read_text(encoding="utf-8"))
+            self.assertEqual(report["seed"], 1)
+
     def test_launcher_discards_console_and_records_worker_receipt(self):
         with tempfile.TemporaryDirectory() as temporary:
             root = Path(temporary)
@@ -125,7 +153,8 @@ class ReferenceBoundaryTests(unittest.TestCase):
                  patch.object(reference, "verified_inputs", return_value=(root, {}, {})), \
                  patch.object(reference, "rendered_greeting", return_value="synthetic public fixture"), \
                  patch.object(reference.subprocess, "Popen", side_effect=start), \
-                 patch.object(reference, "WindowsJob"):
+                 patch.object(reference, "WindowsJob"), \
+                 patch.object(reference.os, "killpg", create=True):
                 self.assertEqual(reference.run(output), 0)
             report = json.loads((output / "report.json").read_text(encoding="utf-8"))
             self.assertEqual(report["status"], "observed")
