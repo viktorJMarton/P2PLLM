@@ -41,3 +41,42 @@ test. Do not equate transport, arithmetic or signatures with privacy: in
 a two-contributor round a recipient knowing its own contribution and the
 aggregate can recover the other. Retain the block on personal-derived
 updates pending a qualified profile, cohort/collusion analysis and review.
+
+## Bilingual holdout split audit, 2026-12-05
+
+Run `goal-sib200-split-20261205`, baseline `f9282c3fb98bcd21f49f5a3e086558c257be1766`.
+The [pinned SIB-200 dataset](https://huggingface.co/datasets/Davlan/sib200/tree/38977a667f6fc264d5c26ec57a01e16db040b358)
+is CC BY-SA 4.0 per its upstream card and is an isolated local evaluation
+candidate, not a bundled dataset or commercial data-policy decision.
+The [associated paper](https://aclanthology.org/2024.eacl-long.14/) describes
+the multilingual topic-classification task.
+
+The six original TSV files were read locally at that revision. The audit
+checks each file SHA-256, rejects invalid/duplicate IDs, requires identical
+FLORES group-to-label mappings in Hungarian and English, verifies that no ID
+crosses the upstream splits, and deterministically stratifies training groups
+between two disjoint clients. Both translations of an ID stay together.
+Only counts and digests are recorded; no source text or model updates are
+included in this commit.
+
+| Group | Unique bilingual FLORES IDs | Sorted-ID SHA-256 |
+| --- | ---: | --- |
+| Train | 701 | `b6a8e73a0703a3157aa65131bbf9d66b9d10f720c8e4ce76b183f7317f819e78` |
+| Dev | 99 | `d8f5a307e84262994ff53e52f2feb8f7faca1de8645b89a89a104410134c7387` |
+| Test | 204 | `3796d2d1f86d1472b537232868d0d9e3917880dcbfbb68d4280740a80d21580c` |
+| Train client 1 | 351 | `545ef9881a10228bb25cf3bf6562a06f18ee4092e3a0fcfae8996fde81af08de` |
+| Train client 2 | 350 | `573484bc69031546c58bfe58ba5a39f773164824b9d8eea0019224adc6bf819f` |
+
+On Linux/Python 3.12.16, `python tools/audit_sib200_split.py <data-root>`
+exited 0 with the above results (data root contains the two language subdirs).
+`python -m unittest discover -s tests -p test_audit_sib200_split.py` passed
+4 tests, including disagreement, cross-split leakage, and ordering controls.
+
+Future runs may use dev for experiment decisions, not test. Report per-language
+macro-F1 and exact label accuracy, compare paired held-out decisions with
+clustered uncertainty by FLORES ID (not as 408 independent groups), and retain
+G01 as a separate regression. Record unchanged, matched local-only, pooled
+matched-data/steps-budget and federated arms; tie fit/activation decisions to
+pre-registered thresholds. Prior base-model exposure is unknown. This audit
+did not train or run a model and does not establish quality, a privacy
+profile, or acceptable use of any personally derived update.

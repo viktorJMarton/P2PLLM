@@ -112,3 +112,12 @@ private operation evidence. No live respondents, peer decision or approval.
 
 Continue public-fixture evaluation and independent local learning preparation;
 do not infer shared decisions or release approval from unanswered questions.
+
+## Iteration 7 - WORK-0006 bilingual holdout split
+
+Run `goal-sib200-split-20261205`, baseline `f9282c3fb98bcd21f49f5a3e086558c257be1766`.
+Audited the pinned local corpus by grouped FLORES ID and produced the two
+deterministic client shards for the Research–Math plan (G6-Q5).
+[Evidence](../WORK-0006-private-shared-learning/evidence.md#bilingual-holdout-split-audit-2026-12-05).
+Four tests passed. No training, user data, device or approval claim.
+Next freeze prompts/metrics, numeric acceptance thresholds, and pooled control.

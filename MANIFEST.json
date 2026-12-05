@@ -747,6 +747,11 @@
       "sha256": "f2200af533f441259c938739685f51c60235ed5a800b85bde74a79ee4f214cd5"
     },
     {
+      "path": "tests/test_audit_sib200_split.py",
+      "bytes": 1829,
+      "sha256": "04ee0eda61a30dedeb83cc1cf5890891b737f8f8c9b3d920f564d4dceeade2ff"
+    },
+    {
       "path": "tests/test_check_interop_lab.py",
       "bytes": 1804,
       "sha256": "d7f6df669f04f555c62b3b7e667b61d33c7982bda59870b8e2380b7a76acc089"
@@ -825,6 +830,11 @@
       "path": "tools/android/bench_exec.c",
       "bytes": 2655,
       "sha256": "7adbf204556b15d60fa1a2c0b440403e0f545aa1fc8d0430d1c4d2dfc633c76d"
+    },
+    {
+      "path": "tools/audit_sib200_split.py",
+      "bytes": 4133,
+      "sha256": "b31c396b3acef53b4db2a4f8cffcbf567f29718a3948300d5ededca2cfbe5563"
     },
     {
       "path": "tools/build-android.sh",
@@ -948,8 +958,8 @@
     },
     {
       "path": "work/GOAL-MVP.md",
-      "bytes": 7002,
-      "sha256": "454264f6ac59c5b13c9a89a983277e390adfb2ba97d82b232fae0374b38a468a"
+      "bytes": 7239,
+      "sha256": "dd82f0647424cf94eb19a803aadd008c4a3a24ca00d017b20c2cbfd495577790"
     },
     {
       "path": "work/INDEX.md",
@@ -1183,8 +1193,8 @@
     },
     {
       "path": "work/WORK-0006-private-shared-learning/evidence.md",
-      "bytes": 2902,
-      "sha256": "e4186a2c65fb3d2e4139f41ba4e2f2986cb26364390bd8980a69400404f722a0"
+      "bytes": 5322,
+      "sha256": "3fe9ebb16fac0bb575993d9ebbf925ec5bd287ca9d0e4d0db36ee438d16b75cf"
     },
     {
       "path": "work/WORK-0006-private-shared-learning/journal.md",
@@ -1448,8 +1458,8 @@
     },
     {
       "path": "work/agent-journals/glados.md",
-      "bytes": 8642,
-      "sha256": "f9409022ad07689b9e705506137887c337ccddbcd9ff980edd30c2e67b07035a"
+      "bytes": 9174,
+      "sha256": "a3c2dc83e18cc9c159377aeafeaeb8e8e1ce106f2454a89f275ddf5cd5010d7d"
     },
     {
       "path": "work/agent-journals/hive-review.md",

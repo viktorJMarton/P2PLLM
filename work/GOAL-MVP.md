@@ -81,8 +81,11 @@ decision is not an implemented capability.
 
 6. WORK-0006: the [Freeze-A arithmetic reference](WORK-0006-private-shared-learning/evidence.md#frozen-factor-aggregation-and-synthetic-learning-probe-2026-12-05)
    matches the dense update oracle and records a synthetic learning score.
-   Next freeze a public corpus split and an equal-budget Qwen quality protocol;
-   real learning, Android activation/rollback and privacy remain pending.
+   The [pinned bilingual split audit](WORK-0006-private-shared-learning/evidence.md#bilingual-holdout-split-audit-2026-12-05)
+   verified 701/99/204 non-overlapping groups and two training shards with
+   translations kept together. Next freeze evaluation thresholds/prompt
+   framing and the matched pooled control before training. Android
+   activation/rollback and privacy remain pending.
 
 ## Working rules
 
