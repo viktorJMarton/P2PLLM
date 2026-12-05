@@ -121,3 +121,12 @@ deterministic client shards for the Research–Math plan (G6-Q5).
 [Evidence](../WORK-0006-private-shared-learning/evidence.md#bilingual-holdout-split-audit-2026-12-05).
 Four tests passed. No training, user data, device or approval claim.
 Next freeze prompts/metrics, numeric acceptance thresholds, and pooled control.
+
+## Iteration 8 - WORK-0002 Linux reference input staging
+
+Run `goal-linux-qwen-assets-20261205`, baseline `54e55ac8d432e92ca0b7aa538b03f7038d7c360c`.
+Staged immutable model inputs using a hash-checking standard-library tool.
+Prepared one official verified CPU wheel as a candidate for an isolated
+Linux dependency lock, without altering the Windows lock. No weights loaded,
+inference executed, or Android evidence claimed.
+[Evidence](../WORK-0002-model-accelerator-baseline/evidence.md#pinned-linux-reference-input-staging).

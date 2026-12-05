@@ -827,6 +827,11 @@
       "sha256": "23d5ee48d06602abcefd2a048fe2472a7608fd6a748888bb04554303db92a2bc"
     },
     {
+      "path": "tests/test_stage_qwen_reference_inputs.py",
+      "bytes": 2459,
+      "sha256": "d56f8bd8a24545fb9bb4b6d5b2ca0957ccdd249c29fe482434c5cfb78f359e80"
+    },
+    {
       "path": "tools/android/bench_exec.c",
       "bytes": 2655,
       "sha256": "7adbf204556b15d60fa1a2c0b440403e0f545aa1fc8d0430d1c4d2dfc633c76d"
@@ -942,6 +947,11 @@
       "sha256": "42f33bf500a648d94e9f3ef4728937bf67d032ec326c057d49e565d2290d6863"
     },
     {
+      "path": "tools/stage_qwen_reference_inputs.py",
+      "bytes": 3950,
+      "sha256": "4fa4bef2a2273b7baf7ca7d2c8e01903fcf00d5b44e67b180f752f52e89ef27c"
+    },
+    {
       "path": "tools/update_manifest.py",
       "bytes": 1001,
       "sha256": "52a82a3a61106f2758861f09d730fae83407c671bf7ec9428114387c8093f3ce"
@@ -958,8 +968,8 @@
     },
     {
       "path": "work/GOAL-MVP.md",
-      "bytes": 7239,
-      "sha256": "dd82f0647424cf94eb19a803aadd008c4a3a24ca00d017b20c2cbfd495577790"
+      "bytes": 7579,
+      "sha256": "8976a4f8a63ffc8a86bbd33efb9ad756ca5b190aa12ed7a52a6c9f9dce55c20d"
     },
     {
       "path": "work/INDEX.md",
@@ -1003,8 +1013,8 @@
     },
     {
       "path": "work/WORK-0002-model-accelerator-baseline/evidence.md",
-      "bytes": 12363,
-      "sha256": "92f9e9efcf2d430631f2b2ef566d4ca2792250691bceb35f57f25a83a875d86b"
+      "bytes": 14095,
+      "sha256": "19e067bc3770e8c14288660b26b8b2449d6577cdb6c0a17f16befed02e9bbd70"
     },
     {
       "path": "work/WORK-0002-model-accelerator-baseline/greeting-observation.json",
@@ -1458,8 +1468,8 @@
     },
     {
       "path": "work/agent-journals/glados.md",
-      "bytes": 9174,
-      "sha256": "a3c2dc83e18cc9c159377aeafeaeb8e8e1ce106f2454a89f275ddf5cd5010d7d"
+      "bytes": 9700,
+      "sha256": "b0eb01368f87b67eac544f668588e2c46f99178d2118d4f29025d88bd52bdbed"
     },
     {
       "path": "work/agent-journals/hive-review.md",

@@ -54,7 +54,11 @@ decision is not an implemented capability.
    for the bounded Windows runner trial. GitHub did not start the first job
    because the account is locked for billing. Do not substitute the Linux
    wheel or retry unchanged lockout. Continue independent host work.
-3. If the pinned host is reachable, collect the two seed receipts and compare
+3. [Linux input staging](WORK-0002-model-accelerator-baseline/evidence.md#pinned-linux-reference-input-staging)
+   now verifies all eight pinned Qwen artifacts in the Linux cache. An
+   official CPU wheel is verified separately; prepare the isolated Linux
+   dependency closure before running. This does not lift the Windows gates.
+   If the pinned Windows host is reachable, collect the two seed receipts and compare
    all 13 cases. Keep G01 separate from aggregate quality acceptance. Do not
    silently switch models or dependencies.
 4. WORK-0004's existing synthetic tests are packaged as the independent

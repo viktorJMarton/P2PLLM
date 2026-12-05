@@ -185,3 +185,35 @@ reviewer available for latest source commit; final push still pending.
 Native006 final shared-verifier recipe subsequently passed all six phases/exit0; runner SHA3e9c443f82d9765a74cc66ed29c2c5d650ffc34c744ac9c8e4c9430b19b44b71 unchanged from actual phone trials. Report .artifacts/native/run-20261024-006/report.json. No new model export or additional trials.
 
 Execution note: outer PowerShell redirected-console session006 reported exit1; the Python receipt reports passed and all six actual phase subprocess exits are0. Do not relabel the outer exit as0. Artifact matches previously successful build005 and phone execution; this wrapper discrepancy remains noted, not a model/backend acceptance claim.
+
+## Pinned Linux reference input staging
+
+Run `goal-linux-qwen-assets-20261205`, baseline `54e55ac8d432e92ca0b7aa538b03f7038d7c360c`.
+`tools/stage_qwen_reference_inputs.py` stages only the exact existing official
+Qwen3-0.6B safetensors input set, from
+[revision c1899de](https://huggingface.co/Qwen/Qwen3-0.6B/tree/c1899de289a04d12100db370d81485cdf75e47ca).
+It checks the size and SHA-256 of every input, publishes no incomplete
+download, and defaults to offline verification. Existing bad bytes fail
+instead of being overwritten. Model packages are never installed or loaded
+by this tool.
+
+An actual Linux `--fetch` run and standalone offline verification both
+exited 0 with identical receipts for all 8 files (1,519,193,708 bytes).
+The 1,503,300,328-byte safetensors checkpoint matches SHA-256
+`f47f71177f32bcd101b7573ec9171e6a57f4f4d31148d38e382306f42996874b`.
+The artifacts are outside Git; no checkpoint or tokenizer is committed.
+
+On Linux/Python 3.12.16 four targeted tests passed (pin validation, download
+and offline recheck, no partial publication, no replacing a bad file).
+Separately, the official
+[PyTorch CPU wheel index](https://download.pytorch.org/whl/cpu/torch/)
+listed torch 2.14.0+cpu for CPython 3.12 Linux x86_64. Downloaded 196,253,793
+bytes and verified SHA-256
+`a09987c95ec4cffdb6df798d3d641558110a334cfccce22f2f046d83142bc260`.
+This is a candidate for an isolated Linux lock, not the existing Windows
+pin and not installed here.
+
+The Windows dependency lock and its evidence remain untouched. Next:
+resolve and verify a separate Linux/CPU dependency closure before running
+the safetensors-only Linux reference. Do not equate any future Linux result
+with Windows pilot reproduction or Android measurements.
