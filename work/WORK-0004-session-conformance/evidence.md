@@ -136,3 +136,26 @@ Do not infer Android, independent implementation, app identity lifecycle, or
 privacy acceptance. Independent review pending. Next verify native Android
 toolchain linkage, then add a bounded allowlisted synthetic request on a
 versioned stream with bilateral trust policy before a cross-device job.
+
+## Android arm64 linkage probe
+
+Run `goal-noise-android-20261205`, baseline `b539932890549d23495885276e6eb5784f17b623`.
+On Linux x86_64, obtained the already-pinned NDK r27 (27.0.12077973).
+The 663,957,918-byte Linux archive matched the size and vendor-published
+SHA-1 `5e5cd517bdb98d7e0faf2c494a3041291e71bdcc` in the
+[Android SDK package index](https://dl.google.com/android/repository/repository2-3.xml).
+No SDK dependency or Cargo lock changed.
+
+`bash experiments/p2p-noise-host/build-android.sh <ndk-root>` passed on Rust
+1.88.0 with the `aarch64-linux-android` target. Result: 3,289,224 bytes,
+SHA-256 `6f6607ed77d93ba5990aef2cc51e4ec10259911e30e8ef78982bfb30ee056b22`.
+NDK readelf and the host file classifier reported an AArch64 PIE for API 26,
+with `/system/bin/linker64` as its program interpreter. Bash syntax check
+passed; a wrong NDK revision was rejected with exit 2, before Cargo ran.
+
+The executable is a lab client, not an APK or app integration. No physical
+Android/ADB device was attached to this run. Follow the [device probe
+instructions](../../experiments/p2p-noise-host/README.md#android-arm64-linkage-and-physical-device-probe)
+for the first authorized handset-to-Linux ping; record both accepted and
+mismatched PeerId outcomes. The versioned synthetic job and bilateral
+authorization policy remain separate work.

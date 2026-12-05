@@ -69,3 +69,13 @@ a synthetic held-out comparison, and four local tests.
 No new WORK-0004 conclusions or exact-revision review inferred. G3 questions
 remain open; next shared-learning work can prepare a pinned evaluation protocol
 without changing Android or the unapproved privacy profile.
+
+## Iteration 5 - WORK-0004 pinned Android link check
+
+Run `goal-noise-android-20261205`, baseline `b539932890549d23495885276e6eb5784f17b623`.
+Worked on G3-Q2 without changing the app or the pairing or privacy contract.
+Used Google's pinned NDK 27.0.12077973 and the existing Noise lockfile with
+Rust 1.88.0. [Recorded build evidence](../WORK-0004-session-conformance/evidence.md#android-arm64-linkage-probe).
+No physical handset or independently written device peer was available.
+G3-Q1 and G3-Q3–Q5 remain open; the observed linkage is an implementation
+check, not independent review or a peer's answer.
