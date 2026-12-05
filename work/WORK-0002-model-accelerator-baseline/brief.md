@@ -10,7 +10,9 @@ the existing APK matched0/7 deterministic cases. Quantized eager comparison
 shows a pre-export regression. The corrected INT8 export is2.55GB; its actual
 A72 standalone greeting probe took92.172s, without repetition but different
 from the HF reference. It is not packaged as a replacement APK. Strict seed0/1
-reference checks agree; the earlier unseeded pilot drift remains unresolved.
+historical checks agreed on G01; they did not verify effective decoding mode.
+The [Linux reference correction](evidence.md#effective-greedy-decoding) confirms
+inherited sampling in the previous call; the corrected repeat is host-only.
 No accepted answer-quality fix exists. See quality-checkpoint-20261025.json,
 the dated continuation in quality-review-20261024.md and the primary journal.
 Requirements: REQ-001, REQ-010

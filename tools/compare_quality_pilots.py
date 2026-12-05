@@ -44,6 +44,7 @@ def validated(report, fixtures):
             result["checkpoint_sha256"] == artifacts.get("model.safetensors") and
             result["cases_sha256"] == ref.text_digest(json.dumps(fixtures, ensure_ascii=False, separators=(",", ":"))) and
             result["dtype"] == "float32" and result["do_sample"] is False and
+            result.get("generation_mode") == "greedy_search" and result.get("generation_model_defaults") is False and
             result["max_new_tokens"] == ref.MAX_NEW_TOKENS and result["eos_token_ids"] == [ref.EOS_ID])
     require(isinstance(result["python_version"], str) and
             re.fullmatch(r"[0-9]+\.[0-9]+\.[0-9]+", result["python_version"]) is not None and

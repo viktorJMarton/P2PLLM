@@ -34,7 +34,20 @@ def lock_versions(raw):
     return versions
 
 
-def measure(directory, seed, greeting_only, receipt):
+def reference_cases(scope):
+    cases = pilot.load_cases(ROOT)
+    if scope == "greeting":
+        return cases[:1]
+    if scope == "drift-prefix":
+        # Preserve both cases before HU02, the first divergent case in the
+        # recorded full pilot. No fixture or order changes inside the prefix.
+        return cases[:3]
+    if scope == "pilot":
+        return cases
+    raise ref.CheckError("unsupported_linux_reference_scope")
+
+
+def measure(directory, seed, scope, threads, deterministic_algorithms, receipt):
     # This process is for public fixed fixtures only. Python hooks and offline
     # flags are defense in depth, not a native-code/OS isolation guarantee.
     import resource
@@ -56,16 +69,15 @@ def measure(directory, seed, greeting_only, receipt):
         raise ref.CheckError("expected_local_model_directory")
     entries = pinned_entries(manifest)
     input_receipt = {e["path"]: stage(directory, e, False) for e in entries}
-    cases = pilot.load_cases(ROOT)
-    if greeting_only:
-        cases = cases[:1]
+    cases = reference_cases(scope)
     receipt.update(phase="torch_import", seed=seed, python=platform.python_version(),
-                   platform="linux-x86_64", device="cpu", dtype="float32", cpu_threads=4,
+                   platform="linux-x86_64", device="cpu", dtype="float32", cpu_threads=threads,
+                   case_scope=scope, deterministic_algorithms=deterministic_algorithms,
                    model_revision=ref.MODEL_REVISION, packages=ROOT_PACKAGES,
                    lock_sha256=hashlib.sha256(raw_lock).hexdigest(),
                    checkpoint_sha256=input_receipt["model.safetensors"]["sha256"],
                    corpus_sha256=pilot.CORPUS_SHA256,
-                   max_new_tokens=ref.MAX_NEW_TOKENS, do_sample=False, eos_token_ids=[ref.EOS_ID])
+                   max_new_tokens=ref.MAX_NEW_TOKENS, eos_token_ids=[ref.EOS_ID])
 
     for key in ("HF_HUB_OFFLINE", "TRANSFORMERS_OFFLINE", "HF_HUB_DISABLE_TELEMETRY"):
         os.environ[key] = "1"
@@ -77,8 +89,13 @@ def measure(directory, seed, greeting_only, receipt):
     if torch.version.cuda is not None or torch.version.hip is not None:
         raise ref.CheckError("cpu_only_reference_build_required")
     torch.load = torch.save = ref.guards.forbidden_serialization
-    torch.set_num_threads(4)
+    torch.set_num_threads(threads)
     torch.set_num_interop_threads(1)
+    if deterministic_algorithms:
+        torch.use_deterministic_algorithms(True, warn_only=False)
+    if (torch.get_num_threads() != threads or torch.get_num_interop_threads() != 1
+            or torch.are_deterministic_algorithms_enabled() != deterministic_algorithms):
+        raise ref.CheckError("linux_reference_execution_controls_not_applied")
     torch.manual_seed(seed)
     from transformers import AutoTokenizer, GenerationConfig
 
@@ -92,17 +109,17 @@ def measure(directory, seed, greeting_only, receipt):
         raise ref.CheckError("linux_reference_unexpected_dtype_or_device")
     receipt.update(phase="state_hash", load_seconds=round(time.monotonic() - started, 3))
     receipt["model_state"] = ref.model_state_fingerprint(model)
+    receipt["phase"] = "generation_settings"
+    kwargs = ref.greedy_generation(model, GenerationConfig, receipt)
     receipt["phase"] = "generate"
     for case in cases:
         prompt = pilot.render_case(case)
         ids = tokenizer.encode(prompt, add_special_tokens=False)
         inputs = torch.tensor([ids], dtype=torch.long, device="cpu")
-        config = GenerationConfig(do_sample=False, max_new_tokens=ref.MAX_NEW_TOKENS,
-                                  eos_token_id=[ref.EOS_ID], pad_token_id=151643, use_cache=True)
         started = time.monotonic()
         with torch.inference_mode():
             output = model.generate(input_ids=inputs, attention_mask=torch.ones_like(inputs),
-                                    generation_config=config)
+                                    **kwargs)
         elapsed = time.monotonic() - started
         tokens = output[0, len(ids):].tolist()
         if not 0 < len(tokens) <= ref.MAX_NEW_TOKENS:
@@ -123,7 +140,12 @@ def main():
     parser.add_argument("model_directory", type=Path)
     parser.add_argument("receipt", type=Path, help="new local file for the scalar-only results")
     parser.add_argument("--seed", type=int, choices=(0, 1), required=True)
-    parser.add_argument("--greeting-only", action="store_true")
+    scope = parser.add_mutually_exclusive_group()
+    scope.add_argument("--greeting-only", dest="scope", action="store_const", const="greeting")
+    scope.add_argument("--drift-prefix", dest="scope", action="store_const", const="drift-prefix")
+    parser.set_defaults(scope="pilot")
+    parser.add_argument("--threads", type=int, choices=(1, 4), default=4)
+    parser.add_argument("--deterministic-algorithms", action="store_true")
     args = parser.parse_args()
     receipt = {"schema_version": 1, "status": "failed", "phase": "preconditions",
                "run_kind": "pinned_linux_cpu_public_reference", "raw_answer_saved": False, "cases": []}
@@ -133,7 +155,8 @@ def main():
             os.dup2(null.fileno(), 1)
             os.dup2(null.fileno(), 2)
         try:
-            measure(args.model_directory, args.seed, args.greeting_only, receipt)
+            measure(args.model_directory, args.seed, args.scope, args.threads,
+                    args.deterministic_algorithms, receipt)
         except Exception as error:
             receipt["error_details"] = ref.guards.exception_details(error)
         finally:

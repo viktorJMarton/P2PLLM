@@ -41,12 +41,11 @@ decision is not an implemented capability.
 
 ## Next run
 
-1. WORK-0002 is first priority. Candidate tooling commit
-   `decfe07fceedb5592612c5c1d7efcb9633b28ac1` adds seed-controlled comparison.
-   Docs passed; workflow found 104 tests, 102 passed and 2 skipped. The cloud
-   model launch stopped before inference because the pinned artifacts and
-   Windows environment were unavailable. Independent review remains open.
-   Follow the [repeatability handoff](WORK-0002-model-accelerator-baseline/handoff-repeatable-pilot-20261205.md).
+1. WORK-0002 remains the red device-quality gate. The full public
+   [Linux CPU reference](WORK-0002-model-accelerator-baseline/evidence.md#effective-greedy-decoding)
+   is now measured without accidentally inheriting sampling. A host reference
+   is not a quality fix. Keep G01 separate; compare a future compact profile
+   against corrected output metrics, not the sampled historical baseline.
 2. The Windows dependency lock is now reconstructible byte-for-byte from a
    fresh checkout. A diagnostic Linux rebuild of the ANTLR wheel did not
    match the Windows pin. Follow the
@@ -54,13 +53,11 @@ decision is not an implemented capability.
    for the bounded Windows runner trial. GitHub did not start the first job
    because the account is locked for billing. Do not substitute the Linux
    wheel or retry unchanged lockout. Continue independent host work.
-3. [Linux input staging](WORK-0002-model-accelerator-baseline/evidence.md#pinned-linux-reference-input-staging)
-   now verifies all eight pinned Qwen artifacts in the Linux cache. An
-   official CPU wheel is verified separately; prepare the isolated Linux
-   dependency closure before running. This does not lift the Windows gates.
-   If the pinned Windows host is reachable, collect the two seed receipts and compare
-   all 13 cases. Keep G01 separate from aggregate quality acceptance. Do not
-   silently switch models or dependencies.
+3. Linux uses a separate hash-pinned inference lock and eight verified
+   model/tokenizer artifacts; do not substitute that wheel closure on Windows.
+   If a pinned Windows runner is reachable, collect new seed receipts with
+   the effective-mode guard and compare all 13 cases. Do not silently switch
+   models, dependencies or fixtures.
 4. WORK-0004's existing synthetic tests are packaged as the independent
    `interop-lab` profile and mapped to the relevant
    [conformance targets](../tests/conformance-matrix.md#work-0004-synthetic-loopback-subset).
@@ -87,8 +84,9 @@ decision is not an implemented capability.
    matches the dense update oracle and records a synthetic learning score.
    The [pinned bilingual split audit](WORK-0006-private-shared-learning/evidence.md#bilingual-holdout-split-audit-2026-12-05)
    verified 701/99/204 non-overlapping groups and two training shards with
-   translations kept together. Next freeze evaluation thresholds/prompt
-   framing and the matched pooled control before training. Android
+   translations kept together. Next implement the exact three-shard
+   pooled-gradient equality and same-budget drift control, then freeze
+   bilingual held-out metrics and thresholds before training. Android
    activation/rollback and privacy remain pending.
 
 ## Working rules

@@ -284,3 +284,59 @@ check the Linux tool/lock, source inventory, and journal; they do not
 substitute for independent exact-revision review, which remains open.
 The separate development branch is `work/goal-mvp-development`; no
 export, Android APK, Windows reproduction, or release was performed.
+
+## Effective greedy decoding
+
+Run `goal-linux-qwen-greedy-20261205`, baseline `3e98da473c044c7a8299b583caf00f4b621d64d5`.
+Correction to the [first Linux CPU receipt](linux-reference-pilot-20261205.json):
+the previously saved `do_sample=false` was the requested setting, not the
+effective mode. The [pinned Transformers default overlay](https://github.com/huggingface/transformers/blob/v5.0.0rc1/src/transformers/generation/utils.py)
+treats a value equal to the generic default as eligible for inheritance.
+The [pinned Qwen configuration](https://huggingface.co/Qwen/Qwen3-0.6B/blob/c1899de289a04d12100db370d81485cdf75e47ca/generation_config.json)
+sets sampling on. Actual no-weight probe using `GenerationMixin` from the
+verified wheel and the locally rehashed pinned generation config exited 0:
+the old request resolved to `sample`, and the explicit opt-out resolved
+to `greedy_search`. This was a reference-harness bug, not evidence of
+nondeterministic CPU kernels.
+
+Shared reference code now passes `use_model_defaults=False, do_sample=False`
+to `generate`, verifies the effective mode and fixed EOS/pad/budget/cache,
+and saves an effective-mode receipt. Old Windows and Linux records remain
+historical observations, not proof that the old mode was greedy; the
+Windows comparison utility now rejects receipts with no effective-mode
+evidence. The Windows worker shares the corrected source but has not been
+rerun on Windows. The Android sampler, model weights, template, tokenizer,
+quantization, and export pins did not change.
+
+The Linux runner defaults to the full 13-case fixture and four CPU threads.
+The optional `--drift-prefix` keeps exactly G01, HU01, HU02 and their order;
+`--threads 1` and `--deterministic-algorithms` are explicit diagnostic
+controls, not model changes. The initial within-seed control repeats were
+run using the legacy call shape for comparison only. The corrected test
+runs used default CPU algorithms and four threads at seeds 0 and 1, each
+in its own process. Reproduce with the Linux reference commands above,
+new receipt paths, and no diagnostic flags.
+
+Ten legacy three-case control runs exited 0. For HU02, all eight seed-0
+controls had the same token digest across both thread counts and both
+algorithm settings. Both seed-1 controls (4/default and 1/strict) produced
+the other digest. G01 and HU01 were stable across the ten runs. That
+is consistent with sampling and independently separates the observed
+seed effect from those particular CPU switches; it does not prove a
+general determinism property of the backend.
+
+Both corrected, full Linux runs exited 0 with observed `greedy_search`.
+[Portable comparison](linux-greedy-pilot-20261205.json): all 13 full
+generated-token digests, normalized answer digests and stop reasons agreed
+between seeds, with identical model and all input token digests. The same
+2/7 automated predicates passed (HU04 and HU11); six cases still require
+qualitative judgment. G01 retained the same seven-token EOS result without
+repetition; HU12 reached the budget. No repetition or directive flags
+occurred in the corrected pilot. The comparator is repeatable under the
+observed conditions, not an accepted model, Android remediation or evidence
+of learning. No output text, token sequences, or model weights were saved.
+
+Four targeted regressions added (effective-mode acceptance and denial,
+bounded fixture prefix and flags); docs and workflow profiles were run.
+Independent review of this exact change, Windows execution, device
+validation, and held-out adapter controls remain open. No merge or release.

@@ -163,3 +163,16 @@ independent-review verdict is recorded.
 
 Continue public-fixture work independently. None of these questions grants
 permission to move personal-derived data, approve a runtime, or ship a build.
+
+## Iteration 10 - WORK-0002 effective greedy generation
+
+Run `goal-linux-qwen-greedy-20261205`, baseline `3e98da473c044c7a8299b583caf00f4b621d64d5`.
+Research located Transformers' model-default overlay, independently checked
+against the installed wheel and the immutable Qwen configuration. The old
+call requested greedy but was sampling. Shared Linux/Windows reference code
+now opts out explicitly and validates the effective mode before generation.
+[Evidence](../WORK-0002-model-accelerator-baseline/evidence.md#effective-greedy-decoding).
+Math independently supplied a proposed three-peer exact pooled-gradient
+oracle and a same-exposure, multi-local-step counterexample. These handoffs
+are not independent exact-revision review. Android and learning acceptance
+stay open; neither the model weights nor device sampler changed.

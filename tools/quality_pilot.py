@@ -84,17 +84,16 @@ def worker(output, seed=0):
         result["model_state"] = reference.model_state_fingerprint(model)
         result.update(package_versions=versions, python_version=sys.version.split()[0],
                       model_revision=reference.MODEL_REVISION, checkpoint_sha256=hashes["model.safetensors"],
-                      dtype="float32", do_sample=False, max_new_tokens=reference.MAX_NEW_TOKENS,
+                      dtype="float32", max_new_tokens=reference.MAX_NEW_TOKENS,
                       eos_token_ids=[reference.EOS_ID],
                       cases_sha256=hashlib.sha256(json.dumps(cases, ensure_ascii=False, separators=(",", ":")).encode()).hexdigest())
+        kwargs = reference.greedy_generation(model, GenerationConfig, result)
         for case in cases:
             prompt = render_case(case)
             ids = tokenizer.encode(prompt, add_special_tokens=False)
             inputs = torch.tensor([ids], dtype=torch.long)
             with torch.inference_mode():
-                generated = model.generate(input_ids=inputs, attention_mask=torch.ones_like(inputs),
-                    generation_config=GenerationConfig(do_sample=False, max_new_tokens=reference.MAX_NEW_TOKENS,
-                        eos_token_id=[reference.EOS_ID], pad_token_id=151643, use_cache=True))
+                generated = model.generate(input_ids=inputs, attention_mask=torch.ones_like(inputs), **kwargs)
             new_ids = generated[0, len(ids):].tolist()
             if not 0 < len(new_ids) <= reference.MAX_NEW_TOKENS:
                 raise reference.CheckError("invalid_pilot_generation_length")

@@ -131,6 +131,24 @@ def verified_inputs(root):
     return directory, versions, {entry["path"]: entry["sha256"] for entry in entries}
 
 
+def greedy_generation(model, config_type, receipt):
+    """Check the pinned Transformers effective settings, not the requested config."""
+    config = config_type(do_sample=False, max_new_tokens=MAX_NEW_TOKENS,
+                         eos_token_id=[EOS_ID], pad_token_id=151643, use_cache=True)
+    # Pinned Transformers fills generic defaults (including do_sample=False)
+    # from the model unless explicitly opted out. Call kwargs win last.
+    kwargs = {"use_model_defaults": False, "do_sample": False}
+    effective, forwarded = model._prepare_generation_config(config, **kwargs)
+    mode = effective.get_generation_mode().value
+    if (forwarded or mode != "greedy_search" or effective.do_sample is not False
+            or effective.max_new_tokens != MAX_NEW_TOKENS
+            or effective.eos_token_id != [EOS_ID] or effective.pad_token_id != 151643
+            or effective.use_cache is not True):
+        raise CheckError("unexpected_effective_reference_generation")
+    receipt.update(generation_mode=mode, generation_model_defaults=False, do_sample=False)
+    return {"generation_config": config, **kwargs}
+
+
 def worker(output):
     guards.install_logging_guard()  # before torch/transformers/tokenizer imports
     result = {"status": "failed", "phase": "preconditions", "raw_answer_saved": False}
@@ -144,7 +162,7 @@ def worker(output):
         result.update(fixture_id=FIXTURE_ID, fixture_sha256=text_digest(prompt), artifact_sha256=artifact_hashes,
                       package_versions=versions, model_revision=MODEL_REVISION, dtype="float32",
                       attention_implementation="eager", device="cpu", cpu_threads=4,
-                      max_new_tokens=MAX_NEW_TOKENS, temperature=0, do_sample=False,
+                      max_new_tokens=MAX_NEW_TOKENS,
                       eos_token_ids=[EOS_ID], pad_token_id=151643, num_bos=0, num_eos=0,
                       token_id_hash_format="compact-json-array-utf8-v1", phone_token_id_parity="not_measured")
         sys.addaudithook(guards.deny_export_event)
@@ -177,12 +195,11 @@ def worker(output):
         result["load_seconds"] = round(time.monotonic() - start, 3)
         result["model_state"] = model_state_fingerprint(model)
         result["phase"] = "generation"
-        config = GenerationConfig(do_sample=False, max_new_tokens=MAX_NEW_TOKENS,
-                                  eos_token_id=[EOS_ID], pad_token_id=151643, use_cache=True)
+        kwargs = greedy_generation(model, GenerationConfig, result)
         inputs = torch.tensor([ids], dtype=torch.long)
         start = time.monotonic()
         with torch.inference_mode():
-            generated = model.generate(input_ids=inputs, attention_mask=torch.ones_like(inputs), generation_config=config)
+            generated = model.generate(input_ids=inputs, attention_mask=torch.ones_like(inputs), **kwargs)
         new_ids = generated[0, len(ids):].tolist()
         result["generation_seconds"] = round(time.monotonic() - start, 3)
         if len(new_ids) > MAX_NEW_TOKENS:

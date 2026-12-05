@@ -763,8 +763,8 @@
     },
     {
       "path": "tests/test_compare_quality_pilots.py",
-      "bytes": 5402,
-      "sha256": "f8851176c5fa1656bd0014a83deddfdc2a00cf97e0ae9c69ba7baf0218868445"
+      "bytes": 5696,
+      "sha256": "9832231041c52bb2f90efd86c511d15f0672967ed739bf5acdccff3ea8eca4f0"
     },
     {
       "path": "tests/test_dev_env.py",
@@ -813,13 +813,13 @@
     },
     {
       "path": "tests/test_quality_reference.py",
-      "bytes": 8660,
-      "sha256": "06ac30f4bc9ac54dd5b871cade39a018fd85b7448ac3a086fe475138bd856ad9"
+      "bytes": 10118,
+      "sha256": "7d4852e1f07632e07b5ada06a2fbe37ff4434b2d9327ac0e8c82299f19f61c6d"
     },
     {
       "path": "tests/test_qwen_linux_reference.py",
-      "bytes": 1645,
-      "sha256": "9de6f8e8037df6ad423b0f78fb283df27dc7ae2d366a368abdea6e243551a3d8"
+      "bytes": 2643,
+      "sha256": "5d03559c389a837adfbbb023b3f3979fe75d79223aa1cccae7c093535a2a4442"
     },
     {
       "path": "tests/test_restore_qwen_lock.py",
@@ -878,8 +878,8 @@
     },
     {
       "path": "tools/compare_quality_pilots.py",
-      "bytes": 5962,
-      "sha256": "bc44f16b113eda02ca3a1edbafc34724a0fa6124a0c3d3e1e92a10ddb28b1527"
+      "bytes": 6080,
+      "sha256": "7d59fbb684fea5716595caac966de642118ad6e3809259e32d0389adbc2a9224"
     },
     {
       "path": "tools/dev_env.py",
@@ -923,18 +923,18 @@
     },
     {
       "path": "tools/quality_pilot.py",
-      "bytes": 5877,
-      "sha256": "f2a50a017f1fb329997947b131670e2bbe97956b1bbfb943caeb2e1fb38d798a"
+      "bytes": 5740,
+      "sha256": "f2abe73261457c2468aff5252e903e2b4877ddb8b45d82bde90f99b9da2bd0a5"
     },
     {
       "path": "tools/quality_reference.py",
-      "bytes": 14431,
-      "sha256": "613fa74727dd4be89806caed636c7c4c47f475ba11b1ae6dc16677b822099a0c"
+      "bytes": 15398,
+      "sha256": "a5ba6a34ab041e78f98f6c24e804ccb4d78b4eb5399330d4919aff3504164806"
     },
     {
       "path": "tools/qwen_linux_reference.py",
-      "bytes": 7257,
-      "sha256": "3e049b7c80e7e6ad552f45bb49742c834aa4eaef5fdd8274e6389c9b8812f4cf"
+      "bytes": 8446,
+      "sha256": "9032d5a7bb25d13daa60c7486dec5e19eabf54421f96098b304641da7d8470f4"
     },
     {
       "path": "tools/regenerate-android-bindings.sh",
@@ -983,8 +983,8 @@
     },
     {
       "path": "work/GOAL-MVP.md",
-      "bytes": 7579,
-      "sha256": "8976a4f8a63ffc8a86bbd33efb9ad756ca5b190aa12ed7a52a6c9f9dce55c20d"
+      "bytes": 7370,
+      "sha256": "ff71c9f7a2704eea9e6a8166433076a09290f9b907431759b4eac40db64ad00f"
     },
     {
       "path": "work/INDEX.md",
@@ -1018,18 +1018,18 @@
     },
     {
       "path": "work/WORK-0002-model-accelerator-baseline/brief.md",
-      "bytes": 3598,
-      "sha256": "2835923a6663e8d9237f226015645f442b41a60288c80d2ef54a195055277013"
+      "bytes": 3756,
+      "sha256": "0b488b42572a5fc12de59f00d432c702b83730c2c79cbb25ac09d0680b6f92c8"
     },
     {
       "path": "work/WORK-0002-model-accelerator-baseline/events.jsonl",
-      "bytes": 853,
-      "sha256": "72de45a744110f8e7cec8d08eac38d6d317753c8cf80afcbbc84bb40126424e8"
+      "bytes": 1330,
+      "sha256": "e8f6a7e2fa69c851933ea5d4e28fd3f1803770a0fbc40094ccaec44b26d5eac4"
     },
     {
       "path": "work/WORK-0002-model-accelerator-baseline/evidence.md",
-      "bytes": 18069,
-      "sha256": "8fdba3cf6bd7122c20e20a3980b8ebb9d20bf522a961a01306fc2230531bf628"
+      "bytes": 21647,
+      "sha256": "a41bf7d829ae4c84f6eb1b940b7c3d3575e517a516b8680f03cf82220cf297cb"
     },
     {
       "path": "work/WORK-0002-model-accelerator-baseline/greeting-observation.json",
@@ -1085,6 +1085,11 @@
       "path": "work/WORK-0002-model-accelerator-baseline/journal.md",
       "bytes": 9125,
       "sha256": "aa9a9e7c3eee0eced59088db4062bd757e5dc0ff1ab0db3184f75f19a25275aa"
+    },
+    {
+      "path": "work/WORK-0002-model-accelerator-baseline/linux-greedy-pilot-20261205.json",
+      "bytes": 14427,
+      "sha256": "d032b365a31e044f4c48e976d6cbb70868689edcec8557b4bca36f21ddd7fffd"
     },
     {
       "path": "work/WORK-0002-model-accelerator-baseline/linux-reference-pilot-20261205.json",
@@ -1488,8 +1493,8 @@
     },
     {
       "path": "work/agent-journals/glados.md",
-      "bytes": 12485,
-      "sha256": "d9df9dc1359976764562cde36388494cda1d58702ad2cc3c5738f061fc8fcd43"
+      "bytes": 13316,
+      "sha256": "05478fecef441efecf6c6bc8eb9482f8e78b21635989d0483b6c674b869dbe06"
     },
     {
       "path": "work/agent-journals/hive-review.md",

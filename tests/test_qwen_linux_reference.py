@@ -25,6 +25,24 @@ class LinuxReferenceTests(unittest.TestCase):
             with self.subTest(bad=bad[-22:]), self.assertRaises(CheckError):
                 linux.lock_versions(bad)
 
+    def test_drift_prefix_preserves_first_three_pilot_cases(self):
+        full = linux.reference_cases("pilot")
+        self.assertEqual(len(full), 13)
+        self.assertEqual(linux.reference_cases("drift-prefix"), full[:3])
+        self.assertEqual([case["id"] for case in full[:3]], ["G01", "HU01", "HU02"])
+        self.assertEqual(linux.reference_cases("greeting"), full[:1])
+        with self.assertRaises(CheckError):
+            linux.reference_cases("arbitrary-user-prompt")
+
+    def test_bad_thread_choice_leaves_no_receipt(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            report = Path(tmp) / "report.json"
+            proc = subprocess.run([sys.executable, "-I", str(linux.ROOT / "tools/qwen_linux_reference.py"),
+                                   tmp, str(report), "--seed", "0", "--threads", "0"],
+                                  capture_output=True, timeout=30)
+            self.assertEqual(proc.returncode, 2)
+            self.assertFalse(report.exists())
+
     def test_refuses_to_replace_existing_report(self):
         with tempfile.TemporaryDirectory() as tmp:
             report = Path(tmp) / "report.json"

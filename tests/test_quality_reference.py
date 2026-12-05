@@ -68,6 +68,36 @@ class ReferenceBoundaryTests(unittest.TestCase):
                 with self.assertRaisesRegex(reference.CheckError, "invalid_float_loading_receipt"):
                     reference.verified_float_model(Path("synthetic"), {})
 
+    def test_effective_greedy_controls_are_explicit_and_receipted(self):
+        def config_type(**settings):
+            return SimpleNamespace(**settings)
+
+        def prepare(config, **kwargs):
+            self.assertEqual(kwargs, {"use_model_defaults": False, "do_sample": False})
+            effective = SimpleNamespace(**vars(config),
+                get_generation_mode=lambda: SimpleNamespace(value="greedy_search"))
+            return effective, {}
+
+        model = SimpleNamespace(_prepare_generation_config=prepare)
+        result = {}
+        kwargs = reference.greedy_generation(model, config_type, result)
+        self.assertIs(kwargs["use_model_defaults"], False)
+        self.assertIs(kwargs["do_sample"], False)
+        self.assertEqual(result, {"generation_mode": "greedy_search",
+                                  "generation_model_defaults": False, "do_sample": False})
+
+    def test_sampling_in_effective_config_fails_before_success_receipt(self):
+        def prepare(config, **kwargs):
+            config.do_sample = True
+            config.get_generation_mode = lambda: SimpleNamespace(value="sample")
+            return config, {}
+
+        result = {}
+        model = SimpleNamespace(_prepare_generation_config=prepare)
+        with self.assertRaisesRegex(reference.CheckError, "unexpected_effective_reference_generation"):
+            reference.greedy_generation(model, SimpleNamespace, result)
+        self.assertEqual(result, {})
+
     def test_exact_current_template_matches_observed_phone_fixture(self):
         rendered = reference.rendered_greeting(reference.ROOT)
         self.assertEqual(reference.text_digest(rendered), "9c66202adeabb9f681c819d21ae1d0aec575090b40961daeaf6efd38495dca9d")
