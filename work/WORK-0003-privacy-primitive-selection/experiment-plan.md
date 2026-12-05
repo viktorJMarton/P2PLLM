@@ -1,6 +1,7 @@
 # Synthetic private linear-operation experiment plan
 
-Status: proposed preparation only, 2026-10-22. No experiment executed.
+Status: stage A plaintext reference executed on 2026-12-05; private backend
+stages B–H remain proposed. See [observed evidence](evidence.md#stage-a-plaintext-reference-2026-12-05).
 WORK-0003 / run-20261022-privacy-plan-01. REQ-003; REQ-004 is not tested by
 this inference primitive. Role: security; persona: Constructive adversarial
 security reviewer. Source baseline: ba6b116f15567ba0469040ff1b73542e57d7f71c,
@@ -109,7 +110,7 @@ need their own analysis; do not transplant BFV conclusions. Source:
 
 ## Stages and preregistered pass/fail evidence
 
-Every row is planned, not passed. One missing row blocks its own claim.
+Stage A has separate observed evidence; stages B–H are planned, not passed. One missing row blocks its own claim.
 
 | Stage | Required observation / pass criterion | Failure or limitation |
 | --- | --- | --- |

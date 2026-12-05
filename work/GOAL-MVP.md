@@ -19,6 +19,21 @@ Integration baseline:
 | Private learning, WORK-0003/0006 | Planned, not accepted. | Measured private learning round, meaningful evaluation, safe local activation and recoverable rollback. |
 | Operator and integration, WORK-0007/0008 | Local diagnostics exist; network operator and integration claims are open. | Observe lifecycle and resource limits, cancellation/recovery, independent conformance, provenance and qualified review on the release candidate. |
 
+## Product sequence
+
+The MVP is the first milestone, not the end of development. Prioritize a
+real authenticated Android/Linux session with an allowlisted synthetic job
+(WORK-0004). Develop and measure private compute (WORK-0003/0005) and
+private learning with evaluation/rollback (WORK-0006) without waiting for
+the Windows Qwen repeatability check. Keep personal data local until its
+exact operation and privacy profile pass qualified review. Do not treat
+loopback or local diagnostics as a substitute for an end-to-end milestone.
+
+After MVP, validate stability and performance on supported hardware, a
+specific advantage against alternatives, and willingness to pay. These are
+separate evidence requirements, not claims. No public release, paid services,
+or external customer testing without owner approval.
+
 The full product gate requires **both** useful private compute and learning;
 a synthetic lab or encrypted transport alone does not count. Do not select
 license/governance or publish on the owner's behalf. A pending owner release
@@ -52,6 +67,11 @@ decision is not an implemented capability.
    Next, inspect bounded operator access to the persisted ledger (CLI/Android)
    and keep remote task recovery gated on a reviewed authenticated protocol.
 
+5. WORK-0003 stage A: the [plaintext reference](WORK-0003-privacy-primitive-selection/evidence.md#stage-a-plaintext-reference-2026-12-05)
+   measured 70 synthetic cases with exact agreement. For stage B review and pin
+   the isolated two-party backend and its threat/parameter assumptions before
+   attempting real preprocessing. No security profile is approved.
+
 ## Working rules
 
 Capture acceptance evidence and exact revision for each slice. Keep one
@@ -59,5 +79,5 @@ accountable journal owner. Preserve existing branches; never force-push or
 merge the default branch. Branch commits are review candidates, not sprint
 closure. Apply the repository's independent review and security/release gates.
 Only escalate a real dependency, a shared decision, or an owner-controlled
-release choice. Stop the recurring work at verified WORK-0008 completion or
-owner cancellation; pause rather than spin if all safe work is blocked.
+release choice. Continue after verified WORK-0008; stop on owner cancellation or approval of
+the demonstrated product goals. Pause if all meaningful work is blocked.
