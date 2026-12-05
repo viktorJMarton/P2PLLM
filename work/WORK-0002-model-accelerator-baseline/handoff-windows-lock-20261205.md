@@ -54,3 +54,14 @@ persist the wheel, or replace a pin. Exit 0 means the wheel hash matches;
 exit 1 records a mismatch; exit 2 records a failed prerequisite/build. A
 workflow file or successful syntax check is not execution evidence. Verify
 the exact GitHub run and job logs before using the result.
+
+Observed on 2026-12-05 UTC: the workflow commit
+[`e645bec`](https://github.com/viktorJMarton/P2PLLM/commit/e645bec7e018c527f4d554e006d53f87d6defc0c)
+triggered [run 47541332155](https://github.com/viktorJMarton/P2PLLM/actions/runs/47541332155).
+GitHub's [job annotation](https://github.com/viktorJMarton/P2PLLM/actions/runs/47541332155/job/145740043665)
+says the account is locked for billing and the job did not start. No Windows
+build or model run occurred. Do not retry repeatedly against the unchanged
+lockout and do not provision paid compute. Retry when the account owner
+resolves the lock or a compatible Windows host becomes available.
+The probe itself reproduced the same digest mismatch on Linux; docs passed,
+and the workflow check suite reported 107 passed and 2 skipped locally.

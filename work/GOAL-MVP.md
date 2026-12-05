@@ -36,7 +36,9 @@ decision is not an implemented capability.
    fresh checkout. A diagnostic Linux rebuild of the ANTLR wheel did not
    match the Windows pin. Follow the
    [Windows lock handoff](WORK-0002-model-accelerator-baseline/handoff-windows-lock-20261205.md)
-   for a bounded Windows runner trial. Do not substitute the Linux wheel.
+   for the bounded Windows runner trial. GitHub did not start the first job
+   because the account is locked for billing. Do not substitute the Linux
+   wheel or retry unchanged lockout. Continue independent host work.
 3. If the pinned host is reachable, collect the two seed receipts and compare
    all 13 cases. Keep G01 separate from aggregate quality acceptance. Do not
    silently switch models or dependencies.
