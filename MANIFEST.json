@@ -238,8 +238,8 @@
     },
     {
       "path": "config/check-profiles.json",
-      "bytes": 5907,
-      "sha256": "88bbeffd513eefdb296bf0d09aafd71c6f3138622c15a6ccfd2010ffb4bc1d2e"
+      "bytes": 7161,
+      "sha256": "c0ec4a404233d037159119e9cdcbe8f01a8e436a46212035ebfae980dbd7a837"
     },
     {
       "path": "config/development-windows.json",
@@ -688,8 +688,8 @@
     },
     {
       "path": "tests/conformance-matrix.md",
-      "bytes": 2421,
-      "sha256": "003e51c38fa7c49f60cd04847b75bf9a111bf04b286cf2131db17a813b8349fc"
+      "bytes": 3683,
+      "sha256": "8494e216a1c284e8af00edd8c690b5c3d3fa91f6061d14b24faf3e1cf4117810"
     },
     {
       "path": "tests/fixtures/local-inference-quality.json",
@@ -705,6 +705,11 @@
       "path": "tests/test_agent_flow.py",
       "bytes": 4568,
       "sha256": "f2200af533f441259c938739685f51c60235ed5a800b85bde74a79ee4f214cd5"
+    },
+    {
+      "path": "tests/test_check_interop_lab.py",
+      "bytes": 1804,
+      "sha256": "d7f6df669f04f555c62b3b7e667b61d33c7982bda59870b8e2380b7a76acc089"
     },
     {
       "path": "tests/test_compare_quality_pilots.py",
@@ -785,6 +790,11 @@
       "path": "tools/build_phone_runner.py",
       "bytes": 8030,
       "sha256": "3329d84dd31efbad4b9e6e0070478e74ef444dcf20d2b97808d0d49c29f91f10"
+    },
+    {
+      "path": "tools/check_interop_lab.py",
+      "bytes": 1246,
+      "sha256": "6ca55020adabacda11be4a4e136d912042e9a481ecaab5584b2051f5d70e3f24"
     },
     {
       "path": "tools/compare_quality_pilots.py",
@@ -878,8 +888,8 @@
     },
     {
       "path": "work/GOAL-MVP.md",
-      "bytes": 4482,
-      "sha256": "858a0eae97daa7fa8ca49f9e00001241e3b9a4dfd51d0f601ee3ec0d495f9a94"
+      "bytes": 4500,
+      "sha256": "56d0edbc169d20c65f26d561feb5b3045a8d48d5125ba9397d4c995506fef4f3"
     },
     {
       "path": "work/INDEX.md",
@@ -1063,8 +1073,8 @@
     },
     {
       "path": "work/WORK-0004-session-conformance/evidence.md",
-      "bytes": 5153,
-      "sha256": "df375c1527ed22a83484713dc4af7cf7e28c2ac8f2516a6ff5d0c01118d32931"
+      "bytes": 6139,
+      "sha256": "ffec5978d014b2fd300e05f689b8853ba36a906aff1c3e90a07f02e1d44f1181"
     },
     {
       "path": "work/WORK-0004-session-conformance/handoff-loopback-lab.md",

@@ -169,7 +169,7 @@
       "description": "Future independent protocol interoperability gate.",
       "commands": [],
       "artifacts": [],
-      "unavailable_reason": "WORK-0004 independent peer and protocol conformance tests are not implemented."
+      "unavailable_reason": "Authenticated product protocol, Android/desktop interoperability and independent release conformance are not implemented. interop-lab separately tests the existing synthetic loopback fixture."
     },
     "device": {
       "description": "Future physical Android device acceptance gate.",
@@ -222,6 +222,53 @@
       "artifacts": [
         "target/debug/p2p-node{exe_suffix}"
       ]
+    },
+    "interop-lab": {
+      "description": "WORK-0004 synthetic loopback only; not authentication, Android, privacy or product conformance.",
+      "commands": [
+        {
+          "id": "lab-unit-tests",
+          "argv": [
+            "rustup",
+            "run",
+            "1.88.0",
+            "cargo",
+            "test",
+            "--locked",
+            "-p",
+            "p2p-protocol-session",
+            "--target-dir",
+            "target/interop-lab"
+          ],
+          "timeout_seconds": 300
+        },
+        {
+          "id": "lab-build",
+          "argv": [
+            "rustup",
+            "run",
+            "1.88.0",
+            "cargo",
+            "build",
+            "--locked",
+            "-p",
+            "p2p-protocol-session",
+            "--bins",
+            "--target-dir",
+            "target/interop-lab"
+          ],
+          "timeout_seconds": 300
+        },
+        {
+          "id": "independent-peer-loopback",
+          "argv": [
+            "{python}",
+            "tools/check_interop_lab.py"
+          ],
+          "timeout_seconds": 120
+        }
+      ],
+      "artifacts": []
     }
   }
 }

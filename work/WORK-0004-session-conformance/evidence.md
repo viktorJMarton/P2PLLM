@@ -84,3 +84,21 @@ the public loopback scope; exact-commit review is pending. No model, phone,
 cross-machine, authenticated transport or privacy backend execution occurred.
 Final combined profile reports and commit/push receipts will be recorded after
 writer freeze; an APK build is not applicable to this host-only change.
+
+## Repeatable host verification profile, 2026-12-05 UTC
+
+Run: goal-interop-lab-20261205. Baseline: `172ff2d1e6d321c2848dbfbdc43fbd277e260f01`.
+Role: testing; persona: Skeptical behavior-focused verification engineer.
+Scope: development evidence for REQ-002 and REQ-007, not their product acceptance.
+
+On Linux x64 (Python 3.12.16; pinned rustc 1.88.0), the new `interop-lab`
+profile passed: 3 Rust unit tests, target-specific binaries built with the
+lock, and 14 independent Python TCP loopback cases. The workflow profile
+passed with 109 passed and 2 skipped; the docs profile passed. The full
+`interop` profile separately returned 2 (unavailable), as intended. No
+protocol implementation or test payload changed, no remote connections were
+used, and the synthetic lab does not prove authentication or privacy.
+
+Use the documented one-command profile. Next: review the evidence gap for
+disconnect/restart behavior (TEST-005); independent review of this source
+change remains pending.

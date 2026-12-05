@@ -42,13 +42,13 @@ decision is not an implemented capability.
 3. If the pinned host is reachable, collect the two seed receipts and compare
    all 13 cases. Keep G01 separate from aggregate quality acceptance. Do not
    silently switch models or dependencies.
-4. Otherwise continue the first ready independent host change: reconcile the
-   WORK-0004 executable synthetic test evidence against
-   [the conformance matrix](../tests/conformance-matrix.md), then close one
-   missing bounded, defensive host validation case without changing the product
-   protocol or accepting the synthetic lab as authentication/privacy evidence.
-   If a shared design decision is needed, document the choice and continue work
-   that does not depend on it.
+4. WORK-0004's existing synthetic tests are packaged as the independent
+   `interop-lab` profile and mapped to the relevant
+   [conformance targets](../tests/conformance-matrix.md#work-0004-synthetic-loopback-subset).
+   It does not satisfy the product interop gate. Next, inspect the host
+   lifecycle/recovery gap in TEST-005 and add a bounded check using the
+   existing public fixtures if feasible. Keep authenticated product
+   semantics separate and do not claim a security or Android pass.
 
 ## Working rules
 

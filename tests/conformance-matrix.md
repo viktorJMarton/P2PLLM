@@ -31,3 +31,20 @@ The SQLite process-exit test does not satisfy TEST-013 model-file activation.
 Use WORK evidence for actual coverage. For numerical tests compare full logits
 or operation outputs, not only a sampled string. Performance tests specify
 sample size, warm/cold state, units, device/power/network state and uncertainty.
+
+## WORK-0004 synthetic loopback subset
+
+The `interop-lab` check builds and runs the existing Rust lab binaries against
+the separately written Python peer. The cases below give bounded development
+evidence, not a pass of the corresponding full product criteria.
+
+| Target | Observed by the lab when green | Still required for product acceptance |
+| --- | --- | --- |
+| TEST-002 | Synthetic major mismatch rejected before accepting an offer | Authenticated version negotiation across supported platforms |
+| TEST-004 | Synthetic framing limit and exact boundary | Real message/tensor limits, including bounded allocation |
+| TEST-006/007 | Same connection's synthetic duplicate returns the cached result; changed input conflicts | Step/digest/KV and restart/recovery behavior over the product protocol |
+| TEST-014 | Bounded local peer count and concurrent public-fixture handling | Measured memory and in-flight limits on supported platforms |
+| TEST-019 | Separately written Python peer communicates with Rust synthetic lab | Independent implementation interoperates with the authenticated Android/desktop protocol |
+
+Run `python tools/run_checks.py --profile interop-lab --work-id WORK-0004 --run-id UNIQUE-ID`.
+The full `interop` profile remains unavailable.
