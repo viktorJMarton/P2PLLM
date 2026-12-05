@@ -688,8 +688,8 @@
     },
     {
       "path": "tests/conformance-matrix.md",
-      "bytes": 3683,
-      "sha256": "8494e216a1c284e8af00edd8c690b5c3d3fa91f6061d14b24faf3e1cf4117810"
+      "bytes": 3938,
+      "sha256": "f81bfa9491defc4d89882520cc3136c80c7ee8e5e570993b5e09d2a3010dba9f"
     },
     {
       "path": "tests/fixtures/local-inference-quality.json",
@@ -698,8 +698,8 @@
     },
     {
       "path": "tests/interop/test_p2p_lab_peer.py",
-      "bytes": 12062,
-      "sha256": "1e0b3fd22fcc6637f0d426c24369e8e2ce24df62da8acdafb67359a30418f580"
+      "bytes": 12943,
+      "sha256": "c29dfda30457de8e09dba787ce7f6444aed4c280cf06313c420ad1df5719086f"
     },
     {
       "path": "tests/test_agent_flow.py",
@@ -888,8 +888,8 @@
     },
     {
       "path": "work/GOAL-MVP.md",
-      "bytes": 4500,
-      "sha256": "56d0edbc169d20c65f26d561feb5b3045a8d48d5125ba9397d4c995506fef4f3"
+      "bytes": 4596,
+      "sha256": "4ecf3638c918bc3eeff12d1782c70b68d5353bfd1a56a8a5a830566f3f374cbb"
     },
     {
       "path": "work/INDEX.md",
@@ -1073,8 +1073,8 @@
     },
     {
       "path": "work/WORK-0004-session-conformance/evidence.md",
-      "bytes": 6139,
-      "sha256": "ffec5978d014b2fd300e05f689b8853ba36a906aff1c3e90a07f02e1d44f1181"
+      "bytes": 6906,
+      "sha256": "0237e1d1f97abaf73fa05c67a8cc592e473ca2b35c0ecb23c604addce80879b2"
     },
     {
       "path": "work/WORK-0004-session-conformance/handoff-loopback-lab.md",

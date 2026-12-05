@@ -102,3 +102,17 @@ used, and the synthetic lab does not prove authentication or privacy.
 Use the documented one-command profile. Next: review the evidence gap for
 disconnect/restart behavior (TEST-005); independent review of this source
 change remains pending.
+
+## Host restart boundary, 2026-12-05 UTC
+
+Run: goal-lab-restart-20261205. Baseline: `56e593bbca5fa426ab125ac43a645a852b22626f`.
+Role: testing; persona: Skeptical behavior-focused verification engineer.
+Scope: TEST-005 synthetic loopback only. A task cancellation was acknowledged,
+the peer process was stopped, its original TCP connection closed, and a fresh
+listener returned the expected result for the same public fixture identifier.
+This is intentional lab state disposal, not durable product recovery.
+
+On Linux x64 and rustc 1.88.0, `interop-lab` reported 3 Rust unit tests and
+15 independent loopback cases; the docs profile passed. No runtime source or
+wire contract changed. Android, authentication, durable task replay, and
+independent review remain open.

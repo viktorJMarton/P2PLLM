@@ -232,6 +232,26 @@ class IndependentPeerTests(unittest.TestCase):
         finally:
             second.close()
 
+    def test_worker_restart_requires_new_session_and_drops_lab_tombstones(self) -> None:
+        self.peer.hello()
+        self.peer.send("P2P1 CANCEL restart")
+        self.assertEqual("P2P1 CANCELLED restart", self.peer.receive())
+
+        # Force the lab process to exit while the old connection is open.
+        self.server.stop()
+        try:
+            self.assertEqual(b"", self.peer.socket.recv(1))
+        except (ConnectionResetError, ConnectionAbortedError):
+            pass  # The OS may report a reset instead of returning EOF.
+
+        replacement = LabServer(Path(os.environ["P2P_LAB_PEER_BIN"]))
+        self.addCleanup(replacement.stop)
+        fresh = WirePeer(replacement.endpoint)
+        self.addCleanup(fresh.close)
+        fresh.hello()
+        fresh.send("P2P1 OFFER restart SQUARE 7")
+        self.assertEqual("P2P1 RESULT restart 49", fresh.receive())
+
     def test_task_limit_preserves_existing_cache(self) -> None:
         self.peer.hello()
         for number in range(64):

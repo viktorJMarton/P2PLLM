@@ -45,10 +45,11 @@ decision is not an implemented capability.
 4. WORK-0004's existing synthetic tests are packaged as the independent
    `interop-lab` profile and mapped to the relevant
    [conformance targets](../tests/conformance-matrix.md#work-0004-synthetic-loopback-subset).
-   It does not satisfy the product interop gate. Next, inspect the host
-   lifecycle/recovery gap in TEST-005 and add a bounded check using the
-   existing public fixtures if feasible. Keep authenticated product
-   semantics separate and do not claim a security or Android pass.
+   It does not satisfy the product interop gate. TEST-005 now has a host
+   restart case for a fresh lab session, not a recovery contract for product
+   tasks. Next, inspect the actual protocol and storage contracts for restart
+   and idempotence; identify the smallest product-facing check that can be
+   implemented without changing the authentication or privacy contract.
 
 ## Working rules
 

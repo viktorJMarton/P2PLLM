@@ -42,6 +42,7 @@ evidence, not a pass of the corresponding full product criteria.
 | --- | --- | --- |
 | TEST-002 | Synthetic major mismatch rejected before accepting an offer | Authenticated version negotiation across supported platforms |
 | TEST-004 | Synthetic framing limit and exact boundary | Real message/tensor limits, including bounded allocation |
+| TEST-005 | A stopped lab process closes the old connection; a fresh listener accepts a new synthetic session without stale cancellation state | Defined reconnect/restart semantics for accepted product tasks, including durable and in-progress recovery |
 | TEST-006/007 | Same connection's synthetic duplicate returns the cached result; changed input conflicts | Step/digest/KV and restart/recovery behavior over the product protocol |
 | TEST-014 | Bounded local peer count and concurrent public-fixture handling | Measured memory and in-flight limits on supported platforms |
 | TEST-019 | Separately written Python peer communicates with Rust synthetic lab | Independent implementation interoperates with the authenticated Android/desktop protocol |
