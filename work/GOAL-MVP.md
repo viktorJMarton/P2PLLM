@@ -47,9 +47,10 @@ decision is not an implemented capability.
    [conformance targets](../tests/conformance-matrix.md#work-0004-synthetic-loopback-subset).
    It does not satisfy the product interop gate. TEST-005 now has a host
    restart case for a fresh lab session, not a recovery contract for product
-   tasks. Next, inspect the actual protocol and storage contracts for restart
-   and idempotence; identify the smallest product-facing check that can be
-   implemented without changing the authentication or privacy contract.
+   tasks. WORK-0010 now separately verifies CLI recovery and task ID reuse
+   against persisted local diagnostics (see [storage evidence](WORK-0010-local-task-storage/evidence.md)).
+   Next, inspect bounded operator access to the persisted ledger (CLI/Android)
+   and keep remote task recovery gated on a reviewed authenticated protocol.
 
 ## Working rules
 

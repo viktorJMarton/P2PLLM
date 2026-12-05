@@ -24,6 +24,9 @@ AI and network capabilities are unavailable; it never means AI work succeeded.
 Each operation acquires an OS file lock before opening the database. Stop all
 other runtime owners before `recover --offline`; the CLI also rejects a held
 ownership lock. Only running diagnostics become interrupted, in one transaction.
+If a diagnostic is still marked running, reusing its ID exits with a recovery
+hint instead of rerunning it. Once recovered, that same ID returns the saved
+`interrupted` record. Repeating recovery does not add another event.
 The storage port itself requires its caller to enforce lifecycle ownership.
 Never remove the sibling .owner.lock file while clients might be using it,
 or access the same database via hard links or externally replaced path aliases.

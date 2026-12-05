@@ -298,8 +298,8 @@
     },
     {
       "path": "crates/node-cli/src/diagnostics.rs",
-      "bytes": 3223,
-      "sha256": "505be643fa3559c170458353abf7d3dcd6a9de367ca30ddd346fca8cc5eb31b2"
+      "bytes": 3579,
+      "sha256": "66fd3e0d9991744e1ac7677375234be981ea11fba1e4e6a745ef1d8be4046e65"
     },
     {
       "path": "crates/node-cli/src/main.rs",
@@ -308,8 +308,8 @@
     },
     {
       "path": "crates/node-cli/tests/cli.rs",
-      "bytes": 2936,
-      "sha256": "9402ea7ec6b8733fe85bffb672b45f6eabae0256210936f6ba21779116baf0f4"
+      "bytes": 5418,
+      "sha256": "608a00508e716db08d6a71cc79da153717dd3b74f1179d4e6d251826a06d01ca"
     },
     {
       "path": "crates/node-core/Cargo.toml",
@@ -523,8 +523,8 @@
     },
     {
       "path": "docs/operations/local-diagnostics.md",
-      "bytes": 3033,
-      "sha256": "a442d9860cc7640f085e309e8bb7ebdc388b9c5036f9539820b47c91bbd02846"
+      "bytes": 3257,
+      "sha256": "58f789c7c1f91d29d6e26258590bfa561d9ee607d3a53bcd57e0eadb1a01c6ce"
     },
     {
       "path": "docs/operations/phone-benchmark.md",
@@ -888,8 +888,8 @@
     },
     {
       "path": "work/GOAL-MVP.md",
-      "bytes": 4596,
-      "sha256": "4ecf3638c918bc3eeff12d1782c70b68d5353bfd1a56a8a5a830566f3f374cbb"
+      "bytes": 4709,
+      "sha256": "8047f1c0159d92dd6251738367b7a1977e868837a67d2caae5ae19441bf5cffc"
     },
     {
       "path": "work/INDEX.md",
@@ -1208,8 +1208,8 @@
     },
     {
       "path": "work/WORK-0010-local-task-storage/evidence.md",
-      "bytes": 3563,
-      "sha256": "39da3c557c5aee0c83e52065076a6d35a8027cafde0df5cd554b2fd0ab25589c"
+      "bytes": 4558,
+      "sha256": "06620ca0cba4caa040b3c8c6278efc9bc3a3b873487284513a00409badf30f5b"
     },
     {
       "path": "work/WORK-0010-local-task-storage/handoff-storage.md",
@@ -1385,6 +1385,11 @@
       "path": "work/agent-journals/delivery-review.md",
       "bytes": 25097,
       "sha256": "00b9d57e5168ea2a06d4bfb08741d3b2b0c26f0dc3858b1f6c2e8df8b95a1bb5"
+    },
+    {
+      "path": "work/agent-journals/glados.md",
+      "bytes": 648,
+      "sha256": "e8279d1b2506ee4103b8139178d9d409d3026a33ac5033bb19a7d6346277264e"
     },
     {
       "path": "work/agent-journals/hive-review.md",

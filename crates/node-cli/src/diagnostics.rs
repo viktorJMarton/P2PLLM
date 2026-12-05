@@ -1,6 +1,8 @@
 //! A durable local status diagnostic. No model or peer execution is performed.
 
-use p2p_node_core::tasks::{run_local_diagnostic, TaskError, TaskId, TaskRecord, TaskStore};
+use p2p_node_core::tasks::{
+    run_local_diagnostic, TaskError, TaskId, TaskRecord, TaskState, TaskStore,
+};
 use p2p_storage_sqlite::SqliteTaskStore;
 use std::process::ExitCode;
 
@@ -15,6 +17,15 @@ pub fn execute(database: &str, command: Command<'_>) -> ExitCode {
         Ok(output) => {
             println!("{output}");
             ExitCode::SUCCESS
+        }
+        Err(TaskError::InvalidTransition {
+            from: TaskState::Running,
+            to: TaskState::Running,
+        }) => {
+            eprintln!(
+                "Local diagnostic failed: task is still marked running. Stop all other owners of this database, then run `p2p-node jobs recover <database> --offline`."
+            );
+            ExitCode::FAILURE
         }
         Err(error) => {
             eprintln!("Local diagnostic failed: {error}");
@@ -64,7 +75,6 @@ fn record_json(record: &TaskRecord) -> String {
 #[cfg(test)]
 mod tests {
     use super::*;
-    use p2p_node_core::tasks::TaskState;
 
     #[test]
     fn repeated_diagnostic_does_not_advance_completed_task() {

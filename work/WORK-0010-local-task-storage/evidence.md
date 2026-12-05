@@ -50,3 +50,20 @@ passed; storage-local18 test entries/build passed, both exit0. Reports/bundles:
 .artifacts/checks/WORK-0013/push-final-001/{rust,storage-local}/. Stable snapshot
 was uncommitted; subsequent edits are MD only. Final commit review/push tracked
 in WORK-0013; device/private AI/model activation are not claimed.
+
+## Desktop CLI recovery contract, 2026-12-05 UTC
+
+Run: goal-cli-recovery-20261205. Baseline: `fe57cfb61e6f1950e0da05658640b0620552439f`.
+Role: desktop-node; persona: Pragmatic Rust systems engineer.
+The integration test drives the shipped CLI in independent processes with a
+persisted running diagnostic. An active owner blocks recovery. With no owner,
+retrying that ID emits an actionable offline recovery hint without executing
+the diagnostic. Recovery changes one task once; repeating it changes zero.
+Another CLI process returns the original interrupted record at version 2,
+and the database contains exactly the queued/running/interrupted event sequence.
+No storage schema, state machine, wire protocol, or release claim changed.
+
+Final snapshot on Linux x86_64, Rust 1.88.0 and Python 3.12.16:
+`storage-local` (run `goal-cli-recovery-20261205-freeze`) covers 20 Rust tests
+and the locked desktop build; `docs` covers the source manifest and contracts.
+Independent review remains pending.

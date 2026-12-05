@@ -1,5 +1,7 @@
 //! Exercise the shipped executable across independent database opens.
 
+use p2p_node_core::tasks::{TaskId, TaskState, TaskStore};
+use p2p_storage_sqlite::{lease::DatabaseLease, SqliteTaskStore};
 use std::path::PathBuf;
 use std::process::{Command, Output};
 
@@ -64,6 +66,69 @@ fn completed_diagnostic_persists_across_processes_and_is_idempotent() {
     assert_eq!(
         String::from_utf8_lossy(&recovered.stdout).trim(),
         "{\"interrupted\":0}"
+    );
+}
+
+#[test]
+fn abandoned_diagnostic_requires_offline_recovery_and_never_reruns() {
+    let directory = TestDirectory::new();
+    let database = directory.0.join("node.db");
+    let path = database.to_str().unwrap();
+    let id = TaskId::new("abandoned").unwrap();
+    let lease = DatabaseLease::acquire(&database).unwrap();
+    {
+        let mut store = SqliteTaskStore::open(&lease.database).unwrap();
+        let queued = store.create(&id).unwrap();
+        store
+            .transition(&id, queued.version, TaskState::Running)
+            .unwrap();
+    }
+    let busy = invoke(&["jobs", "recover", path, "--offline"]);
+    assert_eq!(busy.status.code(), Some(1));
+    assert!(busy.stdout.is_empty());
+    assert!(String::from_utf8_lossy(&busy.stderr).contains("database is in use"));
+    drop(lease);
+
+    let retry = invoke(&["diagnostic", "run", path, id.as_str()]);
+    assert_eq!(retry.status.code(), Some(1));
+    assert!(retry.stdout.is_empty());
+    assert!(String::from_utf8_lossy(&retry.stderr).contains("jobs recover <database> --offline"));
+    let listed = invoke(&["jobs", "list", path]);
+    assert!(listed.status.success());
+    assert!(String::from_utf8_lossy(&listed.stdout).contains("\"state\":\"running\",\"version\":1"));
+
+    let recovered = invoke(&["jobs", "recover", path, "--offline"]);
+    assert!(recovered.status.success());
+    assert_eq!(
+        String::from_utf8_lossy(&recovered.stdout).trim(),
+        "{\"interrupted\":1}"
+    );
+    let recovered_again = invoke(&["jobs", "recover", path, "--offline"]);
+    assert!(recovered_again.status.success());
+    assert_eq!(
+        String::from_utf8_lossy(&recovered_again.stdout).trim(),
+        "{\"interrupted\":0}"
+    );
+    let terminal = invoke(&["diagnostic", "run", path, id.as_str()]);
+    assert!(terminal.status.success());
+    assert!(String::from_utf8_lossy(&terminal.stdout)
+        .contains("\"state\":\"interrupted\",\"version\":2"));
+
+    let lease = DatabaseLease::acquire(&database).unwrap();
+    let store = SqliteTaskStore::open(&lease.database).unwrap();
+    let states: Vec<_> = store
+        .events(&id)
+        .unwrap()
+        .iter()
+        .map(|event| event.state)
+        .collect();
+    assert_eq!(
+        states,
+        [
+            TaskState::Queued,
+            TaskState::Running,
+            TaskState::Interrupted
+        ]
     );
 }
 
