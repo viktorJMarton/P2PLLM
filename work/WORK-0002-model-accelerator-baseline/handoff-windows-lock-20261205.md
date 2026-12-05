@@ -1,0 +1,45 @@
+# WORK-0002: restore the pinned Windows reference lock in a fresh checkout
+
+Run: goal-lock-20261205-1610. Parent: `085c9edfb7cfdea8a8fc3040b637c2493dfdd584`.
+Role: testing; persona: Skeptical behavior-focused verification engineer.
+Scope: reproducibility tooling for REQ-001/010. No runtime or dependency pin changed.
+
+The reviewed Windows CPython 3.12 requirements lock was only under ignored
+`.artifacts`. The 60 ordered package records in the committed manifest are
+sufficient to reconstruct it without resolving or installing packages:
+
+```text
+python tools/restore_qwen_lock.py
+```
+
+Observed on Linux Python 3.12.16: a fresh checkout produced the exact 5,786
+bytes and the pinned SHA-256
+`a678976eb5439596e243c9e536294d8994686df00f6156ab2a59c2c99d207b83`.
+A second call verified the existing bytes without changing them. The real
+exporter lock parser verified all entries. The tool does not overwrite a
+different local lock or accept a different package/version/hash or ordering.
+
+## Remaining Windows wheel gate
+
+[PyPI ANTLR 4.9.3](https://pypi.org/project/antlr4-python3-runtime/4.9.3/)
+supplies an sdist only. Its downloaded SHA-256 matched the existing manifest.
+The Linux diagnostic installed only hash-checked setuptools 77.0.3 and
+wheel 0.45.1 in an isolated venv, then ran:
+
+```text
+SOURCE_DATE_EPOCH=1636156800 python -m pip wheel --no-deps --no-index --no-build-isolation --wheel-dir dist antlr4-python3-runtime-4.9.3.tar.gz
+```
+
+The build exited 0, but its SHA-256
+`59f44d81e32d872dfcab655f61f85343e704d4b37ead0e7a717f5ab95933dd2b`
+differs from the reviewed Windows wheel
+`341e0d5045dbbb2c941661537e47d0c2ad4a3e1dd0d433b0c964b8baf1b8be9a`.
+No wheel substitution, full environment install, or inference was attempted.
+The difference is not attributed to an unverified cause.
+
+Next: perform a bounded build/verify trial on a Windows x64 CPython 3.12 runner;
+if its hash also differs, recover the original reviewed wheel or review a
+separate compatibility baseline. Do not update the existing hash to bypass
+the verification gate. Then stage the other pinned wheels and model/checksum
+inputs for the two reference runs. Physical A72 and independent review remain
+separate acceptance gates.

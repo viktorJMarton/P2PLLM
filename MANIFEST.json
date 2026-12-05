@@ -742,6 +742,11 @@
       "sha256": "06ac30f4bc9ac54dd5b871cade39a018fd85b7448ac3a086fe475138bd856ad9"
     },
     {
+      "path": "tests/test_restore_qwen_lock.py",
+      "bytes": 2466,
+      "sha256": "05dff5f4802a84b60710eba315691855939feac88e311e1ce483a1d1c4e91cfa"
+    },
+    {
       "path": "tests/test_run_checks.py",
       "bytes": 11615,
       "sha256": "f88ddca4c12560e50e993e25ad1c11f2e4d3f34e1f1e50645a97646577efc525"
@@ -822,6 +827,11 @@
       "sha256": "26a5b86ae1329149462027074ff3d30d42405cc5956e75f72e9799bbba3c91a2"
     },
     {
+      "path": "tools/restore_qwen_lock.py",
+      "bytes": 2660,
+      "sha256": "7cf4107733862a8071a6a3127e1f4d17a551018265338844ffbdfe3cccc6cbb4"
+    },
+    {
       "path": "tools/run_checks.py",
       "bytes": 15943,
       "sha256": "585bf4d71705aafe0d347c290092bd9227d3562dc4b01dd2d4a60b4217958429"
@@ -853,8 +863,8 @@
     },
     {
       "path": "work/GOAL-MVP.md",
-      "bytes": 3981,
-      "sha256": "013d626ae4d16805c20654651af76beab0c5295c39dd18d604ac0ddc23dcd008"
+      "bytes": 4337,
+      "sha256": "2693d21c4eed8021c14e0b235fc7261de9b8edf80e4a44d3c5e0fbdf9cef20e2"
     },
     {
       "path": "work/INDEX.md",
@@ -945,6 +955,11 @@
       "path": "work/WORK-0002-model-accelerator-baseline/handoff-repeatable-pilot-20261205.md",
       "bytes": 2725,
       "sha256": "a617136f56a0369b79ab689d6b3fe8dd4685f6fab29eca023793a62f8f367f5d"
+    },
+    {
+      "path": "work/WORK-0002-model-accelerator-baseline/handoff-windows-lock-20261205.md",
+      "bytes": 2203,
+      "sha256": "c612820b52589f28040789b3df284e5ebd7afae1ac35646ecef41a3f6b30d169"
     },
     {
       "path": "work/WORK-0002-model-accelerator-baseline/journal.md",

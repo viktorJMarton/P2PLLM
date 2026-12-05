@@ -32,10 +32,15 @@ decision is not an implemented capability.
    model launch stopped before inference because the pinned artifacts and
    Windows environment were unavailable. Independent review remains open.
    Follow the [repeatability handoff](WORK-0002-model-accelerator-baseline/handoff-repeatable-pilot-20261205.md).
-2. If the pinned host is reachable, collect the two seed receipts and compare
+2. The Windows dependency lock is now reconstructible byte-for-byte from a
+   fresh checkout. A diagnostic Linux rebuild of the ANTLR wheel did not
+   match the Windows pin. Follow the
+   [Windows lock handoff](WORK-0002-model-accelerator-baseline/handoff-windows-lock-20261205.md)
+   for a bounded Windows runner trial. Do not substitute the Linux wheel.
+3. If the pinned host is reachable, collect the two seed receipts and compare
    all 13 cases. Keep G01 separate from aggregate quality acceptance. Do not
    silently switch models or dependencies.
-3. Otherwise continue the first ready independent host change: reconcile the
+4. Otherwise continue the first ready independent host change: reconcile the
    WORK-0004 executable synthetic test evidence against
    [the conformance matrix](../tests/conformance-matrix.md), then close one
    missing bounded, defensive host validation case without changing the product
