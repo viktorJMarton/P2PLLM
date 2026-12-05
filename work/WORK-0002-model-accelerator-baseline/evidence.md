@@ -217,3 +217,70 @@ The Windows dependency lock and its evidence remain untouched. Next:
 resolve and verify a separate Linux/CPU dependency closure before running
 the safetensors-only Linux reference. Do not equate any future Linux result
 with Windows pilot reproduction or Android measurements.
+
+## Pinned Linux CPU reference
+
+Run `goal-linux-qwen-reference-20261205`, baseline `5d294607bdece3355279c4d1516f7a15bfc5e048`.
+The [inference-only wheel lock](../../config/qwen-linux-cpu.requirements)
+contains 38 SHA-256-pinned wheels for Linux x86_64 / CPython 3.12. All versions
+match existing Windows constraints where used, except the selected official
+CPU build of the same PyTorch release (2.14.0+cpu). This is not the Windows
+export wheel lock. Wheels were downloaded from the [PyPI index](https://pypi.org/simple/)
+and the [PyTorch CPU index](https://download.pytorch.org/whl/cpu/torch/) and
+each verified against the resolved SHA-256. No source distributions, CUDA
+dependency, ExecuTorch export stack, or dependency upgrades were introduced.
+On the fresh isolated Python 3.12.16 environment, hashed offline installation
+and `pip check` both exited 0.
+
+Commands once the official hash-matching wheelhouse and Python 3.12 are available
+(`WHEELS`, `VENV`, and `MODEL_DIR` are local directories; use a new venv and
+a fresh report filename per process):
+
+```sh
+python3.12 -m venv "$VENV"
+PIP_CONFIG_FILE=/dev/null "$VENV/bin/python" -Im pip --isolated --disable-pip-version-check install \
+  --only-binary=:all: --no-index --find-links "$WHEELS" --require-hashes \
+  -r config/qwen-linux-cpu.requirements
+"$VENV/bin/python" -Im pip check
+python3.12 tools/stage_qwen_reference_inputs.py "$MODEL_DIR"
+timeout 480 "$VENV/bin/python" -I tools/qwen_linux_reference.py \
+  "$MODEL_DIR" ./new-linux-reference-seed-0.json --seed 0
+```
+
+The runner rejects unverified input artifacts or a mismatched runtime,
+loads the local safetensors checkpoint without remote code or pickle, sets
+offline flags, denies Python network calls, and saves only scalar/hash results.
+The flags and hooks are not an OS/native-code sandbox. The payload is
+the fixed public 13-case fixture, not user data. The measurement host was
+Linux x86_64 with an Intel Xeon Platinum 8573C, four CPU inference threads,
+CPU FP32, greedy decode, and the same prompt formatting, EOS and generation
+limit as the Windows pilot. This is a comparator, not a phone benchmark.
+
+The separate Linux G01 smoke exited 0; all four loading counts were zero.
+The state, input token IDs, generated token IDs and normalized answer SHA-256
+matched the historical strict Windows G01 receipt in
+[quality-checkpoint-20261025.json](quality-checkpoint-20261025.json).
+The seven-token answer stopped on EOS without either repetition or stray
+directive flags. This isolates the greeting from the older Android symptom
+with a full-precision local comparator; it does not identify a sole root
+cause for the phone model's different output.
+
+Both complete 13-case runs (seeds 0 and 1, fresh processes) exited 0.
+The [portable scalar/hash comparison](linux-reference-pilot-20261205.json)
+records 2/7 exact automated successes in each (HU04 and HU11), six unrated
+cases, no repetition or directive flags and a token-budget stop at HU12 in
+both. G01 matched across both runs and the historical Windows receipt.
+However, 8 of 13 cases differed in generated token digest across the two
+Linux runs despite identical input token IDs, model state and greedy decode
+configuration. This comparison does not isolate a seed effect from process
+or computation differences. Run same-seed repeated and single-thread/
+deterministic-kernel controls before treating this full pilot as a
+numerical parity oracle; the result does not establish a phone-side fix.
+Peak process RSS was about 4.73 GiB per run (host-only, no memory budget
+acceptance). No generated text, raw token sequences or weights were committed.
+
+Three focused tests passed. The repository `workflow` and `docs` profiles
+check the Linux tool/lock, source inventory, and journal; they do not
+substitute for independent exact-revision review, which remains open.
+The separate development branch is `work/goal-mvp-development`; no
+export, Android APK, Windows reproduction, or release was performed.

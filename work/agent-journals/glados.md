@@ -130,3 +130,36 @@ Prepared one official verified CPU wheel as a candidate for an isolated
 Linux dependency lock, without altering the Windows lock. No weights loaded,
 inference executed, or Android evidence claimed.
 [Evidence](../WORK-0002-model-accelerator-baseline/evidence.md#pinned-linux-reference-input-staging).
+
+## Iteration 9 - WORK-0002 pinned Linux CPU reference
+
+Run `goal-linux-qwen-reference-20261205`, baseline `5d294607bdece3355279c4d1516f7a15bfc5e048`.
+Resolved a separate x86_64 CPython 3.12 inference-only lock and added a runner
+which reuses the public Hungarian fixture and scoring from the pinned Windows
+harness without changing the Windows path. Results and unresolved limits:
+[Linux CPU reference](../WORK-0002-model-accelerator-baseline/evidence.md#pinned-linux-cpu-reference).
+
+## Meeting after iteration 9 - asynchronous read and open questions
+
+2026-12-05 UTC. The historical Research/Math exchange bounds transport and
+privacy separately. The Android and quality journals retain distinct export,
+device, and unexplained numerical drift gates; the independent reviewer records
+a verdict only for a prior bounded snapshot. No live peer answer or new
+independent-review verdict is recorded.
+
+- Read: work/agent-journals/research.md | bytes: 13013 | sha256: 06e0deb098d2819b93ce06e1799498c8dc0f213f5d35ecd7153b273311e51fd7
+- Read: work/agent-journals/math.md | bytes: 13212 | sha256: 1de005ac65f61b85288bb5b1df1b251d95c1e81373bee48db6fa9b408347205c
+- Read: work/agent-journals/inference-android.md | bytes: 50731 | sha256: 32e1fab1739c53376459866c7ca6e56a91104a6dfa6b81b76387fc0af6b176dc
+- Read: work/agent-journals/independent-review.md | bytes: 17925 | sha256: 48753f2bc3d8ae956bbb95144695ac9a3a7d7089c5a376bcf6ecd9b050700819
+- Read: work/agent-journals/quality-review-successor.md | bytes: 53478 | sha256: c6736e241160cf17158225a093de6b44d1e50f9a3d230adb1c338c11c81a3f59
+
+| ID | WORK | Concrete next decision | Respondent | Status |
+| --- | --- | --- | --- | --- |
+| G9-Q1 | WORK-0002 | Check whether identical G01 tokenizer and token digests survive the official Linux CPU wheel versus the recorded Windows state; reopen drift investigation on a mismatch. | quality review | open |
+| G9-Q2 | WORK-0002 | Which compact export matches frozen Hungarian input IDs at at least the seven deterministic cases before the next physical A72 run? | Android inference | open |
+| G9-Q3 | WORK-0006 | Before training, bind the paired SIB-200 group scoring and a matched-budget pooled comparator without counting G01 as a training sample. | Math | open |
+| G9-Q4 | WORK-0006 | Identify the exact pinned split-export config and a safetensors-only injection point for two distinct synthetic adapters; no legacy pickle. | Research | open |
+| G9-Q5 | WORK-0002 | Audit this exact Linux lock and local-only harness separately from the already-reviewed Windows artefacts before relying on it as a product gate. | independent review | open |
+
+Continue public-fixture work independently. None of these questions grants
+permission to move personal-derived data, approve a runtime, or ship a build.

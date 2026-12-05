@@ -262,6 +262,11 @@
       "sha256": "1209231c8e3ee69d74723c67b01971cc6849c0f8398c130ccca2f3fba1890b18"
     },
     {
+      "path": "config/qwen-linux-cpu.requirements",
+      "bytes": 3717,
+      "sha256": "5c21d62378cad52e9774facb626970fa495f3926376c205d47989e73c2c194d6"
+    },
+    {
       "path": "crates/README.md",
       "bytes": 587,
       "sha256": "1f6a60287acf1f594c00bb08886168b6fb9d3e196d026b47c8cae559999472ea"
@@ -812,6 +817,11 @@
       "sha256": "06ac30f4bc9ac54dd5b871cade39a018fd85b7448ac3a086fe475138bd856ad9"
     },
     {
+      "path": "tests/test_qwen_linux_reference.py",
+      "bytes": 1645,
+      "sha256": "9de6f8e8037df6ad423b0f78fb283df27dc7ae2d366a368abdea6e243551a3d8"
+    },
+    {
       "path": "tests/test_restore_qwen_lock.py",
       "bytes": 2466,
       "sha256": "05dff5f4802a84b60710eba315691855939feac88e311e1ce483a1d1c4e91cfa"
@@ -922,6 +932,11 @@
       "sha256": "613fa74727dd4be89806caed636c7c4c47f475ba11b1ae6dc16677b822099a0c"
     },
     {
+      "path": "tools/qwen_linux_reference.py",
+      "bytes": 7257,
+      "sha256": "3e049b7c80e7e6ad552f45bb49742c834aa4eaef5fdd8274e6389c9b8812f4cf"
+    },
+    {
       "path": "tools/regenerate-android-bindings.sh",
       "bytes": 849,
       "sha256": "26a5b86ae1329149462027074ff3d30d42405cc5956e75f72e9799bbba3c91a2"
@@ -1008,13 +1023,13 @@
     },
     {
       "path": "work/WORK-0002-model-accelerator-baseline/events.jsonl",
-      "bytes": 1,
-      "sha256": "01ba4719c80b6fe911b091a7c05124b64eeece964e09c058ef8f9805daca546b"
+      "bytes": 853,
+      "sha256": "72de45a744110f8e7cec8d08eac38d6d317753c8cf80afcbbc84bb40126424e8"
     },
     {
       "path": "work/WORK-0002-model-accelerator-baseline/evidence.md",
-      "bytes": 14095,
-      "sha256": "19e067bc3770e8c14288660b26b8b2449d6577cdb6c0a17f16befed02e9bbd70"
+      "bytes": 18069,
+      "sha256": "8fdba3cf6bd7122c20e20a3980b8ebb9d20bf522a961a01306fc2230531bf628"
     },
     {
       "path": "work/WORK-0002-model-accelerator-baseline/greeting-observation.json",
@@ -1070,6 +1085,11 @@
       "path": "work/WORK-0002-model-accelerator-baseline/journal.md",
       "bytes": 9125,
       "sha256": "aa9a9e7c3eee0eced59088db4062bd757e5dc0ff1ab0db3184f75f19a25275aa"
+    },
+    {
+      "path": "work/WORK-0002-model-accelerator-baseline/linux-reference-pilot-20261205.json",
+      "bytes": 16234,
+      "sha256": "97d34954da8735f62ad2e6be32ed73421a779d0e67f9d82118104b114aab0d9a"
     },
     {
       "path": "work/WORK-0002-model-accelerator-baseline/phone-observations.json",
@@ -1468,8 +1488,8 @@
     },
     {
       "path": "work/agent-journals/glados.md",
-      "bytes": 9700,
-      "sha256": "b0eb01368f87b67eac544f668588e2c46f99178d2118d4f29025d88bd52bdbed"
+      "bytes": 12485,
+      "sha256": "d9df9dc1359976764562cde36388494cda1d58702ad2cc3c5738f061fc8fcd43"
     },
     {
       "path": "work/agent-journals/hive-review.md",
