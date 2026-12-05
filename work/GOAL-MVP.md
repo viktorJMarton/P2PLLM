@@ -67,6 +67,11 @@ decision is not an implemented capability.
    Next, inspect bounded operator access to the persisted ledger (CLI/Android)
    and keep remote task recovery gated on a reviewed authenticated protocol.
 
+   The [authenticated host candidate](WORK-0004-session-conformance/evidence.md#authenticated-host-transport-candidate)
+   now demonstrates a pinned Noise peer on Linux (ping only, matching identity
+   accepted; mismatch rejected). Next verify Android linkage and implement a
+   bounded synthetic request with bilateral trust policy; no app session,
+   privacy or device acceptance from the host result.
 5. WORK-0003 stage A: the [plaintext reference](WORK-0003-privacy-primitive-selection/evidence.md#stage-a-plaintext-reference-2026-12-05)
    measured 70 synthetic cases with exact agreement. For stage B review and pin
    the isolated two-party backend and its threat/parameter assumptions before

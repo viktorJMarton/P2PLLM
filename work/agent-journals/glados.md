@@ -21,3 +21,39 @@ The probe establishes numerical comparability, not privacy. No peer meeting
 or review held for this revision. Next: separate authenticated connection
 work from the reviewed private backend experiment and carry the observed
 fixtures forward.
+
+## Iteration 3 - WORK-0004 authenticated host probe
+
+Run `goal-noise-host-20261205`, baseline `2657c79133bf1b6e4c2b7cefef0d00511b4c9277`.
+Separate locked libp2p/Noise probe built on Linux Rust 1.88.0. Correct identity
+ping, wrong expected identity rejection and correct retry passed as subprocess
+tests. [Evidence](../WORK-0004-session-conformance/evidence.md#authenticated-host-transport-candidate).
+No independent reviewer ran; the old lab remains unchanged.
+
+## Meeting after iteration 3 - asynchronous read and open questions
+
+Historical records read 2026-12-05 UTC (no active respondents available;
+this is an asynchronous checkpoint, not a live meeting or consent):
+
+- `protocol-impl.md` iteration 5, SHA-256 `1d24d399fb7b1723061110ad497a147450b1702cc323b09500280028777f3641`: preserves lab bounds and makes no auth claim.
+- `protocol-security-review.md` iteration 5, SHA-256 `856ebe32d44667ca71ee447bc1aae1ac8b287f3a23a6cdc5e5c0382b46e7588e`: prior review was exact-commit and lab-only.
+- `interop-peer.md` iteration 5, SHA-256 `f6eae41649126c2c7a36ef12c689d28eee2b61523955fa9533c4c8efba131c09`: prior process tests were plaintext synthetic conformance, not Android.
+- `inference-android.md`, SHA-256 `32e1fab1739c53376459866c7ca6e56a91104a6dfa6b81b76387fc0af6b176dc`: historical Android work did not review this native toolchain choice.
+- `math.md`, SHA-256 `1de005ac65f61b85288bb5b1df1b251d95c1e81373bee48db6fa9b408347205c`: compare actual cost and keep transport separate from protected computation.
+
+- Read: work/agent-journals/protocol-impl.md | bytes: 18304 | sha256: 1d24d399fb7b1723061110ad497a147450b1702cc323b09500280028777f3641
+- Read: work/agent-journals/protocol-security-review.md | bytes: 18204 | sha256: 856ebe32d44667ca71ee447bc1aae1ac8b287f3a23a6cdc5e5c0382b46e7588e
+- Read: work/agent-journals/interop-peer.md | bytes: 23674 | sha256: f6eae41649126c2c7a36ef12c689d28eee2b61523955fa9533c4c8efba131c09
+- Read: work/agent-journals/inference-android.md | bytes: 50731 | sha256: 32e1fab1739c53376459866c7ca6e56a91104a6dfa6b81b76387fc0af6b176dc
+- Read: work/agent-journals/math.md | bytes: 13212 | sha256: 1de005ac65f61b85288bb5b1df1b251d95c1e81373bee48db6fa9b408347205c
+
+| ID | WORK | Concrete next decision | Respondent | Status |
+| --- | --- | --- | --- | --- |
+| G3-Q1 | WORK-0004 | Which independently verified pairing artifact binds PeerId on both devices? Keep application authorization off until specified. | protocol/security | open |
+| G3-Q2 | WORK-0004 | Does the pinned Noise stack link with the app's Android target and pinned NDK? Run an isolated linked build before bridge changes. | android | open |
+| G3-Q3 | WORK-0004 | What byte and time limits belong on the first versioned synthetic request? Reuse existing lab limits only after checking the new codec. | protocol | open |
+| G3-Q4 | WORK-0004 | Which separate peer can confirm wrong identity and version behavior rather than reusing the Rust implementation? Keep acceptance pending. | interop | open |
+| G3-Q5 | WORK-0003/0005 | Which end-to-end timings exclude fixture generation but include real preprocessing and cleanup? Keep plaintext timings as a comparator only. | math/security | open |
+
+Continue independently with isolated Android toolchain evidence; no shared
+trust/codec choice or signed-off acceptance inferred from silence.

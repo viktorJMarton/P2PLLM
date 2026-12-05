@@ -116,3 +116,23 @@ On Linux x64 and rustc 1.88.0, `interop-lab` reported 3 Rust unit tests and
 15 independent loopback cases; the docs profile passed. No runtime source or
 wire contract changed. Android, authentication, durable task replay, and
 independent review remain open.
+
+## Authenticated host transport candidate
+
+Run: `goal-noise-host-20261205`, baseline `2657c79133bf1b6e4c2b7cefef0d00511b4c9277`.
+[Isolated probe](../../experiments/p2p-noise-host/README.md): Rust 1.88.0 on
+Linux x86_64, separate locked Cargo workspace, rust-libp2p 0.56.0
+TCP/Noise/Yamux with ephemeral Ed25519 identities. No crate/feature change to
+the existing app or plain TCP lab.
+
+`cargo +1.88.0 build --locked --manifest-path experiments/p2p-noise-host/Cargo.toml`
+exited 0. `python experiments/p2p-noise-host/check.py
+experiments/p2p-noise-host/target/debug/p2p-noise-host` exited 0 in three
+independent-process checks against one listener: pinned identity passes
+ping, a different expected identity fails as WrongPeerId, and the actual
+identity still passes on a fresh process. Only loopback was run. The listener
+does not authorize incoming users or run jobs; private data is not supported.
+Do not infer Android, independent implementation, app identity lifecycle, or
+privacy acceptance. Independent review pending. Next verify native Android
+toolchain linkage, then add a bounded allowlisted synthetic request on a
+versioned stream with bilateral trust policy before a cross-device job.
