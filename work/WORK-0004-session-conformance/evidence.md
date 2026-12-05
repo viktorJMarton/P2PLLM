@@ -159,3 +159,27 @@ instructions](../../experiments/p2p-noise-host/README.md#android-arm64-linkage-a
 for the first authorized handset-to-Linux ping; record both accepted and
 mismatched PeerId outcomes. The versioned synthetic job and bilateral
 authorization policy remain separate work.
+
+## Bilaterally pinned synthetic job
+
+Run `goal-noise-square-20261205`, baseline `1e818890fdac8d7cc478c24e32b4f0a3dfe4b012`.
+The [isolated lab](../../experiments/p2p-noise-host/README.md#one-synthetic-job-with-two-pinned-identities)
+uses Noise peer IDs pinned at both endpoints and opens a separate versioned
+request stream. The only job is a bounded public integer square, with a
+fixed-size codec; no model, prompt, key export, or private input path exists.
+
+Linux x86_64, Rust 1.88.0: locked tests passed 2/2; locked build and old
+ping test passed. The new subprocess check rejected a non-allowlisted identity
+and returned 49 for the explicitly allowed client in 25 consecutive trials.
+An initial repetition exposed a response lost when the server exited directly
+after ResponseSent (client saw ConnectionClosed). The server now polls the
+connection until that client disconnects, with a hard 30 s bound. Successful
+client output, not the server's ResponseSent event, is the evidence of delivery.
+
+The new binary cross-linked with NDK 27.0.12077973 for Android arm64/API 26,
+SHA-256 `b9f059a2f334e65784ddbad8ba0b380bc650a432ed8ddb726cd6d2361f290966`.
+Only local Linux processes and Android linkage were observed. No Android run,
+product pairing, independent peer conformance, private processing, or
+independent code review is claimed. Next: use the same binary on a real
+Android/Linux lab pair, and design reviewed pairing and resource policy before
+app integration.

@@ -1,5 +1,5 @@
 //! Development probe: TCP/Noise/Yamux only, with pinned outbound peer identity.
-//! Ping is the only application protocol; no job or personal data is accepted.
+//! Ping and the isolated public square fixture accept no personal data.
 
 use libp2p::{
     noise, ping,
@@ -7,6 +7,8 @@ use libp2p::{
     tcp, yamux, Multiaddr, PeerId, Swarm, SwarmBuilder,
 };
 use std::{error::Error, time::Duration};
+
+mod square;
 
 type Result<T> = std::result::Result<T, Box<dyn Error>>;
 
@@ -83,10 +85,12 @@ async fn main() -> Result<()> {
     match args.as_slice() {
         [cmd, addr] if cmd == "listen" => listen(addr.parse()?).await,
         [cmd, addr, peer] if cmd == "probe" => probe(addr.parse()?, peer.parse()?).await,
+        [cmd, addr] if cmd == "square-listen" => square::server(addr.parse()?).await,
+        [cmd, value] if cmd == "square-probe" => square::client(value.parse()?).await,
         [cmd] if cmd == "fresh-peer-id" => {
             println!("{}", build()?.local_peer_id());
             Ok(())
         }
-        _ => Err("usage: p2p-noise-host listen <multiaddr> | probe <multiaddr> <expected-peer-id> | fresh-peer-id".into()),
+        _ => Err("usage: p2p-noise-host listen <multiaddr> | probe <multiaddr> <expected-peer-id> | fresh-peer-id | square-listen <multiaddr> | square-probe <number>".into()),
     }
 }

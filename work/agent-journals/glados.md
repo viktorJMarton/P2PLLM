@@ -79,3 +79,36 @@ Rust 1.88.0. [Recorded build evidence](../WORK-0004-session-conformance/evidence
 No physical handset or independently written device peer was available.
 G3-Q1 and G3-Q3–Q5 remain open; the observed linkage is an implementation
 check, not independent review or a peer's answer.
+
+## Iteration 6 - WORK-0004 synthetic job
+
+Run `goal-noise-square-20261205`, baseline `1e818890fdac8d7cc478c24e32b4f0a3dfe4b012`.
+Ran a bounded public job over pinned Noise peers, fixed a transport teardown
+race, and verified the host and Android build paths. See
+[the evidence](../WORK-0004-session-conformance/evidence.md#bilaterally-pinned-synthetic-job).
+This partially addresses G3-Q2/Q3 in the lab only. Qualified review, production
+trust and the physical device gate remain open.
+
+## Meeting after iteration 6 - asynchronous read and open questions
+
+2026-12-05 UTC. The latest historical journals were read for previous limits:
+protocol and interop were host-only; security findings were revision-scoped;
+product-review did not run a real device; Math distinguished transport and
+private operation evidence. No live respondents, peer decision or approval.
+
+- Read: work/agent-journals/protocol-impl.md | bytes: 18304 | sha256: 1d24d399fb7b1723061110ad497a147450b1702cc323b09500280028777f3641
+- Read: work/agent-journals/protocol-security-review.md | bytes: 18204 | sha256: 856ebe32d44667ca71ee447bc1aae1ac8b287f3a23a6cdc5e5c0382b46e7588e
+- Read: work/agent-journals/interop-peer.md | bytes: 23674 | sha256: f6eae41649126c2c7a36ef12c689d28eee2b61523955fa9533c4c8efba131c09
+- Read: work/agent-journals/product-review.md | bytes: 55533 | sha256: 78997d35c807cf5bcba3702fc34c4bb7021e111a6fd31f81d1fdb1de6ac9299d
+- Read: work/agent-journals/math.md | bytes: 13212 | sha256: 1de005ac65f61b85288bb5b1df1b251d95c1e81373bee48db6fa9b408347205c
+
+| ID | WORK | Concrete next decision | Respondent | Status |
+| --- | --- | --- | --- | --- |
+| G6-Q1 | WORK-0004 | Confirm the Android process can reach the authorized Linux listener over a named private network. Keep the arm64 linker result separate. | android | open |
+| G6-Q2 | WORK-0004 | Verify exact frame and protocol IDs with a separately authored requester, not another instance of this Rust binary. | interop | open |
+| G6-Q3 | WORK-0004 | Determine whether app pairing should use a verified QR fingerprint or a passcode-bound channel, including expiration and key replacement; no automatic pairing. | protocol/security | open |
+| G6-Q4 | WORK-0004 | Decide how the real runtime will acknowledge result receipt and replay-safe task completion without treating local stream flush as delivery. | protocol | open |
+| G6-Q5 | WORK-0006 | Freeze paired holdouts and the pooled control before training to separate added-data effect from the benefit of the network round. | math/research | open |
+
+Continue public-fixture evaluation and independent local learning preparation;
+do not infer shared decisions or release approval from unanswered questions.

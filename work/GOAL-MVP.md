@@ -70,9 +70,10 @@ decision is not an implemented capability.
    The [authenticated host candidate](WORK-0004-session-conformance/evidence.md#authenticated-host-transport-candidate)
    now demonstrates a pinned Noise peer on Linux (ping only, matching identity
    accepted; mismatch rejected). [Android arm64 linkage](WORK-0004-session-conformance/evidence.md#android-arm64-linkage-probe)
-   passed at the app's NDK/API pin. Next run the candidate against Linux
-   from a physical handset when available and implement a bounded synthetic
-   request with bilateral trust policy. No actual device or privacy evidence yet.
+   passed at the app's NDK/API pin. A [bilaterally authorized synthetic square](WORK-0004-session-conformance/evidence.md#bilaterally-pinned-synthetic-job)
+   now runs in Linux processes, including unlisted-peer rejection; Android
+   linkage passed. Next run the same job from a real handset and obtain
+   independent protocol review; no physical-device or privacy evidence yet.
 5. WORK-0003 stage A: the [plaintext reference](WORK-0003-privacy-primitive-selection/evidence.md#stage-a-plaintext-reference-2026-12-05)
    measured 70 synthetic cases with exact agreement. For stage B review and pin
    the isolated two-party backend and its threat/parameter assumptions before

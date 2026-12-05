@@ -573,23 +573,28 @@
     },
     {
       "path": "experiments/p2p-noise-host/Cargo.lock",
-      "bytes": 82458,
-      "sha256": "136804ef4e54cdcaa96da5ecc5781e0fbb810cd16e2a48eef5cd3ea601e59cd5"
+      "bytes": 83405,
+      "sha256": "1160f8475b97bef7df00234777e11ab1d6a91b3ffca41aa49ebf525d0879aa99"
     },
     {
       "path": "experiments/p2p-noise-host/Cargo.toml",
-      "bytes": 330,
-      "sha256": "96f506e88d16ff594b7b59ab84d14af6eee459b71973a4a381388127368f9027"
+      "bytes": 384,
+      "sha256": "2e2304103665b9cb986634d2d4dd6098ad1d57d3eee967843bbfd44609273efa"
     },
     {
       "path": "experiments/p2p-noise-host/README.md",
-      "bytes": 2454,
-      "sha256": "d9a2e84e8939994422315df7f3d7b5add92e47515736a2e33d0cedd1b99b2e53"
+      "bytes": 3784,
+      "sha256": "2e710e75bd19a380082ceafe4bfab99786ea96faaf115e8724f6e016b63e6922"
     },
     {
       "path": "experiments/p2p-noise-host/build-android.sh",
       "bytes": 1506,
       "sha256": "a4987effb4a787655784dea63a38707b382a43542dadd9dbedbb7fd1eb4473d3"
+    },
+    {
+      "path": "experiments/p2p-noise-host/check-square.py",
+      "bytes": 2413,
+      "sha256": "148152f39aba64982158badb6dccae2c1b696f35a6e4a745bdc0170462b58afc"
     },
     {
       "path": "experiments/p2p-noise-host/check.py",
@@ -598,8 +603,13 @@
     },
     {
       "path": "experiments/p2p-noise-host/src/main.rs",
-      "bytes": 3281,
-      "sha256": "8b7adfc7dd5bfc4b7db5633d4879b5813f8f4e4974b98a133894f8685daca6d7"
+      "bytes": 3512,
+      "sha256": "c0811cd5d716265ad2946fb888ce271bb0835e5ee2da75852e1c3d18f3548fd1"
+    },
+    {
+      "path": "experiments/p2p-noise-host/src/square.rs",
+      "bytes": 9207,
+      "sha256": "c4ccd6fd86e0fbcfdf77b00925605802026b7902c7fd50d14286fbbada4caa70"
     },
     {
       "path": "justfile",
@@ -938,8 +948,8 @@
     },
     {
       "path": "work/GOAL-MVP.md",
-      "bytes": 6854,
-      "sha256": "6711b4f21186fb21fccaed65a6cbd8ce13d48321aeb1f20b6893debd8739d7a5"
+      "bytes": 7002,
+      "sha256": "454264f6ac59c5b13c9a89a983277e390adfb2ba97d82b232fae0374b38a468a"
     },
     {
       "path": "work/INDEX.md",
@@ -1123,8 +1133,8 @@
     },
     {
       "path": "work/WORK-0004-session-conformance/evidence.md",
-      "bytes": 9443,
-      "sha256": "76d0f7551094d420e0a807fce3db0b8cdb5c2e27b1a58f9e57a468367b724963"
+      "bytes": 10912,
+      "sha256": "b4fab93cb531fbf16503de0aa0a77b2dbc8a18d417b6cfcc8ecef72d2aba39a9"
     },
     {
       "path": "work/WORK-0004-session-conformance/handoff-loopback-lab.md",
@@ -1438,8 +1448,8 @@
     },
     {
       "path": "work/agent-journals/glados.md",
-      "bytes": 5943,
-      "sha256": "3d4b9b554a73930560f2093b85c88fc89f34b0693dca98a6d9bca3e4b12436ac"
+      "bytes": 8642,
+      "sha256": "f9409022ad07689b9e705506137887c337ccddbcd9ff980edd30c2e67b07035a"
     },
     {
       "path": "work/agent-journals/hive-review.md",

@@ -3,7 +3,7 @@
 WORK-0004 development probe; not the released P2PLLM session protocol. It uses
 [rust-libp2p 0.56.0](https://docs.rs/crate/libp2p/0.56.0) TCP + Noise + Yamux with
 an ephemeral Ed25519 identity per process. The dialer must know the expected
-PeerId; ping succeeds only for that authenticated peer. The listener serves
+PeerId; ping succeeds only for that authenticated peer. The original `listen` mode serves
 only ping, not tasks, and does not authorize application users. No plaintext
 fallback is present. The experimental lockfile is independent of the app.
 
@@ -50,3 +50,29 @@ Transfer the installed binary before starting the bounded Linux listener.
 A successful ping must name the expected PeerId; repeat using an unrelated
 PeerId and require rejection. Do not send jobs or private inputs to this
 probe. Record the device ABI/API and result separately from the build.
+
+## One synthetic job with two pinned identities
+
+The separate `/p2pllm/dev-square/1` protocol runs one square of an unsigned
+integer in 0–10,000. It uses exactly two request bytes and four response bytes
+in network order, rejecting truncation, trailing bytes, and out-of-range
+input. Both processes are given the other's exact PeerId via local standard
+input and reject other identities. There is no automatic trust on first use,
+persistent key store, discovery, plaintext fallback, or arbitrary work payload.
+This is a fixed lab fixture, not the RFC-0001 application protocol.
+
+```text
+cargo +1.88.0 test --locked
+cargo +1.88.0 build --locked
+python check-square.py ./target/debug/p2p-noise-host
+```
+
+For two authorized lab devices on a private network, start
+`square-listen <private-multiaddr>` on Linux and
+`square-probe 7` on Android. Each prints a fresh public `PEER` ID before
+network I/O. Enter the Android ID on the server's standard input. After the
+server prints `READY`, enter the server ID and reachable multiaddress
+separated by one space on the phone's standard input. Verify the IDs through
+an already trusted channel. The server window is 30 seconds; it handles one
+job. Expected client output: `SQUARE_OK 49`. Record the device result
+distinctly from the cross-build and the Linux process tests.
