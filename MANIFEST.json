@@ -752,6 +752,11 @@
       "sha256": "91d3386663960af23fd7366538dcbbe44cc3d1de776349378fc252d1bc216966"
     },
     {
+      "path": "tests/test_freeze_a_round.py",
+      "bytes": 1563,
+      "sha256": "684a13eaceaaee62591c7d22f52ed757ba3f29cb0e1195768228de18b5acb61f"
+    },
+    {
       "path": "tests/test_int8_linear_pass.py",
       "bytes": 4778,
       "sha256": "6c6c9f7bf27481045c4e004a07c8405616e7bd35f2f4a5e8fc357f331b1272f1"
@@ -820,6 +825,11 @@
       "path": "tools/build_phone_runner.py",
       "bytes": 8030,
       "sha256": "3329d84dd31efbad4b9e6e0070478e74ef444dcf20d2b97808d0d49c29f91f10"
+    },
+    {
+      "path": "tools/check_freeze_a_round.py",
+      "bytes": 2675,
+      "sha256": "ebd0dc2241e70b7f8a907006403a2eeb18e6a01f893cb2a8ef5649306545c2bc"
     },
     {
       "path": "tools/check_interop_lab.py",
@@ -923,8 +933,8 @@
     },
     {
       "path": "work/GOAL-MVP.md",
-      "bytes": 6307,
-      "sha256": "f12ddca3bc509245f43070129d9c66054d6cceb4dbb1e41875a7d79df513c081"
+      "bytes": 6700,
+      "sha256": "cc233612527199974cb0936636781dd844bb0fd8dc6cf9c121364e04e8cb5671"
     },
     {
       "path": "work/INDEX.md",
@@ -1148,8 +1158,8 @@
     },
     {
       "path": "work/WORK-0006-private-shared-learning/brief.md",
-      "bytes": 1490,
-      "sha256": "5f65c44ddfef44bfd6763835ad2b1f4a8817606a1b97413e01e001ef18615572"
+      "bytes": 1561,
+      "sha256": "3926af5a37820efbb47ebd0b390fdb2a3adfa471b72d95f831c53bbf41621269"
     },
     {
       "path": "work/WORK-0006-private-shared-learning/events.jsonl",
@@ -1158,8 +1168,8 @@
     },
     {
       "path": "work/WORK-0006-private-shared-learning/evidence.md",
-      "bytes": 132,
-      "sha256": "1c4abb89a4ed6ea6596c4aa9fc81cabea8c68ab9c4a4b13140cac497bf45bc92"
+      "bytes": 2902,
+      "sha256": "e4186a2c65fb3d2e4139f41ba4e2f2986cb26364390bd8980a69400404f722a0"
     },
     {
       "path": "work/WORK-0006-private-shared-learning/journal.md",
@@ -1423,8 +1433,8 @@
     },
     {
       "path": "work/agent-journals/glados.md",
-      "bytes": 4566,
-      "sha256": "c88411a6dbfb07630c61d0b86fefa3a926a0afe1602f48c10d445e6d3b0a929b"
+      "bytes": 5335,
+      "sha256": "3fe1ede4c0007dfe873b7590043a5584a1ce52289395411a00dd428d8ea7fe88"
     },
     {
       "path": "work/agent-journals/hive-review.md",

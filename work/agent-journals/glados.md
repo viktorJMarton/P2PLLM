@@ -57,3 +57,15 @@ this is an asynchronous checkpoint, not a live meeting or consent):
 
 Continue independently with isolated Android toolchain evidence; no shared
 trust/codec choice or signed-off acceptance inferred from silence.
+
+## Iteration 4 - WORK-0006 frozen-factor arithmetic
+
+Run `goal-freeze-a-round-20261205`, baseline `dee710355ece094a17f8c794e0624e37dc645baf`.
+Read the actual Research–Math exchange: independently derived common-A
+aggregation and agreed on the public-fixture boundary; the Qwen quality and
+privacy gates remain separate. Implemented the small exact arithmetic probe,
+a synthetic held-out comparison, and four local tests.
+[Evidence](../WORK-0006-private-shared-learning/evidence.md#frozen-factor-aggregation-and-synthetic-learning-probe-2026-12-05).
+No new WORK-0004 conclusions or exact-revision review inferred. G3 questions
+remain open; next shared-learning work can prepare a pinned evaluation protocol
+without changing Android or the unapproved privacy profile.

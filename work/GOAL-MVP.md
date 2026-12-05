@@ -77,6 +77,11 @@ decision is not an implemented capability.
    the isolated two-party backend and its threat/parameter assumptions before
    attempting real preprocessing. No security profile is approved.
 
+6. WORK-0006: the [Freeze-A arithmetic reference](WORK-0006-private-shared-learning/evidence.md#frozen-factor-aggregation-and-synthetic-learning-probe-2026-12-05)
+   matches the dense update oracle and records a synthetic learning score.
+   Next freeze a public corpus split and an equal-budget Qwen quality protocol;
+   real learning, Android activation/rollback and privacy remain pending.
+
 ## Working rules
 
 Capture acceptance evidence and exact revision for each slice. Keep one

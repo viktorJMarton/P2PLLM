@@ -1,6 +1,8 @@
 # WORK-0006 — Private adapter round and local activation
 
-Status: not_started
+Status: in_progress
+
+Synthetic arithmetic reference only; product acceptance remains open.
 Requirements: REQ-004, REQ-006, REQ-008
 Roles: learning, security, mathematical-modeling, testing
 Dependencies: WORK-0002, WORK-0003, WORK-0004
