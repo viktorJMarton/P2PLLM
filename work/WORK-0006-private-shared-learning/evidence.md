@@ -412,3 +412,17 @@ diagnostic maximum was 0.03009, beyond the fixed 0.005 absolute gate.
 When only the reference scales were rounded to the delegate's exact BF16
 bytes, residual was below 9.54e-7 on this fixture. This does not establish
 numerical parity for real Qwen, Android or privacy.
+
+## Real pinned Qwen projection split artifact
+
+The [projection control](qwen-projection-8da4w-split-results.md) used the
+actual last attention output projection, not the full model. On Linux, one
+packed PTE retained the frozen base and A, while two separately verifiable
+PTDs held synthetic rank-2 B versions. Fresh A→B→A confirmed exact
+reopening and both independent rank directions, but the exact-zero
+foundation control failed: the same nonzero residual was present with
+both adapters and the zero-input adapter delta was zero. A separate
+fixed-branch-only control reproduced the residual without an adapter.
+The ordinary numerical diagnostic passed; the BF16-scale-aligned
+diagnostic passed. Full-model/Android/private
+capabilities remain unverified.

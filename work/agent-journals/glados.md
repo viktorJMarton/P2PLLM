@@ -347,3 +347,17 @@ comparison traced the toy discrepancy to BF16 scale rounding. [Evidence](../WORK
 Research grounded the pinned quantizer/partitioner and Math separated
 adapter and quantization diagnostics. Exact revision closure review,
 Qwen export, Android runtime and qualified privacy remain open.
+
+
+## Iteration 20 - WORK-0006 real Qwen projection split host control
+
+Run `goal-qwen-projection-split-20261206`, baseline `7d5f3d96afb228afb729bdba3c850aa165155e99`.
+Used verified official single-tensor safetensors and a narrow packed
+linear allowlist after observing generic delegation capture both adapter
+linears. Checked exact portable permutation/mm instructions, external B
+layout, both independent rank axes and fresh reopening on Linux. The
+preregistered exact-zero foundation control failed with identical
+small residuals under both PTDs. [Evidence](../WORK-0006-private-shared-learning/qwen-projection-8da4w-split-results.md).
+Research inspected pinned shape/portable registry; Math supplied
+independent-oracle checks. No full Qwen, Android, privacy or closure
+review. Next investigate safe full-model graph and fixed-prefix gates.

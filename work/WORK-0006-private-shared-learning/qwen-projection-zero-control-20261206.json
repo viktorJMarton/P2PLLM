@@ -1,0 +1,45 @@
+{
+  "schema_version": 1,
+  "status": "observed",
+  "source_revision": "3b60683923245cf472b7323426920e15623ba361",
+  "exact_single_model_tensor": true,
+  "full_qwen_loaded": false,
+  "android_exercised": false,
+  "checkpoint": {
+    "size_bytes": 1503300328,
+    "sha256": "f47f71177f32bcd101b7573ec9171e6a57f4f4d31148d38e382306f42996874b"
+  },
+  "model_revision": "c1899de289a04d12100db370d81485cdf75e47ca",
+  "tensor_name": "model.layers.27.self_attn.o_proj.weight",
+  "original_dtype": "bfloat16",
+  "projection_shape": [
+    1024,
+    2048
+  ],
+  "projection_sha256": "47d6b01581323aced3458af978419b7dbefa5a2dbc0e5077567199e56ae911a9",
+  "delegate": {
+    "activation": "xnn_datatype_qdint8",
+    "packed_weight": "xnn_datatype_qbint4",
+    "group_size": 128,
+    "scale_count": 16384,
+    "packed_weight_bytes": 1048576,
+    "scale_bytes": 32768,
+    "delegate_tensor_keys_inside_pte": true,
+    "bf16_scales_match_delegate_bytes": true
+  },
+  "adapter_present": false,
+  "same_zero_first_row": {
+    "nonzero_count": 30,
+    "max_abs": 3.0517578125e-05
+  },
+  "zero_row_moved_last": {
+    "nonzero_count": 30,
+    "max_abs": 3.0517578125e-05
+  },
+  "all_zero_first_row": {
+    "nonzero_count": 30,
+    "max_abs": 3.0517578125e-05
+  },
+  "torchao_reference_zero_row_abs": 0.0,
+  "aligned_reference_zero_row_abs": 0.0
+}

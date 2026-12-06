@@ -862,6 +862,11 @@
       "sha256": "cb4c977b34952460fe49cb9d6eb432154df190bcd2db6b32128d716ad951c730"
     },
     {
+      "path": "tests/test_qwen_projection_split_probe.py",
+      "bytes": 1473,
+      "sha256": "10f46d7cb0796a517e2b09724cce8db2246395cff605c6c4415d775a2796777a"
+    },
+    {
       "path": "tests/test_qwen_sib200_dev_baseline.py",
       "bytes": 2230,
       "sha256": "b2e19c136b39fa6346a307d46300f5e5cdc3a3e63bdb2a2152c2e798e495cc2d"
@@ -948,13 +953,13 @@
     },
     {
       "path": "tools/executorch_quantized_split_probe.py",
-      "bytes": 14091,
-      "sha256": "10b65e2dfede17b378b3c8cedaf747270a6af52a0e3e1f6c87f3d157c058d809"
+      "bytes": 15109,
+      "sha256": "d3b50627021a7c27f76655f982e902401a700a35bb7fda09f2c1e254ab1967b0"
     },
     {
       "path": "tools/executorch_split_host_probe.py",
-      "bytes": 7885,
-      "sha256": "9c6fae55df449f06752c3066b7727d51bde0a8c54754006a89ceac759ac181c3"
+      "bytes": 7900,
+      "sha256": "f8734db33a67dbe9c0b4f0e124e08d6bf17d06405e095d95451c4bcfb72b49a5"
     },
     {
       "path": "tools/export_qwen.py",
@@ -1022,6 +1027,16 @@
       "sha256": "075b86c86a5aa5b4fda84327e857827d8f13a7b36230ef6480e9567bab465adf"
     },
     {
+      "path": "tools/qwen_projection_split_probe.py",
+      "bytes": 12044,
+      "sha256": "18bbbbe426d0c9e06bf884dfb91b77f3065455f0603236458393d23cb06c99f3"
+    },
+    {
+      "path": "tools/qwen_projection_zero_control.py",
+      "bytes": 3024,
+      "sha256": "ef8f7aec486fbd4553a9f9cb2b429b9a4e0880fa753243efbe62f22148e44529"
+    },
+    {
       "path": "tools/qwen_sib200_dev_baseline.py",
       "bytes": 5322,
       "sha256": "dd2c2faaaba48bc863adb40290b5040ae1a4ba15d24d2ca2e4c7ee841ea1cee5"
@@ -1078,8 +1093,8 @@
     },
     {
       "path": "work/GOAL-MVP.md",
-      "bytes": 9135,
-      "sha256": "80beaa2fa56612954fa85987e67029e1e3b705663fc711d186bd44ce204c9c68"
+      "bytes": 9399,
+      "sha256": "e9e89c584652cc43042740d2642c863d92a0fe0c239fe8bb82153fb4ca3faebe"
     },
     {
       "path": "work/INDEX.md",
@@ -1318,13 +1333,13 @@
     },
     {
       "path": "work/WORK-0006-private-shared-learning/events.jsonl",
-      "bytes": 4300,
-      "sha256": "e5257a9e3f83233a6717627f938881b7307c27bd0014d4e6ac1a34e3e4599902"
+      "bytes": 4955,
+      "sha256": "a1f2a643f88b1e0ff7c23c3f357b52ea3f9dc1b357d9147f420e6f7fcc85be37"
     },
     {
       "path": "work/WORK-0006-private-shared-learning/evidence.md",
-      "bytes": 23774,
-      "sha256": "b51d24fa6ef30b62650db50e5eb3fd0bb47f79302bc1737a0d3cc5c7f96b9a8a"
+      "bytes": 24535,
+      "sha256": "dc3ef289a5ce0034a83cd69b999ce2ddf69eb8fcb02cbae4fbabcd0ec222075d"
     },
     {
       "path": "work/WORK-0006-private-shared-learning/freeze-a-pooled-control-20261206.json",
@@ -1390,6 +1405,26 @@
       "path": "work/WORK-0006-private-shared-learning/qwen-pooled-dose-dev.md",
       "bytes": 1788,
       "sha256": "a50a3021b40646fdb20d2cf37e5548bbf3ec0bf75e74b5f07d715aa28a425e65"
+    },
+    {
+      "path": "work/WORK-0006-private-shared-learning/qwen-projection-8da4w-split-20261206.json",
+      "bytes": 3015,
+      "sha256": "76da571b0033df4b5a86a89efcc07bc401212181cb5dd6772b63226c0fe1ed1c"
+    },
+    {
+      "path": "work/WORK-0006-private-shared-learning/qwen-projection-8da4w-split-control.md",
+      "bytes": 1883,
+      "sha256": "002dcc95987a7125bbae07244d341bae10db479cfa6a64dddf289fd046a54079"
+    },
+    {
+      "path": "work/WORK-0006-private-shared-learning/qwen-projection-8da4w-split-results.md",
+      "bytes": 4026,
+      "sha256": "cf09579a0e302b2970b63562924efb9d141b05a7536febccefb8aa0fefcfc3d2"
+    },
+    {
+      "path": "work/WORK-0006-private-shared-learning/qwen-projection-zero-control-20261206.json",
+      "bytes": 1323,
+      "sha256": "746801ac98f4b8bd915df09fb74f806767463aaf1cff2eeb28fc69d5b13ea132"
     },
     {
       "path": "work/WORK-0006-private-shared-learning/sib200-public-pilot.md",
@@ -1673,8 +1708,8 @@
     },
     {
       "path": "work/agent-journals/glados.md",
-      "bytes": 26741,
-      "sha256": "dfe55717f712ea850509138d70bf597f538d26e5e0e2c7523f4d2f200fc1ad62"
+      "bytes": 27584,
+      "sha256": "e039adca72c90bd88716941775e283d6c617d5f6d43b38435d2aea9484cd153f"
     },
     {
       "path": "work/agent-journals/hive-review.md",

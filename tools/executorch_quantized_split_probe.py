@@ -29,7 +29,7 @@ def input_tensor(torch):
     return torch.cat((torch.zeros((1, WIDTH), dtype=torch.float32), x))
 
 
-def verify_metadata(decoded, internal):
+def verify_metadata(decoded, internal, *, rows=ROWS, width=WIDTH, outputs=OUTPUTS):
     def fail():
         raise ProbeError("unexpected_packed_xnnpack_graph")
 
@@ -45,16 +45,16 @@ def verify_metadata(decoded, internal):
         wp = weights["quant_params"]
         if (convert["xnode_union"]["output_id"] != edges["input1_id"]
                 or activation["quant_params_type"] != "PerTokenDynamicQuant"
-                or a["datatype"] != "xnn_datatype_qdint8" or a["dims"] != [ROWS, WIDTH]
+                or a["datatype"] != "xnn_datatype_qdint8" or a["dims"] != [rows, width]
                 or weights["quant_params_type"] != "PerChannelGroupQuant"
-                or w["datatype"] != "xnn_datatype_qbint4" or w["dims"] != [OUTPUTS, WIDTH]
+                or w["datatype"] != "xnn_datatype_qbint4" or w["dims"] != [outputs, width]
                 or wp["channel_dim"] != 0 or wp["group_size"] != GROUP
-                or wp["num_scales"] != OUTPUTS * WIDTH // GROUP):
+                or wp["num_scales"] != outputs * width // GROUP):
             fail()
         constants = decoded["constant_data"]
         weight, scales = constants[w["constant_buffer_idx"]], constants[wp["scale_buffer_idx"]]
         keys = [weight["named_key"], scales["named_key"]]
-        if (weight["size"] != OUTPUTS * WIDTH // 2 or scales["size"] != wp["num_scales"] * 2
+        if (weight["size"] != outputs * width // 2 or scales["size"] != wp["num_scales"] * 2
                 or len(set(keys)) != 2 or not all(k and k in internal for k in keys)):
             fail()
         return dict(activation=a["datatype"], packed_weight=w["datatype"],
@@ -65,7 +65,7 @@ def verify_metadata(decoded, internal):
         fail()
 
 
-def delegate_receipt(lowered):
+def delegate_receipt(lowered, **dimensions):
     import executorch.backends.xnnpack.serialization as schemas
     from executorch.backends.xnnpack.serialization.xnnpack_graph_serialize import XNNHeader
     from executorch.exir._serialize._flatbuffer import _get_flatc_path
@@ -90,7 +90,7 @@ def delegate_receipt(lowered):
         subprocess.run([_get_flatc_path(), "-t", "--strict-json", "--defaults-json", "-o",
                         directory, str(files(schemas) / "schema.fbs"), "--", str(path)],
                        capture_output=True, timeout=30, check=True)
-        metadata = verify_metadata(json.loads(path.with_suffix(".json").read_bytes()), store.pte_data)
+        metadata = verify_metadata(json.loads(path.with_suffix(".json").read_bytes()), store.pte_data, **dimensions)
         scale_key = metadata.pop("scale_key")
         stored_scales = bytes(store.buffers[store.pte_data[scale_key].buffer_index])
         if len(stored_scales) != metadata["scale_bytes"]:
@@ -98,28 +98,16 @@ def delegate_receipt(lowered):
         return metadata, stored_scales
 
 
-def emit(torch, directory, adapter):
+def lower_fixed_linear(torch, model, x, *, outputs=OUTPUTS):
+    """Check and lower exactly one fixed 8da4w linear branch."""
     from executorch.backends.xnnpack.partition.config.gemm_configs import LinearConfig
+    from executorch.backends.xnnpack.partition.config.xnnpack_config import ConfigPrecisionType
     from executorch.backends.xnnpack.partition.xnnpack_partitioner import XnnpackDynamicallyQuantizedPartitioner
-    from executorch.exir import ExecutorchBackendConfig, to_edge_transform_and_lower
-    from executorch.exir.schema import DelegateCall, KernelCall
+    from executorch.exir import to_edge_transform_and_lower
     from torchao.quantization import Int8DynamicActivationIntxWeightConfig, quantize_
     from torchao.quantization.granularity import PerGroup
     from torchao.utils import unwrap_tensor_subclass
 
-    class Toy(torch.nn.Module):
-        def __init__(self):
-            super().__init__()
-            self.fixed = torch.nn.Linear(WIDTH, OUTPUTS, bias=False, dtype=torch.float32)
-            weights = ((torch.arange(OUTPUTS * WIDTH) % 19 - 9).reshape(OUTPUTS, WIDTH) / 17).float()
-            self.fixed.weight = torch.nn.Parameter(weights, requires_grad=False)
-            self.register_buffer("adapter", torch.tensor(adapter, dtype=torch.float32))
-
-        def forward(self, x):
-            return self.fixed(x) + self.adapter
-
-    model = Toy().eval()
-    x = input_tensor(torch)
     fp = model(x).detach()
     quantize_(model, Int8DynamicActivationIntxWeightConfig(
         weight_dtype=torch.int4, weight_granularity=PerGroup(GROUP), intx_choose_qparams_algorithm="hqq_scale_only"),
@@ -149,12 +137,42 @@ def emit(torch, directory, adapter):
             bf16_ref = graph.module()(x).detach()
         finally:
             scales.copy_(original_scales)
+    class FixedQuantizedLinear(LinearConfig):
+        def check_constraints(self, node, ep):
+            # The pinned generic LinearConfig accepts FP32 linears even with the
+            # dynamic precision selector. Admit only this fixture's packed base.
+            if self._detect_precision(node) != ConfigPrecisionType.DYNAMIC_QUANT:
+                return False
+            weight = node.args[1].args[0]
+            return weight.name.startswith("p_fixed_") and super().check_constraints(node, ep)
+
     lowered = to_edge_transform_and_lower(graph, partitioner=[
-        XnnpackDynamicallyQuantizedPartitioner(configs=[LinearConfig], per_op_mode=True)])
-    metadata, stored_scales = delegate_receipt(lowered)
+        XnnpackDynamicallyQuantizedPartitioner(configs=[FixedQuantizedLinear], per_op_mode=True)])
+    metadata, stored_scales = delegate_receipt(lowered, rows=x.shape[0], width=x.shape[1], outputs=outputs)
     if rounded_scales.contiguous().view(torch.uint16).numpy().tobytes() != stored_scales:
         raise ProbeError("eager_rounded_scales_differ_from_packed_scale_bytes")
     metadata.update(bf16_scales_match_delegate_bytes=True)
+    return lowered, fp, ref, bf16_ref, metadata
+
+
+def emit(torch, directory, adapter):
+    from executorch.exir import ExecutorchBackendConfig
+    from executorch.exir.schema import DelegateCall, KernelCall
+
+    class Toy(torch.nn.Module):
+        def __init__(self):
+            super().__init__()
+            self.fixed = torch.nn.Linear(WIDTH, OUTPUTS, bias=False, dtype=torch.float32)
+            weights = ((torch.arange(OUTPUTS * WIDTH) % 19 - 9).reshape(OUTPUTS, WIDTH) / 17).float()
+            self.fixed.weight = torch.nn.Parameter(weights, requires_grad=False)
+            self.register_buffer("adapter", torch.tensor(adapter, dtype=torch.float32))
+
+        def forward(self, x):
+            return self.fixed(x) + self.adapter
+
+    model = Toy().eval()
+    x = input_tensor(torch)
+    lowered, fp, ref, bf16_ref, metadata = lower_fixed_linear(torch, model, x)
     program = lowered.to_executorch(config=ExecutorchBackendConfig(
         external_constants=lambda node: "adapter" if node.name == "b_adapter" else None))
     if program._emitter_output.external_constant_map != {"adapter": {"adapter": 0}}:

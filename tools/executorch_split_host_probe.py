@@ -25,13 +25,13 @@ def fingerprint(raw):
     return {"size": len(raw), "sha256": hashlib.sha256(raw).hexdigest()}
 
 
-def checked_bytes(path, expected):
+def checked_bytes(path, expected, *, max_bytes=MAX_ARTIFACT_BYTES):
     try:
         with path.open("rb") as source:
-            raw = source.read(MAX_ARTIFACT_BYTES + 1)
+            raw = source.read(max_bytes + 1)
     except FileNotFoundError:
         raise ProbeError("missing_artifact") from None
-    if not raw or len(raw) > MAX_ARTIFACT_BYTES or fingerprint(raw) != expected:
+    if not raw or len(raw) > max_bytes or fingerprint(raw) != expected:
         raise ProbeError("artifact_digest_mismatch")
     return raw
 

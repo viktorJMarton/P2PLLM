@@ -102,8 +102,11 @@ decision is not an implemented capability.
    A [synthetic 8da4w XNNPACK check](WORK-0006-private-shared-learning/xnnpack-8da4w-split-control-20261206.md)
    preserved the FP32 sidecar while running the packed base. The unaligned
    reference missed its numerical gate; matching the delegate's BF16 scale
-   bytes explained the toy discrepancy. Next check a real pinned Qwen
-   projection, then the full graph before adapting the Android loader.
+   bytes explained the toy discrepancy. The [real single Qwen projection](WORK-0006-private-shared-learning/qwen-projection-8da4w-split-results.md)
+   preserves its packed foundation and fixed A with separately loaded B
+   on Linux. An exact-zero residual reproduces in the fixed branch even
+   without an adapter. Keep that failure explicit and verify full-graph
+   fixed-prefix behavior before Android.
    Android activation/rollback and privacy remain pending.
 
 ## Working rules
