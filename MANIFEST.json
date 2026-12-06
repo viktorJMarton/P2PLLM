@@ -1157,6 +1157,11 @@
       "sha256": "dd2c2faaaba48bc863adb40290b5040ae1a4ba15d24d2ca2e4c7ee841ea1cee5"
     },
     {
+      "path": "tools/qwen_uncached_attention_taps.py",
+      "bytes": 13654,
+      "sha256": "34a533b07c7883dc1c6e8fec5a656b8509c05c952ffbbc9bd59275db206b1c4a"
+    },
+    {
       "path": "tools/regenerate-android-bindings.sh",
       "bytes": 849,
       "sha256": "26a5b86ae1329149462027074ff3d30d42405cc5956e75f72e9799bbba3c91a2"
@@ -1468,8 +1473,8 @@
     },
     {
       "path": "work/WORK-0006-private-shared-learning/events.jsonl",
-      "bytes": 13114,
-      "sha256": "80545571a643c9832b1d81bf29fc4ae18c919d33efd785e080c1718fd7a3f4ed"
+      "bytes": 13777,
+      "sha256": "a0424eb76569ea147c74b679dce0e479c31235dab7db5fb2c223a2e9ef1f42e5"
     },
     {
       "path": "work/WORK-0006-private-shared-learning/evidence.md",
@@ -1670,6 +1675,16 @@
       "path": "work/WORK-0006-private-shared-learning/qwen-projection-zero-control-20261206.json",
       "bytes": 1323,
       "sha256": "746801ac98f4b8bd915df09fb74f806767463aaf1cff2eeb28fc69d5b13ea132"
+    },
+    {
+      "path": "work/WORK-0006-private-shared-learning/qwen-uncached-attention-taps-20261206.json",
+      "bytes": 6529,
+      "sha256": "e0a74b721f9125d49df886b51a4b222dcb79f7bf48ea53caa798846670b9ab8f"
+    },
+    {
+      "path": "work/WORK-0006-private-shared-learning/qwen-uncached-attention-taps-20261206.md",
+      "bytes": 4082,
+      "sha256": "daa32a6a7e23cb61fda2e472e7d10a1bc07b7e9c67e7f878899b10704d791803"
     },
     {
       "path": "work/WORK-0006-private-shared-learning/sib200-public-pilot.md",
@@ -1953,8 +1968,8 @@
     },
     {
       "path": "work/agent-journals/glados.md",
-      "bytes": 62636,
-      "sha256": "e6656b15ba71a33cef44d77e4225466ed23401cf48c151b6ca4e7b1f8bba2bb4"
+      "bytes": 63485,
+      "sha256": "1a86f67bf6e572c9092a6e293fd4111c009c296365f3ef4bb56209fca3bc1676"
     },
     {
       "path": "work/agent-journals/hive-review.md",

@@ -715,3 +715,17 @@ The standalone cached replay matched actual P, but the standalone uncached
 replay did not; no root cause is established. The final rerun audited
 the actual emitted packed bytes. Next target actual pre/post-SDPA graph taps
 before applying any arithmetic change.
+
+## Iteration 34 - WORK-0006 real uncached SDPA/O interface
+
+Run `goal-qwen-uncached-attention-taps-20261206`, base
+`dfd0241e604423ad50738e0706e87f7de9e438bf`.
+The actual uncached Q/K/V give bitwise-exact isolated SDPA, O and residual on
+P and Q. Independently reconstructed pre-O differs by 1.55e-6 on P row 4;
+the same packed O turns that mismatch into 0.00143227. Q's slightly larger
+pre-O difference does not amplify. Fresh A/B/A, both original logits and
+196 ordered packed pairs checked. This localizes an input sensitivity but
+does not identify the exact activation code or earliest source; next cross
+actual pre-O inputs at the quantizer and apply the frozen R holdout separately.
+[Evidence](../WORK-0006-private-shared-learning/qwen-uncached-attention-taps-20261206.md).
+No Android or product acceptance. Formal meeting after iteration 36.
