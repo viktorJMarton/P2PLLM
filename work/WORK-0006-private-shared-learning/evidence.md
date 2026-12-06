@@ -469,3 +469,13 @@ causal attention on common Q/K/V also stayed within about 1.4e-6 of eager.
 A separate exact-zero V control failed. The large intact-model residual
 still needs localization at actual block boundaries; no Android or learning
 acceptance changed.
+
+## Intact-graph Qwen residual-boundary localization
+
+[Setup and result](qwen-full-boundaries-20261206.md) and
+[aggregate receipt](qwen-full-boundaries-20261206.json). A tapped Linux PTE
+exposed 56 existing residual values without changing either original final
+logit output, the ordered 196 delegate weight/scale pairs, or adapter files.
+The first prominent discrepancy appears at token 3 after block 0 MLP and
+grows at tokens 3/4 after block 1 attention, before the final-layer synthetic
+adapter. This localizes where to run identical-input tests, not the cause.

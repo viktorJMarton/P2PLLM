@@ -33,7 +33,7 @@ def frozen_receipt():
     return receipt
 
 
-def read_artifact(artifact_dir, previous, *, delegate_count=len(split.BASE_NAMES)):
+def read_artifact(artifact_dir, previous, *, delegate_count=len(split.BASE_NAMES), ordered=False):
     from executorch.exir._serialize._flatbuffer_program import _flatbuffer_to_program
     from executorch.exir._serialize._program import _get_extended_header
     from executorch.exir.schema import DataLocation
@@ -81,7 +81,7 @@ def read_artifact(artifact_dir, previous, *, delegate_count=len(split.BASE_NAMES
         subprocess.run([_get_flatc_path(), "-t", "--strict-json", "--defaults-json", "-o", directory,
                         str(files(schemas) / "schema.fbs"), "--", *map(str, inputs)],
                        stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL, timeout=60, check=True)
-        inventory = Counter()
+        inventory = []
         for input_path in inputs:
             decoded = json.loads(input_path.with_suffix(".json").read_bytes())
             convert, linear = decoded["xnodes"]
@@ -114,8 +114,8 @@ def read_artifact(artifact_dir, previous, *, delegate_count=len(split.BASE_NAMES
 
             scale_hash = payload(q["scale_buffer_idx"], n * k // split.GROUP * 2, "scale_")
             weight_hash = payload(w["tensor_value"]["constant_buffer_idx"], n * k // 2, "")
-            inventory[(n, k, scale_hash, weight_hash)] += 1
-        return inventory
+            inventory.append((n, k, scale_hash, weight_hash))
+        return tuple(inventory) if ordered else Counter(inventory)
 
 
 def capture(torch, config, model_dir, report):

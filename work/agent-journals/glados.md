@@ -487,3 +487,19 @@ qualified reviewer sign-off or approval was established.
 Next independent work: bracket full-graph errors at layer 0 and later
 residual boundaries using the fixed public prefix. Cross-device, protection,
 and release decisions remain pending their own evidence and owners.
+
+## Iteration 25 - WORK-0006 intact-graph Qwen residual localization
+
+Run `goal-qwen-full-boundaries-20261206`, baseline `eec85ec647e6f1031b52c5600021640cd4bf4ae4`.
+Added outputs for all 56 existing attention/MLP residuals. Four fresh
+Linux executions with the same two sidecars reproduced both original
+final logit outputs and deterministic tap values. All 196 ordered packed
+payload pairs and both original PTDs matched. The first prominent seed
+appeared at token 3 after block 0 MLP; token 3 and 4 errors grew after block
+1 attention, well before the final adapter. Research proposed output-only
+instrumentation and strict baseline replay; Math proposed position-specific
+absolute and scaled RMS, plus crossed same-input follow-up. Neither is
+approval of this revision. [Evidence](../WORK-0006-private-shared-learning/qwen-full-boundaries-20261206.md).
+Next cross backend and captured input for block 0 MLP, then test propagation
+through the next attention under the same mask. Exact-zero, Android and
+protection gates remain open. Next meeting after iteration 27, before 28.

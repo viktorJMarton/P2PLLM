@@ -123,7 +123,10 @@ decision is not an implemented capability.
    The [first Q/K/V and causal-attention replay](WORK-0006-private-shared-learning/qwen-first-projection-20261206.md)
    did not reproduce the large gap on these five real rows after BF16 scale
    alignment. The V projection still failed the separate exact-zero control.
-   Next map residuals at full-model block boundaries before changing precision.
+   The [full residual trace](WORK-0006-private-shared-learning/qwen-full-boundaries-20261206.md)
+   preserved the original logits for both sidecars. It found an early token-3
+   discrepancy at block 0 MLP and visible growth in later positions after
+   block 1 attention. Next cross identical inputs before changing precision.
    Android activation/rollback and privacy remain pending.
 
 ## Working rules

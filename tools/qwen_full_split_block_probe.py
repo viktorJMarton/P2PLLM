@@ -70,11 +70,6 @@ def sidecar(a_path, b_path, values):
 
 
 def emit(torch, model_dir, config, directory, report):
-    from executorch.backends.xnnpack.partition.config.gemm_configs import LinearConfig
-    from executorch.backends.xnnpack.partition.config.xnnpack_config import ConfigPrecisionType
-    from executorch.backends.xnnpack.partition.xnnpack_partitioner import XnnpackDynamicallyQuantizedPartitioner
-    from executorch.exir import ExecutorchBackendConfig, to_edge_transform_and_lower
-    from executorch.exir.schema import DelegateCall
     from torchao.quantization import Int8DynamicActivationIntxWeightConfig, quantize_
     from torchao.quantization.granularity import PerGroup
     from torchao.utils import unwrap_tensor_subclass
@@ -102,10 +97,6 @@ def emit(torch, model_dir, config, directory, report):
     report["quantized_block_linears"] = len(selected)
     phase(report, "strict_capture")
     graph = torch.export.export(model, (inputs,), strict=True)
-    b_node, = [name for name, key in graph.graph_signature.inputs_to_buffers.items() if key == B_KEY]
-    fp.require(A_KEY in graph.graph_signature.buffers and len(graph.graph_signature.user_inputs) == 1,
-               "missing_portable_adapter_buffers")
-
     phase(report, "quantized_graph_reference")
     callable_graph = graph.module()
     a_ref = fp.fixed_logits(torch, callable_graph(inputs), TOKEN_COUNT)
@@ -116,6 +107,21 @@ def emit(torch, model_dir, config, directory, report):
     finally:
         b_buffer.copy_(values["a"])
     del callable_graph
+
+    lower_packed(torch, graph, directory, report, values)
+    return a_ref, b_ref
+
+
+def lower_packed(torch, graph, directory, report, values):
+    from executorch.backends.xnnpack.partition.config.gemm_configs import LinearConfig
+    from executorch.backends.xnnpack.partition.config.xnnpack_config import ConfigPrecisionType
+    from executorch.backends.xnnpack.partition.xnnpack_partitioner import XnnpackDynamicallyQuantizedPartitioner
+    from executorch.exir import ExecutorchBackendConfig, to_edge_transform_and_lower
+    from executorch.exir.schema import DelegateCall
+
+    b_node, = [name for name, key in graph.graph_signature.inputs_to_buffers.items() if key == B_KEY]
+    fp.require(A_KEY in graph.graph_signature.buffers and len(graph.graph_signature.user_inputs) == 1,
+               "missing_portable_adapter_buffers")
 
     # Use known graph-signature provenance rather than a spelling heuristic
     # or generic dynamic-precision selection. No broad second FP32 partition.
@@ -168,7 +174,6 @@ def emit(torch, model_dir, config, directory, report):
     report["ptd"] = {name: artifact_digest(path) for name, path in
                      {"a": directory / SIDE, "b": with_b / SIDE}.items()}
     phase(report, "emitted")
-    return a_ref, b_ref
 
 
 def worker(directory, spec):
