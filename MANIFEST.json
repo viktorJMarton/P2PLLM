@@ -822,6 +822,11 @@
       "sha256": "7d4852e1f07632e07b5ada06a2fbe37ff4434b2d9327ac0e8c82299f19f61c6d"
     },
     {
+      "path": "tests/test_qwen_freeze_a_multistep.py",
+      "bytes": 2184,
+      "sha256": "dda538d018d50a552d612c7ce0e836c70c167246b036e5d7092fab1def9eed8a"
+    },
+    {
       "path": "tests/test_qwen_freeze_a_one_step.py",
       "bytes": 3143,
       "sha256": "8524ecff3b992de9e80fd6a12c7b60c4a87af30b6c6da632ab70089a29292a79"
@@ -957,9 +962,14 @@
       "sha256": "a5ba6a34ab041e78f98f6c24e804ccb4d78b4eb5399330d4919aff3504164806"
     },
     {
+      "path": "tools/qwen_freeze_a_multistep.py",
+      "bytes": 8883,
+      "sha256": "81de3ee67b7606ec63bbcea9233970c2eed84483385ad5f7cbc4b8ebe60893f1"
+    },
+    {
       "path": "tools/qwen_freeze_a_one_step.py",
-      "bytes": 10787,
-      "sha256": "55ae1005c044313d681697c6fd3f469986814c1e9b04a7c8d7e6063b59109e43"
+      "bytes": 11063,
+      "sha256": "295e0d4b29662af2cc810d307c46087bc5d94a4df9945a356d2a03c8681e3970"
     },
     {
       "path": "tools/qwen_linux_reference.py",
@@ -968,8 +978,8 @@
     },
     {
       "path": "tools/qwen_sib200_dev_baseline.py",
-      "bytes": 5106,
-      "sha256": "8c5069e1ecb3353b7466f603b866cddf02f26be5ede1de739a269de6c4ce9df2"
+      "bytes": 5322,
+      "sha256": "dd2c2faaaba48bc863adb40290b5040ae1a4ba15d24d2ca2e4c7ee841ea1cee5"
     },
     {
       "path": "tools/regenerate-android-bindings.sh",
@@ -1023,8 +1033,8 @@
     },
     {
       "path": "work/GOAL-MVP.md",
-      "bytes": 7953,
-      "sha256": "effb136115003299de2f7646f083f1ef9483947a96ffa2b1861c5042cf192c98"
+      "bytes": 8219,
+      "sha256": "a8eba273132a3606e54ac17e1a3d49ae9445c1e27092a962fce6a8263284d31d"
     },
     {
       "path": "work/INDEX.md",
@@ -1263,13 +1273,13 @@
     },
     {
       "path": "work/WORK-0006-private-shared-learning/events.jsonl",
-      "bytes": 1830,
-      "sha256": "64edf48e0ff2048d63d373d619bf5d051137aa78a5a21efaa24b94c7ab682a80"
+      "bytes": 2283,
+      "sha256": "1001aebe1a7152a2b8093933fbe9705db1c7db435ba4fcde7af46ef9d9f8ab88"
     },
     {
       "path": "work/WORK-0006-private-shared-learning/evidence.md",
-      "bytes": 13893,
-      "sha256": "d8e3a2569de603ef4c6ba1bb5ae03e01e637063bf69ddb0c7a2c0bfb755a36d4"
+      "bytes": 17170,
+      "sha256": "45c44cf41a8b31af487f745602850fb467b8b1be4c7c034d9e744f87c6a87519"
     },
     {
       "path": "work/WORK-0006-private-shared-learning/freeze-a-pooled-control-20261206.json",
@@ -1280,6 +1290,16 @@
       "path": "work/WORK-0006-private-shared-learning/journal.md",
       "bytes": 91,
       "sha256": "4f6c6345ee3f19a93ab9d77e0d9b15a9a3c81e08fa905e195237213e18403b28"
+    },
+    {
+      "path": "work/WORK-0006-private-shared-learning/qwen-multistep-dev-20261206.json",
+      "bytes": 9189,
+      "sha256": "53879078e3b2cf7768a7b855e5a9a74a6ef6f02b0c3b4e12181930d8c6c5b39a"
+    },
+    {
+      "path": "work/WORK-0006-private-shared-learning/qwen-multistep-dev-control.md",
+      "bytes": 1312,
+      "sha256": "e1e963420571e3ca8b63b0e2099324d1b439daee86a358840c45473a627523b9"
     },
     {
       "path": "work/WORK-0006-private-shared-learning/qwen-one-step-20261206.json",
@@ -1563,8 +1583,8 @@
     },
     {
       "path": "work/agent-journals/glados.md",
-      "bytes": 18037,
-      "sha256": "398e1ad550cf579150fa2bbacbf4b4201d66aaa11486414c13f2cf92c49434bb"
+      "bytes": 21087,
+      "sha256": "7901103c25ea9f288544364866b6512e1261bf65f01d5969d93e65e622862b41"
     },
     {
       "path": "work/agent-journals/hive-review.md",

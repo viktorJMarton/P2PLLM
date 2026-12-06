@@ -232,3 +232,62 @@ numerical control at approximately 4.53 GiB process peak RSS; this is
 single-host timing, not a phone or network budget. The [portable scalar
 receipt](qwen-one-step-20261206.json) records both run hashes. Docs and
 workflow passed. Independent exact-revision review remains open.
+
+## Public Qwen multi-step development control
+
+Run `goal-qwen-multistep-dev-20261206`, baseline `9f59d8b96a888954e7d02d89bd6ee0621b061369`.
+The [frozen design](qwen-multistep-dev-control.md) uses the same rank-2
+frozen basis and Qwen weights as the one-step experiment. Each fixed
+training shard contributes 14 bilingual rows from seven disjoint groups
+(one group per class per client); 56 supervised label-token exposures
+per trained arm. The two local-only arms see less unique data (14 versus
+28 rows) and repeat it for exposure matching. The federated arm uses two
+client steps per trajectory (four client steps in aggregate) and one
+simulated merge; pooled and local-only each use two steps. The comparisons
+therefore match target exposure, not FLOPs, wall time or optimizer
+trajectory. No actual network was used.
+
+Every arm is scored on the same 99 paired dev groups in both languages,
+using the frozen seven-label logit rule and grouped paired bootstrap.
+The experiment fails closed on dev drift of the unchanged checkpoint,
+invalid counts/scalar values, or any mutation of the basis or base weights.
+No raw data, gradients, weights or per-group predictions are written.
+
+```sh
+timeout 1050 "$VENV/bin/python" -I tools/qwen_freeze_a_multistep.py \
+  "$SIB200_ROOT" "$MODEL_DIR" ./new-public-multistep-dev.json
+```
+
+One complete CPU run exited 0; unchanged dev classification digests matched
+the prior standalone reference. The [sanitized receipt](qwen-multistep-dev-20261206.json)
+records every train arm, its checksums and paired uncertainty.
+
+| Arm | English accuracy | Hungarian accuracy | English macro-F1 | Hungarian macro-F1 |
+| --- | ---: | ---: | ---: | ---: |
+| Unchanged | 11/99 | 12/99 | 0.02857 | 0.05048 |
+| Pooled | 11/99 | 13/99 | 0.02857 | 0.05495 |
+| Federated | 11/99 | 13/99 | 0.02857 | 0.05495 |
+| Local only, client 1 | 11/99 | 13/99 | 0.02857 | 0.05496 |
+| Local only, client 2 | 11/99 | 13/99 | 0.02857 | 0.05496 |
+
+The federated-vs-unchanged mean language macro-F1 delta was 0.00223
+(about +0.22 points on a 0–100 scale); its paired 95% interval was
+[-0.00464, 0.00997]. No arm crossed the frozen exploratory threshold,
+and the two local-only arms reach the same counts, so the result
+does not show a gain attributable to federation. Matching aggregate
+scores does not establish that the predictions or weights are equal.
+Do not score test or activate any adapter from this result.
+
+The experiment took 703.587 s at about 4.53 GiB process peak RSS on
+the host. These are diagnostic timings, not production/device estimates.
+The shared adapter layer was checked by an independent fresh-process
+rerun of the prior one-step command. Four new tests and the repository
+docs/workflow profiles passed; exact-revision independent review is open.
+
+Next: if raising the dev budget, first compare two synchronized one-step
+rounds against the pooled and delayed-merge trajectories at matched target
+exposure, instrument target loss, margins and paired flips, and compare
+a stronger pooled control before blaming federation for low task scores.
+Separately, Research identified a guarded synthetic static-PTE feasibility
+route that preserves the immutable base checkpoint. It cannot replace the
+planned genuine split-artifact activation and rollback test.

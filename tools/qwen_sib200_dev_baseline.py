@@ -39,15 +39,23 @@ def read_dev(data_root):
     return groups, rows_by_lang
 
 
-def score_dev(groups, rows, predict):
+def predict_dev(groups, rows, predict):
     indices = sorted(groups)
-    scores = {}
+    predictions = {}
     for lang in pilot.audit.LANGUAGES:
         if set(rows[lang]) != set(groups):
             raise ValueError("bilingual dev group missing")
         codes = {i: predict(lang, rows[lang][i]) for i in indices}
         if not set(codes.values()) <= set(pilot.CODES):
             raise ValueError("unexpected classification code")
+        predictions[lang] = codes
+    return predictions
+
+
+def score_dev(groups, rows, predict):
+    indices = sorted(groups)
+    scores = {}
+    for lang, codes in predict_dev(groups, rows, predict).items():
         scores[lang] = {**pilot.metrics(groups, codes, indices),
                         "correct": sum(codes[i] == groups[i] for i in indices),
                         "rows": len(codes),

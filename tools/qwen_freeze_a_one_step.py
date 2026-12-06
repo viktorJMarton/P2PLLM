@@ -82,7 +82,7 @@ def within_limits(stats):
             0 <= stats["max_abs"] <= ABS_LIMIT and 0 <= stats["relative_l2"] <= REL_LIMIT)
 
 
-def run_experiment(torch, model, shards, receipt):
+def build_adapter(torch, model):
     for parameter in model.parameters():
         parameter.requires_grad_(False)
     attention = model.model.layers[27].self_attn
@@ -104,16 +104,28 @@ def run_experiment(torch, model, shards, receipt):
             return self.base(inputs) + torch.nn.functional.linear(
                 torch.nn.functional.linear(inputs, self.a), self.b)
 
-    def logits(example):
-        ids = torch.tensor([example[2]], dtype=torch.long, device="cpu")
-        return model(input_ids=ids, attention_mask=torch.ones_like(ids), use_cache=False,
-                     logits_to_keep=1, return_dict=True).logits[0, -1]
-
     adapter = FrozenA().eval()
     a_hash, b0_hash = tensor_hash(adapter.a), tensor_hash(adapter.b)
     if (a_hash, b0_hash) != (A_SHA256, B0_SHA256):
         raise ref.CheckError("predeclared_adapter_bytes_mismatch")
+    return attention, original, adapter
+
+
+def final_prefix_logits(torch, model, prefix):
+    ids = torch.tensor([prefix], dtype=torch.long, device="cpu")
+    return model(input_ids=ids, attention_mask=torch.ones_like(ids), use_cache=False,
+                 logits_to_keep=1, return_dict=True).logits[0, -1]
+
+
+def run_experiment(torch, model, shards, receipt):
+    attention, original, adapter = build_adapter(torch, model)
+    a_hash, b0_hash = A_SHA256, B0_SHA256
     receipt.update(phase="zero_update_control", frozen_a_sha256=a_hash, initial_b_sha256=b0_hash)
+
+    def logits(example):
+        return final_prefix_logits(torch, model, example[2])
+
+
     pool = sorted((row for shard in shards for row in shard), key=lambda row: row[:2])
     with torch.no_grad():
         unmodified_logits = logits(pool[0])

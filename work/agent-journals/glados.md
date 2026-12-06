@@ -238,3 +238,39 @@ recipe before execution. Exercised independently computed local and pooled
 gradients on the real pinned Qwen CPU reference. [Scalar evidence](../WORK-0006-private-shared-learning/evidence.md#public-qwen-one-step-control).
 No device, quality, network or privacy acceptance; G12-Q1/Q2 retain
 independent-review status.
+
+## Iteration 15 - WORK-0006 exposure-matched multi-step dev experiment
+
+Run `goal-qwen-multistep-dev-20261206`, baseline `9f59d8b96a888954e7d02d89bd6ee0621b061369`.
+Froze the train sample, arms and SGD settings before execution. Implemented
+reuse of the verified Qwen adapter layer, dev scorer and masked public
+training input. [Evidence](../WORK-0006-private-shared-learning/evidence.md#public-qwen-multi-step-development-control).
+Math independently clarified matching exposure does not match local data
+diversity or physical compute, and recommended a synchronized rescue control.
+Research identified a guarded synthetic in-memory export alternative; no
+device, private learning or independent exact-revision review claimed.
+
+## Meeting after iteration 15 - asynchronous read and open questions
+
+2026-12-06 UTC. Historical research and math journals distinguish data
+utility from privacy; Android/quality journals keep artifact verification
+separate from device acceptance; the protocol reviewer only approved its
+prior bounded source. The live Research and Math handoffs inform this run
+but do not answer all five next-work questions or supply release approval.
+
+- Read: work/agent-journals/research.md | bytes: 13013 | sha256: 06e0deb098d2819b93ce06e1799498c8dc0f213f5d35ecd7153b273311e51fd7
+- Read: work/agent-journals/math.md | bytes: 13212 | sha256: 1de005ac65f61b85288bb5b1df1b251d95c1e81373bee48db6fa9b408347205c
+- Read: work/agent-journals/inference-android.md | bytes: 50731 | sha256: 32e1fab1739c53376459866c7ca6e56a91104a6dfa6b81b76387fc0af6b176dc
+- Read: work/agent-journals/quality-review-successor.md | bytes: 53478 | sha256: c6736e241160cf17158225a093de6b44d1e50f9a3d230adb1c338c11c81a3f59
+- Read: work/agent-journals/protocol-security-review.md | bytes: 18204 | sha256: 856ebe32d44667ca71ee447bc1aae1ac8b287f3a23a6cdc5e5c0382b46e7588e
+
+| ID | WORK | Concrete next decision | Respondent | Status |
+| --- | --- | --- | --- | --- |
+| G15-Q1 | WORK-0006 | Can two one-step synchronized rounds match pooled under the same exposure and learning rate, and what drift is left with two local steps? | Math | open |
+| G15-Q2 | WORK-0006 | Can fixed synthetic A/B variants remain distinguishable after pinned Qwen quantization without reaching pickle or changing immutable base files? | Research | open |
+| G15-Q3 | WORK-0006 | On dev, distinguish flat target cross-entropy, label-score margins and actual paired label flips before widening the training budget. | quality review | open |
+| G15-Q4 | WORK-0006 | Can an independently produced Android runtime bind foundation and adapter artifact digests through offline restart and failed activation rollback? | Android inference | open |
+| G15-Q5 | WORK-0003 | Determine which exact approved profile and cohort assumptions would permit nonpublic update handling; keep local public controls unrelated to that approval. | security review | open |
+
+Continue public lab work. Mathematical and artifact probes are independent
+of a qualified privacy profile and of the physical-phone product gate.

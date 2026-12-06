@@ -91,8 +91,11 @@ decision is not an implemented capability.
    [unchanged Qwen dev comparator](WORK-0006-private-shared-learning/evidence.md#unchanged-qwen-dev-comparator)
    is measured and weak under this exact scoring rule. The
    [real Qwen one-step check](WORK-0006-private-shared-learning/evidence.md#public-qwen-one-step-control)
-   passed twice. Next compare a matched-budget public multi-step adapter
-   on dev before test. Android activation/rollback and privacy remain pending.
+   passed twice. A [small matched-exposure dev comparison](WORK-0006-private-shared-learning/evidence.md#public-qwen-multi-step-development-control)
+   did not show a gain attributable to federation. Next check stronger pooled
+   dev training and synchronized rounds with target-loss/label-margin
+   diagnostics; do not score test or activate these adapters. Android
+   activation/rollback and privacy remain pending.
 
 ## Working rules
 
