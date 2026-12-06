@@ -391,3 +391,13 @@ The mobile path advances independently. In the
 we checked the exact official matching wheel and selected pinned source
 files without installing the wheel. The project still needs a separate
 Linux export closure and a tiny same-PTE/two-sidecar runtime test.
+
+## Synthetic Linux split artifact host control
+
+The [Linux host receipt and commands](linux-split-host-control-20261206.md)
+bind a separate 70-wheel closure; the old Windows and Linux reference pins
+remain unchanged. The same 1,416-byte PTE used two different 264-byte PTD
+sidecars; A, B and reopening A passed six exact comparisons in fresh
+processes. Three invalid selections failed before being passed to the
+runtime. This is a fixed synthetic CPU graph, not Qwen, device rollback,
+a qualified privacy control or releasable activation.

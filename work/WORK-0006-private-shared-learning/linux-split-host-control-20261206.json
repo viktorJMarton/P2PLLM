@@ -1,0 +1,38 @@
+{
+  "schema_version": 1,
+  "status": "observed",
+  "phase": "complete",
+  "source_revision": "3b60683923245cf472b7323426920e15623ba361",
+  "synthetic_only": true,
+  "qwen_loaded": false,
+  "android_exercised": false,
+  "network_exercised": false,
+  "durable_activation_exercised": false,
+  "pte": {
+    "size": 1416,
+    "sha256": "5be76ce4fe97d4850a03114eeb3b66a3a16d348db0602b1826dfdb8c42cd4783"
+  },
+  "ptd": {
+    "a": {
+      "size": 264,
+      "sha256": "ffc63ca55c87c49e6dd6b5e6595d8ede93fc16ba399d056fc49979f63e0a22f8"
+    },
+    "b": {
+      "size": 264,
+      "sha256": "598118fe4643b87c52f1991c6fd75540ad235e06ec4b0c2d67c240192dd8b396"
+    }
+  },
+  "external_tensor": "adapter",
+  "bundled_foundation": true,
+  "fresh_runtime_sequence": [
+    "a",
+    "b",
+    "a"
+  ],
+  "exact_float32_cases_per_open": 2,
+  "negative_guard_cases": [
+    "missing",
+    "changed_same_length",
+    "valid_b_when_a_expected"
+  ]
+}

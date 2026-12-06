@@ -97,9 +97,10 @@ decision is not an implemented capability.
    did not establish a useful bilingual gain. Next use per-class and
    train-derived baselines before another training-budget sweep. Do not
    score the final test or activate these adapters.
-   For Android artifact work, the [verified Linux wheel candidate](WORK-0006-private-shared-learning/linux-split-export-preflight-20261206.md)
-   is staged, not installed. Next: separate pinned Linux export closure and
-   a tiny single-PTE/two-sidecar host proof, then a quantized Qwen check.
+   For Android artifact work, the [pinned Linux synthetic host control](WORK-0006-private-shared-learning/linux-split-host-control-20261206.md)
+   observed one PTE with two sidecars and confirmed A-to-B-to-A fresh opens.
+   Next: measure whether lowering/quantization preserves separate data before
+   attempting real Qwen artifacts and adapting the Android loader.
    Android activation/rollback and privacy remain pending.
 
 ## Working rules

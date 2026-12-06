@@ -298,3 +298,41 @@ Research confirmed the Windows wheel mismatch and found a tiny external-
 constant runtime gate. Staged and statically checked the same-revision
 Linux wheel. No export, installed closure or Android acceptance.
 This is not independent exact-revision closure review.
+
+## Iteration 18 - WORK-0006 Linux host split artifact control
+
+Run `goal-executorch-split-host-20261206`, baseline `d2d45403087a5aed11807925bc2aa10fd5ac975e`.
+Resolved, hash-checked and installed the exact Linux export closure offline.
+Separated the changing synthetic tensor into two PTDs and verified both
+against one fixed PTE with fresh A→B→A execution. The guarded rejects did
+not parse bad bytes. Math supplied the exact-output oracle; Research
+verified the pinned upstream APIs and artifact boundaries. [Evidence](../WORK-0006-private-shared-learning/linux-split-host-control-20261206.md).
+No quantized Qwen export, Android rollback or exact-revision closure review.
+
+## Meeting after iteration 18 - fixed host artifacts and next boundaries
+
+2026-12-06 UTC. Historical research (iteration 2 bookkeeping) and math
+(iteration 1) separate utility, aggregation and qualified privacy; Android
+(iteration 14) and quality (iteration 18) keep package and real phone results
+separate. Protocol/security (iteration 5) only reviewed its prior bounded
+commit. The live Research and Math replies on this wake constrain the host
+experiment; unavailable contract owners have not signed off.
+
+- Read: work/agent-journals/research.md | bytes: 13013 | sha256: 06e0deb098d2819b93ce06e1799498c8dc0f213f5d35ecd7153b273311e51fd7
+- Read: work/agent-journals/math.md | bytes: 13212 | sha256: 1de005ac65f61b85288bb5b1df1b251d95c1e81373bee48db6fa9b408347205c
+- Read: work/agent-journals/inference-android.md | bytes: 50731 | sha256: 32e1fab1739c53376459866c7ca6e56a91104a6dfa6b81b76387fc0af6b176dc
+- Read: work/agent-journals/quality-review-successor.md | bytes: 53478 | sha256: c6736e241160cf17158225a093de6b44d1e50f9a3d230adb1c338c11c81a3f59
+- Read: work/agent-journals/protocol-security-review.md | bytes: 18204 | sha256: 856ebe32d44667ca71ee447bc1aae1ac8b287f3a23a6cdc5e5c0382b46e7588e
+
+| ID | WORK | Concrete question / next action | Respondent | Status |
+| --- | --- | --- | --- | --- |
+| G18-Q1 | WORK-0006 | Can fixed outputs distinguish changed data from stale cache while holding graph and foundation fixed? Use two independent inputs and fresh A→B→A opens. | Math | answered in current handoff: exact integer oracle and independent runtime processes; not crash recovery |
+| G18-Q2 | WORK-0006 | Where do the pinned APIs place named constants and what does the loader check before activation? Require exactly the external adapter key and verify bytes before parse. | Research | answered in current handoff: external constant selector and explicit data path, layout checks not identity |
+| G18-Q3 | WORK-0006 | Will XNNPACK 8da4w keep the intended Qwen update in a sidecar, rather than fold into a backend-owned constant? Compare emitted names, bytes and fixed prefix logits before altering Android. | Android inference | open |
+| G18-Q4 | WORK-0006 | What readout-only baseline separates seven-label error from class imbalance before the next optimizer change? Pin train priors and compare per class on unchanged dev. | quality review | open |
+| G18-Q5 | WORK-0003/0006 | Which manifest authority, anti-rollback and approved profile cover a peer-derived update after restart? Keep all personal-derived paths closed pending an exact profile. | security review | open |
+
+Continue public synthetic and local readout work; hold Qwen split/Android
+and qualified activation claims until their exact checks, device and reviews.
+No contract change, independent closure review, or qualified privacy approval
+was implied by this meeting.
