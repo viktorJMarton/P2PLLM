@@ -45,7 +45,7 @@ def read_fixture(torch, config, model_dir):
             * norm.float(), weights, norms)
 
 
-def project(torch, weights, x):
+def project(torch, weights, x, names=NAMES):
     from torchao.quantization import Int8DynamicActivationIntxWeightConfig, quantize_
     from torchao.quantization.granularity import PerGroup
     from torchao.utils import unwrap_tensor_subclass
@@ -53,13 +53,13 @@ def project(torch, weights, x):
     class QKV(torch.nn.Module):
         def __init__(self):
             super().__init__()
-            for name, w in zip(NAMES, weights, strict=True):
+            for name, w in zip(names, weights, strict=True):
                 linear = torch.nn.Linear(w.shape[1], w.shape[0], bias=False)
                 linear.weight = torch.nn.Parameter(w.float(), requires_grad=False)
                 setattr(self, name, linear)
 
         def forward(self, x):
-            return self.q(x), self.k(x), self.v(x)
+            return tuple(getattr(self, name)(x) for name in names)
 
     module = QKV().eval()
     quantize_(module, Int8DynamicActivationIntxWeightConfig(
@@ -102,7 +102,7 @@ def quantized_weights(torch, graph, names=NAMES, *, with_keys=False):
     return (result, manifest, keyed) if with_keys else (result, manifest)
 
 
-def emit(graph, directory):
+def emit(graph, directory, names=NAMES):
     from executorch.backends.xnnpack.partition.xnnpack_partitioner import XnnpackDynamicallyQuantizedPartitioner
     from executorch.exir import to_edge_transform_and_lower
     from executorch.exir.schema import DelegateCall
@@ -111,8 +111,8 @@ def emit(graph, directory):
         graph, partitioner=[XnnpackDynamicallyQuantizedPartitioner(per_op_mode=True)]).to_executorch()
     plan, = program._emitter_output.program.execution_plan
     calls = [i.instr_args for chain in plan.chains for i in chain.instructions]
-    fp.require([d.id for d in plan.delegates] == ["XnnpackBackend"] * len(NAMES)
-               and len(calls) == len(NAMES) and all(type(c) is DelegateCall for c in calls)
+    fp.require([d.id for d in plan.delegates] == ["XnnpackBackend"] * len(names)
+               and len(calls) == len(names) and all(type(c) is DelegateCall for c in calls)
                and not plan.operators, "expected_qkv_delegates_only")
     with (directory / split.GRAPH).open("xb") as file:
         program.write_to_file(file)

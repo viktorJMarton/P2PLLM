@@ -1062,6 +1062,11 @@
       "sha256": "a5ba6a34ab041e78f98f6c24e804ccb4d78b4eb5399330d4919aff3504164806"
     },
     {
+      "path": "tools/qwen_cached_attention_cross.py",
+      "bytes": 15104,
+      "sha256": "32a39a4f8ec97ecc2c00d96b3b9672f798e774c2f451cfd606d70e1b8282f31e"
+    },
+    {
       "path": "tools/qwen_cached_boundary_control.py",
       "bytes": 8333,
       "sha256": "db00fc1e9509ba145de8c0c45476aef176f7ccfd313ce241fd1dd72344761193"
@@ -1073,8 +1078,8 @@
     },
     {
       "path": "tools/qwen_first_projection_control.py",
-      "bytes": 17453,
-      "sha256": "f955a901a6e08f4d3eec52d998dfb1bcf159604f63f0b6ae1b4a7f0bd0b65cd2"
+      "bytes": 17495,
+      "sha256": "478bd2d79e19a44d6f22f1a406732d0bdf80b9e1b3442e4a7ee25958beae3ecc"
     },
     {
       "path": "tools/qwen_freeze_a_multistep.py",
@@ -1463,8 +1468,8 @@
     },
     {
       "path": "work/WORK-0006-private-shared-learning/events.jsonl",
-      "bytes": 12410,
-      "sha256": "2fdb28529a58d9689c39f0160838808748fede5a1d620ae42f1c0329ae9be1fc"
+      "bytes": 13114,
+      "sha256": "80545571a643c9832b1d81bf29fc4ae18c919d33efd785e080c1718fd7a3f4ed"
     },
     {
       "path": "work/WORK-0006-private-shared-learning/evidence.md",
@@ -1495,6 +1500,16 @@
       "path": "work/WORK-0006-private-shared-learning/linux-split-host-control-20261206.md",
       "bytes": 4266,
       "sha256": "8de0ef19fb94065ee61f707da7c021c3eacda015736d23b990d23b435b45867f"
+    },
+    {
+      "path": "work/WORK-0006-private-shared-learning/qwen-cache-attention-cross-20261206.json",
+      "bytes": 22175,
+      "sha256": "a13a1bcc3fa26be03daaa76fa592f9f14845adc4312a64bf79f22cbbc40d0b01"
+    },
+    {
+      "path": "work/WORK-0006-private-shared-learning/qwen-cache-attention-cross-20261206.md",
+      "bytes": 4667,
+      "sha256": "9834d3da1c3759eb0e23b17a9dc00dc577977b67c89c61b3bf74b11a3621fddb"
     },
     {
       "path": "work/WORK-0006-private-shared-learning/qwen-cached-boundaries-20261206.json",
@@ -1938,8 +1953,8 @@
     },
     {
       "path": "work/agent-journals/glados.md",
-      "bytes": 57426,
-      "sha256": "45a4e859b377da159a6f01f1de3d5467575c89b17345c6bceba851621c14cfd5"
+      "bytes": 62636,
+      "sha256": "e6656b15ba71a33cef44d77e4225466ed23401cf48c151b6ca4e7b1f8bba2bb4"
     },
     {
       "path": "work/agent-journals/hive-review.md",

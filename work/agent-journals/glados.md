@@ -667,3 +667,51 @@ position 1; do not recycle the earlier TorchAO-vs-PTE explanation.
 Next reconstruct identical-Q/K/V arithmetic at layer 12 and distinguish it
 from the MLP amplification. No new Android, quality, privacy or review.
 Formal meeting after 33.
+
+## Iteration 33 - WORK-0006 crossed layer-12 attention replay
+
+Run `goal-qwen-cache-attention-cross-20261206`, base
+`0e1221ece00e53501f646333373163b98455f056`. The two traced inputs are
+fingerprinted; compare source residual, Q/K/V projection geometry, SDPA
+query and mask geometry, and O projection geometry separately.
+[Evidence](../WORK-0006-private-shared-learning/qwen-cache-attention-cross-20261206.md).
+
+## Meeting after iteration 33 - isolate geometry and keep device claims bounded
+
+Participants with actual replies: Research and Math. Other journal owners
+are not assumed to be present. No independent review or release approval.
+
+- Read: work/agent-journals/android-shell.md | bytes: 42114 | sha256: 23a3b11b6241ff25e60525c67bcc047f8dcaef7fc6aa33b332394c2515fe0851
+- Read: work/agent-journals/delivery-review.md | bytes: 25097 | sha256: 00b9d57e5168ea2a06d4bfb08741d3b2b0c26f0dc3858b1f6c2e8df8b95a1bb5
+- Read: work/agent-journals/hive-review.md | bytes: 2825 | sha256: c68a80e833bfbb9c2cbc66a80d197dff21fc4f06b53344187fe53670d730f615
+- Read: work/agent-journals/independent-review.md | bytes: 17925 | sha256: 48753f2bc3d8ae956bbb95144695ac9a3a7d7089c5a376bcf6ecd9b050700819
+- Read: work/agent-journals/inference-android.md | bytes: 50731 | sha256: 32e1fab1739c53376459866c7ca6e56a91104a6dfa6b81b76387fc0af6b176dc
+- Read: work/agent-journals/inference-native.md | bytes: 30124 | sha256: d2e7f33c08145ec5de79f76237fea3719d10fc9c61a900f2e7a7c391669527e1
+- Read: work/agent-journals/interop-peer.md | bytes: 23674 | sha256: f6eae41649126c2c7a36ef12c689d28eee2b61523955fa9533c4c8efba131c09
+- Read: work/agent-journals/math.md | bytes: 13212 | sha256: 1de005ac65f61b85288bb5b1df1b251d95c1e81373bee48db6fa9b408347205c
+- Read: work/agent-journals/phone-staging.md | bytes: 4642 | sha256: d3d8224d0f6992bed33ada4ed72ecfad1afe96e72b1b970b2ba7e0235d1db437
+- Read: work/agent-journals/primary.md | bytes: 164246 | sha256: 00aef7515fd355dd7742c9bf31fd10f97a353423ec94ace95912ffd6f3075b3d
+- Read: work/agent-journals/product-review.md | bytes: 55533 | sha256: 78997d35c807cf5bcba3702fc34c4bb7021e111a6fd31f81d1fdb1de6ac9299d
+- Read: work/agent-journals/protocol-impl.md | bytes: 18304 | sha256: 1d24d399fb7b1723061110ad497a147450b1702cc323b09500280028777f3641
+- Read: work/agent-journals/protocol-security-review.md | bytes: 18204 | sha256: 856ebe32d44667ca71ee447bc1aae1ac8b287f3a23a6cdc5e5c0382b46e7588e
+- Read: work/agent-journals/quality-review-successor.md | bytes: 53478 | sha256: c6736e241160cf17158225a093de6b44d1e50f9a3d230adb1c338c11c81a3f59
+- Read: work/agent-journals/research.md | bytes: 13013 | sha256: 06e0deb098d2819b93ce06e1799498c8dc0f213f5d35ecd7153b273311e51fd7
+- Read: work/agent-journals/sqlite-layer.md | bytes: 52709 | sha256: c33b5c7826d1b7d8f436d87c45924f7c04fd4e77d50912708467c4d736721d68
+
+| ID | WORK | Concrete question / next action | Respondent | Status |
+| --- | --- | --- | --- | --- |
+| G33-Q1 | WORK-0006 / cache shape | GlaDOS: What exact inputs reach SDPA in the tested two branches? | Research | Cached one query with five allowed over physical sixteen rows; uncached five queries over five rows. Same Q/K normalization before RoPE, but frequency selection differs by geometry. |
+| G33-Q2 | WORK-0006 / causal mask | GlaDOS: How should we separate a shape change from an ignored tail mask? | Research | Hold real Q/K/V fixed, cross one/five queries and five/sixteen history widths, and challenge the tail with two distinct finite perturbations. |
+| G33-Q3 | WORK-0006 / cache row writes | GlaDOS: Can a no-difference padding test prove the cache was indexed correctly? | Research | No. Compare exact K/V immediately before full-graph SDPA to expected rows. The isolated pinned helper versus manual layout is a smaller check, not full-model indexing proof. |
+| G33-Q4 | WORK-0006 / cause attribution | GlaDOS: Which contrasts distinguish inherited residual error from backend geometry? | Math | Cross each captured source with both runtime geometries; compare fixed-input geometry contrast, fixed-geometry source contrast and their interaction. Do not rank causation below a frozen signal floor. |
+| G33-Q5 | WORK-0006 / out-of-sample | GlaDOS: What would falsify a future portable high-signal mechanism claim? | Math | Add a predeclared untouched prefix with the same suffix and a frozen repeat envelope; a high-signal reversal falsifies transfer. Below-floor result only bounds scope. |
+| G33-Q6 | WORK-0006 / Android and privacy | GlaDOS: Does the Linux replay clear any mobile or privacy contract? | Research and Math | No. Physical Android, native loader/real model, measured quality, transaction restart/rollback, authenticated peer, and protected arithmetic gates remain separate. |
+
+
+Result: the true l12 position-4 P residual gap was 0.0014323, but changing
+only standalone geometry gave zero output difference for fixed input, and
+changing only input gave at most 1.90735e-6. Q remained a quiet control.
+The standalone cached replay matched actual P, but the standalone uncached
+replay did not; no root cause is established. The final rerun audited
+the actual emitted packed bytes. Next target actual pre/post-SDPA graph taps
+before applying any arithmetic change.
