@@ -964,3 +964,17 @@ Coordinator disposition: no tolerance waiver and no privacy/profile, device
 or release gate closed here. Carry the signed two-direction design forward
 only after preserving both native paths. The actual answers above are
 methodological input, not a product decision or independent review.
+
+
+## Iteration 43 - WORK-0006 native K/V propagation on R
+
+Run `goal-qwen-r-attention-kv-exchange-20261206` on parent
+`ff96989419ab69f55aad164fbf6fae541a840196`. Both serially regenerated
+native operands' PTE/PTD and wire hashes match retained receipts. Natural
+stage and self-sham match; two varied masked fills, GQA pairs, stable
+position-2 cache slot and rows before position 2 pass. Interchanging both
+native K and V reproduces signed block-9 residual differences on rows 3/4
+in both directions within 9.54e-7; either branch on its own does not.
+[Evidence](../WORK-0006-private-shared-learning/qwen-r-attention-kv-exchange-20261206.md).
+Keep claims local and unmerged. Follow-up independent contrast and real
+Android remain open. Next meeting due after iteration 45.

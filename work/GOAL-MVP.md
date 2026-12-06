@@ -159,6 +159,12 @@ masked-cache-tail control. The original compact operand replay remains
 out of tolerance, and a signed actual K/V donor intervention is still
 needed to test local causality.
 
+The [native signed K/V intervention](WORK-0006-private-shared-learning/qwen-r-attention-kv-exchange-20261206.md)
+now reproduces the later local residual difference on synthetic R in
+both directions when both parts of slot 2 are exchanged. This scoped
+result is neither an implementation fix nor a result on real Android
+outputs, generalization, or private network operation.
+
 ## Working rules
 
 Capture acceptance evidence and exact revision for each slice. Keep one

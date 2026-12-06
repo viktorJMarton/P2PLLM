@@ -551,3 +551,13 @@ diagnostic exit 0. Workflow: 202 tests, four skipped. Independent review open.
 Native cached stage replay matches all five positions exactly from
 actual operands. Compact reconstruction still exceeds the old gate;
 the donor intervention and physical Android remain open.
+
+
+## R block-9 actual K/V propagation at rows 3 and 4
+
+[Report](qwen-r-attention-kv-exchange-20261206.md) and
+[aggregate receipt](qwen-r-attention-kv-exchange-20261206.json). In both
+donor directions, the paired native K/V slot-2 swap reproduced the signed
+later residual gap within 9.54e-7 max; K-only and V-only did not. Sham,
+two filler and earlier-row controls passed. This local result does not
+establish source, generality, full-model effect, or a cache fix.
