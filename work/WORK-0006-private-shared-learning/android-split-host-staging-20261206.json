@@ -1,0 +1,33 @@
+{
+  "actual_model_exercised": false,
+  "adb_invoked": false,
+  "android_exercised": false,
+  "app_exercised": false,
+  "durable_activation_exercised": false,
+  "files": {
+    "adapter-a.ptd": {
+      "sha256": "ffc63ca55c87c49e6dd6b5e6595d8ede93fc16ba399d056fc49979f63e0a22f8",
+      "size": 264
+    },
+    "adapter-b.ptd": {
+      "sha256": "598118fe4643b87c52f1991c6fd75540ad235e06ec4b0c2d67c240192dd8b396",
+      "size": 264
+    },
+    "corrupt.ptd": {
+      "sha256": "c8e4b50bdded7c56c0ce94059bb998d683c7e6f72de3351a6376264a5c6f0ba2",
+      "size": 264
+    },
+    "p2p_split_smoke": {
+      "sha256": "10b205e702c044e9d685c66260c1f41ad8960d351df109a453a7fe6833523dce",
+      "size": 3656048
+    },
+    "toy.pte": {
+      "sha256": "5be76ce4fe97d4850a03114eeb3b66a3a16d348db0602b1826dfdb8c42cd4783",
+      "size": 1416
+    }
+  },
+  "network_feature_exercised": false,
+  "physical_device_attested": false,
+  "scope": "host_bundle_verification_only",
+  "synthetic_only": true
+}

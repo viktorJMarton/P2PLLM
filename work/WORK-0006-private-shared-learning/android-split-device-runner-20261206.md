@@ -4,6 +4,25 @@ Run `goal-android-split-device-runner-20261206`. Base `0bcf45315dd67536f756cf58c
 Status: checked host-side staging only. No Android execution, independent review
 or release acceptance in this iteration.
 
+## Check the exact bundle without a connected device
+
+```text
+python tools/check_android_split_device.py --verify-bundle-only --bundle PATH --receipt NEW_HOST_RECEIPT.json
+```
+
+This mutually exclusive mode hashes and stages all five pinned files on the
+host. It does not look up or invoke ADB, execute an artifact, or produce a
+device receipt. Scope is `host_bundle_verification_only`. The real runner
+still copies and hashes the inputs independently. A host receipt is not
+approval to connect to a device, APK installation, or Android evidence.
+
+On pinned Linux host, the actual staged bundle passed this CLI with a
+nonexistent `--adb` path. A separate copy with one bit changed in sidecar B
+at the same size exited 1 without a receipt. The focused runner suite ran
+15 checks (including three new host CLI cases), exit 0.
+[Host receipt](android-split-host-staging-20261206.json). No real
+device, app, or model was executed.
+
 ## Run on an authorized test target
 
 Use [Android Platform Tools](https://developer.android.com/tools/adb)

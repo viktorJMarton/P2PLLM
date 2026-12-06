@@ -1028,3 +1028,16 @@ Coordinator disposition: this run does not adopt a retrospective stop rule
 or change v1. The next development choice is a separately frozen control or
 independent physical-device preparation. Device, privacy and approval gates
 remain open.
+
+
+## Iteration 46 - WORK-0006 Android bundle preflight without ADB
+
+Run `goal-android-split-host-staging-20261206` on parent
+`81fb777d1f8bfe3f67fe234c4e26b3ecbbad0570`. Added exclusive
+`--verify-bundle-only` mode to the actual Android runner and rechecked the
+five original staged synthetic files with a nonexistent ADB executable.
+A same-size one-bit mutation of B failed with no receipt. Execution
+scope is explicitly host only. [Evidence](../WORK-0006-private-shared-learning/android-split-device-runner-20261206.md#check-the-exact-bundle-without-a-connected-device).
+Next run the normal path only on an authorized physical arm64/API26+
+target; app-private restart/rejection and on-device model quality remain
+separate. No Android execution, release, or independent review.

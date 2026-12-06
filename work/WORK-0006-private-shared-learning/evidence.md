@@ -623,3 +623,12 @@ objective control before scoring; do not extend the same dose ladder
 just to improve a letter rubric. Keep the train-only character comparator
 and unchanged Qwen as distinct references and prioritize independent
 Android evidence. Exit 0; workflow ran 218 tests (four skipped).
+
+
+## Portable Android synthetic bundle preflight (host only)
+
+The [explicit host verification mode](android-split-device-runner-20261206.md#check-the-exact-bundle-without-a-connected-device)
+rechecked the actual five-file staged fixture against the prior trust pins
+with no ADB lookup or execution. A same-size one-bit change was refused
+without a receipt. The [sanitized receipt](android-split-host-staging-20261206.json)
+is not device evidence and cannot waive target-side hashes and rejections.

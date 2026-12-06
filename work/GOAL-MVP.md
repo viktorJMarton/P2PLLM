@@ -176,6 +176,11 @@ shows strong menu sensitivity in the frozen development rubric without
 a useful replacement. Keep v1 and its final test untouched. Test a
 separate semantic objective only if its design is frozen first.
 
+The [host-only Android bundle preflight](WORK-0006-private-shared-learning/android-split-device-runner-20261206.md#check-the-exact-bundle-without-a-connected-device)
+rechecks the exact staged five-file synthetic fixture independently of
+ADB. The real authorized target, app-private restart and actual Qwen
+remain separate gates.
+
 ## Working rules
 
 Capture acceptance evidence and exact revision for each slice. Keep one

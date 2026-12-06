@@ -1,4 +1,6 @@
 import hashlib
+import json
+import sys
 from pathlib import Path
 import shlex
 import subprocess
@@ -159,6 +161,47 @@ class AndroidSplitDeviceTest(unittest.TestCase):
                     self.skipTest("symlink not available")
                 with self.assertRaisesRegex(ValueError, "unrecognized_artifact"):
                     device.stage(bundle, staging)
+
+
+class HostBundleCliTests(unittest.TestCase):
+    def invoke(self, bundle, receipt, *extra):
+        argv = ["check_android_split_device.py", "--verify-bundle-only", "--bundle", str(bundle),
+                "--receipt", str(receipt), *extra]
+        with patch.object(sys, "argv", argv), patch.object(device.shutil, "which",
+                side_effect=AssertionError("ADB lookup forbidden")), patch.object(device, "exercise",
+                side_effect=AssertionError("device execution forbidden")):
+            device.main()
+
+    def test_pins_only_receipt_has_no_device_claim(self):
+        with tempfile.TemporaryDirectory() as temp:
+            bundle = Path(temp)
+            (bundle / "toy").write_bytes(b"abc")
+            receipt = bundle / "receipt.json"
+            digest = hashlib.sha256(b"abc").hexdigest()
+            with patch.object(device, "FILES", {"toy": (3, digest)}):
+                self.invoke(bundle, receipt, "--adb", "does-not-exist")
+            result = json.loads(receipt.read_text())
+            self.assertEqual(result["scope"], "host_bundle_verification_only")
+            self.assertEqual(result["files"], {"toy": {"size": 3, "sha256": digest}})
+            for key in ("adb_invoked", "android_exercised", "physical_device_attested", "network_feature_exercised"):
+                self.assertIs(result[key], False)
+            self.assertNotIn("observed", result)
+
+    def test_modified_bytes_never_create_receipt(self):
+        with tempfile.TemporaryDirectory() as temp:
+            bundle = Path(temp)
+            (bundle / "toy").write_bytes(b"xyz")
+            receipt = bundle / "receipt.json"
+            with patch.object(device, "FILES", {"toy": (3, hashlib.sha256(b"abc").hexdigest())}):
+                with self.assertRaises(SystemExit) as exc:
+                    self.invoke(bundle, receipt)
+            self.assertEqual(exc.exception.code, 1)
+            self.assertFalse(receipt.exists())
+
+    def test_offline_flag_and_real_target_are_exclusive(self):
+        with self.assertRaises(SystemExit) as exc:
+            self.invoke(".", "unused.json", "--serial", "TEST_DEVICE")
+        self.assertEqual(exc.exception.code, 2)
 
 
 if __name__ == "__main__":

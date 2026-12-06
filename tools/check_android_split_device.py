@@ -111,15 +111,31 @@ def exercise(adb, serial, staging):
     }
 
 
+def host_bundle_receipt():
+    # stage() must already have checked the pinned bytes. These are provenance
+    # claims only: this branch never locates ADB or executes the binary.
+    return {
+        "scope": "host_bundle_verification_only", "synthetic_only": True,
+        "adb_invoked": False, "android_exercised": False, "app_exercised": False,
+        "physical_device_attested": False, "actual_model_exercised": False,
+        "durable_activation_exercised": False, "network_feature_exercised": False,
+        "files": {name: {"size": size, "sha256": digest}
+                  for name, (size, digest) in FILES.items()},
+    }
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--adb", default="adb")
-    parser.add_argument("--serial", required=True, help="already-connected test device, from adb devices")
+    mode = parser.add_mutually_exclusive_group(required=True)
+    mode.add_argument("--serial", help="already-connected test device, from adb devices")
+    mode.add_argument("--verify-bundle-only", action="store_true",
+                      help="check the exact host files without invoking ADB or running the binary")
     parser.add_argument("--bundle", type=Path, required=True, help="five exact checked binary/fixture files")
     parser.add_argument("--receipt", type=Path, required=True, help="new local output path")
     args = parser.parse_args()
-    adb = shutil.which(args.adb)
-    if adb is None:
+    adb = None if args.verify_bundle_only else shutil.which(args.adb)
+    if not args.verify_bundle_only and adb is None:
         parser.exit(1, "adb_not_available\n")
     if args.receipt.exists() or args.receipt.is_symlink() or not args.receipt.parent.is_dir():
         parser.exit(1, "new_receipt_path_required\n")
@@ -127,7 +143,8 @@ def main():
         with tempfile.TemporaryDirectory(prefix="p2pllm-device-") as temp:
             staging = Path(temp)
             stage(args.bundle, staging)
-            result = exercise(adb, args.serial, staging)
+            result = (host_bundle_receipt() if args.verify_bundle_only
+                      else exercise(adb, args.serial, staging))
         with args.receipt.open("x", encoding="utf-8") as file:
             json.dump(result, file, sort_keys=True, indent=2)
             file.write("\n")
