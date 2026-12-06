@@ -912,6 +912,11 @@
       "sha256": "10f46d7cb0796a517e2b09724cce8db2246395cff605c6c4415d775a2796777a"
     },
     {
+      "path": "tests/test_qwen_r_attention_row0.py",
+      "bytes": 2106,
+      "sha256": "f782809272416e8b0fb08ea73d7a74b8b20908027a93078a8a5b8cf1953e5922"
+    },
+    {
       "path": "tests/test_qwen_r_attention_seed.py",
       "bytes": 2232,
       "sha256": "f2fbeca7e32a2037751352c8a6ac7a661a504dfc2ad0e64b06215fbd1af5405e"
@@ -1182,6 +1187,11 @@
       "sha256": "ef8f7aec486fbd4553a9f9cb2b429b9a4e0880fa753243efbe62f22148e44529"
     },
     {
+      "path": "tools/qwen_r_attention_row0.py",
+      "bytes": 6383,
+      "sha256": "86b380318d1c8925bddd65d6fb83d6a1a045ec1499b80e9abddfc8506b445f4d"
+    },
+    {
       "path": "tools/qwen_r_attention_seed.py",
       "bytes": 6686,
       "sha256": "188871e8e337d0d7d53f926225ca5d5ebfab159590d78776a78795ec98d46a55"
@@ -1203,8 +1213,8 @@
     },
     {
       "path": "tools/qwen_uncached_attention_taps.py",
-      "bytes": 13654,
-      "sha256": "34a533b07c7883dc1c6e8fec5a656b8509c05c952ffbbc9bd59275db206b1c4a"
+      "bytes": 13784,
+      "sha256": "a56bab8c8fb0d775c5a0ac74d6171a9e9bcb7f56fb6a6a08e93d67c5e503921d"
     },
     {
       "path": "tools/regenerate-android-bindings.sh",
@@ -1263,8 +1273,8 @@
     },
     {
       "path": "work/GOAL-MVP.md",
-      "bytes": 12503,
-      "sha256": "d5880c309730ac3b814eb125d6bfd5cebc09356377c4ad2766695855269a5899"
+      "bytes": 12786,
+      "sha256": "54e803fccdaee6e41d6b25376f20a759104ece26c6158f5f718ec399fde95811"
     },
     {
       "path": "work/INDEX.md",
@@ -1518,13 +1528,13 @@
     },
     {
       "path": "work/WORK-0006-private-shared-learning/events.jsonl",
-      "bytes": 17296,
-      "sha256": "10ee5d242274796817ec86ff259878690a60fd2eff53fb41d136c559340c3a86"
+      "bytes": 17884,
+      "sha256": "51bd232050eb0f1e790abcff94ad80d6a39eb14fb674d07a8b1b6ade78c511c3"
     },
     {
       "path": "work/WORK-0006-private-shared-learning/evidence.md",
-      "bytes": 30279,
-      "sha256": "9f717579301154bb1992be7b6e81ede40d3863f5f976df3fbb7b1a0cb4845d2e"
+      "bytes": 30754,
+      "sha256": "db0804b1e455bf9633f6293a5efd6fce96e00a40389e83f23125ae1a17510e35"
     },
     {
       "path": "work/WORK-0006-private-shared-learning/freeze-a-pooled-control-20261206.json",
@@ -1740,6 +1750,16 @@
       "path": "work/WORK-0006-private-shared-learning/qwen-projection-zero-control-20261206.json",
       "bytes": 1323,
       "sha256": "746801ac98f4b8bd915df09fb74f806767463aaf1cff2eeb28fc69d5b13ea132"
+    },
+    {
+      "path": "work/WORK-0006-private-shared-learning/qwen-r-attention-row0-20261206.json",
+      "bytes": 5314,
+      "sha256": "0c8e34298e1534f4c07ab7dd566a0735534699d52debb60eacd2ce4db52f2a10"
+    },
+    {
+      "path": "work/WORK-0006-private-shared-learning/qwen-r-attention-row0-20261206.md",
+      "bytes": 3070,
+      "sha256": "b662003608f3aef8b88282901f2579cdac3b0388c524323f202ad56557bb6244"
     },
     {
       "path": "work/WORK-0006-private-shared-learning/qwen-r-attention-seed-20261206.json",
@@ -2073,8 +2093,8 @@
     },
     {
       "path": "work/agent-journals/glados.md",
-      "bytes": 79200,
-      "sha256": "36cb1780e6e1e05ad9faa1b8e232e05233206dc1508a712c1764ea767f9c440f"
+      "bytes": 80026,
+      "sha256": "e021108de01c4370666a2e3b4b2146347d7f43af039068f4f3823a10388cc52d"
     },
     {
       "path": "work/agent-journals/hive-review.md",

@@ -532,3 +532,13 @@ pairs and natural trace digests matched, but a common row-0 maximum replay
 error of 6.103515625e-5 exceeded the predeclared 5e-5 limit. No substitution
 or causal conclusion. Keep the archived baseline and localize the common
 row-0 replay error separately from the native row-3/4 gap.
+
+
+## R block-9 uncached row-0 replay localized upstream
+
+[Report](qwen-r-attention-row0-20261206.md) and
+[aggregate receipt](qwen-r-attention-row0-20261206.json). Actual SDPA
+operands, pre-O, and O replay each downstream stage bitwise. Reconstructed
+operands already differ on row 0; this is uncached-only, not an explanation
+of the native row-3/4 gap and not evidence for the cached route. Live
+diagnostic exit 0. Workflow: 202 tests, four skipped. Independent review open.

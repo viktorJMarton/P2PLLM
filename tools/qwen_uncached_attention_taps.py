@@ -25,14 +25,15 @@ SHAPES = ((1, N, 1024), *((1, 16, N, 128),)*3, (N, N),
 RUN = "goal-qwen-uncached-attention-taps-20261206"
 
 
-def append(graph, report):
+def append(graph, report, *, layer=cross.LAYER):
     from torch.export.graph_signature import OutputKind, OutputSpec, TensorArgument
     from torch.fx import Node
     from torch.utils._pytree import tree_structure
 
     out, logits, residuals = boundary.exact_boundaries(graph)
-    incoming, residual = residuals[23:25]
-    attention = "layers.12.attention"
+    fp.require(1 <= layer < len(residuals) // 2, "invalid_attention_tap_layer")
+    incoming, residual = residuals[2 * layer - 1:2 * layer + 1]
+    attention = f"layers.{layer}.attention"
     sdpa, = (n for n in graph.graph.nodes
              if str(n.target) == "aten.scaled_dot_product_attention.default"
              and boundary.owner(n) == attention)

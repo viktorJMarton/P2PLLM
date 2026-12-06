@@ -908,3 +908,18 @@ run. [Evidence](../WORK-0006-private-shared-learning/qwen-r-attention-seed-20261
 Keep the all-row gate and isolate the row-0 pre-O, O and residual terms
 or move the intervention into native full graphs with unchanged no-op
 results. No Android execution, release acceptance or independent review.
+
+
+## Iteration 41 - WORK-0006 R block-9 uncached operand replay
+
+Run `goal-qwen-r-attention-row0-20261206` on parent
+`5721b30e4829f1066eec31351787110d696795e2`. Original logit and
+boundary bytes, both sidecars, and all 196 executed ordered packs
+bound the new tapped uncached program. Eight actual stage tensors were
+read only in the local synthetic worker. On actual inputs the isolated
+SDPA, packed O and add stages are bitwise. Reconstructed V/pre-O row 0
+differs by 5.125999451e-6 and the compact residual by 6.103515625e-5.
+[Evidence](../WORK-0006-private-shared-learning/qwen-r-attention-row0-20261206.md).
+Keep the row-exchange gate and cache model unchanged. Next bind cached
+actual operands or implement a native no-op-equivalent hook. Meeting due
+after iteration 42. No device, privacy or independent-review claims.

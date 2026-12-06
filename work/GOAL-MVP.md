@@ -148,6 +148,11 @@ replay exceeded its fixed row-0 tolerance in both modes. Resolve the common
 replay error before attributing the later gap to a row-2 exchange. This
 does not supersede the S holdout or Android/device gates.
 
+The [uncached stage trace](WORK-0006-private-shared-learning/qwen-r-attention-row0-20261206.md)
+localizes its compact row-0 replay error upstream of SDPA: from native
+operands each downstream stage replays bitwise. Cached stage binding
+and the actual row-2 exchange are still open.
+
 ## Working rules
 
 Capture acceptance evidence and exact revision for each slice. Keep one
