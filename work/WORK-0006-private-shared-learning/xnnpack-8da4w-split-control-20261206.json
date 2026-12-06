@@ -1,0 +1,65 @@
+{
+  "schema_version": 1,
+  "status": "observed",
+  "phase": "complete",
+  "source_revision": "3b60683923245cf472b7323426920e15623ba361",
+  "synthetic_only": true,
+  "qwen_loaded": false,
+  "android_exercised": false,
+  "pte": {
+    "size": 3088,
+    "sha256": "1a63449c8a1a8eba984b7a1c01ccfdf293d06849fa34c0629a8d441d0f6fa294"
+  },
+  "ptd": {
+    "a": {
+      "size": 272,
+      "sha256": "eb47026180c2be4bb999ed7ef2f79b4fbd79658dae8e1f3f6b256147f0465e78"
+    },
+    "b": {
+      "size": 272,
+      "sha256": "ac25d375ffe2c550e0016aa466f8d9843db0cf6a164ac51e157d540d3b7e41ca"
+    }
+  },
+  "delegate": {
+    "activation": "xnn_datatype_qdint8",
+    "packed_weight": "xnn_datatype_qbint4",
+    "group_size": 128,
+    "scale_count": 8,
+    "packed_weight_bytes": 512,
+    "scale_bytes": 16,
+    "delegate_tensor_keys_inside_pte": true,
+    "bf16_scales_match_delegate_bytes": true
+  },
+  "external_tensor": "adapter",
+  "portable_kernel": "aten::add.out",
+  "fresh_runtime_sequence": [
+    "a",
+    "b",
+    "a"
+  ],
+  "rollback_bit_exact": true,
+  "adapter_delta_max_abs": 5.960464477539063e-08,
+  "adapter_delta_atol": 1e-06,
+  "lowered_vs_torchao_max_abs_by_row": [
+    0.0,
+    0.020108461380004883,
+    0.03009033203125
+  ],
+  "torchao_vs_fp32_max_abs_by_row": [
+    0.0,
+    0.2630501985549927,
+    0.0766744613647461
+  ],
+  "lowered_vs_torchao_absolute_atol": 0.005,
+  "lowered_vs_torchao_reference_gate_met": false,
+  "lowered_vs_bf16_scale_reference_max_abs_by_row": [
+    0.0,
+    4.76837158203125e-07,
+    9.5367431640625e-07
+  ],
+  "bf16_scale_rounding_effect_on_reference_max_abs_by_row": [
+    0.0,
+    0.020108938217163086,
+    0.03009033203125
+  ]
+}

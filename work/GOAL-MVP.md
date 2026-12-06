@@ -99,8 +99,11 @@ decision is not an implemented capability.
    score the final test or activate these adapters.
    For Android artifact work, the [pinned Linux synthetic host control](WORK-0006-private-shared-learning/linux-split-host-control-20261206.md)
    observed one PTE with two sidecars and confirmed A-to-B-to-A fresh opens.
-   Next: measure whether lowering/quantization preserves separate data before
-   attempting real Qwen artifacts and adapting the Android loader.
+   A [synthetic 8da4w XNNPACK check](WORK-0006-private-shared-learning/xnnpack-8da4w-split-control-20261206.md)
+   preserved the FP32 sidecar while running the packed base. The unaligned
+   reference missed its numerical gate; matching the delegate's BF16 scale
+   bytes explained the toy discrepancy. Next check a real pinned Qwen
+   projection, then the full graph before adapting the Android loader.
    Android activation/rollback and privacy remain pending.
 
 ## Working rules

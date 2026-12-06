@@ -401,3 +401,14 @@ sidecars; A, B and reopening A passed six exact comparisons in fresh
 processes. Three invalid selections failed before being passed to the
 runtime. This is a fixed synthetic CPU graph, not Qwen, device rollback,
 a qualified privacy control or releasable activation.
+
+## Synthetic delegated 8da4w split artifact
+
+The [packed XNNPACK control](xnnpack-8da4w-split-control-20261206.md)
+observed runtime dynamic int8 activations with a 512-byte packed int4
+fixed weight and a separately replaceable FP32 PTD on one PTE. A→B→A
+was verified in fresh Linux processes. The delegated-vs-TorchAO
+diagnostic maximum was 0.03009, beyond the fixed 0.005 absolute gate.
+When only the reference scales were rounded to the delegate's exact BF16
+bytes, residual was below 9.54e-7 on this fixture. This does not establish
+numerical parity for real Qwen, Android or privacy.

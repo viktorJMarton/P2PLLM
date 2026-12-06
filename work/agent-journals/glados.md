@@ -336,3 +336,14 @@ Continue public synthetic and local readout work; hold Qwen split/Android
 and qualified activation claims until their exact checks, device and reviews.
 No contract change, independent closure review, or qualified privacy approval
 was implied by this meeting.
+
+## Iteration 19 - WORK-0006 synthetic delegated 8da4w split control
+
+Run `goal-xnnpack-8da4w-split-20261206`, baseline `2619b3d24b8a97af627cc687c9b21a4b6b3ddd61`.
+Checked packed weight and BF16 scale locations in the emitted delegate, then
+verified one PTE with separate FP32 PTDs through fresh A→B→A. The fixed
+numerical reference gate failed on both off-grid inputs; a matched-scale
+comparison traced the toy discrepancy to BF16 scale rounding. [Evidence](../WORK-0006-private-shared-learning/xnnpack-8da4w-split-control-20261206.md).
+Research grounded the pinned quantizer/partitioner and Math separated
+adapter and quantization diagnostics. Exact revision closure review,
+Qwen export, Android runtime and qualified privacy remain open.
