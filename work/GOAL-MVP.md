@@ -120,6 +120,10 @@ decision is not an implemented capability.
    matched all 196 packed code/scale pairs but still saw a large paired
    adapter gap after alignment; isolate activation arithmetic and sequence
    position effects next.
+   The [first Q/K/V and causal-attention replay](WORK-0006-private-shared-learning/qwen-first-projection-20261206.md)
+   did not reproduce the large gap on these five real rows after BF16 scale
+   alignment. The V projection still failed the separate exact-zero control.
+   Next map residuals at full-model block boundaries before changing precision.
    Android activation/rollback and privacy remain pending.
 
 ## Working rules

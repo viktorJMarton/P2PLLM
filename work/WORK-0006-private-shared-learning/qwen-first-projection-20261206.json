@@ -1,0 +1,442 @@
+{
+  "attention": {
+    "future_perturbation": {
+      "changed_position_max": 1.1318217515945435,
+      "earlier_positions_max": 0.0
+    },
+    "k_only": {
+      "allowed_score_max_vs_torchao_qkv": 2.154224336692323e-06,
+      "attention_probability_tv_max_vs_torchao_qkv": 2.418766700887365e-07,
+      "eager_vs_fp64_same_qkv": {
+        "max": 2.886857925210595e-07,
+        "row_max": [
+          0.0,
+          5.444970152534978e-08,
+          2.5733488939749805e-07,
+          2.886857925210595e-07,
+          1.760934936756442e-07
+        ]
+      },
+      "fp64_output_vs_torchao_qkv": {
+        "max": 1.6294299535341006e-07,
+        "row_max": [
+          0.0,
+          6.872872483631998e-08,
+          1.1193149984656259e-07,
+          1.6294299535341006e-07,
+          1.3003915949605371e-07
+        ]
+      },
+      "portable_t0_vs_v0": 0.0,
+      "portable_vs_eager_same_qkv": {
+        "max": 1.4156103134155273e-06,
+        "row_max": [
+          0.0,
+          2.384185791015625e-07,
+          3.5762786865234375e-07,
+          5.401670932769775e-07,
+          1.4156103134155273e-06
+        ]
+      },
+      "portable_vs_fp64_same_qkv": {
+        "max": 1.2395168197398831e-06,
+        "row_max": [
+          0.0,
+          2.3411968155806484e-07,
+          4.165119016907859e-07,
+          4.3333542813772663e-07,
+          1.2395168197398831e-06
+        ]
+      }
+    },
+    "portable_operators": [
+      "aten::scalar_tensor.out",
+      "aten::where.self_out",
+      "aten::mul.Scalar_out",
+      "aten::permute_copy.out",
+      "aten::expand_copy.out",
+      "aten::bmm.out",
+      "aten::add.out",
+      "aten::_softmax.out",
+      "aten::eq.Scalar_out",
+      "aten::logical_not.out",
+      "aten::any.out",
+      "aten::full_like.out",
+      "dim_order_ops::_clone_dim_order.out"
+    ],
+    "q_only": {
+      "allowed_score_max_vs_torchao_qkv": 5.4900091512877225e-06,
+      "attention_probability_tv_max_vs_torchao_qkv": 1.5933096848309847e-07,
+      "eager_vs_fp64_same_qkv": {
+        "max": 7.602041044441066e-07,
+        "row_max": [
+          0.0,
+          5.069101427501721e-08,
+          3.524383402897513e-07,
+          1.5412293663530363e-07,
+          7.602041044441066e-07
+        ]
+      },
+      "fp64_output_vs_torchao_qkv": {
+        "max": 8.9321299467926e-08,
+        "row_max": [
+          0.0,
+          4.401448130963992e-08,
+          3.6433358024945406e-08,
+          8.250458480296707e-08,
+          8.9321299467926e-08
+        ]
+      },
+      "portable_t0_vs_v0": 0.0,
+      "portable_vs_eager_same_qkv": {
+        "max": 7.152557373046875e-07,
+        "row_max": [
+          0.0,
+          1.1920928955078125e-07,
+          3.2782554626464844e-07,
+          4.470348358154297e-07,
+          7.152557373046875e-07
+        ]
+      },
+      "portable_vs_fp64_same_qkv": {
+        "max": 7.370597360500941e-07,
+        "row_max": [
+          0.0,
+          1.0661608479400897e-07,
+          5.877569336232291e-07,
+          4.819484828999521e-07,
+          7.370597360500941e-07
+        ]
+      }
+    },
+    "runtime": {
+      "allowed_score_max_vs_torchao_qkv": 6.0180001568710395e-06,
+      "attention_probability_tv_max_vs_torchao_qkv": 2.447247815715037e-07,
+      "eager_vs_fp64_same_qkv": {
+        "max": 3.01644229094844e-07,
+        "row_max": [
+          0.0,
+          5.585182352718654e-08,
+          3.01644229094844e-07,
+          3.013847378607881e-07,
+          9.69023864483276e-08
+        ]
+      },
+      "fp64_output_vs_torchao_qkv": {
+        "max": 2.7077810038633743e-07,
+        "row_max": [
+          1.7881393432617188e-07,
+          1.290514952678734e-07,
+          1.5550241602713122e-07,
+          1.5512794598881996e-07,
+          2.7077810038633743e-07
+        ]
+      },
+      "portable_t0_vs_v0": 0.0,
+      "portable_vs_eager_same_qkv": {
+        "max": 9.5367431640625e-07,
+        "row_max": [
+          0.0,
+          3.725290298461914e-07,
+          7.450580596923828e-07,
+          6.593763828277588e-07,
+          9.5367431640625e-07
+        ]
+      },
+      "portable_vs_fp64_same_qkv": {
+        "max": 1.0467022887872268e-06,
+        "row_max": [
+          0.0,
+          3.1667720631900487e-07,
+          1.0467022887872268e-06,
+          4.204129920581945e-07,
+          8.716915515377677e-07
+        ]
+      }
+    },
+    "torchao": {
+      "allowed_score_max_vs_torchao_qkv": 0.0,
+      "attention_probability_tv_max_vs_torchao_qkv": 0.0,
+      "eager_vs_fp64_same_qkv": {
+        "max": 3.1753305956838673e-07,
+        "row_max": [
+          0.0,
+          5.445975448381546e-08,
+          3.1753305956838673e-07,
+          1.4877963620124612e-07,
+          3.0473669025699035e-07
+        ]
+      },
+      "fp64_output_vs_torchao_qkv": {
+        "max": 0.0,
+        "row_max": [
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      "portable_t0_vs_v0": 0.0,
+      "portable_vs_eager_same_qkv": {
+        "max": 1.4156103134155273e-06,
+        "row_max": [
+          0.0,
+          1.1920928955078125e-07,
+          4.76837158203125e-07,
+          7.152557373046875e-07,
+          1.4156103134155273e-06
+        ]
+      },
+      "portable_vs_fp64_same_qkv": {
+        "max": 1.110873623158537e-06,
+        "row_max": [
+          0.0,
+          1.506305661036489e-07,
+          7.329630931640629e-07,
+          5.916275149508987e-07,
+          1.110873623158537e-06
+        ]
+      }
+    },
+    "v_only": {
+      "allowed_score_max_vs_torchao_qkv": 0.0,
+      "attention_probability_tv_max_vs_torchao_qkv": 0.0,
+      "eager_vs_fp64_same_qkv": {
+        "max": 3.2693713136744407e-07,
+        "row_max": [
+          0.0,
+          5.47703868924998e-08,
+          3.2693713136744407e-07,
+          1.4711093373337425e-07,
+          3.049258254783638e-07
+        ]
+      },
+      "fp64_output_vs_torchao_qkv": {
+        "max": 1.7881393432617188e-07,
+        "row_max": [
+          1.7881393432617188e-07,
+          1.1765612772940415e-07,
+          1.0136080313971618e-07,
+          1.1836352253880023e-07,
+          1.1839778191191641e-07
+        ]
+      },
+      "portable_t0_vs_v0": 0.0,
+      "portable_vs_eager_same_qkv": {
+        "max": 1.4156103134155273e-06,
+        "row_max": [
+          0.0,
+          1.1920928955078125e-07,
+          4.76837158203125e-07,
+          7.152557373046875e-07,
+          1.4156103134155273e-06
+        ]
+      },
+      "portable_vs_fp64_same_qkv": {
+        "max": 1.1168622042617704e-06,
+        "row_max": [
+          0.0,
+          1.4309211948670963e-07,
+          7.403296727326314e-07,
+          5.863398417071952e-07,
+          1.1168622042617704e-06
+        ]
+      }
+    }
+  },
+  "checkpoint_sha256": "f47f71177f32bcd101b7573ec9171e6a57f4f4d31148d38e382306f42996874b",
+  "config_sha256": "5326149faf54e58e5f57d91d656cffecd266452c85749c292828755b5bfa501f",
+  "export_lock_sha256": "e276bf5204ab4181d351b90b1e575f28147370dfc4cfdf7a61d4f1361df35707",
+  "input_shape": [
+    1,
+    5,
+    1024
+  ],
+  "key_source_files": {
+    "examples/models/llama/attention.py": "3b1c7f4e4f4155bb40e2939cffabdd4026e5a81ac20873e5e23eaa1a7a38808c",
+    "examples/models/llama/llama_transformer.py": "2ed974ac311d7ac4cec2990bc55ac0185e22f0b7f000d281fdbcfbe1a494a523",
+    "examples/models/llama/model_args.py": "dd31b256b1ed05ddd2b37dd05302df2618fa2794e607c6facf9f06e298260281",
+    "examples/models/llama/rope.py": "c7d59b0bfd689b2230bb1f348cfcd3aca520e53bbdbed5a98762c4f89eb74743",
+    "examples/models/qwen3/convert_weights.py": "d8201eb745ed0e0ffde3fea6ae2f5d06d2867a05d1b6e22653ab470ed3b9bbdb"
+  },
+  "matching_qkv_pairs": 3,
+  "model_revision": "c1899de289a04d12100db370d81485cdf75e47ca",
+  "phase": "complete",
+  "projections": {
+    "k": {
+      "duplicate_row_max": 0.0,
+      "oracle_entries_outside_rounding_diagnostic": 0,
+      "permutation_max": 0.0,
+      "runtime_vs_aligned": {
+        "max": 4.76837158203125e-07,
+        "rms": 4.283177540143659e-08,
+        "row_max": [
+          4.76837158203125e-07,
+          4.76837158203125e-07,
+          2.682209014892578e-07,
+          3.5762786865234375e-07,
+          4.76837158203125e-07
+        ]
+      },
+      "runtime_vs_source_qd8_oracle": {
+        "max": 4.090002221346367e-07,
+        "rms": 2.432996886351976e-08,
+        "row_max": [
+          4.090002221346367e-07,
+          9.085033525479957e-08,
+          4.843070655624615e-08,
+          8.770621207077056e-08,
+          1.4354372979141772e-07
+        ]
+      },
+      "runtime_vs_unaligned": {
+        "max": 0.004847526550292969,
+        "rms": 0.0005047806832641903,
+        "row_max": [
+          0.0027544498443603516,
+          0.002665281295776367,
+          0.004474043846130371,
+          0.004284381866455078,
+          0.004847526550292969
+        ]
+      },
+      "torchao_vs_own_integer_oracle": {
+        "max": 4.3298950913595036e-07,
+        "rms": 4.1116330578110053e-08,
+        "row_max": [
+          3.7034442357253283e-07,
+          4.3298950913595036e-07,
+          2.7559849513636436e-07,
+          3.2601474231341854e-07,
+          4.0582472138339654e-07
+        ]
+      },
+      "untouched_rows_max": 0.0,
+      "zero_max": 0.0,
+      "zero_nonzero": 0
+    },
+    "q": {
+      "duplicate_row_max": 0.0,
+      "oracle_entries_outside_rounding_diagnostic": 0,
+      "permutation_max": 0.0,
+      "runtime_vs_aligned": {
+        "max": 9.5367431640625e-07,
+        "rms": 4.0551658630280745e-08,
+        "row_max": [
+          9.5367431640625e-07,
+          4.76837158203125e-07,
+          4.76837158203125e-07,
+          7.152557373046875e-07,
+          4.76837158203125e-07
+        ]
+      },
+      "runtime_vs_source_qd8_oracle": {
+        "max": 7.192462589955539e-07,
+        "rms": 2.4582159479187465e-08,
+        "row_max": [
+          7.192462589955539e-07,
+          1.4541569726134185e-07,
+          1.0749249668151606e-07,
+          1.1032216207240708e-07,
+          1.721346052363515e-07
+        ]
+      },
+      "runtime_vs_unaligned": {
+        "max": 0.005837440490722656,
+        "rms": 0.0004091090952760413,
+        "row_max": [
+          0.004992008209228516,
+          0.004128694534301758,
+          0.005394458770751953,
+          0.005758762359619141,
+          0.005837440490722656
+        ]
+      },
+      "torchao_vs_own_integer_oracle": {
+        "max": 6.222528554644668e-07,
+        "rms": 3.7508319834041037e-08,
+        "row_max": [
+          5.182332643016707e-07,
+          6.222528554644668e-07,
+          4.7499088395852596e-07,
+          6.160894372442272e-07,
+          5.436522769741714e-07
+        ]
+      },
+      "untouched_rows_max": 0.0,
+      "zero_max": 0.0,
+      "zero_nonzero": 0
+    },
+    "v": {
+      "duplicate_row_max": 0.0,
+      "oracle_entries_outside_rounding_diagnostic": 0,
+      "permutation_max": 0.0,
+      "runtime_vs_aligned": {
+        "max": 1.7881393432617188e-07,
+        "rms": 2.274586386568402e-08,
+        "row_max": [
+          1.7881393432617188e-07,
+          1.1920928955078125e-07,
+          1.043081283569336e-07,
+          1.1920928955078125e-07,
+          1.1920928955078125e-07
+        ]
+      },
+      "runtime_vs_source_qd8_oracle": {
+        "max": 2.654419972714095e-07,
+        "rms": 8.265454900359073e-09,
+        "row_max": [
+          2.654419972714095e-07,
+          2.2824679035693407e-08,
+          2.83916961052455e-08,
+          3.659306457848288e-08,
+          4.137382347835228e-08
+        ]
+      },
+      "runtime_vs_unaligned": {
+        "max": 0.0017944574356079102,
+        "rms": 0.0002550269110564849,
+        "row_max": [
+          0.0012180507183074951,
+          0.0012684762477874756,
+          0.0017944574356079102,
+          0.0012484192848205566,
+          0.0013157129287719727
+        ]
+      },
+      "torchao_vs_own_integer_oracle": {
+        "max": 1.6058311302913353e-07,
+        "rms": 2.231276431429899e-08,
+        "row_max": [
+          1.5818773135833908e-07,
+          9.999121175496839e-08,
+          1.0568385278020287e-07,
+          8.261622497229837e-08,
+          1.6058311302913353e-07
+        ]
+      },
+      "untouched_rows_max": 0.0,
+      "zero_max": 3.0517578125e-05,
+      "zero_nonzero": 10
+    }
+  },
+  "pte": {
+    "sha256": "87623eda5c0acaa8f3cb09b9ab3c0879ada4095fbcfda0769003b84f990da92a",
+    "size": 2168064
+  },
+  "run_id": "goal-qwen-first-projection-20261206",
+  "source_qd8_hypothesis": {
+    "code_mismatches_per_row": [
+      0,
+      0,
+      0,
+      0,
+      0
+    ],
+    "step_max_abs": 9.313225746154785e-10,
+    "zero_point_equal_rows": 5
+  },
+  "source_revision": "3b60683923245cf472b7323426920e15623ba361",
+  "status": "observed"
+}

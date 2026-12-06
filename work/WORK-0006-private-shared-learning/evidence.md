@@ -458,3 +458,14 @@ five-token runtime output hashes reproduced. Substituting matched BF16
 scales reduced A/B RMS about 33%/30%, but did not reduce the paired adapter
 error. Pure scale rounding does not explain the full gap. No deployment,
 mobile cache, privacy or utility gate has closed.
+
+## First-layer real Q/K/V and causal-attention control
+
+[Setup and result](qwen-first-projection-20261206.md) and
+[aggregate receipt](qwen-first-projection-20261206.json). Passing the same
+five real post-norm input rows and aligned scale bytes into the projections
+removed the large first-layer Q/K/V differences on this fixture. Portable
+causal attention on common Q/K/V also stayed within about 1.4e-6 of eager.
+A separate exact-zero V control failed. The large intact-model residual
+still needs localization at actual block boundaries; no Android or learning
+acceptance changed.

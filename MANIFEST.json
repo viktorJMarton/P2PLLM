@@ -1002,6 +1002,11 @@
       "sha256": "a5ba6a34ab041e78f98f6c24e804ccb4d78b4eb5399330d4919aff3504164806"
     },
     {
+      "path": "tools/qwen_first_projection_control.py",
+      "bytes": 17226,
+      "sha256": "43692f01b4e3f3e9536aeb6e7eff62ec8af841bc8bff92c6b1aa0b96be0ef816"
+    },
+    {
       "path": "tools/qwen_freeze_a_multistep.py",
       "bytes": 8883,
       "sha256": "81de3ee67b7606ec63bbcea9233970c2eed84483385ad5f7cbc4b8ebe60893f1"
@@ -1013,8 +1018,8 @@
     },
     {
       "path": "tools/qwen_full_block_scale_control.py",
-      "bytes": 15452,
-      "sha256": "80a2f462b5c04394e5b8727a80ebdf01c3941566afa2ee7a2db9ba4c2bc6663c"
+      "bytes": 15488,
+      "sha256": "5d8d9945d7a38bdf429b7ba8c17fb9aa7cf22899320a23a31a9dbc6d2c11d6a5"
     },
     {
       "path": "tools/qwen_full_graph_preflight.py",
@@ -1108,8 +1113,8 @@
     },
     {
       "path": "work/GOAL-MVP.md",
-      "bytes": 10440,
-      "sha256": "6578c694d4994676280e34b8a59fc8ab377460d1e34c9bbaa01c9d62c3803594"
+      "bytes": 10791,
+      "sha256": "aecfa8ef0ec3a7e01322b4134adb037644a7e1e7234c1edcbee4e0b2a832f212"
     },
     {
       "path": "work/INDEX.md",
@@ -1348,13 +1353,13 @@
     },
     {
       "path": "work/WORK-0006-private-shared-learning/events.jsonl",
-      "bytes": 6728,
-      "sha256": "56b1304c91134d939d17f69e96481dcdbbed7cd383c9abe5bb8e0a753684c9a7"
+      "bytes": 7403,
+      "sha256": "43dbd3473a5abc300a94416680d3506092a4fd281dd2257560d20907010ba1d6"
     },
     {
       "path": "work/WORK-0006-private-shared-learning/evidence.md",
-      "bytes": 26323,
-      "sha256": "b390007f62f42ca5270cf4bc627c4efbec736dd9a3c83c17696c0057c5032d8b"
+      "bytes": 26906,
+      "sha256": "b327f2fe210560c8ad293a98af5bd3c06e2b6c730c842b4a839fee99167a1225"
     },
     {
       "path": "work/WORK-0006-private-shared-learning/freeze-a-pooled-control-20261206.json",
@@ -1380,6 +1385,16 @@
       "path": "work/WORK-0006-private-shared-learning/linux-split-host-control-20261206.md",
       "bytes": 4266,
       "sha256": "8de0ef19fb94065ee61f707da7c021c3eacda015736d23b990d23b435b45867f"
+    },
+    {
+      "path": "work/WORK-0006-private-shared-learning/qwen-first-projection-20261206.json",
+      "bytes": 12611,
+      "sha256": "c5b0939b6a3c57c6d069d10bfa52826a0f4cc8485893bc0e12f10faaeb0156b6"
+    },
+    {
+      "path": "work/WORK-0006-private-shared-learning/qwen-first-projection-20261206.md",
+      "bytes": 4396,
+      "sha256": "05f4df55ce243dfe17b30e8c2729efeaa02214d260604200879f5f8983eba41e"
     },
     {
       "path": "work/WORK-0006-private-shared-learning/qwen-full-block-scale-control-20261206.json",
@@ -1753,8 +1768,8 @@
     },
     {
       "path": "work/agent-journals/glados.md",
-      "bytes": 35274,
-      "sha256": "53d28cb3c93be4ed1235199598bc3940359a776572e06bf7b5eac9fa3ac9deba"
+      "bytes": 40817,
+      "sha256": "62d46fd41158505812e0e0ad1751896e4689d04069509a83e0d3d9ffad6b3469"
     },
     {
       "path": "work/agent-journals/hive-review.md",

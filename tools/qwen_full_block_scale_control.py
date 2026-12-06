@@ -33,7 +33,7 @@ def frozen_receipt():
     return receipt
 
 
-def read_artifact(artifact_dir, previous):
+def read_artifact(artifact_dir, previous, *, delegate_count=len(split.BASE_NAMES)):
     from executorch.exir._serialize._flatbuffer_program import _flatbuffer_to_program
     from executorch.exir._serialize._program import _get_extended_header
     from executorch.exir.schema import DataLocation
@@ -42,7 +42,7 @@ def read_artifact(artifact_dir, previous):
     from executorch.exir._serialize._flatbuffer import _get_flatc_path
 
     path = artifact_dir / split.GRAPH
-    fp.require(split.artifact_digest(path) == previous["pte"], "unverified_full_pte")
+    fp.require(split.artifact_digest(path) == previous["pte"], "unverified_packed_pte")
     with path.open("rb") as binary, tempfile.TemporaryDirectory(prefix="qwen-delegate-schemas-") as directory:
         ext = _get_extended_header(binary.read(64))
         fp.require(ext is not None and 0 < ext.program_size <= LIMIT_METADATA
@@ -77,7 +77,7 @@ def read_artifact(artifact_dir, previous):
             input_path = Path(directory) / f"delegate{i:03d}.bin"
             input_path.write_bytes(raw[start:end])
             inputs.append(input_path)
-        fp.require(len(inputs) == len(split.BASE_NAMES), "unexpected_delegate_count")
+        fp.require(len(inputs) == delegate_count, "unexpected_delegate_count")
         subprocess.run([_get_flatc_path(), "-t", "--strict-json", "--defaults-json", "-o", directory,
                         str(files(schemas) / "schema.fbs"), "--", *map(str, inputs)],
                        stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL, timeout=60, check=True)

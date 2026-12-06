@@ -439,3 +439,51 @@ Math separated same-input activation and weight-scale contrasts
 from nonlinear suffix propagation. No live reviewer approved the latest
 commit, no parity threshold was waived, and the next formal meeting is
 due after iteration 24, before 25.
+
+## Iteration 24 - WORK-0006 first real Q/K/V and causal control
+
+Run `goal-qwen-first-projection-20261206`, baseline `7f9f9992e8a6f23d0128d34884f9f5087387b67f`.
+Executed the five shared real post-norm rows through three verified packed
+delegates and through matched-scale TorchAO. Tested identical rows under
+permutation, duplication and perturbed neighbors, and replayed the same
+Q/K/V through a separate portable causal attention core with a double
+reference. Neither first-layer test reproduced the intact-model gap; the
+separate all-zero V case failed. [Evidence](../WORK-0006-private-shared-learning/qwen-first-projection-20261206.md).
+No full-model cause, mobile lifecycle or review approval inferred.
+
+## Meeting after iteration 24 - first projection and later residual controls
+
+2026-12-06 UTC. These checked-out peer journal snapshots correspond to
+7f9f9992e8a6f23d0128d34884f9f5087387b67f. Research and Math responded
+separately on this run and cross-checked the plan. No other live attendance,
+qualified reviewer sign-off or approval was established.
+
+- Read: work/agent-journals/android-shell.md | bytes: 42114 | sha256: 23a3b11b6241ff25e60525c67bcc047f8dcaef7fc6aa33b332394c2515fe0851
+- Read: work/agent-journals/delivery-review.md | bytes: 25097 | sha256: 00b9d57e5168ea2a06d4bfb08741d3b2b0c26f0dc3858b1f6c2e8df8b95a1bb5
+- Read: work/agent-journals/hive-review.md | bytes: 2825 | sha256: c68a80e833bfbb9c2cbc66a80d197dff21fc4f06b53344187fe53670d730f615
+- Read: work/agent-journals/independent-review.md | bytes: 17925 | sha256: 48753f2bc3d8ae956bbb95144695ac9a3a7d7089c5a376bcf6ecd9b050700819
+- Read: work/agent-journals/inference-android.md | bytes: 50731 | sha256: 32e1fab1739c53376459866c7ca6e56a91104a6dfa6b81b76387fc0af6b176dc
+- Read: work/agent-journals/inference-native.md | bytes: 30124 | sha256: d2e7f33c08145ec5de79f76237fea3719d10fc9c61a900f2e7a7c391669527e1
+- Read: work/agent-journals/interop-peer.md | bytes: 23674 | sha256: f6eae41649126c2c7a36ef12c689d28eee2b61523955fa9533c4c8efba131c09
+- Read: work/agent-journals/math.md | bytes: 13212 | sha256: 1de005ac65f61b85288bb5b1df1b251d95c1e81373bee48db6fa9b408347205c
+- Read: work/agent-journals/phone-staging.md | bytes: 4642 | sha256: d3d8224d0f6992bed33ada4ed72ecfad1afe96e72b1b970b2ba7e0235d1db437
+- Read: work/agent-journals/primary.md | bytes: 164246 | sha256: 00aef7515fd355dd7742c9bf31fd10f97a353423ec94ace95912ffd6f3075b3d
+- Read: work/agent-journals/product-review.md | bytes: 55533 | sha256: 78997d35c807cf5bcba3702fc34c4bb7021e111a6fd31f81d1fdb1de6ac9299d
+- Read: work/agent-journals/protocol-impl.md | bytes: 18304 | sha256: 1d24d399fb7b1723061110ad497a147450b1702cc323b09500280028777f3641
+- Read: work/agent-journals/protocol-security-review.md | bytes: 18204 | sha256: 856ebe32d44667ca71ee447bc1aae1ac8b287f3a23a6cdc5e5c0382b46e7588e
+- Read: work/agent-journals/quality-review-successor.md | bytes: 53478 | sha256: c6736e241160cf17158225a093de6b44d1e50f9a3d230adb1c338c11c81a3f59
+- Read: work/agent-journals/research.md | bytes: 13013 | sha256: 06e0deb098d2819b93ce06e1799498c8dc0f213f5d35ecd7153b273311e51fd7
+- Read: work/agent-journals/sqlite-layer.md | bytes: 52709 | sha256: c33b5c7826d1b7d8f436d87c45924f7c04fd4e77d50912708467c4d736721d68
+
+| ID | WORK | Concrete question / next action | Respondent | Status |
+| --- | --- | --- | --- | --- |
+| G24-Q1 | WORK-0006 / dynamic activation | GlaDOS: What rules out neighboring tokens changing a dynamic activation row? Permute and duplicate rows, then perturb only a neighbor without changing dispatch shape. | Research | Research replied: same shape and untouched input bytes are essential. All three measured target-row controls agreed exactly. |
+| G24-Q2 | WORK-0006 / numerical comparator | GlaDOS: How should a grouped integer reference and scale rounding be separated from a kernel diagnosis? | Math | Math replied: same-row int64 dots and FP64 scaled sums; inspect actual dispatched codes before claiming kernel arithmetic cause. The source qd8 model is a hypothesis, not a readback. |
+| G24-Q3 | WORK-0006 / causal attention | Research: If common Q/K/V is supplied after norm and RoPE, does portable attention still disagree at later positions? Use fixed mask and future-perturbation control. | GlaDOS | Separate Linux core stayed within 1.42e-6 of eager. First output equals V, future perturbation did not affect earlier positions. Does not close intact-model localization. |
+| G24-Q4 | WORK-0006 / packed identity | Math: Are first Q/K/V payloads tied to exact serialized full-model FQNs rather than equal only by multiset? | GlaDOS | Three compact PTE payloads match rebuilt pairs and occur in the full inventory. Exact full-artifact FQN binding remains an open instrumentation question. |
+| G24-Q5 | WORK-0006 / exact zero | GlaDOS: Does the V zero residual persist across a second device backend with an exact-zero contract? | Android inference | Open. This Linux run found another real projection counterexample; retain the gate and compare on real hardware. |
+| G24-Q6 | WORK-0003/0006 / adapter authority | GlaDOS: Can a learned sidecar be admitted with a separately verified protection profile, crash-safe activation and independent review? | protocol/security and Android inference | Open. Local synthetic artifact tests do not authorize peer updates or activation. |
+
+Next independent work: bracket full-graph errors at layer 0 and later
+residual boundaries using the fixed public prefix. Cross-device, protection,
+and release decisions remain pending their own evidence and owners.
