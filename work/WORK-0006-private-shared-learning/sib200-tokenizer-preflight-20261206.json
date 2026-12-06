@@ -1,0 +1,30 @@
+{
+  "status": "verified",
+  "dataset_revision": "38977a667f6fc264d5c26ec57a01e16db040b358",
+  "tokenizer_sha256": "aeb13307a71acd8fe81861d94ad54ab689df773318809eed3cbe794b4492dae4",
+  "label_token_ids_sha256": "9e63e8c6ecde3d36f44e5d73c67bfc5889569405fa2da38d751f281809021fa8",
+  "classes": 7,
+  "nonignored_target_tokens_per_example": 1,
+  "max_sequence_tokens": 512,
+  "coverage": {
+    "eng_Latn/train": {
+      "encoded_rows": 701,
+      "max_sequence_tokens": 128
+    },
+    "eng_Latn/dev": {
+      "encoded_rows": 99,
+      "max_sequence_tokens": 133
+    },
+    "hun_Latn/train": {
+      "encoded_rows": 701,
+      "max_sequence_tokens": 248
+    },
+    "hun_Latn/dev": {
+      "encoded_rows": 99,
+      "max_sequence_tokens": 222
+    }
+  },
+  "test_evaluated": false,
+  "model_run": false,
+  "data_payload_saved": false
+}

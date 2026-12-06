@@ -128,3 +128,20 @@ scoring before fitting. Compare unchanged, local-only compute matched
 (with less unique data explicitly), pooled matched union, and federated,
 and count communication separately. Private-profile, Android-activation,
 held-out quality and independent review requirements remain unchanged.
+
+## Bilingual public pilot preregistration, 2026-12-06
+
+Run `goal-sib200-pilot-v1-20261206`, baseline `46ca146d883ba69d064b54d7bf5a7d5ffd4a60b7`.
+The [frozen probe specification](sib200-public-pilot.md) sets the class
+scoring, one-token causal-loss mask, grouped bilingual confidence procedure,
+and engineering/utility thresholds before any model scoring or training.
+G01, device activation, and privacy remain separate.
+
+The exact pinned tokenizer preflight ran offline in Linux/Python 3.12.16 on
+1,600 public train/dev rows across both languages. All seven candidate
+targets remained one distinct non-special token at every prompt boundary.
+The largest sequence including its one supervised token was 248 tokens;
+no text truncation or filtering was needed. No model was loaded or trained
+and no test group was evaluated. See the [scalar receipt](sib200-tokenizer-preflight-20261206.json).
+Five targeted tests verify masking, token-boundary rejection, logit tie
+rules, paired/reproducible metrics, and missing-group denial.

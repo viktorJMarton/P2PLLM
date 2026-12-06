@@ -837,6 +837,11 @@
       "sha256": "f88ddca4c12560e50e993e25ad1c11f2e4d3f34e1f1e50645a97646577efc525"
     },
     {
+      "path": "tests/test_sib200_pilot.py",
+      "bytes": 3002,
+      "sha256": "d6e4de378571a3b5ab5b62e93a4c053b6adeff728e86c1121de9790928fc1607"
+    },
+    {
       "path": "tests/test_source_inventory.py",
       "bytes": 1471,
       "sha256": "23d5ee48d06602abcefd2a048fe2472a7608fd6a748888bb04554303db92a2bc"
@@ -967,6 +972,11 @@
       "sha256": "7c2f73748f02d500fb8474410cfbfa3bbd6b48d23baaa99212f5c3bce4d079a0"
     },
     {
+      "path": "tools/sib200_pilot.py",
+      "bytes": 8401,
+      "sha256": "2e66d1925d07088aa5a304fedb624e3bb3971b726f80dbfc5084e22c07dafc3e"
+    },
+    {
       "path": "tools/source_inventory.py",
       "bytes": 1190,
       "sha256": "42f33bf500a648d94e9f3ef4728937bf67d032ec326c057d49e565d2290d6863"
@@ -993,8 +1003,8 @@
     },
     {
       "path": "work/GOAL-MVP.md",
-      "bytes": 7544,
-      "sha256": "ae94d87b5e3d9d784af7d2c2c61cf4f71f8284d107c425a53225944390ff75d0"
+      "bytes": 7704,
+      "sha256": "a36800e9f8d85edf13cafe7855a2401f240a5a24d83dc7200efad252ac287ecb"
     },
     {
       "path": "work/INDEX.md",
@@ -1233,13 +1243,13 @@
     },
     {
       "path": "work/WORK-0006-private-shared-learning/events.jsonl",
-      "bytes": 456,
-      "sha256": "1eb0712f17acea142cee4e99e409ad79796f1128566d8cd8cd955d3673c7b844"
+      "bytes": 962,
+      "sha256": "fec046328ebf4423f92f95625aa882975ecb4406bd48edad96a5169f8c82ce5b"
     },
     {
       "path": "work/WORK-0006-private-shared-learning/evidence.md",
-      "bytes": 8122,
-      "sha256": "c3b4544dc26e13921c0913ba7b5804ac451ff61ffe40f982b895c6f2f07bb2a8"
+      "bytes": 9147,
+      "sha256": "ec538e9a40f919cbcf2cba154699fb7ef8357a95d360d0f3bed79202caac9f9d"
     },
     {
       "path": "work/WORK-0006-private-shared-learning/freeze-a-pooled-control-20261206.json",
@@ -1250,6 +1260,16 @@
       "path": "work/WORK-0006-private-shared-learning/journal.md",
       "bytes": 91,
       "sha256": "4f6c6345ee3f19a93ab9d77e0d9b15a9a3c81e08fa905e195237213e18403b28"
+    },
+    {
+      "path": "work/WORK-0006-private-shared-learning/sib200-public-pilot.md",
+      "bytes": 4604,
+      "sha256": "3b665ceeba265d654457820324a14f3f8f627e33b172a03163cb5607c2dc760a"
+    },
+    {
+      "path": "work/WORK-0006-private-shared-learning/sib200-tokenizer-preflight-20261206.json",
+      "bytes": 828,
+      "sha256": "d999ce8a1d5f85720aa323443452e0bb542b1bb0b00b5bb605b9f22ac8f09950"
     },
     {
       "path": "work/WORK-0007-android-operator-mode/brief.md",
@@ -1508,8 +1528,8 @@
     },
     {
       "path": "work/agent-journals/glados.md",
-      "bytes": 14016,
-      "sha256": "4967479beeeee8e9cc9869aa51eb02627ad9e25fa2ab9739620991c168ac4269"
+      "bytes": 16883,
+      "sha256": "977c7f0b0aca9ec264ed369a6f5ec2c0b4f1f19580b9a3b9c44d0331ec79714b"
     },
     {
       "path": "work/agent-journals/hive-review.md",

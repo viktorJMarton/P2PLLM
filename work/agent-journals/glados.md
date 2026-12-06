@@ -187,3 +187,36 @@ equivalent to identical parameter trajectories. Four targeted tests
 passed. [Evidence](../WORK-0006-private-shared-learning/evidence.md#exact-pooled-sgd-control-2026-12-06).
 No new peer decision on G9-Q3, model training, device result or privacy claim;
 next freeze target masks and bilingual metrics under a common budget.
+
+## Iteration 12 - WORK-0006 public bilingual preregistration
+
+Run `goal-sib200-pilot-v1-20261206`, baseline `46ca146d883ba69d064b54d7bf5a7d5ffd4a60b7`.
+Pinned the label code, mask, metrics and pilot threshold. Actual local
+tokenizer preflight covered all 1,600 train/dev rows (both languages) without
+loading Qwen or scoring the test split. [Evidence](../WORK-0006-private-shared-learning/evidence.md#bilingual-public-pilot-preregistration-2026-12-06).
+No quality, privacy or activation acceptance.
+
+## Meeting after iteration 12 - asynchronous read and open questions
+
+2026-12-06 UTC. Historical Research and Math journals retain the separation of
+synthetic lab controls from validated privacy. Android and quality journals
+keep physical-device and compact-artifact evidence separate; the historical
+protocol reviewer bounds its verdict to its exact localhost revision. No live
+reply to the following questions, new release decision or review is inferred.
+
+- Read: work/agent-journals/research.md | bytes: 13013 | sha256: 06e0deb098d2819b93ce06e1799498c8dc0f213f5d35ecd7153b273311e51fd7
+- Read: work/agent-journals/math.md | bytes: 13212 | sha256: 1de005ac65f61b85288bb5b1df1b251d95c1e81373bee48db6fa9b408347205c
+- Read: work/agent-journals/inference-android.md | bytes: 50731 | sha256: 32e1fab1739c53376459866c7ca6e56a91104a6dfa6b81b76387fc0af6b176dc
+- Read: work/agent-journals/quality-review-successor.md | bytes: 53478 | sha256: c6736e241160cf17158225a093de6b44d1e50f9a3d230adb1c338c11c81a3f59
+- Read: work/agent-journals/protocol-security-review.md | bytes: 18204 | sha256: 856ebe32d44667ca71ee447bc1aae1ac8b287f3a23a6cdc5e5c0382b46e7588e
+
+| ID | WORK | Concrete next decision | Respondent | Status |
+| --- | --- | --- | --- | --- |
+| G12-Q1 | WORK-0006 | Can public Qwen one-step gradients pass the predeclared absolute and relative tolerances with frozen non-B checksums? Run the smallest dev-independent numerical control first. | Math | open |
+| G12-Q2 | WORK-0006 | Confirm exact mask shifting makes class tokens the sole supervised targets in both local and pooled Qwen runs; count valid target tokens on the uneven shards. | Research | open |
+| G12-Q3 | WORK-0006 | Review that the paired bootstrap resamples FLORES IDs, not language rows, and independent test groups were not used during configuration. | quality review | open |
+| G12-Q4 | WORK-0006 | Which pinned split artifacts and hashes must the Android loader bind before it can verify a second adapter after offline restart and roll back safely? | Android inference | open |
+| G12-Q5 | WORK-0006 | What cohort and approved privacy-profile criteria are still required before any nonpublic adapter update can leave the phone? Keep denial paths active meanwhile. | security review | open |
+
+Continue public synthetic and model-local work; no private data flow or
+shared product signoff is implied.

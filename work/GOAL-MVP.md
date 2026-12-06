@@ -86,9 +86,11 @@ decision is not an implemented capability.
    verified 701/99/204 non-overlapping groups and two training shards with
    translations kept together. The [exact three-shard pooled control](WORK-0006-private-shared-learning/evidence.md#exact-pooled-sgd-control-2026-12-06)
    confirms synchronized SGD equality and possible divergence at the same
-   budget when merging later. Next freeze supervised token masks, bilingual
-   held-out metrics and thresholds before public Qwen adapter training.
-   Android activation/rollback and privacy remain pending.
+   budget when merging later. The [frozen bilingual protocol](WORK-0006-private-shared-learning/sib200-public-pilot.md)
+   now fixes masks and scoring; pinned-tokenizer preflight passed. Next run
+   the unmodified Qwen dev comparator and the small one-step public SGD
+   equality check before fitting. Test, Android activation/rollback and
+   privacy remain pending.
 
 ## Working rules
 
