@@ -1,0 +1,3037 @@
+{
+  "admitted_packed_weights": 196,
+  "android_exercised": false,
+  "cached_trace_a_reopen_bitwise": true,
+  "captured_explicit_mutations": 0,
+  "captured_kv_buffers": 56,
+  "checkpoint_sha256": "f47f71177f32bcd101b7573ec9171e6a57f4f4d31148d38e382306f42996874b",
+  "comparisons": {
+    "p": {
+      "B_minus_A": {
+        "first_crossings": {
+          "max_abs": [
+            null,
+            {
+              "first_above": "27/attention_residual",
+              "last_below": "26/mlp_residual",
+              "value": 0.02477264404296875
+            },
+            {
+              "first_above": "27/attention_residual",
+              "last_below": "26/mlp_residual",
+              "value": 0.006145477294921875
+            },
+            {
+              "first_above": "27/attention_residual",
+              "last_below": "26/mlp_residual",
+              "value": 0.014919281005859375
+            },
+            {
+              "first_above": "27/attention_residual",
+              "last_below": "26/mlp_residual",
+              "value": 0.010790824890136719
+            }
+          ],
+          "scaled_rms": [
+            null,
+            {
+              "first_above": "27/attention_residual",
+              "last_below": "26/mlp_residual",
+              "value": 0.03202384396526485
+            },
+            {
+              "first_above": "27/attention_residual",
+              "last_below": "26/mlp_residual",
+              "value": 0.0055007951150200535
+            },
+            {
+              "first_above": "27/attention_residual",
+              "last_below": "26/mlp_residual",
+              "value": 0.012776383599260406
+            },
+            {
+              "first_above": "27/attention_residual",
+              "last_below": "26/mlp_residual",
+              "value": 0.008705852995650886
+            }
+          ]
+        },
+        "first_four_boundaries": [
+          {
+            "max_abs": [
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0
+            ],
+            "rms": [
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0
+            ],
+            "scaled_rms": [
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0
+            ],
+            "tap": "00/attention_residual"
+          },
+          {
+            "max_abs": [
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0
+            ],
+            "rms": [
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0
+            ],
+            "scaled_rms": [
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0
+            ],
+            "tap": "00/mlp_residual"
+          },
+          {
+            "max_abs": [
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0
+            ],
+            "rms": [
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0
+            ],
+            "scaled_rms": [
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0
+            ],
+            "tap": "01/attention_residual"
+          },
+          {
+            "max_abs": [
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0
+            ],
+            "rms": [
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0
+            ],
+            "scaled_rms": [
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0
+            ],
+            "tap": "01/mlp_residual"
+          }
+        ],
+        "maximum_across_boundaries": {
+          "max_abs": [
+            1.52587890625e-05,
+            2.235992431640625,
+            1.8983154296875,
+            1.6353187561035156,
+            1.3872791528701782
+          ],
+          "rms": [
+            7.094379895234361e-07,
+            0.47372226379283583,
+            0.34164353768510575,
+            0.48671963153475956,
+            0.4354050558983553
+          ],
+          "scaled_rms": [
+            2.7956934972048755e-06,
+            0.8526394648302515,
+            0.5641595460289526,
+            0.5531303410249313,
+            0.6021657051470359
+          ]
+        },
+        "position_one": [
+          {
+            "max_abs": 0.0,
+            "rms": 0.0,
+            "scaled_rms": 0.0,
+            "tap": "00/attention_residual"
+          },
+          {
+            "max_abs": 0.0,
+            "rms": 0.0,
+            "scaled_rms": 0.0,
+            "tap": "00/mlp_residual"
+          },
+          {
+            "max_abs": 0.0,
+            "rms": 0.0,
+            "scaled_rms": 0.0,
+            "tap": "01/attention_residual"
+          },
+          {
+            "max_abs": 0.0,
+            "rms": 0.0,
+            "scaled_rms": 0.0,
+            "tap": "01/mlp_residual"
+          },
+          {
+            "max_abs": 0.0,
+            "rms": 0.0,
+            "scaled_rms": 0.0,
+            "tap": "02/attention_residual"
+          },
+          {
+            "max_abs": 0.0,
+            "rms": 0.0,
+            "scaled_rms": 0.0,
+            "tap": "02/mlp_residual"
+          },
+          {
+            "max_abs": 0.0,
+            "rms": 0.0,
+            "scaled_rms": 0.0,
+            "tap": "03/attention_residual"
+          },
+          {
+            "max_abs": 0.0,
+            "rms": 0.0,
+            "scaled_rms": 0.0,
+            "tap": "03/mlp_residual"
+          },
+          {
+            "max_abs": 0.0,
+            "rms": 0.0,
+            "scaled_rms": 0.0,
+            "tap": "04/attention_residual"
+          },
+          {
+            "max_abs": 0.0,
+            "rms": 0.0,
+            "scaled_rms": 0.0,
+            "tap": "04/mlp_residual"
+          },
+          {
+            "max_abs": 0.0,
+            "rms": 0.0,
+            "scaled_rms": 0.0,
+            "tap": "05/attention_residual"
+          },
+          {
+            "max_abs": 0.0,
+            "rms": 0.0,
+            "scaled_rms": 0.0,
+            "tap": "05/mlp_residual"
+          },
+          {
+            "max_abs": 0.0,
+            "rms": 0.0,
+            "scaled_rms": 0.0,
+            "tap": "06/attention_residual"
+          },
+          {
+            "max_abs": 0.0,
+            "rms": 0.0,
+            "scaled_rms": 0.0,
+            "tap": "06/mlp_residual"
+          },
+          {
+            "max_abs": 0.0,
+            "rms": 0.0,
+            "scaled_rms": 0.0,
+            "tap": "07/attention_residual"
+          },
+          {
+            "max_abs": 0.0,
+            "rms": 0.0,
+            "scaled_rms": 0.0,
+            "tap": "07/mlp_residual"
+          },
+          {
+            "max_abs": 0.0,
+            "rms": 0.0,
+            "scaled_rms": 0.0,
+            "tap": "08/attention_residual"
+          },
+          {
+            "max_abs": 0.0,
+            "rms": 0.0,
+            "scaled_rms": 0.0,
+            "tap": "08/mlp_residual"
+          },
+          {
+            "max_abs": 0.0,
+            "rms": 0.0,
+            "scaled_rms": 0.0,
+            "tap": "09/attention_residual"
+          },
+          {
+            "max_abs": 0.0,
+            "rms": 0.0,
+            "scaled_rms": 0.0,
+            "tap": "09/mlp_residual"
+          },
+          {
+            "max_abs": 0.0,
+            "rms": 0.0,
+            "scaled_rms": 0.0,
+            "tap": "10/attention_residual"
+          },
+          {
+            "max_abs": 0.0,
+            "rms": 0.0,
+            "scaled_rms": 0.0,
+            "tap": "10/mlp_residual"
+          },
+          {
+            "max_abs": 0.0,
+            "rms": 0.0,
+            "scaled_rms": 0.0,
+            "tap": "11/attention_residual"
+          },
+          {
+            "max_abs": 0.0,
+            "rms": 0.0,
+            "scaled_rms": 0.0,
+            "tap": "11/mlp_residual"
+          },
+          {
+            "max_abs": 0.0,
+            "rms": 0.0,
+            "scaled_rms": 0.0,
+            "tap": "12/attention_residual"
+          },
+          {
+            "max_abs": 0.0,
+            "rms": 0.0,
+            "scaled_rms": 0.0,
+            "tap": "12/mlp_residual"
+          },
+          {
+            "max_abs": 0.0,
+            "rms": 0.0,
+            "scaled_rms": 0.0,
+            "tap": "13/attention_residual"
+          },
+          {
+            "max_abs": 0.0,
+            "rms": 0.0,
+            "scaled_rms": 0.0,
+            "tap": "13/mlp_residual"
+          },
+          {
+            "max_abs": 0.0,
+            "rms": 0.0,
+            "scaled_rms": 0.0,
+            "tap": "14/attention_residual"
+          },
+          {
+            "max_abs": 0.0,
+            "rms": 0.0,
+            "scaled_rms": 0.0,
+            "tap": "14/mlp_residual"
+          },
+          {
+            "max_abs": 0.0,
+            "rms": 0.0,
+            "scaled_rms": 0.0,
+            "tap": "15/attention_residual"
+          },
+          {
+            "max_abs": 0.0,
+            "rms": 0.0,
+            "scaled_rms": 0.0,
+            "tap": "15/mlp_residual"
+          },
+          {
+            "max_abs": 0.0,
+            "rms": 0.0,
+            "scaled_rms": 0.0,
+            "tap": "16/attention_residual"
+          },
+          {
+            "max_abs": 0.0,
+            "rms": 0.0,
+            "scaled_rms": 0.0,
+            "tap": "16/mlp_residual"
+          },
+          {
+            "max_abs": 0.0,
+            "rms": 0.0,
+            "scaled_rms": 0.0,
+            "tap": "17/attention_residual"
+          },
+          {
+            "max_abs": 0.0,
+            "rms": 0.0,
+            "scaled_rms": 0.0,
+            "tap": "17/mlp_residual"
+          },
+          {
+            "max_abs": 0.0,
+            "rms": 0.0,
+            "scaled_rms": 0.0,
+            "tap": "18/attention_residual"
+          },
+          {
+            "max_abs": 0.0,
+            "rms": 0.0,
+            "scaled_rms": 0.0,
+            "tap": "18/mlp_residual"
+          },
+          {
+            "max_abs": 0.0,
+            "rms": 0.0,
+            "scaled_rms": 0.0,
+            "tap": "19/attention_residual"
+          },
+          {
+            "max_abs": 0.0,
+            "rms": 0.0,
+            "scaled_rms": 0.0,
+            "tap": "19/mlp_residual"
+          },
+          {
+            "max_abs": 0.0,
+            "rms": 0.0,
+            "scaled_rms": 0.0,
+            "tap": "20/attention_residual"
+          },
+          {
+            "max_abs": 0.0,
+            "rms": 0.0,
+            "scaled_rms": 0.0,
+            "tap": "20/mlp_residual"
+          },
+          {
+            "max_abs": 0.0,
+            "rms": 0.0,
+            "scaled_rms": 0.0,
+            "tap": "21/attention_residual"
+          },
+          {
+            "max_abs": 0.0,
+            "rms": 0.0,
+            "scaled_rms": 0.0,
+            "tap": "21/mlp_residual"
+          },
+          {
+            "max_abs": 0.0,
+            "rms": 0.0,
+            "scaled_rms": 0.0,
+            "tap": "22/attention_residual"
+          },
+          {
+            "max_abs": 0.0,
+            "rms": 0.0,
+            "scaled_rms": 0.0,
+            "tap": "22/mlp_residual"
+          },
+          {
+            "max_abs": 0.0,
+            "rms": 0.0,
+            "scaled_rms": 0.0,
+            "tap": "23/attention_residual"
+          },
+          {
+            "max_abs": 0.0,
+            "rms": 0.0,
+            "scaled_rms": 0.0,
+            "tap": "23/mlp_residual"
+          },
+          {
+            "max_abs": 0.0,
+            "rms": 0.0,
+            "scaled_rms": 0.0,
+            "tap": "24/attention_residual"
+          },
+          {
+            "max_abs": 0.0,
+            "rms": 0.0,
+            "scaled_rms": 0.0,
+            "tap": "24/mlp_residual"
+          },
+          {
+            "max_abs": 0.0,
+            "rms": 0.0,
+            "scaled_rms": 0.0,
+            "tap": "25/attention_residual"
+          },
+          {
+            "max_abs": 0.0,
+            "rms": 0.0,
+            "scaled_rms": 0.0,
+            "tap": "25/mlp_residual"
+          },
+          {
+            "max_abs": 0.0,
+            "rms": 0.0,
+            "scaled_rms": 0.0,
+            "tap": "26/attention_residual"
+          },
+          {
+            "max_abs": 0.0,
+            "rms": 0.0,
+            "scaled_rms": 0.0,
+            "tap": "26/mlp_residual"
+          },
+          {
+            "max_abs": 0.02477264404296875,
+            "rms": 0.012587574700676337,
+            "scaled_rms": 0.03202384396526485,
+            "tap": "27/attention_residual"
+          },
+          {
+            "max_abs": 2.235992431640625,
+            "rms": 0.47372226379283583,
+            "scaled_rms": 0.8526394648302515,
+            "tap": "27/mlp_residual"
+          }
+        ]
+      },
+      "a": {
+        "first_crossings": {
+          "max_abs": [
+            null,
+            {
+              "first_above": "23/attention_residual",
+              "last_below": "22/mlp_residual",
+              "value": 0.0041179656982421875
+            },
+            {
+              "first_above": "24/attention_residual",
+              "last_below": "23/mlp_residual",
+              "value": 0.045772552490234375
+            },
+            {
+              "first_above": "24/attention_residual",
+              "last_below": "23/mlp_residual",
+              "value": 0.07147228717803955
+            },
+            {
+              "first_above": "12/attention_residual",
+              "last_below": "11/mlp_residual",
+              "value": 0.0014322996139526367
+            }
+          ],
+          "scaled_rms": [
+            null,
+            {
+              "first_above": "23/mlp_residual",
+              "last_below": "23/attention_residual",
+              "value": 0.0024764349054664002
+            },
+            {
+              "first_above": "24/attention_residual",
+              "last_below": "23/mlp_residual",
+              "value": 0.001028998516429922
+            },
+            {
+              "first_above": "24/attention_residual",
+              "last_below": "23/mlp_residual",
+              "value": 0.0018927829840547075
+            },
+            {
+              "first_above": "12/mlp_residual",
+              "last_below": "12/attention_residual",
+              "value": 0.005179490058041038
+            }
+          ]
+        },
+        "first_four_boundaries": [
+          {
+            "max_abs": [
+              0.0,
+              0.0,
+              0.0,
+              2.384185791015625e-07,
+              0.0
+            ],
+            "rms": [
+              0.0,
+              0.0,
+              0.0,
+              2.175322605909147e-08,
+              0.0
+            ],
+            "scaled_rms": [
+              0.0,
+              0.0,
+              0.0,
+              1.2787604074071031e-07,
+              0.0
+            ],
+            "tap": "00/attention_residual"
+          },
+          {
+            "max_abs": [
+              0.0,
+              0.0,
+              0.0,
+              4.76837158203125e-07,
+              0.0
+            ],
+            "rms": [
+              0.0,
+              0.0,
+              0.0,
+              2.6477160771718775e-08,
+              0.0
+            ],
+            "scaled_rms": [
+              0.0,
+              0.0,
+              0.0,
+              1.0947772200412183e-07,
+              0.0
+            ],
+            "tap": "00/mlp_residual"
+          },
+          {
+            "max_abs": [
+              0.0,
+              1.1920928955078125e-07,
+              2.384185791015625e-07,
+              4.76837158203125e-07,
+              0.0
+            ],
+            "rms": [
+              0.0,
+              1.1392997306610454e-08,
+              3.1580874738341e-08,
+              2.7376913801816177e-08,
+              0.0
+            ],
+            "scaled_rms": [
+              0.0,
+              4.656828177830606e-08,
+              1.1178078976748356e-07,
+              1.0283354517251811e-07,
+              0.0
+            ],
+            "tap": "01/attention_residual"
+          },
+          {
+            "max_abs": [
+              0.0,
+              1.1920928955078125e-07,
+              9.5367431640625e-07,
+              4.76837158203125e-07,
+              0.0
+            ],
+            "rms": [
+              0.0,
+              1.3091063404216876e-08,
+              7.90452802076964e-08,
+              5.5247416993394396e-08,
+              0.0
+            ],
+            "scaled_rms": [
+              0.0,
+              4.184559759464123e-08,
+              2.3563219378085285e-07,
+              1.789770081146184e-07,
+              0.0
+            ],
+            "tap": "01/mlp_residual"
+          }
+        ],
+        "maximum_across_boundaries": {
+          "max_abs": [
+            0.0,
+            2.075347900390625,
+            1.4305603504180908,
+            3.027679443359375,
+            3.1836700439453125
+          ],
+          "rms": [
+            0.0,
+            0.44929773494593056,
+            0.37960594194465674,
+            0.47314883831985816,
+            0.8571828355775973
+          ],
+          "scaled_rms": [
+            0.0,
+            0.017625603251504272,
+            0.017399417839663804,
+            0.01923659053609722,
+            0.048561120960775465
+          ]
+        },
+        "position_one": [
+          {
+            "max_abs": 0.0,
+            "rms": 0.0,
+            "scaled_rms": 0.0,
+            "tap": "00/attention_residual"
+          },
+          {
+            "max_abs": 0.0,
+            "rms": 0.0,
+            "scaled_rms": 0.0,
+            "tap": "00/mlp_residual"
+          },
+          {
+            "max_abs": 1.1920928955078125e-07,
+            "rms": 1.1392997306610454e-08,
+            "scaled_rms": 4.656828177830606e-08,
+            "tap": "01/attention_residual"
+          },
+          {
+            "max_abs": 1.1920928955078125e-07,
+            "rms": 1.3091063404216876e-08,
+            "scaled_rms": 4.184559759464123e-08,
+            "tap": "01/mlp_residual"
+          },
+          {
+            "max_abs": 2.384185791015625e-07,
+            "rms": 2.619587362844825e-08,
+            "scaled_rms": 8.47859284253908e-08,
+            "tap": "02/attention_residual"
+          },
+          {
+            "max_abs": 4.76837158203125e-07,
+            "rms": 3.0170889802782974e-08,
+            "scaled_rms": 8.135311399400836e-08,
+            "tap": "02/mlp_residual"
+          },
+          {
+            "max_abs": 1.430511474609375e-06,
+            "rms": 1.3659312564534147e-07,
+            "scaled_rms": 3.666075973374662e-07,
+            "tap": "03/attention_residual"
+          },
+          {
+            "max_abs": 1.9073486328125e-06,
+            "rms": 1.516862969271819e-07,
+            "scaled_rms": 3.528508994331636e-07,
+            "tap": "03/mlp_residual"
+          },
+          {
+            "max_abs": 1.9073486328125e-06,
+            "rms": 1.492324129302593e-07,
+            "scaled_rms": 3.4696768962645167e-07,
+            "tap": "04/attention_residual"
+          },
+          {
+            "max_abs": 2.384185791015625e-06,
+            "rms": 1.9637751101786886e-07,
+            "scaled_rms": 3.915833645181124e-07,
+            "tap": "04/mlp_residual"
+          },
+          {
+            "max_abs": 2.384185791015625e-06,
+            "rms": 1.9749399582696276e-07,
+            "scaled_rms": 3.569779185828428e-07,
+            "tap": "05/attention_residual"
+          },
+          {
+            "max_abs": 2.86102294921875e-06,
+            "rms": 2.0484092155878327e-07,
+            "scaled_rms": 3.091440706947092e-07,
+            "tap": "05/mlp_residual"
+          },
+          {
+            "max_abs": 2.86102294921875e-06,
+            "rms": 2.0502612235920753e-07,
+            "scaled_rms": 3.037814691902411e-07,
+            "tap": "06/attention_residual"
+          },
+          {
+            "max_abs": 2.86102294921875e-06,
+            "rms": 2.0783015784246184e-07,
+            "scaled_rms": 2.8095239577440764e-07,
+            "tap": "06/mlp_residual"
+          },
+          {
+            "max_abs": 2.86102294921875e-06,
+            "rms": 2.211105880356527e-07,
+            "scaled_rms": 2.906247880885577e-07,
+            "tap": "07/attention_residual"
+          },
+          {
+            "max_abs": 2.86102294921875e-06,
+            "rms": 2.2107461187501776e-07,
+            "scaled_rms": 2.845406401140338e-07,
+            "tap": "07/mlp_residual"
+          },
+          {
+            "max_abs": 2.86102294921875e-06,
+            "rms": 2.4219445869350425e-07,
+            "scaled_rms": 3.1051103477662554e-07,
+            "tap": "08/attention_residual"
+          },
+          {
+            "max_abs": 2.86102294921875e-06,
+            "rms": 2.425094900835464e-07,
+            "scaled_rms": 2.8265837508466846e-07,
+            "tap": "08/mlp_residual"
+          },
+          {
+            "max_abs": 2.86102294921875e-06,
+            "rms": 2.553236093157846e-07,
+            "scaled_rms": 2.9159344252948005e-07,
+            "tap": "09/attention_residual"
+          },
+          {
+            "max_abs": 3.814697265625e-06,
+            "rms": 2.6774164963359953e-07,
+            "scaled_rms": 2.800543802540009e-07,
+            "tap": "09/mlp_residual"
+          },
+          {
+            "max_abs": 3.814697265625e-06,
+            "rms": 2.681109816896377e-07,
+            "scaled_rms": 2.743036298872004e-07,
+            "tap": "10/attention_residual"
+          },
+          {
+            "max_abs": 3.814697265625e-06,
+            "rms": 2.7792121962476903e-07,
+            "scaled_rms": 2.527236005110479e-07,
+            "tap": "10/mlp_residual"
+          },
+          {
+            "max_abs": 3.814697265625e-06,
+            "rms": 2.78788422102737e-07,
+            "scaled_rms": 2.1215749700856706e-07,
+            "tap": "11/attention_residual"
+          },
+          {
+            "max_abs": 3.814697265625e-06,
+            "rms": 2.788802840847373e-07,
+            "scaled_rms": 1.9750302043543464e-07,
+            "tap": "11/mlp_residual"
+          },
+          {
+            "max_abs": 3.814697265625e-06,
+            "rms": 2.7912704218698787e-07,
+            "scaled_rms": 2.0068218379382488e-07,
+            "tap": "12/attention_residual"
+          },
+          {
+            "max_abs": 3.814697265625e-06,
+            "rms": 2.801685404982441e-07,
+            "scaled_rms": 1.9155122753393148e-07,
+            "tap": "12/mlp_residual"
+          },
+          {
+            "max_abs": 1.9073486328125e-06,
+            "rms": 2.6716211310273393e-07,
+            "scaled_rms": 1.8669985678526257e-07,
+            "tap": "13/attention_residual"
+          },
+          {
+            "max_abs": 9.5367431640625e-07,
+            "rms": 2.6552951930393964e-07,
+            "scaled_rms": 1.6796388652749264e-07,
+            "tap": "13/mlp_residual"
+          },
+          {
+            "max_abs": 1.0728836059570312e-06,
+            "rms": 2.7706994712123154e-07,
+            "scaled_rms": 1.7565437123126746e-07,
+            "tap": "14/attention_residual"
+          },
+          {
+            "max_abs": 1.0728836059570312e-06,
+            "rms": 2.7822533702479535e-07,
+            "scaled_rms": 1.682006079256643e-07,
+            "tap": "14/mlp_residual"
+          },
+          {
+            "max_abs": 9.5367431640625e-07,
+            "rms": 2.837855887680865e-07,
+            "scaled_rms": 1.6936984164170959e-07,
+            "tap": "15/attention_residual"
+          },
+          {
+            "max_abs": 1.0728836059570312e-06,
+            "rms": 3.198002841218517e-07,
+            "scaled_rms": 1.8693061697215994e-07,
+            "tap": "15/mlp_residual"
+          },
+          {
+            "max_abs": 2.1457672119140625e-06,
+            "rms": 5.515018816137894e-07,
+            "scaled_rms": 3.067395149296166e-07,
+            "tap": "16/attention_residual"
+          },
+          {
+            "max_abs": 3.814697265625e-06,
+            "rms": 5.602586103410448e-07,
+            "scaled_rms": 2.4964832961027897e-07,
+            "tap": "16/mlp_residual"
+          },
+          {
+            "max_abs": 3.814697265625e-06,
+            "rms": 5.66939184737989e-07,
+            "scaled_rms": 2.4609204880288344e-07,
+            "tap": "17/attention_residual"
+          },
+          {
+            "max_abs": 5.7220458984375e-06,
+            "rms": 6.440436460959618e-07,
+            "scaled_rms": 2.3157471634216408e-07,
+            "tap": "17/mlp_residual"
+          },
+          {
+            "max_abs": 5.7220458984375e-06,
+            "rms": 6.572184282550367e-07,
+            "scaled_rms": 2.2040383783605652e-07,
+            "tap": "18/attention_residual"
+          },
+          {
+            "max_abs": 7.62939453125e-06,
+            "rms": 7.7628292521395e-07,
+            "scaled_rms": 2.391867454434343e-07,
+            "tap": "18/mlp_residual"
+          },
+          {
+            "max_abs": 7.62939453125e-06,
+            "rms": 7.789596155387021e-07,
+            "scaled_rms": 2.2622643180521134e-07,
+            "tap": "19/attention_residual"
+          },
+          {
+            "max_abs": 1.52587890625e-05,
+            "rms": 1.1788035736325568e-06,
+            "scaled_rms": 2.8176694260041066e-07,
+            "tap": "19/mlp_residual"
+          },
+          {
+            "max_abs": 1.52587890625e-05,
+            "rms": 1.4006420524009886e-06,
+            "scaled_rms": 3.09341962765184e-07,
+            "tap": "20/attention_residual"
+          },
+          {
+            "max_abs": 1.52587890625e-05,
+            "rms": 1.457703590246684e-06,
+            "scaled_rms": 2.7223286871296777e-07,
+            "tap": "20/mlp_residual"
+          },
+          {
+            "max_abs": 2.288818359375e-05,
+            "rms": 2.397478907535923e-06,
+            "scaled_rms": 4.191207505855842e-07,
+            "tap": "21/attention_residual"
+          },
+          {
+            "max_abs": 3.0517578125e-05,
+            "rms": 2.6344341624229695e-06,
+            "scaled_rms": 3.655158223424149e-07,
+            "tap": "21/mlp_residual"
+          },
+          {
+            "max_abs": 4.57763671875e-05,
+            "rms": 3.0725584878367634e-06,
+            "scaled_rms": 4.0183091463011085e-07,
+            "tap": "22/attention_residual"
+          },
+          {
+            "max_abs": 4.57763671875e-05,
+            "rms": 3.1732139833419412e-06,
+            "scaled_rms": 3.5068064523613e-07,
+            "tap": "22/mlp_residual"
+          },
+          {
+            "max_abs": 0.0041179656982421875,
+            "rms": 0.0013081715370439962,
+            "scaled_rms": 0.00013709766073392553,
+            "tap": "23/attention_residual"
+          },
+          {
+            "max_abs": 0.10625100135803223,
+            "rms": 0.02657333830800292,
+            "scaled_rms": 0.0024764349054664002,
+            "tap": "23/mlp_residual"
+          },
+          {
+            "max_abs": 0.249664306640625,
+            "rms": 0.05872178254996098,
+            "scaled_rms": 0.005054754563255142,
+            "tap": "24/attention_residual"
+          },
+          {
+            "max_abs": 0.425262451171875,
+            "rms": 0.08981843708821578,
+            "scaled_rms": 0.00690696046885568,
+            "tap": "24/mlp_residual"
+          },
+          {
+            "max_abs": 0.3859071731567383,
+            "rms": 0.11658872200519281,
+            "scaled_rms": 0.008348274731819948,
+            "tap": "25/attention_residual"
+          },
+          {
+            "max_abs": 0.5541539192199707,
+            "rms": 0.14591034442498896,
+            "scaled_rms": 0.00951684453906466,
+            "tap": "25/mlp_residual"
+          },
+          {
+            "max_abs": 0.6037435531616211,
+            "rms": 0.19164464272440335,
+            "scaled_rms": 0.012278443606697824,
+            "tap": "26/attention_residual"
+          },
+          {
+            "max_abs": 0.7849922180175781,
+            "rms": 0.24254137301580111,
+            "scaled_rms": 0.01394158299449105,
+            "tap": "26/mlp_residual"
+          },
+          {
+            "max_abs": 0.8240423202514648,
+            "rms": 0.2559077569910205,
+            "scaled_rms": 0.014121670796877754,
+            "tap": "27/attention_residual"
+          },
+          {
+            "max_abs": 2.075347900390625,
+            "rms": 0.44929773494593056,
+            "scaled_rms": 0.017625603251504272,
+            "tap": "27/mlp_residual"
+          }
+        ]
+      },
+      "b": {
+        "first_crossings": {
+          "max_abs": [
+            null,
+            {
+              "first_above": "23/attention_residual",
+              "last_below": "22/mlp_residual",
+              "value": 0.0041179656982421875
+            },
+            {
+              "first_above": "24/attention_residual",
+              "last_below": "23/mlp_residual",
+              "value": 0.045772552490234375
+            },
+            {
+              "first_above": "24/attention_residual",
+              "last_below": "23/mlp_residual",
+              "value": 0.07147228717803955
+            },
+            {
+              "first_above": "12/attention_residual",
+              "last_below": "11/mlp_residual",
+              "value": 0.0014322996139526367
+            }
+          ],
+          "scaled_rms": [
+            null,
+            {
+              "first_above": "23/mlp_residual",
+              "last_below": "23/attention_residual",
+              "value": 0.0024764349054664002
+            },
+            {
+              "first_above": "24/attention_residual",
+              "last_below": "23/mlp_residual",
+              "value": 0.001028998516429922
+            },
+            {
+              "first_above": "24/attention_residual",
+              "last_below": "23/mlp_residual",
+              "value": 0.0018927829840547075
+            },
+            {
+              "first_above": "12/mlp_residual",
+              "last_below": "12/attention_residual",
+              "value": 0.005179490058041038
+            }
+          ]
+        },
+        "first_four_boundaries": [
+          {
+            "max_abs": [
+              0.0,
+              0.0,
+              0.0,
+              2.384185791015625e-07,
+              0.0
+            ],
+            "rms": [
+              0.0,
+              0.0,
+              0.0,
+              2.175322605909147e-08,
+              0.0
+            ],
+            "scaled_rms": [
+              0.0,
+              0.0,
+              0.0,
+              1.2787604074071031e-07,
+              0.0
+            ],
+            "tap": "00/attention_residual"
+          },
+          {
+            "max_abs": [
+              0.0,
+              0.0,
+              0.0,
+              4.76837158203125e-07,
+              0.0
+            ],
+            "rms": [
+              0.0,
+              0.0,
+              0.0,
+              2.6477160771718775e-08,
+              0.0
+            ],
+            "scaled_rms": [
+              0.0,
+              0.0,
+              0.0,
+              1.0947772200412183e-07,
+              0.0
+            ],
+            "tap": "00/mlp_residual"
+          },
+          {
+            "max_abs": [
+              0.0,
+              1.1920928955078125e-07,
+              2.384185791015625e-07,
+              4.76837158203125e-07,
+              0.0
+            ],
+            "rms": [
+              0.0,
+              1.1392997306610454e-08,
+              3.1580874738341e-08,
+              2.7376913801816177e-08,
+              0.0
+            ],
+            "scaled_rms": [
+              0.0,
+              4.656828177830606e-08,
+              1.1178078976748356e-07,
+              1.0283354517251811e-07,
+              0.0
+            ],
+            "tap": "01/attention_residual"
+          },
+          {
+            "max_abs": [
+              0.0,
+              1.1920928955078125e-07,
+              9.5367431640625e-07,
+              4.76837158203125e-07,
+              0.0
+            ],
+            "rms": [
+              0.0,
+              1.3091063404216876e-08,
+              7.90452802076964e-08,
+              5.5247416993394396e-08,
+              0.0
+            ],
+            "scaled_rms": [
+              0.0,
+              4.184559759464123e-08,
+              2.3563219378085285e-07,
+              1.789770081146184e-07,
+              0.0
+            ],
+            "tap": "01/mlp_residual"
+          }
+        ],
+        "maximum_across_boundaries": {
+          "max_abs": [
+            1.52587890625e-05,
+            2.0677738189697266,
+            1.60687255859375,
+            1.9288330078125,
+            3.3893699645996094
+          ],
+          "rms": [
+            7.094379895234361e-07,
+            0.44807730705572435,
+            0.401404093819263,
+            0.4487840759994417,
+            0.8395082028540007
+          ],
+          "scaled_rms": [
+            9.829997625483595e-09,
+            0.017529503932140023,
+            0.018324642677670405,
+            0.01813666946139825,
+            0.048561120960775465
+          ]
+        },
+        "position_one": [
+          {
+            "max_abs": 0.0,
+            "rms": 0.0,
+            "scaled_rms": 0.0,
+            "tap": "00/attention_residual"
+          },
+          {
+            "max_abs": 0.0,
+            "rms": 0.0,
+            "scaled_rms": 0.0,
+            "tap": "00/mlp_residual"
+          },
+          {
+            "max_abs": 1.1920928955078125e-07,
+            "rms": 1.1392997306610454e-08,
+            "scaled_rms": 4.656828177830606e-08,
+            "tap": "01/attention_residual"
+          },
+          {
+            "max_abs": 1.1920928955078125e-07,
+            "rms": 1.3091063404216876e-08,
+            "scaled_rms": 4.184559759464123e-08,
+            "tap": "01/mlp_residual"
+          },
+          {
+            "max_abs": 2.384185791015625e-07,
+            "rms": 2.619587362844825e-08,
+            "scaled_rms": 8.47859284253908e-08,
+            "tap": "02/attention_residual"
+          },
+          {
+            "max_abs": 4.76837158203125e-07,
+            "rms": 3.0170889802782974e-08,
+            "scaled_rms": 8.135311399400836e-08,
+            "tap": "02/mlp_residual"
+          },
+          {
+            "max_abs": 1.430511474609375e-06,
+            "rms": 1.3659312564534147e-07,
+            "scaled_rms": 3.666075973374662e-07,
+            "tap": "03/attention_residual"
+          },
+          {
+            "max_abs": 1.9073486328125e-06,
+            "rms": 1.516862969271819e-07,
+            "scaled_rms": 3.528508994331636e-07,
+            "tap": "03/mlp_residual"
+          },
+          {
+            "max_abs": 1.9073486328125e-06,
+            "rms": 1.492324129302593e-07,
+            "scaled_rms": 3.4696768962645167e-07,
+            "tap": "04/attention_residual"
+          },
+          {
+            "max_abs": 2.384185791015625e-06,
+            "rms": 1.9637751101786886e-07,
+            "scaled_rms": 3.915833645181124e-07,
+            "tap": "04/mlp_residual"
+          },
+          {
+            "max_abs": 2.384185791015625e-06,
+            "rms": 1.9749399582696276e-07,
+            "scaled_rms": 3.569779185828428e-07,
+            "tap": "05/attention_residual"
+          },
+          {
+            "max_abs": 2.86102294921875e-06,
+            "rms": 2.0484092155878327e-07,
+            "scaled_rms": 3.091440706947092e-07,
+            "tap": "05/mlp_residual"
+          },
+          {
+            "max_abs": 2.86102294921875e-06,
+            "rms": 2.0502612235920753e-07,
+            "scaled_rms": 3.037814691902411e-07,
+            "tap": "06/attention_residual"
+          },
+          {
+            "max_abs": 2.86102294921875e-06,
+            "rms": 2.0783015784246184e-07,
+            "scaled_rms": 2.8095239577440764e-07,
+            "tap": "06/mlp_residual"
+          },
+          {
+            "max_abs": 2.86102294921875e-06,
+            "rms": 2.211105880356527e-07,
+            "scaled_rms": 2.906247880885577e-07,
+            "tap": "07/attention_residual"
+          },
+          {
+            "max_abs": 2.86102294921875e-06,
+            "rms": 2.2107461187501776e-07,
+            "scaled_rms": 2.845406401140338e-07,
+            "tap": "07/mlp_residual"
+          },
+          {
+            "max_abs": 2.86102294921875e-06,
+            "rms": 2.4219445869350425e-07,
+            "scaled_rms": 3.1051103477662554e-07,
+            "tap": "08/attention_residual"
+          },
+          {
+            "max_abs": 2.86102294921875e-06,
+            "rms": 2.425094900835464e-07,
+            "scaled_rms": 2.8265837508466846e-07,
+            "tap": "08/mlp_residual"
+          },
+          {
+            "max_abs": 2.86102294921875e-06,
+            "rms": 2.553236093157846e-07,
+            "scaled_rms": 2.9159344252948005e-07,
+            "tap": "09/attention_residual"
+          },
+          {
+            "max_abs": 3.814697265625e-06,
+            "rms": 2.6774164963359953e-07,
+            "scaled_rms": 2.800543802540009e-07,
+            "tap": "09/mlp_residual"
+          },
+          {
+            "max_abs": 3.814697265625e-06,
+            "rms": 2.681109816896377e-07,
+            "scaled_rms": 2.743036298872004e-07,
+            "tap": "10/attention_residual"
+          },
+          {
+            "max_abs": 3.814697265625e-06,
+            "rms": 2.7792121962476903e-07,
+            "scaled_rms": 2.527236005110479e-07,
+            "tap": "10/mlp_residual"
+          },
+          {
+            "max_abs": 3.814697265625e-06,
+            "rms": 2.78788422102737e-07,
+            "scaled_rms": 2.1215749700856706e-07,
+            "tap": "11/attention_residual"
+          },
+          {
+            "max_abs": 3.814697265625e-06,
+            "rms": 2.788802840847373e-07,
+            "scaled_rms": 1.9750302043543464e-07,
+            "tap": "11/mlp_residual"
+          },
+          {
+            "max_abs": 3.814697265625e-06,
+            "rms": 2.7912704218698787e-07,
+            "scaled_rms": 2.0068218379382488e-07,
+            "tap": "12/attention_residual"
+          },
+          {
+            "max_abs": 3.814697265625e-06,
+            "rms": 2.801685404982441e-07,
+            "scaled_rms": 1.9155122753393148e-07,
+            "tap": "12/mlp_residual"
+          },
+          {
+            "max_abs": 1.9073486328125e-06,
+            "rms": 2.6716211310273393e-07,
+            "scaled_rms": 1.8669985678526257e-07,
+            "tap": "13/attention_residual"
+          },
+          {
+            "max_abs": 9.5367431640625e-07,
+            "rms": 2.6552951930393964e-07,
+            "scaled_rms": 1.6796388652749264e-07,
+            "tap": "13/mlp_residual"
+          },
+          {
+            "max_abs": 1.0728836059570312e-06,
+            "rms": 2.7706994712123154e-07,
+            "scaled_rms": 1.7565437123126746e-07,
+            "tap": "14/attention_residual"
+          },
+          {
+            "max_abs": 1.0728836059570312e-06,
+            "rms": 2.7822533702479535e-07,
+            "scaled_rms": 1.682006079256643e-07,
+            "tap": "14/mlp_residual"
+          },
+          {
+            "max_abs": 9.5367431640625e-07,
+            "rms": 2.837855887680865e-07,
+            "scaled_rms": 1.6936984164170959e-07,
+            "tap": "15/attention_residual"
+          },
+          {
+            "max_abs": 1.0728836059570312e-06,
+            "rms": 3.198002841218517e-07,
+            "scaled_rms": 1.8693061697215994e-07,
+            "tap": "15/mlp_residual"
+          },
+          {
+            "max_abs": 2.1457672119140625e-06,
+            "rms": 5.515018816137894e-07,
+            "scaled_rms": 3.067395149296166e-07,
+            "tap": "16/attention_residual"
+          },
+          {
+            "max_abs": 3.814697265625e-06,
+            "rms": 5.602586103410448e-07,
+            "scaled_rms": 2.4964832961027897e-07,
+            "tap": "16/mlp_residual"
+          },
+          {
+            "max_abs": 3.814697265625e-06,
+            "rms": 5.66939184737989e-07,
+            "scaled_rms": 2.4609204880288344e-07,
+            "tap": "17/attention_residual"
+          },
+          {
+            "max_abs": 5.7220458984375e-06,
+            "rms": 6.440436460959618e-07,
+            "scaled_rms": 2.3157471634216408e-07,
+            "tap": "17/mlp_residual"
+          },
+          {
+            "max_abs": 5.7220458984375e-06,
+            "rms": 6.572184282550367e-07,
+            "scaled_rms": 2.2040383783605652e-07,
+            "tap": "18/attention_residual"
+          },
+          {
+            "max_abs": 7.62939453125e-06,
+            "rms": 7.7628292521395e-07,
+            "scaled_rms": 2.391867454434343e-07,
+            "tap": "18/mlp_residual"
+          },
+          {
+            "max_abs": 7.62939453125e-06,
+            "rms": 7.789596155387021e-07,
+            "scaled_rms": 2.2622643180521134e-07,
+            "tap": "19/attention_residual"
+          },
+          {
+            "max_abs": 1.52587890625e-05,
+            "rms": 1.1788035736325568e-06,
+            "scaled_rms": 2.8176694260041066e-07,
+            "tap": "19/mlp_residual"
+          },
+          {
+            "max_abs": 1.52587890625e-05,
+            "rms": 1.4006420524009886e-06,
+            "scaled_rms": 3.09341962765184e-07,
+            "tap": "20/attention_residual"
+          },
+          {
+            "max_abs": 1.52587890625e-05,
+            "rms": 1.457703590246684e-06,
+            "scaled_rms": 2.7223286871296777e-07,
+            "tap": "20/mlp_residual"
+          },
+          {
+            "max_abs": 2.288818359375e-05,
+            "rms": 2.397478907535923e-06,
+            "scaled_rms": 4.191207505855842e-07,
+            "tap": "21/attention_residual"
+          },
+          {
+            "max_abs": 3.0517578125e-05,
+            "rms": 2.6344341624229695e-06,
+            "scaled_rms": 3.655158223424149e-07,
+            "tap": "21/mlp_residual"
+          },
+          {
+            "max_abs": 4.57763671875e-05,
+            "rms": 3.0725584878367634e-06,
+            "scaled_rms": 4.0183091463011085e-07,
+            "tap": "22/attention_residual"
+          },
+          {
+            "max_abs": 4.57763671875e-05,
+            "rms": 3.1732139833419412e-06,
+            "scaled_rms": 3.5068064523613e-07,
+            "tap": "22/mlp_residual"
+          },
+          {
+            "max_abs": 0.0041179656982421875,
+            "rms": 0.0013081715370439962,
+            "scaled_rms": 0.00013709766073392553,
+            "tap": "23/attention_residual"
+          },
+          {
+            "max_abs": 0.10625100135803223,
+            "rms": 0.02657333830800292,
+            "scaled_rms": 0.0024764349054664002,
+            "tap": "23/mlp_residual"
+          },
+          {
+            "max_abs": 0.249664306640625,
+            "rms": 0.05872178254996098,
+            "scaled_rms": 0.005054754563255142,
+            "tap": "24/attention_residual"
+          },
+          {
+            "max_abs": 0.425262451171875,
+            "rms": 0.08981843708821578,
+            "scaled_rms": 0.00690696046885568,
+            "tap": "24/mlp_residual"
+          },
+          {
+            "max_abs": 0.3859071731567383,
+            "rms": 0.11658872200519281,
+            "scaled_rms": 0.008348274731819948,
+            "tap": "25/attention_residual"
+          },
+          {
+            "max_abs": 0.5541539192199707,
+            "rms": 0.14591034442498896,
+            "scaled_rms": 0.00951684453906466,
+            "tap": "25/mlp_residual"
+          },
+          {
+            "max_abs": 0.6037435531616211,
+            "rms": 0.19164464272440335,
+            "scaled_rms": 0.012278443606697824,
+            "tap": "26/attention_residual"
+          },
+          {
+            "max_abs": 0.7849922180175781,
+            "rms": 0.24254137301580111,
+            "scaled_rms": 0.01394158299449105,
+            "tap": "26/mlp_residual"
+          },
+          {
+            "max_abs": 0.8056678771972656,
+            "rms": 0.2562670063663345,
+            "scaled_rms": 0.014145214582875284,
+            "tap": "27/attention_residual"
+          },
+          {
+            "max_abs": 2.0677738189697266,
+            "rms": 0.44807730705572435,
+            "scaled_rms": 0.017529503932140023,
+            "tap": "27/mlp_residual"
+          }
+        ]
+      }
+    },
+    "q": {
+      "B_minus_A": {
+        "first_crossings": {
+          "max_abs": [
+            null,
+            null,
+            null,
+            null,
+            null
+          ],
+          "scaled_rms": [
+            null,
+            null,
+            null,
+            null,
+            null
+          ]
+        },
+        "first_four_boundaries": [
+          {
+            "max_abs": [
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0
+            ],
+            "rms": [
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0
+            ],
+            "scaled_rms": [
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0
+            ],
+            "tap": "00/attention_residual"
+          },
+          {
+            "max_abs": [
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0
+            ],
+            "rms": [
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0
+            ],
+            "scaled_rms": [
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0
+            ],
+            "tap": "00/mlp_residual"
+          },
+          {
+            "max_abs": [
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0
+            ],
+            "rms": [
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0
+            ],
+            "scaled_rms": [
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0
+            ],
+            "tap": "01/attention_residual"
+          },
+          {
+            "max_abs": [
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0
+            ],
+            "rms": [
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0
+            ],
+            "scaled_rms": [
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0
+            ],
+            "tap": "01/mlp_residual"
+          }
+        ],
+        "maximum_across_boundaries": {
+          "max_abs": [
+            3.814697265625e-06,
+            0.0001220703125,
+            3.0517578125e-05,
+            9.1552734375e-05,
+            3.814697265625e-06
+          ],
+          "rms": [
+            4.1950474036760913e-07,
+            8.570921731594554e-06,
+            1.1331367741059035e-06,
+            4.041053725386527e-06,
+            5.58392932457981e-07
+          ],
+          "scaled_rms": [
+            1.3322872911133367e-06,
+            1.0523335555591569e-05,
+            2.56993432665364e-06,
+            5.054860496877103e-06,
+            7.813081795712538e-07
+          ]
+        },
+        "position_one": [
+          {
+            "max_abs": 0.0,
+            "rms": 0.0,
+            "scaled_rms": 0.0,
+            "tap": "00/attention_residual"
+          },
+          {
+            "max_abs": 0.0,
+            "rms": 0.0,
+            "scaled_rms": 0.0,
+            "tap": "00/mlp_residual"
+          },
+          {
+            "max_abs": 0.0,
+            "rms": 0.0,
+            "scaled_rms": 0.0,
+            "tap": "01/attention_residual"
+          },
+          {
+            "max_abs": 0.0,
+            "rms": 0.0,
+            "scaled_rms": 0.0,
+            "tap": "01/mlp_residual"
+          },
+          {
+            "max_abs": 0.0,
+            "rms": 0.0,
+            "scaled_rms": 0.0,
+            "tap": "02/attention_residual"
+          },
+          {
+            "max_abs": 0.0,
+            "rms": 0.0,
+            "scaled_rms": 0.0,
+            "tap": "02/mlp_residual"
+          },
+          {
+            "max_abs": 0.0,
+            "rms": 0.0,
+            "scaled_rms": 0.0,
+            "tap": "03/attention_residual"
+          },
+          {
+            "max_abs": 0.0,
+            "rms": 0.0,
+            "scaled_rms": 0.0,
+            "tap": "03/mlp_residual"
+          },
+          {
+            "max_abs": 0.0,
+            "rms": 0.0,
+            "scaled_rms": 0.0,
+            "tap": "04/attention_residual"
+          },
+          {
+            "max_abs": 0.0,
+            "rms": 0.0,
+            "scaled_rms": 0.0,
+            "tap": "04/mlp_residual"
+          },
+          {
+            "max_abs": 0.0,
+            "rms": 0.0,
+            "scaled_rms": 0.0,
+            "tap": "05/attention_residual"
+          },
+          {
+            "max_abs": 0.0,
+            "rms": 0.0,
+            "scaled_rms": 0.0,
+            "tap": "05/mlp_residual"
+          },
+          {
+            "max_abs": 0.0,
+            "rms": 0.0,
+            "scaled_rms": 0.0,
+            "tap": "06/attention_residual"
+          },
+          {
+            "max_abs": 0.0,
+            "rms": 0.0,
+            "scaled_rms": 0.0,
+            "tap": "06/mlp_residual"
+          },
+          {
+            "max_abs": 0.0,
+            "rms": 0.0,
+            "scaled_rms": 0.0,
+            "tap": "07/attention_residual"
+          },
+          {
+            "max_abs": 0.0,
+            "rms": 0.0,
+            "scaled_rms": 0.0,
+            "tap": "07/mlp_residual"
+          },
+          {
+            "max_abs": 0.0,
+            "rms": 0.0,
+            "scaled_rms": 0.0,
+            "tap": "08/attention_residual"
+          },
+          {
+            "max_abs": 0.0,
+            "rms": 0.0,
+            "scaled_rms": 0.0,
+            "tap": "08/mlp_residual"
+          },
+          {
+            "max_abs": 0.0,
+            "rms": 0.0,
+            "scaled_rms": 0.0,
+            "tap": "09/attention_residual"
+          },
+          {
+            "max_abs": 0.0,
+            "rms": 0.0,
+            "scaled_rms": 0.0,
+            "tap": "09/mlp_residual"
+          },
+          {
+            "max_abs": 0.0,
+            "rms": 0.0,
+            "scaled_rms": 0.0,
+            "tap": "10/attention_residual"
+          },
+          {
+            "max_abs": 0.0,
+            "rms": 0.0,
+            "scaled_rms": 0.0,
+            "tap": "10/mlp_residual"
+          },
+          {
+            "max_abs": 0.0,
+            "rms": 0.0,
+            "scaled_rms": 0.0,
+            "tap": "11/attention_residual"
+          },
+          {
+            "max_abs": 0.0,
+            "rms": 0.0,
+            "scaled_rms": 0.0,
+            "tap": "11/mlp_residual"
+          },
+          {
+            "max_abs": 0.0,
+            "rms": 0.0,
+            "scaled_rms": 0.0,
+            "tap": "12/attention_residual"
+          },
+          {
+            "max_abs": 0.0,
+            "rms": 0.0,
+            "scaled_rms": 0.0,
+            "tap": "12/mlp_residual"
+          },
+          {
+            "max_abs": 0.0,
+            "rms": 0.0,
+            "scaled_rms": 0.0,
+            "tap": "13/attention_residual"
+          },
+          {
+            "max_abs": 0.0,
+            "rms": 0.0,
+            "scaled_rms": 0.0,
+            "tap": "13/mlp_residual"
+          },
+          {
+            "max_abs": 0.0,
+            "rms": 0.0,
+            "scaled_rms": 0.0,
+            "tap": "14/attention_residual"
+          },
+          {
+            "max_abs": 0.0,
+            "rms": 0.0,
+            "scaled_rms": 0.0,
+            "tap": "14/mlp_residual"
+          },
+          {
+            "max_abs": 0.0,
+            "rms": 0.0,
+            "scaled_rms": 0.0,
+            "tap": "15/attention_residual"
+          },
+          {
+            "max_abs": 0.0,
+            "rms": 0.0,
+            "scaled_rms": 0.0,
+            "tap": "15/mlp_residual"
+          },
+          {
+            "max_abs": 0.0,
+            "rms": 0.0,
+            "scaled_rms": 0.0,
+            "tap": "16/attention_residual"
+          },
+          {
+            "max_abs": 0.0,
+            "rms": 0.0,
+            "scaled_rms": 0.0,
+            "tap": "16/mlp_residual"
+          },
+          {
+            "max_abs": 0.0,
+            "rms": 0.0,
+            "scaled_rms": 0.0,
+            "tap": "17/attention_residual"
+          },
+          {
+            "max_abs": 0.0,
+            "rms": 0.0,
+            "scaled_rms": 0.0,
+            "tap": "17/mlp_residual"
+          },
+          {
+            "max_abs": 0.0,
+            "rms": 0.0,
+            "scaled_rms": 0.0,
+            "tap": "18/attention_residual"
+          },
+          {
+            "max_abs": 0.0,
+            "rms": 0.0,
+            "scaled_rms": 0.0,
+            "tap": "18/mlp_residual"
+          },
+          {
+            "max_abs": 0.0,
+            "rms": 0.0,
+            "scaled_rms": 0.0,
+            "tap": "19/attention_residual"
+          },
+          {
+            "max_abs": 0.0,
+            "rms": 0.0,
+            "scaled_rms": 0.0,
+            "tap": "19/mlp_residual"
+          },
+          {
+            "max_abs": 0.0,
+            "rms": 0.0,
+            "scaled_rms": 0.0,
+            "tap": "20/attention_residual"
+          },
+          {
+            "max_abs": 0.0,
+            "rms": 0.0,
+            "scaled_rms": 0.0,
+            "tap": "20/mlp_residual"
+          },
+          {
+            "max_abs": 0.0,
+            "rms": 0.0,
+            "scaled_rms": 0.0,
+            "tap": "21/attention_residual"
+          },
+          {
+            "max_abs": 0.0,
+            "rms": 0.0,
+            "scaled_rms": 0.0,
+            "tap": "21/mlp_residual"
+          },
+          {
+            "max_abs": 0.0,
+            "rms": 0.0,
+            "scaled_rms": 0.0,
+            "tap": "22/attention_residual"
+          },
+          {
+            "max_abs": 0.0,
+            "rms": 0.0,
+            "scaled_rms": 0.0,
+            "tap": "22/mlp_residual"
+          },
+          {
+            "max_abs": 0.0,
+            "rms": 0.0,
+            "scaled_rms": 0.0,
+            "tap": "23/attention_residual"
+          },
+          {
+            "max_abs": 0.0,
+            "rms": 0.0,
+            "scaled_rms": 0.0,
+            "tap": "23/mlp_residual"
+          },
+          {
+            "max_abs": 0.0,
+            "rms": 0.0,
+            "scaled_rms": 0.0,
+            "tap": "24/attention_residual"
+          },
+          {
+            "max_abs": 0.0,
+            "rms": 0.0,
+            "scaled_rms": 0.0,
+            "tap": "24/mlp_residual"
+          },
+          {
+            "max_abs": 0.0,
+            "rms": 0.0,
+            "scaled_rms": 0.0,
+            "tap": "25/attention_residual"
+          },
+          {
+            "max_abs": 0.0,
+            "rms": 0.0,
+            "scaled_rms": 0.0,
+            "tap": "25/mlp_residual"
+          },
+          {
+            "max_abs": 0.0,
+            "rms": 0.0,
+            "scaled_rms": 0.0,
+            "tap": "26/attention_residual"
+          },
+          {
+            "max_abs": 0.0,
+            "rms": 0.0,
+            "scaled_rms": 0.0,
+            "tap": "26/mlp_residual"
+          },
+          {
+            "max_abs": 3.814697265625e-06,
+            "rms": 4.4863849084829646e-07,
+            "scaled_rms": 9.016848084155664e-07,
+            "tap": "27/attention_residual"
+          },
+          {
+            "max_abs": 0.0001220703125,
+            "rms": 8.570921731594554e-06,
+            "scaled_rms": 1.0523335555591569e-05,
+            "tap": "27/mlp_residual"
+          }
+        ]
+      },
+      "a": {
+        "first_crossings": {
+          "max_abs": [
+            null,
+            null,
+            null,
+            null,
+            null
+          ],
+          "scaled_rms": [
+            null,
+            null,
+            null,
+            null,
+            null
+          ]
+        },
+        "first_four_boundaries": [
+          {
+            "max_abs": [
+              0.0,
+              0.0,
+              0.0,
+              4.76837158203125e-07,
+              0.0
+            ],
+            "rms": [
+              0.0,
+              0.0,
+              0.0,
+              2.6541630283593544e-08,
+              0.0
+            ],
+            "scaled_rms": [
+              0.0,
+              0.0,
+              0.0,
+              1.5457582744507092e-07,
+              0.0
+            ],
+            "tap": "00/attention_residual"
+          },
+          {
+            "max_abs": [
+              0.0,
+              0.0,
+              0.0,
+              4.76837158203125e-07,
+              0.0
+            ],
+            "rms": [
+              0.0,
+              0.0,
+              0.0,
+              2.949869287818806e-08,
+              0.0
+            ],
+            "scaled_rms": [
+              0.0,
+              0.0,
+              0.0,
+              1.2330884425902574e-07,
+              0.0
+            ],
+            "tap": "00/mlp_residual"
+          },
+          {
+            "max_abs": [
+              0.0,
+              5.960464477539063e-08,
+              0.0,
+              4.76837158203125e-07,
+              0.0
+            ],
+            "rms": [
+              0.0,
+              1.5134278675419987e-08,
+              0.0,
+              4.8503644376610695e-08,
+              0.0
+            ],
+            "scaled_rms": [
+              0.0,
+              5.81809707986734e-08,
+              0.0,
+              1.7626962235001406e-07,
+              0.0
+            ],
+            "tap": "01/attention_residual"
+          },
+          {
+            "max_abs": [
+              0.0,
+              1.1920928955078125e-07,
+              0.0,
+              4.76837158203125e-07,
+              0.0
+            ],
+            "rms": [
+              0.0,
+              1.788273488698464e-08,
+              0.0,
+              4.940099818966092e-08,
+              0.0
+            ],
+            "scaled_rms": [
+              0.0,
+              5.086839372152094e-08,
+              0.0,
+              1.5273177125837947e-07,
+              0.0
+            ],
+            "tap": "01/mlp_residual"
+          }
+        ],
+        "maximum_across_boundaries": {
+          "max_abs": [
+            0.0,
+            6.103515625e-05,
+            3.0517578125e-05,
+            9.1552734375e-05,
+            1.52587890625e-05
+          ],
+          "rms": [
+            0.0,
+            6.246554651175896e-06,
+            2.3786979505827385e-06,
+            4.2640440649499186e-06,
+            1.2399803773650336e-06
+          ],
+          "scaled_rms": [
+            0.0,
+            5.4807305769118e-07,
+            4.788441265485119e-07,
+            3.933876576547347e-07,
+            1.1966098291988484e-07
+          ]
+        },
+        "position_one": [
+          {
+            "max_abs": 0.0,
+            "rms": 0.0,
+            "scaled_rms": 0.0,
+            "tap": "00/attention_residual"
+          },
+          {
+            "max_abs": 0.0,
+            "rms": 0.0,
+            "scaled_rms": 0.0,
+            "tap": "00/mlp_residual"
+          },
+          {
+            "max_abs": 5.960464477539063e-08,
+            "rms": 1.5134278675419987e-08,
+            "scaled_rms": 5.81809707986734e-08,
+            "tap": "01/attention_residual"
+          },
+          {
+            "max_abs": 1.1920928955078125e-07,
+            "rms": 1.788273488698464e-08,
+            "scaled_rms": 5.086839372152094e-08,
+            "tap": "01/mlp_residual"
+          },
+          {
+            "max_abs": 1.1920928955078125e-07,
+            "rms": 1.9965821640208245e-08,
+            "scaled_rms": 5.1525382779618206e-08,
+            "tap": "02/attention_residual"
+          },
+          {
+            "max_abs": 1.1920928955078125e-07,
+            "rms": 2.108274728629048e-08,
+            "scaled_rms": 4.519830546772248e-08,
+            "tap": "02/mlp_residual"
+          },
+          {
+            "max_abs": 1.1920928955078125e-07,
+            "rms": 2.1489902637522595e-08,
+            "scaled_rms": 4.374619757391584e-08,
+            "tap": "03/attention_residual"
+          },
+          {
+            "max_abs": 1.1920928955078125e-07,
+            "rms": 2.203050390965073e-08,
+            "scaled_rms": 4.539128810673093e-08,
+            "tap": "03/mlp_residual"
+          },
+          {
+            "max_abs": 2.980232238769531e-07,
+            "rms": 6.192170844375573e-08,
+            "scaled_rms": 1.2708970096269723e-07,
+            "tap": "04/attention_residual"
+          },
+          {
+            "max_abs": 2.980232238769531e-07,
+            "rms": 6.359910846402509e-08,
+            "scaled_rms": 1.228846535534455e-07,
+            "tap": "04/mlp_residual"
+          },
+          {
+            "max_abs": 1.6689300537109375e-06,
+            "rms": 2.5780563272836097e-07,
+            "scaled_rms": 4.2632691720136797e-07,
+            "tap": "05/attention_residual"
+          },
+          {
+            "max_abs": 1.6689300537109375e-06,
+            "rms": 3.4491578279258656e-07,
+            "scaled_rms": 5.081625592714834e-07,
+            "tap": "05/mlp_residual"
+          },
+          {
+            "max_abs": 1.6689300537109375e-06,
+            "rms": 3.4492669482257384e-07,
+            "scaled_rms": 5.109144633114035e-07,
+            "tap": "06/attention_residual"
+          },
+          {
+            "max_abs": 1.9073486328125e-06,
+            "rms": 3.993592799542101e-07,
+            "scaled_rms": 5.4807305769118e-07,
+            "tap": "06/mlp_residual"
+          },
+          {
+            "max_abs": 1.9073486328125e-06,
+            "rms": 3.986065761820974e-07,
+            "scaled_rms": 5.380881553889513e-07,
+            "tap": "07/attention_residual"
+          },
+          {
+            "max_abs": 1.9073486328125e-06,
+            "rms": 4.064059802028134e-07,
+            "scaled_rms": 5.273088887815512e-07,
+            "tap": "07/mlp_residual"
+          },
+          {
+            "max_abs": 1.6689300537109375e-06,
+            "rms": 4.001575921896459e-07,
+            "scaled_rms": 5.356780077674292e-07,
+            "tap": "08/attention_residual"
+          },
+          {
+            "max_abs": 1.9073486328125e-06,
+            "rms": 4.0774092127676725e-07,
+            "scaled_rms": 4.923951537553712e-07,
+            "tap": "08/mlp_residual"
+          },
+          {
+            "max_abs": 1.9073486328125e-06,
+            "rms": 4.091929341710203e-07,
+            "scaled_rms": 4.800209855048261e-07,
+            "tap": "09/attention_residual"
+          },
+          {
+            "max_abs": 1.9073486328125e-06,
+            "rms": 4.1129017517559043e-07,
+            "scaled_rms": 4.092543219758548e-07,
+            "tap": "09/mlp_residual"
+          },
+          {
+            "max_abs": 1.9073486328125e-06,
+            "rms": 4.1163568870507597e-07,
+            "scaled_rms": 4.076208208327471e-07,
+            "tap": "10/attention_residual"
+          },
+          {
+            "max_abs": 1.9073486328125e-06,
+            "rms": 4.110775846426737e-07,
+            "scaled_rms": 3.6014519973882645e-07,
+            "tap": "10/mlp_residual"
+          },
+          {
+            "max_abs": 2.384185791015625e-06,
+            "rms": 4.1001879601263047e-07,
+            "scaled_rms": 3.1568403037381437e-07,
+            "tap": "11/attention_residual"
+          },
+          {
+            "max_abs": 2.384185791015625e-06,
+            "rms": 4.1012395853749914e-07,
+            "scaled_rms": 2.946873868980522e-07,
+            "tap": "11/mlp_residual"
+          },
+          {
+            "max_abs": 2.384185791015625e-06,
+            "rms": 4.1102615088449987e-07,
+            "scaled_rms": 3.000737018362102e-07,
+            "tap": "12/attention_residual"
+          },
+          {
+            "max_abs": 2.384185791015625e-06,
+            "rms": 4.1199117589140413e-07,
+            "scaled_rms": 2.8458456003300125e-07,
+            "tap": "12/mlp_residual"
+          },
+          {
+            "max_abs": 2.86102294921875e-06,
+            "rms": 4.418332512002737e-07,
+            "scaled_rms": 3.137330932026799e-07,
+            "tap": "13/attention_residual"
+          },
+          {
+            "max_abs": 2.86102294921875e-06,
+            "rms": 4.4871148496579224e-07,
+            "scaled_rms": 2.927522707420153e-07,
+            "tap": "13/mlp_residual"
+          },
+          {
+            "max_abs": 2.86102294921875e-06,
+            "rms": 4.4891257605860625e-07,
+            "scaled_rms": 3.005673796509331e-07,
+            "tap": "14/attention_residual"
+          },
+          {
+            "max_abs": 2.86102294921875e-06,
+            "rms": 4.5104007335277286e-07,
+            "scaled_rms": 2.737726350656168e-07,
+            "tap": "14/mlp_residual"
+          },
+          {
+            "max_abs": 2.86102294921875e-06,
+            "rms": 4.5275593463530585e-07,
+            "scaled_rms": 2.6854534248718783e-07,
+            "tap": "15/attention_residual"
+          },
+          {
+            "max_abs": 3.337860107421875e-06,
+            "rms": 5.79473858163172e-07,
+            "scaled_rms": 3.3001772347400566e-07,
+            "tap": "15/mlp_residual"
+          },
+          {
+            "max_abs": 3.814697265625e-06,
+            "rms": 5.809771689657785e-07,
+            "scaled_rms": 3.2071927339763854e-07,
+            "tap": "16/attention_residual"
+          },
+          {
+            "max_abs": 3.814697265625e-06,
+            "rms": 5.861087865231535e-07,
+            "scaled_rms": 2.6414767657375606e-07,
+            "tap": "16/mlp_residual"
+          },
+          {
+            "max_abs": 3.814697265625e-06,
+            "rms": 5.879050286191439e-07,
+            "scaled_rms": 2.6138426486143884e-07,
+            "tap": "17/attention_residual"
+          },
+          {
+            "max_abs": 3.814697265625e-06,
+            "rms": 7.13240185672414e-07,
+            "scaled_rms": 2.571947926368329e-07,
+            "tap": "17/mlp_residual"
+          },
+          {
+            "max_abs": 4.76837158203125e-06,
+            "rms": 8.06682195946356e-07,
+            "scaled_rms": 2.762293138005469e-07,
+            "tap": "18/attention_residual"
+          },
+          {
+            "max_abs": 4.76837158203125e-06,
+            "rms": 8.134876869061647e-07,
+            "scaled_rms": 2.477318697347929e-07,
+            "tap": "18/mlp_residual"
+          },
+          {
+            "max_abs": 5.7220458984375e-06,
+            "rms": 1.1281010688293612e-06,
+            "scaled_rms": 3.259732062067547e-07,
+            "tap": "19/attention_residual"
+          },
+          {
+            "max_abs": 7.62939453125e-06,
+            "rms": 1.1490960084403788e-06,
+            "scaled_rms": 2.677179584997598e-07,
+            "tap": "19/mlp_residual"
+          },
+          {
+            "max_abs": 7.62939453125e-06,
+            "rms": 1.2370737986489424e-06,
+            "scaled_rms": 2.721322991084742e-07,
+            "tap": "20/attention_residual"
+          },
+          {
+            "max_abs": 7.62939453125e-06,
+            "rms": 1.2449344566673383e-06,
+            "scaled_rms": 2.313128008114879e-07,
+            "tap": "20/mlp_residual"
+          },
+          {
+            "max_abs": 1.5735626220703125e-05,
+            "rms": 3.0460097436935913e-06,
+            "scaled_rms": 5.385982545994588e-07,
+            "tap": "21/attention_residual"
+          },
+          {
+            "max_abs": 3.0517578125e-05,
+            "rms": 3.4783144719051804e-06,
+            "scaled_rms": 4.934529915926585e-07,
+            "tap": "21/mlp_residual"
+          },
+          {
+            "max_abs": 3.0517578125e-05,
+            "rms": 3.338539041131779e-06,
+            "scaled_rms": 4.6162627101419035e-07,
+            "tap": "22/attention_residual"
+          },
+          {
+            "max_abs": 3.0517578125e-05,
+            "rms": 3.3412485939462365e-06,
+            "scaled_rms": 3.898466072758183e-07,
+            "tap": "22/mlp_residual"
+          },
+          {
+            "max_abs": 3.0517578125e-05,
+            "rms": 3.5237675439414713e-06,
+            "scaled_rms": 3.835914160934798e-07,
+            "tap": "23/attention_residual"
+          },
+          {
+            "max_abs": 1.71661376953125e-05,
+            "rms": 3.4441228975424214e-06,
+            "scaled_rms": 3.3180078289382307e-07,
+            "tap": "23/mlp_residual"
+          },
+          {
+            "max_abs": 1.71661376953125e-05,
+            "rms": 3.4534233485569155e-06,
+            "scaled_rms": 3.063218186094646e-07,
+            "tap": "24/attention_residual"
+          },
+          {
+            "max_abs": 3.0517578125e-05,
+            "rms": 3.6066994800378293e-06,
+            "scaled_rms": 2.730983449593215e-07,
+            "tap": "24/mlp_residual"
+          },
+          {
+            "max_abs": 6.103515625e-05,
+            "rms": 4.898562572922399e-06,
+            "scaled_rms": 3.421857547803365e-07,
+            "tap": "25/attention_residual"
+          },
+          {
+            "max_abs": 6.103515625e-05,
+            "rms": 4.798430461213631e-06,
+            "scaled_rms": 3.081889105399068e-07,
+            "tap": "25/mlp_residual"
+          },
+          {
+            "max_abs": 6.103515625e-05,
+            "rms": 6.246554651175896e-06,
+            "scaled_rms": 3.877228363628051e-07,
+            "tap": "26/attention_residual"
+          },
+          {
+            "max_abs": 6.103515625e-05,
+            "rms": 6.243503187406717e-06,
+            "scaled_rms": 3.54464273956908e-07,
+            "tap": "26/mlp_residual"
+          },
+          {
+            "max_abs": 6.103515625e-05,
+            "rms": 6.245603729746579e-06,
+            "scaled_rms": 3.424523794311639e-07,
+            "tap": "27/attention_residual"
+          },
+          {
+            "max_abs": 6.103515625e-05,
+            "rms": 6.2352958211408195e-06,
+            "scaled_rms": 2.3158617311569097e-07,
+            "tap": "27/mlp_residual"
+          }
+        ]
+      },
+      "b": {
+        "first_crossings": {
+          "max_abs": [
+            null,
+            null,
+            null,
+            null,
+            null
+          ],
+          "scaled_rms": [
+            null,
+            null,
+            null,
+            null,
+            null
+          ]
+        },
+        "first_four_boundaries": [
+          {
+            "max_abs": [
+              0.0,
+              0.0,
+              0.0,
+              4.76837158203125e-07,
+              0.0
+            ],
+            "rms": [
+              0.0,
+              0.0,
+              0.0,
+              2.6541630283593544e-08,
+              0.0
+            ],
+            "scaled_rms": [
+              0.0,
+              0.0,
+              0.0,
+              1.5457582744507092e-07,
+              0.0
+            ],
+            "tap": "00/attention_residual"
+          },
+          {
+            "max_abs": [
+              0.0,
+              0.0,
+              0.0,
+              4.76837158203125e-07,
+              0.0
+            ],
+            "rms": [
+              0.0,
+              0.0,
+              0.0,
+              2.949869287818806e-08,
+              0.0
+            ],
+            "scaled_rms": [
+              0.0,
+              0.0,
+              0.0,
+              1.2330884425902574e-07,
+              0.0
+            ],
+            "tap": "00/mlp_residual"
+          },
+          {
+            "max_abs": [
+              0.0,
+              5.960464477539063e-08,
+              0.0,
+              4.76837158203125e-07,
+              0.0
+            ],
+            "rms": [
+              0.0,
+              1.5134278675419987e-08,
+              0.0,
+              4.8503644376610695e-08,
+              0.0
+            ],
+            "scaled_rms": [
+              0.0,
+              5.81809707986734e-08,
+              0.0,
+              1.7626962235001406e-07,
+              0.0
+            ],
+            "tap": "01/attention_residual"
+          },
+          {
+            "max_abs": [
+              0.0,
+              1.1920928955078125e-07,
+              0.0,
+              4.76837158203125e-07,
+              0.0
+            ],
+            "rms": [
+              0.0,
+              1.788273488698464e-08,
+              0.0,
+              4.940099818966092e-08,
+              0.0
+            ],
+            "scaled_rms": [
+              0.0,
+              5.086839372152094e-08,
+              0.0,
+              1.5273177125837947e-07,
+              0.0
+            ],
+            "tap": "01/mlp_residual"
+          }
+        ],
+        "maximum_across_boundaries": {
+          "max_abs": [
+            3.814697265625e-06,
+            0.000152587890625,
+            3.0517578125e-05,
+            9.1552734375e-05,
+            1.52587890625e-05
+          ],
+          "rms": [
+            4.0676093186504025e-07,
+            1.0902241065674968e-05,
+            2.3701733655051108e-06,
+            5.932586352069815e-06,
+            1.2476441589056218e-06
+          ],
+          "scaled_rms": [
+            5.159983692274905e-09,
+            5.4807305769118e-07,
+            4.788441265485119e-07,
+            3.933876576547347e-07,
+            1.1966098291988484e-07
+          ]
+        },
+        "position_one": [
+          {
+            "max_abs": 0.0,
+            "rms": 0.0,
+            "scaled_rms": 0.0,
+            "tap": "00/attention_residual"
+          },
+          {
+            "max_abs": 0.0,
+            "rms": 0.0,
+            "scaled_rms": 0.0,
+            "tap": "00/mlp_residual"
+          },
+          {
+            "max_abs": 5.960464477539063e-08,
+            "rms": 1.5134278675419987e-08,
+            "scaled_rms": 5.81809707986734e-08,
+            "tap": "01/attention_residual"
+          },
+          {
+            "max_abs": 1.1920928955078125e-07,
+            "rms": 1.788273488698464e-08,
+            "scaled_rms": 5.086839372152094e-08,
+            "tap": "01/mlp_residual"
+          },
+          {
+            "max_abs": 1.1920928955078125e-07,
+            "rms": 1.9965821640208245e-08,
+            "scaled_rms": 5.1525382779618206e-08,
+            "tap": "02/attention_residual"
+          },
+          {
+            "max_abs": 1.1920928955078125e-07,
+            "rms": 2.108274728629048e-08,
+            "scaled_rms": 4.519830546772248e-08,
+            "tap": "02/mlp_residual"
+          },
+          {
+            "max_abs": 1.1920928955078125e-07,
+            "rms": 2.1489902637522595e-08,
+            "scaled_rms": 4.374619757391584e-08,
+            "tap": "03/attention_residual"
+          },
+          {
+            "max_abs": 1.1920928955078125e-07,
+            "rms": 2.203050390965073e-08,
+            "scaled_rms": 4.539128810673093e-08,
+            "tap": "03/mlp_residual"
+          },
+          {
+            "max_abs": 2.980232238769531e-07,
+            "rms": 6.192170844375573e-08,
+            "scaled_rms": 1.2708970096269723e-07,
+            "tap": "04/attention_residual"
+          },
+          {
+            "max_abs": 2.980232238769531e-07,
+            "rms": 6.359910846402509e-08,
+            "scaled_rms": 1.228846535534455e-07,
+            "tap": "04/mlp_residual"
+          },
+          {
+            "max_abs": 1.6689300537109375e-06,
+            "rms": 2.5780563272836097e-07,
+            "scaled_rms": 4.2632691720136797e-07,
+            "tap": "05/attention_residual"
+          },
+          {
+            "max_abs": 1.6689300537109375e-06,
+            "rms": 3.4491578279258656e-07,
+            "scaled_rms": 5.081625592714834e-07,
+            "tap": "05/mlp_residual"
+          },
+          {
+            "max_abs": 1.6689300537109375e-06,
+            "rms": 3.4492669482257384e-07,
+            "scaled_rms": 5.109144633114035e-07,
+            "tap": "06/attention_residual"
+          },
+          {
+            "max_abs": 1.9073486328125e-06,
+            "rms": 3.993592799542101e-07,
+            "scaled_rms": 5.4807305769118e-07,
+            "tap": "06/mlp_residual"
+          },
+          {
+            "max_abs": 1.9073486328125e-06,
+            "rms": 3.986065761820974e-07,
+            "scaled_rms": 5.380881553889513e-07,
+            "tap": "07/attention_residual"
+          },
+          {
+            "max_abs": 1.9073486328125e-06,
+            "rms": 4.064059802028134e-07,
+            "scaled_rms": 5.273088887815512e-07,
+            "tap": "07/mlp_residual"
+          },
+          {
+            "max_abs": 1.6689300537109375e-06,
+            "rms": 4.001575921896459e-07,
+            "scaled_rms": 5.356780077674292e-07,
+            "tap": "08/attention_residual"
+          },
+          {
+            "max_abs": 1.9073486328125e-06,
+            "rms": 4.0774092127676725e-07,
+            "scaled_rms": 4.923951537553712e-07,
+            "tap": "08/mlp_residual"
+          },
+          {
+            "max_abs": 1.9073486328125e-06,
+            "rms": 4.091929341710203e-07,
+            "scaled_rms": 4.800209855048261e-07,
+            "tap": "09/attention_residual"
+          },
+          {
+            "max_abs": 1.9073486328125e-06,
+            "rms": 4.1129017517559043e-07,
+            "scaled_rms": 4.092543219758548e-07,
+            "tap": "09/mlp_residual"
+          },
+          {
+            "max_abs": 1.9073486328125e-06,
+            "rms": 4.1163568870507597e-07,
+            "scaled_rms": 4.076208208327471e-07,
+            "tap": "10/attention_residual"
+          },
+          {
+            "max_abs": 1.9073486328125e-06,
+            "rms": 4.110775846426737e-07,
+            "scaled_rms": 3.6014519973882645e-07,
+            "tap": "10/mlp_residual"
+          },
+          {
+            "max_abs": 2.384185791015625e-06,
+            "rms": 4.1001879601263047e-07,
+            "scaled_rms": 3.1568403037381437e-07,
+            "tap": "11/attention_residual"
+          },
+          {
+            "max_abs": 2.384185791015625e-06,
+            "rms": 4.1012395853749914e-07,
+            "scaled_rms": 2.946873868980522e-07,
+            "tap": "11/mlp_residual"
+          },
+          {
+            "max_abs": 2.384185791015625e-06,
+            "rms": 4.1102615088449987e-07,
+            "scaled_rms": 3.000737018362102e-07,
+            "tap": "12/attention_residual"
+          },
+          {
+            "max_abs": 2.384185791015625e-06,
+            "rms": 4.1199117589140413e-07,
+            "scaled_rms": 2.8458456003300125e-07,
+            "tap": "12/mlp_residual"
+          },
+          {
+            "max_abs": 2.86102294921875e-06,
+            "rms": 4.418332512002737e-07,
+            "scaled_rms": 3.137330932026799e-07,
+            "tap": "13/attention_residual"
+          },
+          {
+            "max_abs": 2.86102294921875e-06,
+            "rms": 4.4871148496579224e-07,
+            "scaled_rms": 2.927522707420153e-07,
+            "tap": "13/mlp_residual"
+          },
+          {
+            "max_abs": 2.86102294921875e-06,
+            "rms": 4.4891257605860625e-07,
+            "scaled_rms": 3.005673796509331e-07,
+            "tap": "14/attention_residual"
+          },
+          {
+            "max_abs": 2.86102294921875e-06,
+            "rms": 4.5104007335277286e-07,
+            "scaled_rms": 2.737726350656168e-07,
+            "tap": "14/mlp_residual"
+          },
+          {
+            "max_abs": 2.86102294921875e-06,
+            "rms": 4.5275593463530585e-07,
+            "scaled_rms": 2.6854534248718783e-07,
+            "tap": "15/attention_residual"
+          },
+          {
+            "max_abs": 3.337860107421875e-06,
+            "rms": 5.79473858163172e-07,
+            "scaled_rms": 3.3001772347400566e-07,
+            "tap": "15/mlp_residual"
+          },
+          {
+            "max_abs": 3.814697265625e-06,
+            "rms": 5.809771689657785e-07,
+            "scaled_rms": 3.2071927339763854e-07,
+            "tap": "16/attention_residual"
+          },
+          {
+            "max_abs": 3.814697265625e-06,
+            "rms": 5.861087865231535e-07,
+            "scaled_rms": 2.6414767657375606e-07,
+            "tap": "16/mlp_residual"
+          },
+          {
+            "max_abs": 3.814697265625e-06,
+            "rms": 5.879050286191439e-07,
+            "scaled_rms": 2.6138426486143884e-07,
+            "tap": "17/attention_residual"
+          },
+          {
+            "max_abs": 3.814697265625e-06,
+            "rms": 7.13240185672414e-07,
+            "scaled_rms": 2.571947926368329e-07,
+            "tap": "17/mlp_residual"
+          },
+          {
+            "max_abs": 4.76837158203125e-06,
+            "rms": 8.06682195946356e-07,
+            "scaled_rms": 2.762293138005469e-07,
+            "tap": "18/attention_residual"
+          },
+          {
+            "max_abs": 4.76837158203125e-06,
+            "rms": 8.134876869061647e-07,
+            "scaled_rms": 2.477318697347929e-07,
+            "tap": "18/mlp_residual"
+          },
+          {
+            "max_abs": 5.7220458984375e-06,
+            "rms": 1.1281010688293612e-06,
+            "scaled_rms": 3.259732062067547e-07,
+            "tap": "19/attention_residual"
+          },
+          {
+            "max_abs": 7.62939453125e-06,
+            "rms": 1.1490960084403788e-06,
+            "scaled_rms": 2.677179584997598e-07,
+            "tap": "19/mlp_residual"
+          },
+          {
+            "max_abs": 7.62939453125e-06,
+            "rms": 1.2370737986489424e-06,
+            "scaled_rms": 2.721322991084742e-07,
+            "tap": "20/attention_residual"
+          },
+          {
+            "max_abs": 7.62939453125e-06,
+            "rms": 1.2449344566673383e-06,
+            "scaled_rms": 2.313128008114879e-07,
+            "tap": "20/mlp_residual"
+          },
+          {
+            "max_abs": 1.5735626220703125e-05,
+            "rms": 3.0460097436935913e-06,
+            "scaled_rms": 5.385982545994588e-07,
+            "tap": "21/attention_residual"
+          },
+          {
+            "max_abs": 3.0517578125e-05,
+            "rms": 3.4783144719051804e-06,
+            "scaled_rms": 4.934529915926585e-07,
+            "tap": "21/mlp_residual"
+          },
+          {
+            "max_abs": 3.0517578125e-05,
+            "rms": 3.338539041131779e-06,
+            "scaled_rms": 4.6162627101419035e-07,
+            "tap": "22/attention_residual"
+          },
+          {
+            "max_abs": 3.0517578125e-05,
+            "rms": 3.3412485939462365e-06,
+            "scaled_rms": 3.898466072758183e-07,
+            "tap": "22/mlp_residual"
+          },
+          {
+            "max_abs": 3.0517578125e-05,
+            "rms": 3.5237675439414713e-06,
+            "scaled_rms": 3.835914160934798e-07,
+            "tap": "23/attention_residual"
+          },
+          {
+            "max_abs": 1.71661376953125e-05,
+            "rms": 3.4441228975424214e-06,
+            "scaled_rms": 3.3180078289382307e-07,
+            "tap": "23/mlp_residual"
+          },
+          {
+            "max_abs": 1.71661376953125e-05,
+            "rms": 3.4534233485569155e-06,
+            "scaled_rms": 3.063218186094646e-07,
+            "tap": "24/attention_residual"
+          },
+          {
+            "max_abs": 3.0517578125e-05,
+            "rms": 3.6066994800378293e-06,
+            "scaled_rms": 2.730983449593215e-07,
+            "tap": "24/mlp_residual"
+          },
+          {
+            "max_abs": 6.103515625e-05,
+            "rms": 4.898562572922399e-06,
+            "scaled_rms": 3.421857547803365e-07,
+            "tap": "25/attention_residual"
+          },
+          {
+            "max_abs": 6.103515625e-05,
+            "rms": 4.798430461213631e-06,
+            "scaled_rms": 3.081889105399068e-07,
+            "tap": "25/mlp_residual"
+          },
+          {
+            "max_abs": 6.103515625e-05,
+            "rms": 6.246554651175896e-06,
+            "scaled_rms": 3.877228363628051e-07,
+            "tap": "26/attention_residual"
+          },
+          {
+            "max_abs": 6.103515625e-05,
+            "rms": 6.243503187406717e-06,
+            "scaled_rms": 3.54464273956908e-07,
+            "tap": "26/mlp_residual"
+          },
+          {
+            "max_abs": 6.103515625e-05,
+            "rms": 6.2540031520090024e-06,
+            "scaled_rms": 3.428060636689992e-07,
+            "tap": "27/attention_residual"
+          },
+          {
+            "max_abs": 0.000152587890625,
+            "rms": 1.0902241065674968e-05,
+            "scaled_rms": 3.989691145988604e-07,
+            "tap": "27/mlp_residual"
+          }
+        ]
+      }
+    }
+  },
+  "config_sha256": "5326149faf54e58e5f57d91d656cffecd266452c85749c292828755b5bfa501f",
+  "constant_a_verified": true,
+  "delegate_calls": 196,
+  "delegate_count": {
+    "XnnpackBackend": 196
+  },
+  "duplicate_checkpoint_head_bitwise": true,
+  "export_lock_sha256": "e276bf5204ab4181d351b90b1e575f28147370dfc4cfdf7a61d4f1361df35707",
+  "external_keys": [
+    "layers.27.attention.wo.adapter_b"
+  ],
+  "key_source_files": {
+    "examples/models/llama/attention.py": "3b1c7f4e4f4155bb40e2939cffabdd4026e5a81ac20873e5e23eaa1a7a38808c",
+    "examples/models/llama/llama_transformer.py": "2ed974ac311d7ac4cec2990bc55ac0185e22f0b7f000d281fdbcfbe1a494a523",
+    "examples/models/llama/model_args.py": "dd31b256b1ed05ddd2b37dd05302df2618fa2794e607c6facf9f06e298260281",
+    "examples/models/llama/rope.py": "c7d59b0bfd689b2230bb1f348cfcd3aca520e53bbdbed5a98762c4f89eb74743",
+    "examples/models/qwen3/convert_weights.py": "d8201eb745ed0e0ffde3fea6ae2f5d06d2867a05d1b6e22653ab470ed3b9bbdb"
+  },
+  "model_revision": "c1899de289a04d12100db370d81485cdf75e47ca",
+  "ordered_packed_weights_bitwise_equal": 196,
+  "phase": "complete",
+  "portable_operator_count": 28,
+  "ptd": {
+    "a": {
+      "sha256": "6adb07f806aa1dd3a590df061eede1e512fca691fdab407ad52fa82f5fa860b4",
+      "size": 8448
+    },
+    "b": {
+      "sha256": "d78ce3a9c8bd95175d5b2cbd27009264b67fe4919edce9768e809cddd0dacc04",
+      "size": 8448
+    }
+  },
+  "pte": {
+    "sha256": "67dd5eef74460d9bbc29a7dabe47c81cdd51f5a4061bd9f6837c01d5b3e7d31a",
+    "size": 850494592
+  },
+  "run_id": "goal-qwen-cached-boundaries-20261206",
+  "source_revision": "3b60683923245cf472b7323426920e15623ba361",
+  "status": "observed",
+  "synthetic_adapters": true,
+  "tap_count": 56,
+  "taps_preserved_original_logits_on_both_prefixes": true,
+  "trace_sha256": {
+    "cached": {
+      "a": [
+        "99e97823557bd246e472ce4b2944e6b99c49541048cead2f08ec8c845c0fe1c9",
+        "6a1d13f1a457e61ff3b96083fecee37cf25c2caea2786db05917babf23e0b2dc"
+      ],
+      "b": [
+        "5dd15d1277d047f9b0cee5b2733b6aeade373de2654ccee706a7ec1336d46631",
+        "0bf1ba7bb9512e49c7166b92aa838247dcd9686b8e3d89ab3d6bbf4fc1353d01"
+      ]
+    },
+    "uncached": {
+      "a": [
+        "1c2a2aafe555f215de8d68a7ac9095ef2471540ac0620b64c1180af3979f5e52",
+        "3fcbb3bed1d31ab20e10f6392e5257776fb47ee45fedac180a70e1212dcd1209"
+      ],
+      "b": [
+        "96238596bf931601cd9d84fd7af1f998f158a57a77d682c4d07bfac26f50fd70",
+        "6a4ea7238cc2ff6f8d546ef824719e26956c8c18bcbaddc2c5ca7b49d413c63a"
+      ]
+    }
+  },
+  "triage_threshold_not_acceptance": 0.001
+}

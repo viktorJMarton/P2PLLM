@@ -654,3 +654,16 @@ these 20 top-1 checks. No change to production Android, quality or privacy.
 [Evidence](../WORK-0006-private-shared-learning/qwen-full-cached-split-20261206.md).
 Keep the fixed baseline; next locate the first divergence and compare
 one/five-token quantization vs identical-tensor attention. Meeting after 33.
+
+## Iteration 32 - WORK-0006 trace cached vs uncached residual boundaries
+
+Run `goal-qwen-cached-boundaries-20261206`, baseline `c23d9a5edd308e18962b392ca8331ffc7f095dbe`.
+Taps preserve original results and all 196 executed weight pairs on both
+contexts; fresh cached A/B/A restores the full trace. P first crosses the
+diagnostic marker at layer 12 attention for position 4, then layer 23 at
+position 1; Q never crosses it. Both block-0 residuals are exact at P
+position 1; do not recycle the earlier TorchAO-vs-PTE explanation.
+[Evidence](../WORK-0006-private-shared-learning/qwen-cached-boundaries-20261206.md).
+Next reconstruct identical-Q/K/V arithmetic at layer 12 and distinguish it
+from the MLP amplification. No new Android, quality, privacy or review.
+Formal meeting after 33.

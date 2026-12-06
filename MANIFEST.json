@@ -867,6 +867,11 @@
       "sha256": "97a8b4e8b9760fac8abb77a286114ba45d626eeb20474989f0593500d0c8e7b0"
     },
     {
+      "path": "tests/test_qwen_cached_boundary_control.py",
+      "bytes": 905,
+      "sha256": "157cc813a0ad6ba2dc519cd1914763b933ace52f2dbd1ad472b0e4cfbde790e1"
+    },
+    {
       "path": "tests/test_qwen_first_down_rewrite.py",
       "bytes": 2461,
       "sha256": "caca24ea40187691f96c88e2c3e441ab713840ed0485f6ed8d137a377826af79"
@@ -1057,6 +1062,11 @@
       "sha256": "a5ba6a34ab041e78f98f6c24e804ccb4d78b4eb5399330d4919aff3504164806"
     },
     {
+      "path": "tools/qwen_cached_boundary_control.py",
+      "bytes": 8333,
+      "sha256": "db00fc1e9509ba145de8c0c45476aef176f7ccfd313ce241fd1dd72344761193"
+    },
+    {
       "path": "tools/qwen_first_mlp_control.py",
       "bytes": 22990,
       "sha256": "6d7160536c7488718377b502e8f43c9752b441bf6c3b6dbf749ac1a925502a93"
@@ -1083,13 +1093,13 @@
     },
     {
       "path": "tools/qwen_full_boundary_control.py",
-      "bytes": 13285,
-      "sha256": "1f9b05c083042ff2d292ee7193ba777558925735c104801a5fdbdefa46fa5ccb"
+      "bytes": 13373,
+      "sha256": "994372965bb11d934604e4f49b430fa9d5264ca29a9fbab1279943e7b1587d25"
     },
     {
       "path": "tools/qwen_full_cached_split_probe.py",
-      "bytes": 10283,
-      "sha256": "283879241b1c45fe666e9ef5ce802b66c3bbb1b0a1ec7d65cb7cf694169124d9"
+      "bytes": 10365,
+      "sha256": "eca95cdf45c9d32fef9c9ec30a03c1caf899c9ffeb994503daf4a454bd12036a"
     },
     {
       "path": "tools/qwen_full_first_down_fp32.py",
@@ -1453,8 +1463,8 @@
     },
     {
       "path": "work/WORK-0006-private-shared-learning/events.jsonl",
-      "bytes": 11776,
-      "sha256": "09dc61a3a64d505744b40c08a7684dafd0e25863f6ebcad7fb52be6559be799a"
+      "bytes": 12410,
+      "sha256": "2fdb28529a58d9689c39f0160838808748fede5a1d620ae42f1c0329ae9be1fc"
     },
     {
       "path": "work/WORK-0006-private-shared-learning/evidence.md",
@@ -1485,6 +1495,16 @@
       "path": "work/WORK-0006-private-shared-learning/linux-split-host-control-20261206.md",
       "bytes": 4266,
       "sha256": "8de0ef19fb94065ee61f707da7c021c3eacda015736d23b990d23b435b45867f"
+    },
+    {
+      "path": "work/WORK-0006-private-shared-learning/qwen-cached-boundaries-20261206.json",
+      "bytes": 86799,
+      "sha256": "f25285b9c1e4d462c2c3c587753e9b4113c34a525738d8aeefb5bf8d384ef27e"
+    },
+    {
+      "path": "work/WORK-0006-private-shared-learning/qwen-cached-boundaries-20261206.md",
+      "bytes": 4231,
+      "sha256": "a1a9342dc44b0e1d63ebd39a85b84aa64c2a96a290c076d9a64079d1e56b2dc5"
     },
     {
       "path": "work/WORK-0006-private-shared-learning/qwen-first-mlp-20261206.json",
@@ -1918,8 +1938,8 @@
     },
     {
       "path": "work/agent-journals/glados.md",
-      "bytes": 56640,
-      "sha256": "28cb43b8faf16e319fc5114f233434498caba83ee578f5bbab58347feb2e2c00"
+      "bytes": 57426,
+      "sha256": "45a4e859b377da159a6f01f1de3d5467575c89b17345c6bceba851621c14cfd5"
     },
     {
       "path": "work/agent-journals/hive-review.md",

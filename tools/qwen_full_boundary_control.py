@@ -48,7 +48,7 @@ def value_source(node):
     return node
 
 
-def exact_boundaries(graph):
+def exact_boundaries(graph, token_count=LENGTH):
     from torch.fx import Node
 
     output, = (n for n in graph.graph.nodes if n.op == "output")
@@ -71,7 +71,7 @@ def exact_boundaries(graph):
                    and value_source(b.args[0]) is a
                    and owner(b.args[1]).startswith(key + ".feed_forward"),
                    "unverified_residual_operands")
-        fp.require(all(tuple(n.meta["val"].shape) == (1, LENGTH, WIDTH)
+        fp.require(all(tuple(n.meta["val"].shape) == (1, token_count, WIDTH)
                        and n.meta["val"].dtype == logits.meta["val"].dtype for n in nodes),
                    "unexpected_residual_metadata")
         discovered.extend(nodes)
@@ -79,11 +79,11 @@ def exact_boundaries(graph):
     return output, logits, discovered
 
 
-def append_outputs(graph):
+def append_outputs(graph, token_count=LENGTH):
     from torch.export.graph_signature import OutputKind, OutputSpec, TensorArgument
     from torch.utils._pytree import tree_structure
 
-    output, logits, boundaries = exact_boundaries(graph)
+    output, logits, boundaries = exact_boundaries(graph, token_count)
     sig = copy.deepcopy(graph.graph_signature)
     fp.require(len(sig.output_specs) == 1 and sig.output_specs[0].kind is OutputKind.USER_OUTPUT
                and sig.output_specs[0].arg.name == logits.name, "unexpected_original_output_signature")
@@ -112,11 +112,11 @@ def evaluate(torch, module, tokens, arms, *, tapped):
     return result
 
 
-def validate_outputs(torch, values):
+def validate_outputs(torch, values, token_count=LENGTH):
     fp.require(isinstance(values, (tuple, list)) and len(values) == BOUNDARIES + 1,
                "unexpected_tapped_output_count")
-    logits = fp.fixed_logits(torch, values[0], LENGTH)
-    fp.require(all(t.dtype == torch.float32 and tuple(t.shape) == (1, LENGTH, WIDTH)
+    logits = fp.fixed_logits(torch, values[0], token_count)
+    fp.require(all(t.dtype == torch.float32 and tuple(t.shape) == (1, token_count, WIDTH)
                    and torch.isfinite(t).all().item() for t in values[1:]), "invalid_tapped_residuals")
     return logits, torch.stack(tuple(values[1:]))
 

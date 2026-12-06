@@ -32,7 +32,7 @@ SIDE_ARTIFACTS = {
 CAUSAL_FLOOR = 0.001
 
 
-def emit(torch, model_dir, config, directory, report):
+def emit(torch, model_dir, config, directory, report, *, transform=None):
     from torchao.quantization import Int8DynamicActivationIntxWeightConfig, quantize_
     from torchao.quantization.granularity import PerGroup
     from torchao.utils import unwrap_tensor_subclass
@@ -63,6 +63,8 @@ def emit(torch, model_dir, config, directory, report):
     report["captured_kv_buffers"] = len(names)
     report["captured_explicit_mutations"] = len(graph.graph_signature.buffers_to_mutate)
     fp.require(len(names) == 56 and len(set(names)) == 56, "cache_buffer_count_changed")
+    if transform is not None:
+        graph = transform(graph)
     base.lower_packed(torch, graph, directory, report, values, user_input_count=2)
 
 
