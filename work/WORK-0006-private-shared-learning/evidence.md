@@ -187,3 +187,48 @@ G01 run through the shared loader exited 0 and matched the corrected
 historical input, generated tokens, answer and model fingerprint.
 Repository docs/workflow and two targeted tests were run. Exact-revision
 independent review is still open; the SIB-200 test split remains untouched.
+
+## Public Qwen one-step control
+
+Run `goal-qwen-freeze-a-one-step-20261206`, baseline `c2fa436bf416aee6dc7977e9f0a4155d23c18715`.
+The [precomputed recipe](qwen-one-step-control.md) fixes a single rank-2
+frozen-A adapter at layer 27's output projection, exact A/B0 bytes, public
+train-only groups, a full-vocabulary next-token loss and plain SGD. Zero B
+was checked against the unmodified model before gradient calculation.
+The pooled arm computes loss and autograd independently over the union;
+the two client arms start at the same B0 and compute means on their own
+shards. Four and six supervised label tokens determine the weights;
+equal client weighting is recorded separately as a negative control.
+The run performs the checked B update only in memory.
+
+Use the existing pinned isolated venv and staged data/model roots, with a
+fresh report filename and no competing model process:
+
+```sh
+timeout 300 "$VENV/bin/python" -I tools/qwen_freeze_a_one_step.py \
+  "$SIB200_ROOT" "$MODEL_DIR" ./new-public-one-step.json
+```
+
+Four targeted tests cover recipe/basis identity, train-only pin rejection,
+bilingual grouping, target counts and invalid numeric receipts.
+
+Observed for the weighted gradient: max absolute difference 5.22e-8,
+relative L2 difference 3.68e-7. The weighted SGD update agreed with the
+pooled update to 5.24e-10 maximum absolute and 3.68e-7 relative L2
+difference, within both preregistered limits. Equal client weighting
+instead gave a relative gradient difference of 0.09664 (about 9.66%).
+The exact A and all original parameters/buffers remained unchanged;
+the nonzero B was applied only in host process memory.
+
+One-step agreement does not establish a quality improvement on
+development or held-out data or equivalence after multiple local steps.
+Next freeze a small matched-budget multi-step dev comparison; compare to the
+unchanged Qwen and pooled/local-only alternatives. No adapter export,
+network transport, selected privacy mechanism or phone-side work was run.
+
+Both fresh CPU processes exited 0 with the same model/adapter checksums
+and gradient metrics. The final-source run took 17.237 s for the
+numerical control at approximately 4.53 GiB process peak RSS; this is
+single-host timing, not a phone or network budget. The [portable scalar
+receipt](qwen-one-step-20261206.json) records both run hashes. Docs and
+workflow passed. Independent exact-revision review remains open.

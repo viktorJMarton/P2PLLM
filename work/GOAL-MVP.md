@@ -89,9 +89,10 @@ decision is not an implemented capability.
    budget when merging later. The [frozen bilingual protocol](WORK-0006-private-shared-learning/sib200-public-pilot.md)
    fixes masks and scoring; pinned-tokenizer preflight passed. The
    [unchanged Qwen dev comparator](WORK-0006-private-shared-learning/evidence.md#unchanged-qwen-dev-comparator)
-   is measured and weak under this exact scoring rule. Next run the small
-   one-step public SGD equality check before fitting. Test, Android
-   activation/rollback and privacy remain pending.
+   is measured and weak under this exact scoring rule. The
+   [real Qwen one-step check](WORK-0006-private-shared-learning/evidence.md#public-qwen-one-step-control)
+   passed twice. Next compare a matched-budget public multi-step adapter
+   on dev before test. Android activation/rollback and privacy remain pending.
 
 ## Working rules
 

@@ -229,3 +229,12 @@ next-token logits. It opens only the two dev files and records aggregate
 scores, not raw predictions or prompts. [Evidence](../WORK-0006-private-shared-learning/evidence.md#unchanged-qwen-dev-comparator).
 No adapter fitting, test evaluation, release or privacy review. The next
 experiment for G12-Q1/Q2 is a small pooled-vs-sharded one-step check.
+
+## Iteration 14 - WORK-0006 first real Qwen adapter numerical control
+
+Run `goal-qwen-freeze-a-one-step-20261206`, baseline `c2fa436bf416aee6dc7977e9f0a4155d23c18715`.
+Froze the exact layer, checksummed A/B0, train-only groups, mask and SGD
+recipe before execution. Exercised independently computed local and pooled
+gradients on the real pinned Qwen CPU reference. [Scalar evidence](../WORK-0006-private-shared-learning/evidence.md#public-qwen-one-step-control).
+No device, quality, network or privacy acceptance; G12-Q1/Q2 retain
+independent-review status.

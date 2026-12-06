@@ -1,0 +1,89 @@
+{
+  "schema_version": 1,
+  "run_kind": "public-qwen-frozen-a-one-step",
+  "status": "observed",
+  "phase": "complete",
+  "split": "train",
+  "dev_or_test_scored": false,
+  "network_exercised": false,
+  "data_payload_saved": false,
+  "weights_saved": false,
+  "seed": 0,
+  "python": "3.12.16",
+  "platform": "linux-x86_64",
+  "device": "cpu",
+  "dtype": "float32",
+  "cpu_threads": 4,
+  "deterministic_algorithms": true,
+  "model_revision": "c1899de289a04d12100db370d81485cdf75e47ca",
+  "packages": {
+    "torch": "2.14.0+cpu",
+    "transformers": "5.0.0rc1"
+  },
+  "lock_sha256": "5c21d62378cad52e9774facb626970fa495f3926376c205d47989e73c2c194d6",
+  "checkpoint_sha256": "f47f71177f32bcd101b7573ec9171e6a57f4f4d31148d38e382306f42996874b",
+  "loading_counts": {
+    "missing_keys": 0,
+    "unexpected_keys": 0,
+    "mismatched_keys": 0,
+    "error_msgs": 0
+  },
+  "load_seconds": 3.323,
+  "model_state": {
+    "format": "named-parameters-and-all-buffers-v1",
+    "sha256": "e168c86e5bfb4cef1c4dbc2591fd192f4bfdc21b2832ed8c39ce0c0fe68bcb4c",
+    "tensor_count": 312,
+    "tensor_bytes": 3006529792
+  },
+  "tokenizer_sha256": "aeb13307a71acd8fe81861d94ad54ab689df773318809eed3cbe794b4492dae4",
+  "label_token_ids_sha256": "9e63e8c6ecde3d36f44e5d73c67bfc5889569405fa2da38d751f281809021fa8",
+  "recipe_sha256": "8f5ebfe3f1e7d0ecbd971fe5013abc59a66d42c09c7331442c7fd7415e98eaf4",
+  "dataset_revision": "38977a667f6fc264d5c26ec57a01e16db040b358",
+  "group_counts": [
+    2,
+    3
+  ],
+  "group_id_sha256": [
+    "356e704cfa78ef09630adf688579db932f95f9126e704255b1831b26831e5f9d",
+    "b2d571bafeaac03101a027e3976e3f296be4e071c6b14e3e99bcd6057a4ee302"
+  ],
+  "target_module": "model.layers.27.self_attn.o_proj",
+  "adapter_rank": 2,
+  "adapter_scale": 1,
+  "learning_rate": 0.01,
+  "max_abs_limit": 1e-05,
+  "relative_l2_limit": 0.0001,
+  "frozen_a_sha256": "46509656ab2bb5c46245ac27f3abc34d7842076420bde889418feaa227fd4a91",
+  "initial_b_sha256": "9f1dcbc35c350d6027f98be0f5c8b43b42ca52b7604459c0c42be3aa88913d47",
+  "zero_b_matches_unmodified_logits": true,
+  "supervised_target_counts": [
+    4,
+    6
+  ],
+  "pooled_target_count": 10,
+  "all_arms_start_at_b0": true,
+  "weighted_gradient_error": {
+    "max_abs": 5.21540641784668e-08,
+    "relative_l2": 3.6800341026473617e-07,
+    "reference_l2": 0.34432379926183576
+  },
+  "weighted_update_error": {
+    "max_abs": 5.238689482212067e-10,
+    "relative_l2": 3.683459548430156e-07,
+    "reference_l2": 0.0034432379350435617
+  },
+  "equal_client_weight_gradient_error": {
+    "max_abs": 0.007931336760520935,
+    "relative_l2": 0.09663565135165729,
+    "reference_l2": 0.34432379926183576
+  },
+  "updated_b_sha256": "c867fe29c752c67bc192b27ce581e0b2f99be1c19f3f879e7876561ec3de1531",
+  "frozen_base_unchanged": true,
+  "frozen_a_unchanged": true,
+  "elapsed_seconds": 17.237,
+  "process_peak_rss_kib": 4753832,
+  "run_id": "goal-qwen-freeze-a-one-step-20261206",
+  "first_receipt_sha256": "fb791136cf6202a48a727d0b5a4d111c7e455c314c7e0816b3a634d01e0d40bd",
+  "repeat_receipt_sha256": "a2cf01f4b8f2ddcbe5df50a7ba18d62f78ac550ef969b9da81d85f1cd52edd26",
+  "repeat_matches_model_and_gradient_metrics": true
+}
