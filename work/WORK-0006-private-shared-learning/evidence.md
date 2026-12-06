@@ -719,3 +719,9 @@ The held-out set, Android, adaptation and privacy are out of scope.
 require a single named completion, distinct from the final Activity
 result, only after all eight assertions and cleanup. No Android execution
 or hosted parser behavior was measured.
+
+## Public bilingual dev crossed-prompt control
+
+[Crossed prompt evidence](sib200-crossed-prompt-20261206.md) compares both fixed prompt blocks
+on the same paired public dev input. Matching cells reproduced archived
+metrics. No trained adapter, held-out result or model promotion.

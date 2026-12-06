@@ -1215,3 +1215,34 @@ an explicit named test case without changing the existing eight native
 assertions. Host JVM branch tests and pinned Android DEX build passed.
 [Evidence](../WORK-0006-private-shared-learning/android-split-instrumentation-report-20261206.md).
 No device, Firebase upload/run or independent review. Meeting after 57.
+
+
+## Iteration 57 - WORK-0006 public dev crossed-prompt control
+
+Run `goal-sib200-crossed-prompt-20261206` on parent
+`90f4b5a729dbffc000d4640ede712be138fd887f`. Completed G54-Q4's separately
+frozen 2x2 prompt-block diagnostic.
+[Evidence](../WORK-0006-private-shared-learning/sib200-crossed-prompt-20261206.md). Matching-language cold aggregate
+metrics and six parity checks passed. No training, held-out or device
+result. No independent signoff.
+
+
+## Meeting after iteration 57 - prompt controls, Android, protected projection
+
+- Read: work/agent-journals/math.md | bytes: 14861 | sha256: 247221b7d87a7f7afc8030cddf399dbd48e5dc399e30fd7eb093099b155b6cf1
+- Read: work/agent-journals/research.md | bytes: 13013 | sha256: 06e0deb098d2819b93ce06e1799498c8dc0f213f5d35ecd7153b273311e51fd7
+
+| ID | WORK | GlaDOS question | Respondent | Status and next action |
+| --- | --- | --- | --- | --- |
+| G57-Q1 | WORK-0006 | What separately proves parser success, fixture success and startup/link failure following iteration 56? | Research | Answered: service recognizes exactly one named case with a matched start/terminal, but fixture success additionally requires the same raw invocation's correct terminal marker, count eight, final OK, and no error. Classify linkage or missing result from evidence, not as success or automatically a fixture mismatch. ADB first and separately validate the hosted parser if authorized. |
+| G57-Q2 | WORK-0004 / WORK-0006 | Which first two authorized handset tests keep the runtime lanes distinct? | Research | Answered: run isolated signed fixture pair with APK digests/shared signer, physical model/ABI/API and test/cleanup evidence; run the signed or pinned Android ARM64/Linux square probe separately on the approved LAN, binding both peers, tested denial and trusted square 49 with corroboration. Do not equate another device or loopback with two-endpoint A72 acceptance. |
+| G57-Q3 | WORK-0003 | What independent Stage B prep is reversible after exact Stage A alone? | Research | Answered: pin an immutable candidate dependency/build manifest and a public-W compiler/oracle contract offline, without registry admission or protocol launch until reviewed. Real preprocessing, authenticated roles, owner-only checks, leakage and abort remain gates, not defaults. |
+| G57-Q4 | WORK-0006 | What does the crossed prompt-block screen mean and what contrast could isolate one factor? | Math | Answered before results: even a pass supports only the bundled prompt on this dev cohort. A separate heading-only contrast fixes candidates, neutral prior, input, and scoring; preserve formatting and check the actual changed bytes and token boundaries. Do not choose a prompt from this meeting. |
+| G57-Q5 | WORK-0006 | How should the 99-pair one-cycle true-score interval be read? | Math | Answered: paired descriptive dispersion conditional on this donor cycle, not item-wise dominance or independent rows; no estimate across donor cycles. For further uncertainty, predeclare distinct cycles/blocks and use cluster resampling preserving bilingual arms. No repeat is required simply to show a preferred sign. |
+| G57-Q6 | WORK-0003 | What field, rounding and disclosure checks separate agreement, privacy and useful offload? | Math | Answered: pin actual field with twice the worst signed accumulator below its prime; check input bounds and nearest-even, compare wide oracle, center and rescale once at owner, no wrap. Keep real preprocessing and authenticated/owner-only/abort proof separate. Compare complete cost against a matched local operation on named hardware. The arithmetic rehearsal's prime does not choose MASCOT security. |
+
+Both respondents replied directly, read-only. Their durable prior
+journals were read, not modified on their behalf. No independent review,
+Android/hosted run, privacy approval or model promotion occurred.
+Continue independent Stage B preparation; remote/generated model data
+and any approved-backend claims remain held to their existing gates.
