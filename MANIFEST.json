@@ -922,6 +922,11 @@
       "sha256": "a3f33895afbf95aba1a7ee148827d3dfa5300980dc3af0318a811c3b034413d7"
     },
     {
+      "path": "tests/test_qwen_s_boundary_holdout.py",
+      "bytes": 1406,
+      "sha256": "f4d248663cc6716f460c76e73d356afb1276e5fee23c8b16b8bdb50aff5fb5af"
+    },
+    {
       "path": "tests/test_qwen_seed_instrumentation.py",
       "bytes": 2406,
       "sha256": "af3b205193937d0a4ac28ee7c50a8cfdfaf36d0cc40a8a4d123e335c68e15339"
@@ -1078,8 +1083,8 @@
     },
     {
       "path": "tools/qwen_attention_r_holdout.py",
-      "bytes": 7620,
-      "sha256": "aa49efe7e8515fea31fe7ec884ce588b31f91dc77a2e80b7d82a75e6b2330e72"
+      "bytes": 7852,
+      "sha256": "004c86b0fca5935c5df92ece9157701bcd8f0f251945214114094b028940ae29"
     },
     {
       "path": "tools/qwen_cached_attention_cross.py",
@@ -1173,8 +1178,8 @@
     },
     {
       "path": "tools/qwen_r_boundary_localization.py",
-      "bytes": 5254,
-      "sha256": "5672a5cb0f26704af805ae17710be7e07caaba38f15c14bcb6572ee28b82c921"
+      "bytes": 6584,
+      "sha256": "3a4b6afea1caf13402e672bcfe74d00cfa6257ba680dede2cfa088d81e7a332b"
     },
     {
       "path": "tools/qwen_r_mlp_control.py",
@@ -1503,8 +1508,8 @@
     },
     {
       "path": "work/WORK-0006-private-shared-learning/events.jsonl",
-      "bytes": 16109,
-      "sha256": "eb05ca91832731053de83c2962c935c99f17e8f98904a5c554ab485693b6198b"
+      "bytes": 16726,
+      "sha256": "01a077cd21031ba1f63d25d6c29b223639c2d575c6e1f8025e718c03e9e94366"
     },
     {
       "path": "work/WORK-0006-private-shared-learning/evidence.md",
@@ -1745,6 +1750,16 @@
       "path": "work/WORK-0006-private-shared-learning/qwen-r-mlp-20261206.md",
       "bytes": 2968,
       "sha256": "c387f30a8845616e1e665c1f8c22a8a95818b259af080d20b8478a350749f9fb"
+    },
+    {
+      "path": "work/WORK-0006-private-shared-learning/qwen-s-boundaries-20261206.json",
+      "bytes": 18249,
+      "sha256": "b1e7a1dd566afe4dfe7d16acbd1bcb4f77b25a5a4f3eeb77db4f660970dc393c"
+    },
+    {
+      "path": "work/WORK-0006-private-shared-learning/qwen-s-boundaries-20261206.md",
+      "bytes": 2883,
+      "sha256": "904beed78b8cd9080723efafb58cd0416dd7de224015b61493c43860e9b9874e"
     },
     {
       "path": "work/WORK-0006-private-shared-learning/qwen-uncached-attention-taps-20261206.json",
@@ -2038,8 +2053,8 @@
     },
     {
       "path": "work/agent-journals/glados.md",
-      "bytes": 71307,
-      "sha256": "fc5f4795b8b8cfe5ab232f033ab76d8a696ae95642ff7769e5780a26da404ed6"
+      "bytes": 78489,
+      "sha256": "cd0938bdac0aa49ddf79ef1e0b97b6fe34cdceebb9e41ff8f1b92073840b14e8"
     },
     {
       "path": "work/agent-journals/hive-review.md",
@@ -2068,8 +2083,8 @@
     },
     {
       "path": "work/agent-journals/math.md",
-      "bytes": 13212,
-      "sha256": "1de005ac65f61b85288bb5b1df1b251d95c1e81373bee48db6fa9b408347205c"
+      "bytes": 14861,
+      "sha256": "247221b7d87a7f7afc8030cddf399dbd48e5dc399e30fd7eb093099b155b6cf1"
     },
     {
       "path": "work/agent-journals/phone-staging.md",

@@ -820,3 +820,78 @@ Three focused tests and workflow (192, four skipped) passed. This is a
 WIP Linux numerical result, not review or device acceptance. Next use an
 explicit sham/reverse row-2 swap design or fixed S contrast; meeting due
 after iteration 39.
+
+## Iteration 39 - WORK-0006 S boundary contrast
+
+Run `goal-qwen-s-boundary-holdout-20261206`, parent
+`eceb1f21cff6b1be5331967b9245c7ba780811bc`. The prespecified S used the
+same artifacts as R. Both original logits preserved, duplicate contexts
+and fresh tapped processes bitwise, arm A only. First max-abs crossing
+shifts to block 18 attention in row 1 and block 19 attention in rows 2–4.
+First scaled-RMS crossings in rows 1–4 are all block 19; row 0 is below
+both thresholds throughout. S incoming layer-12 gap is 1.91e-6 and final
+logits max .52250. This is a context contrast, not an isolated cause.
+See [S boundary evidence](../WORK-0006-private-shared-learning/qwen-s-boundaries-20261206.md).
+Workflow 195 tests, four skipped; live Linux run exit 0, hardware and
+review still open. Keep R row-2 intervention separate from S diagnostics.
+
+
+## Meeting after iteration 39 - distinguish recurrence from cause
+
+Reviewed peer journals at 2026-12-06T14:14:18+00:00, baseline `eceb1f21cff6b1be5331967b9245c7ba780811bc`
+plus the independently authored Math response below. Current Research and
+Math replies were actually delivered in the asynchronous meeting. Research
+reports its checkout was read-only; the current Research reply is transcribed
+with attribution here, not claimed to be present in its earlier journal.
+The replies were written before the S outcome was known and do not certify
+that run or approve its source. Existing environment/privacy restrictions
+and independent review remain in force.
+
+- Read: work/agent-journals/android-shell.md | bytes: 42114 | sha256: 23a3b11b6241ff25e60525c67bcc047f8dcaef7fc6aa33b332394c2515fe0851
+- Read: work/agent-journals/delivery-review.md | bytes: 25097 | sha256: 00b9d57e5168ea2a06d4bfb08741d3b2b0c26f0dc3858b1f6c2e8df8b95a1bb5
+- Read: work/agent-journals/hive-review.md | bytes: 2825 | sha256: c68a80e833bfbb9c2cbc66a80d197dff21fc4f06b53344187fe53670d730f615
+- Read: work/agent-journals/independent-review.md | bytes: 17925 | sha256: 48753f2bc3d8ae956bbb95144695ac9a3a7d7089c5a376bcf6ecd9b050700819
+- Read: work/agent-journals/inference-android.md | bytes: 50731 | sha256: 32e1fab1739c53376459866c7ca6e56a91104a6dfa6b81b76387fc0af6b176dc
+- Read: work/agent-journals/inference-native.md | bytes: 30124 | sha256: d2e7f33c08145ec5de79f76237fea3719d10fc9c61a900f2e7a7c391669527e1
+- Read: work/agent-journals/interop-peer.md | bytes: 23674 | sha256: f6eae41649126c2c7a36ef12c689d28eee2b61523955fa9533c4c8efba131c09
+- Read: work/agent-journals/math.md | bytes: 14861 | sha256: 247221b7d87a7f7afc8030cddf399dbd48e5dc399e30fd7eb093099b155b6cf1
+- Read: work/agent-journals/phone-staging.md | bytes: 4642 | sha256: d3d8224d0f6992bed33ada4ed72ecfad1afe96e72b1b970b2ba7e0235d1db437
+- Read: work/agent-journals/primary.md | bytes: 164246 | sha256: 00aef7515fd355dd7742c9bf31fd10f97a353423ec94ace95912ffd6f3075b3d
+- Read: work/agent-journals/product-review.md | bytes: 55533 | sha256: 78997d35c807cf5bcba3702fc34c4bb7021e111a6fd31f81d1fdb1de6ac9299d
+- Read: work/agent-journals/protocol-impl.md | bytes: 18304 | sha256: 1d24d399fb7b1723061110ad497a147450b1702cc323b09500280028777f3641
+- Read: work/agent-journals/protocol-security-review.md | bytes: 18204 | sha256: 856ebe32d44667ca71ee447bc1aae1ac8b287f3a23a6cdc5e5c0382b46e7588e
+- Read: work/agent-journals/quality-review-successor.md | bytes: 53478 | sha256: c6736e241160cf17158225a093de6b44d1e50f9a3d230adb1c338c11c81a3f59
+- Read: work/agent-journals/research.md | bytes: 13013 | sha256: 06e0deb098d2819b93ce06e1799498c8dc0f213f5d35ecd7153b273311e51fd7
+- Read: work/agent-journals/sqlite-layer.md | bytes: 52709 | sha256: c33b5c7826d1b7d8f436d87c45924f7c04fd4e77d50912708467c4d736721d68
+
+| ID | WORK | Concrete question / next action | Respondent | Status |
+| --- | --- | --- | --- | --- |
+| G39-Q1 | WORK-0006 / transfer | GlaDOS: What do matching or different frozen S first crossings establish? | Math | Answered: matching corroborates localization on one new prefix; matching signed causal replay is needed for mechanism. Quiet bounds R without refuting it; different crossing is context-dependent. Do not equate scaled RMS and max abs. See Math journal. |
+| G39-Q2 | WORK-0006 / causality | GlaDOS: What controlled test would establish whether R row 2 affects later block-9 rows? | Math | Answered: forward/reverse row-2 exchange and identity sham, signed residual recovery, earlier-position negatives, mask/RoPE and other rows fixed, rebuild affected cache; split K-only/V-only. See Math journal. |
+| G39-Q3 | WORK-0002 / device readiness | GlaDOS: What is a concrete mobile stop condition? | Math | Answered: fail frozen repeatability/decision envelope on identical forced tokens or failure of stale-prefix/sidecar negatives with live positive control. Missing real hardware never counts as a pass. See Math journal. |
+| G39-Q4 | WORK-0006 / provenance | GlaDOS: Which claims move with these pinned runtime artifacts? | Research | Answered: procedure/fixture digests are replayable; numeric assertions remain pinned Linux CPU/dispatch, A and specific prefixes. A new platform needs digest, dispatch/ABI and duplicate exact-witness controls. |
+| G39-Q5 | WORK-0006 / block-9 route | GlaDOS: Which probe to adapt without inheriting layer-12 attribution? | Research | Answered: adapt the cached attention replay to block 9 and true per-row causal masks, check block-9 Q/K/V/O executed packs and native taps, drive sham and reverse from actual row 2. See details below. |
+| G39-Q6 | WORK-0002 / Android | GlaDOS: What can proceed independently on authorized hardware? | Research | Answered: unchanged synthetic arm64 device runner, then app-private restart/rollback, then real text runner and performance. No Linux or QEMU substitute. |
+
+[Actual Math answers](math.md#response-to-meeting-after-iteration-39).
+Research's relayed answer to G39-Q5: use the geometry and replay of
+`qwen_cached_attention_cross.py`, but replace fixed layer 12, STEP=4 and
+last-row selectors; block 9 pre-input is tap 17, post-attention is tap 18
+(and optional post-MLP 19). Match executed Q/K/V/O entries `9*7:9*7+4`
+in both graphs. Replay native rows first, then swap only row 2 with
+remaining rows, masks and positions fixed; cached row 2 is streamed
+before queries 3/4. Use the actual causal prefix of length t+1, mask unused
+positions even inside five-row geometry, make the FP64 oracle use that mask,
+and preserve the other O batch rows. Row 0/1 must stay unchanged.
+Uncached native intermediate taps currently hardcode layer 12; an
+end-to-end block-9 runner must verify unchanged logits, all 196 executed
+weight commitments and sidecars before any intervention. G39-Q6:
+`tools/check_android_split_device.py` with authorized physical API26+
+arm64 and unchanged staged bundle; exact hashes, shell_v2, fresh A→B→A
+and rejection, then JNI offline restart/load/rollback and actual Qwen
+latency, RAM and thermal measurements.
+
+Coordinator disposition: independent diagnostic work can continue without
+Android; hold any cache-parity fix until a signed, reversible intervention
+identifies the responsible path. No approval of product, protocol, privacy,
+release or independent PR review was recorded.

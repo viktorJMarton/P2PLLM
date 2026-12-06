@@ -125,3 +125,30 @@ research recommendation is bounded public/synthetic transport measurement and
 a separate protected-operation experiment; product/protocol/security decisions,
 full useful AI, availability and privacy acceptance remain open. This response
 bookkeeping is not a new math development iteration or independent review.
+
+## Response to meeting after iteration 39
+
+WORK-0006, 2026-12-06. I read the stated R baseline from the coordinator
+and answered before observing any S result. Methodological handoff only;
+this is not a development iteration, device test, or review signoff.
+
+- **G39-Q1:** If S independently crosses the frozen thresholds at the same
+  row/block, it corroborates localization on one new fixed prefix. It only
+  corroborates the proposed mechanism if the signed isolated replay accounts
+  for the crossing. A quiet S bounds the finding to the tested high-signal
+  contexts without refuting R. A different first crossing suggests
+  context-dependent localization. The 57 R codes were modeled, not direct
+  delegate readback; use the existing absolute and scaled thresholds as
+  separately defined.
+- **G39-Q2:** Replace only block 8 output row 2 with the opposite trace, hold
+  the other rows, shape, masks and positions fixed, and rerun block 9.
+  Reverse the replacement. Then separately swap the row 2 K and V in
+  block 9 while holding the target query and other cache rows fixed.
+  Compare signed residuals across later positions, with self-patch and
+  earlier-position causal controls. Rebuild any affected cached row.
+- **G39-Q3:** Fail the physical Android cache gate if cached and fresh logits
+  on identical forced tokens exceed the frozen repeatability/decision
+  envelope, or if a stale-prefix or stale-sidecar test passes despite a
+  positive control with measurable signal. Missing device evidence stays
+  unverified. Linux mechanism evidence cannot waive Android restart/cache,
+  rollback, held-out utility, or private-network checks.

@@ -16,6 +16,8 @@ tap, prior, cache = control.tap, control.prior, control.cache
 base, fp, cross, proj = control.base, control.fp, control.cross, control.proj
 RUN="goal-qwen-attention-r-holdout-20261206"
 R=(117,17,1206,32,741)
+S=(17,117,1206,32,741)
+PREDECLARED={"r":R,"s":S}
 N=cache.ROWS
 SIGNAL=0.001
 REPLAY_TOL=5e-5
@@ -28,7 +30,8 @@ def worker(directory,spec):
     # Duplicating it keeps the frozen worker wire format and checks context rewrite.
     kind=spec.pop("path_kind")
     if spec.pop("heldout"):
-        cache.PREFIXES=(R,R)
+        prefix=PREDECLARED[spec.pop("prefix","r")]
+        cache.PREFIXES=(prefix,prefix)
     if kind=="uncached_taps":
         return tap.worker(directory,spec)
     if kind=="cached_trace":
@@ -36,8 +39,9 @@ def worker(directory,spec):
     return cache.worker(directory,spec)
 
 
-def invoke(kind,directory,spec,*,heldout=False):
-    request=dict(spec,path_kind=kind,heldout=heldout)
+def invoke(kind,directory,spec,*,heldout=False,prefix="r"):
+    fp.require(prefix in PREDECLARED and (heldout or prefix=="r"),"invalid_prespecified_prefix")
+    request=dict(spec,path_kind=kind,heldout=heldout,prefix=prefix)
     r=subprocess.run([sys.executable,"-I","-B",str(Path(__file__).resolve()),"--worker",str(directory)],
                      input=json.dumps(request).encode(),capture_output=True,timeout=110)
     fp.require(r.returncode==0,"holdout_worker_failed_"+kind)
