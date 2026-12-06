@@ -33,10 +33,10 @@ def frozen_receipt():
     return receipt
 
 
-def read_artifact(artifact_dir, previous, *, delegate_count=len(split.BASE_NAMES), ordered=False):
+def read_artifact(artifact_dir, previous, *, delegate_count=len(split.BASE_NAMES), ordered=False, executed=False):
     from executorch.exir._serialize._flatbuffer_program import _flatbuffer_to_program
     from executorch.exir._serialize._program import _get_extended_header
-    from executorch.exir.schema import DataLocation
+    from executorch.exir.schema import DataLocation, DelegateCall
     from executorch.backends.xnnpack.serialization.xnnpack_graph_serialize import XNNHeader
     import executorch.backends.xnnpack.serialization as schemas
     from executorch.exir._serialize._flatbuffer import _get_flatc_path
@@ -115,6 +115,11 @@ def read_artifact(artifact_dir, previous, *, delegate_count=len(split.BASE_NAMES
             scale_hash = payload(q["scale_buffer_idx"], n * k // split.GROUP * 2, "scale_")
             weight_hash = payload(w["tensor_value"]["constant_buffer_idx"], n * k // 2, "")
             inventory.append((n, k, scale_hash, weight_hash))
+        if executed:
+            calls = [i.instr_args.delegate_index for chain in plan.chains for i in chain.instructions
+                     if type(i.instr_args) is DelegateCall]
+            fp.require(sorted(calls) == list(range(delegate_count)), "unexpected_packed_call_sequence")
+            return tuple(inventory[i] for i in calls)
         return tuple(inventory) if ordered else Counter(inventory)
 
 
@@ -146,10 +151,11 @@ def capture(torch, config, model_dir, report):
     return torch.export.export(model, (tokens,), strict=True), tokens, arms
 
 
-def reference_inventory(torch, graph):
+def reference_inventory(torch, graph, *, with_keys=False):
     keys = set()
     scales = {}
     manifest = Counter()
+    keyed = {}
     for node in graph.graph.nodes:
         if str(node.target) != "torchao.dequantize_affine.default" or tuple(node.args[-2:]) != (-8, 7):
             continue
@@ -176,11 +182,13 @@ def reference_inventory(torch, graph):
                    and torch.isfinite(rounded).all().item() and (rounded > 0).all().item(),
                    "rounded_scale_storage_not_canonical")
         payload = rounded.view(torch.uint16).numpy().tobytes()
-        manifest[(n, k, digest(payload), digest(packed.numpy().tobytes()))] += 1
+        item = (n, k, digest(payload), digest(packed.numpy().tobytes()))
+        manifest[item] += 1
+        keyed[weight_key] = item
         keys.add(weight_key)
         scales[scale_key] = scale
     fp.require(keys == split.PACKED_KEYS, "missing_reference_weight_provenance")
-    return manifest, scales
+    return (manifest, scales, keyed) if with_keys else (manifest, scales)
 
 
 def metric(torch, actual, expect):

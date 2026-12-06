@@ -479,3 +479,15 @@ logit output, the ordered 196 delegate weight/scale pairs, or adapter files.
 The first prominent discrepancy appears at token 3 after block 0 MLP and
 grows at tokens 3/4 after block 1 attention, before the final-layer synthetic
 adapter. This localizes where to run identical-input tests, not the cause.
+
+## First Qwen MLP rounding boundary on real captured inputs
+
+[Setup and result](qwen-first-mlp-20261206.md) and
+[aggregate receipt](qwen-first-mlp-20261206.json). Both compact block-0
+MLPs exactly reproduced their full-model residuals. Identical product
+inputs kept the down paths within 4.92e-7; switching real products on
+either implementation reproduced the token-3 0.000692 jump. An independent
+one-channel threshold perturbation reproduced the predicted vector, and
+its channel matched the only modeled code change in the real product pair.
+This explains the early discrepancy on this fixture, not the remaining
+full-model mismatch or a product-quality gain.

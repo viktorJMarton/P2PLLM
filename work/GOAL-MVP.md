@@ -126,7 +126,10 @@ decision is not an implemented capability.
    The [full residual trace](WORK-0006-private-shared-learning/qwen-full-boundaries-20261206.md)
    preserved the original logits for both sidecars. It found an early token-3
    discrepancy at block 0 MLP and visible growth in later positions after
-   block 1 attention. Next cross identical inputs before changing precision.
+   block 1 attention. A [same-input MLP control](WORK-0006-private-shared-learning/qwen-first-mlp-20261206.md)
+   reproduced the block-0 token-3 jump from one modeled activation-code
+   change, not from using different down implementations on identical input.
+   Next isolate causal propagation to token 4 and test a bounded mitigation.
    Android activation/rollback and privacy remain pending.
 
 ## Working rules

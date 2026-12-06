@@ -503,3 +503,17 @@ approval of this revision. [Evidence](../WORK-0006-private-shared-learning/qwen-
 Next cross backend and captured input for block 0 MLP, then test propagation
 through the next attention under the same mask. Exact-zero, Android and
 protection gates remain open. Next meeting after iteration 27, before 28.
+
+## Iteration 26 - WORK-0006 real block-0 MLP threshold isolation
+
+Run `goal-qwen-first-mlp-20261206`, baseline `9aa0403f83b3fe4322671ca6d1b3fdc2850e7783`.
+Crossed both implementations on both real post-attention residuals. The
+compact paths reproduced the intact block output exactly. Swapped product
+inputs at fixed down backend, then reproduced the same-token jump at the
+actual source-model disagreement channel using a fixed-extrema crossover.
+Research proposed the fixed-shape threshold intervention and packed
+execution-order FQN check; Math proposed vector effects and fixed-scale
+contrast. No dispatched kernel code readback, general parity inference, mobile,
+utility, private learning or independent review. [Evidence](../WORK-0006-private-shared-learning/qwen-first-mlp-20261206.md).
+Next test block-1 causal propagation and bounded arithmetic mitigation.
+Formal meeting remains due after iteration 27, before 28.

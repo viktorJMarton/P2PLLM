@@ -69,15 +69,16 @@ def project(torch, weights, x):
     return torch.export.export(module, (x,), strict=True)
 
 
-def quantized_weights(torch, graph):
+def quantized_weights(torch, graph, names=NAMES, *, with_keys=False):
     result = {}
     manifest = Counter()
+    keyed = {}
     for node in graph.graph.nodes:
         if str(node.target) != "torchao.dequantize_affine.default" or tuple(node.args[-2:]) != (-8, 7):
             continue
         key, scale_key = (split.node_key(graph, node.args[i].name) for i in (0, 2))
         name = key.split(".", 1)[0]
-        fp.require(name in NAMES and name not in result and key == name + ".parametrizations.weight.original0",
+        fp.require(name in names and name not in result and key == name + ".parametrizations.weight.original0",
                    "wrong_projection_provenance")
         matrix, s = (graph.state_dict[k] for k in (key, scale_key))
         zero = None if node.args[3] is None else graph.state_dict[split.node_key(graph, node.args[3].name)]
@@ -92,11 +93,13 @@ def quantized_weights(torch, graph):
         rounded = s.to(torch.bfloat16).contiguous()
         fp.require(torch.isfinite(rounded).all().item() and (rounded > 0).all().item(),
                    "invalid_projection_scale")
-        manifest[(n, k, scale.digest(rounded.view(torch.uint16).numpy().tobytes()),
-                  scale.digest(packed.numpy().tobytes()))] += 1
+        item = (n, k, scale.digest(rounded.view(torch.uint16).numpy().tobytes()),
+                scale.digest(packed.numpy().tobytes()))
+        manifest[item] += 1
+        keyed[name] = item
         result[name] = (matrix, s, rounded)
-    fp.require(set(result) == set(NAMES), "incomplete_projection_quantization")
-    return result, manifest
+    fp.require(set(result) == set(names), "incomplete_projection_quantization")
+    return (result, manifest, keyed) if with_keys else (result, manifest)
 
 
 def emit(graph, directory):
@@ -115,14 +118,19 @@ def emit(graph, directory):
         program.write_to_file(file)
 
 
-def qd8_model(torch, x):
+def qd8_qparams(torch, x):
     # Source-level hypothesis, not a readback of dispatched microkernel codes.
     lo, hi = x.amin(dim=-1, keepdim=True).clamp(max=0), x.amax(dim=-1, keepdim=True).clamp(min=0)
     inv = torch.where(lo == hi, 1.0, 255.0 / (hi - lo))
     a, b = lo * inv, hi * inv
     zero = torch.where((-128 + a) + (127 + b) > 0, -128 - a, 127 - b).clamp(-128, 127).round()
+    return inv, zero.to(torch.int64)
+
+
+def qd8_model(torch, x):
+    inv, zero = qd8_qparams(torch, x)
     codes = ((x * inv).round() + zero).clamp(-128, 127).to(torch.int64)
-    return codes, inv.reciprocal(), zero.to(torch.int64)
+    return codes, inv.reciprocal(), zero
 
 
 def torchao_codes(torch, x):
