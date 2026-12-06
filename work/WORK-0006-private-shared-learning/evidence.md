@@ -712,3 +712,10 @@ app rollback or cloud test result.
 [sib200-text-control-20261206](sib200-text-control-20261206.md) tests matching versus a previously frozen,
 same-language derangement under one fixed semantic scoring rule.
 The held-out set, Android, adaptation and privacy are out of scope.
+
+## Named instrumentation result for the Android fixture
+
+[Host wrapper and pinned DEX check](android-split-instrumentation-report-20261206.md)
+require a single named completion, distinct from the final Activity
+result, only after all eight assertions and cleanup. No Android execution
+or hosted parser behavior was measured.

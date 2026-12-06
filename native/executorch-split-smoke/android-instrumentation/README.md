@@ -62,3 +62,18 @@ two APKs, then run
 `adb -s SERIAL shell am instrument -w org.p2pai.splitlab.test/org.p2pai.splitlab.FixtureInstrumentation`.
 Do not use the single-APK component name for the split pair. Require the
 same verified eight-case result and remove only the two lab packages.
+
+## Named case reporting
+
+Build a fresh pair from this revision to get `syntheticSplitFixture`, one
+instrumentation case wrapping the same eight assertions. Require an
+`INSTRUMENTATION_STATUS_CODE: 1` start followed by a matching code 0
+completion with the advertised class and test name, then the original
+final `status=verified`, `passed_cases=8` and `INSTRUMENTATION_CODE: -1`.
+A result code alone, cached output, or a parser reporting zero tests is
+not success. The mismatch branch emits case code -2; staging, linkage
+and cleanup errors emit case code -1 even when eight assertions ran.
+
+The custom instrumentation is **not** AndroidJUnitRunner. See the
+[host-only reporting evidence](../../../work/WORK-0006-private-shared-learning/android-split-instrumentation-report-20261206.md)
+before choosing a hosted execution environment.

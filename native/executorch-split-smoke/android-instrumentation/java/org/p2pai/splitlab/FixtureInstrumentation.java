@@ -49,7 +49,21 @@ public final class FixtureInstrumentation extends Instrumentation {
         Files.delete(root);
     }
 
+    // One named instrumentation case contains all eight native assertions.
+    // These are Android instrumentation status codes, not Activity result codes.
+    private void sendCaseStatus(int code, String problem) {
+        Bundle test = new Bundle();
+        test.putString("id", "FixtureInstrumentation");
+        test.putInt("numtests", 1);
+        test.putInt("current", 1);
+        test.putString("class", FixtureInstrumentation.class.getName());
+        test.putString("test", "syntheticSplitFixture");
+        if (problem != null) test.putString("stack", problem);
+        sendStatus(code, test);
+    }
+
     @Override public void onStart() {
+        sendCaseStatus(1, null);
         Bundle report = new Bundle();
         int passed = 0;
         String status = "not_run";
@@ -76,6 +90,10 @@ public final class FixtureInstrumentation extends Instrumentation {
         }
         report.putString("status", status);
         report.putInt("passed_cases", passed);
-        finish("verified".equals(status) ? Activity.RESULT_OK : Activity.RESULT_CANCELED, report);
+        boolean verified = "verified".equals(status);
+        // Emit success only after removal of all owned cache entries succeeded.
+        sendCaseStatus(verified ? 0 : ("fixture_mismatch".equals(status) ? -2 : -1),
+                verified ? null : status);
+        finish(verified ? Activity.RESULT_OK : Activity.RESULT_CANCELED, report);
     }
 }
