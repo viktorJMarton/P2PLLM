@@ -1,0 +1,66 @@
+{
+  "base_zero_b_bitwise": true,
+  "cache_max_abs": {
+    "changed": [
+      2.1576881408691406e-05,
+      1.71661376953125e-05
+    ],
+    "initial": [
+      2.2411346435546875e-05,
+      1.430511474609375e-05
+    ],
+    "restored": [
+      2.2411346435546875e-05,
+      1.430511474609375e-05
+    ]
+  },
+  "cache_reset_a_bitwise": true,
+  "capture_adapter_max_abs": 0.6613829731941223,
+  "capture_eager_max_abs": 0.0,
+  "capture_nodes": 2770,
+  "capture_restore_bitwise": true,
+  "checkpoint_sha256": "f47f71177f32bcd101b7573ec9171e6a57f4f4d31148d38e382306f42996874b",
+  "config_sha256": "5326149faf54e58e5f57d91d656cffecd266452c85749c292828755b5bfa501f",
+  "context_limit": 16,
+  "dtype": "float32",
+  "duplicate_checkpoint_head_bitwise": true,
+  "export_lock_sha256": "e276bf5204ab4181d351b90b1e575f28147370dfc4cfdf7a61d4f1361df35707",
+  "graph_format": "in_memory_strict_torch_export_uncached",
+  "hf_max_abs": [
+    1.3828277587890625e-05,
+    9.5367431640625e-06
+  ],
+  "key_source_files": {
+    "examples/models/llama/attention.py": "3b1c7f4e4f4155bb40e2939cffabdd4026e5a81ac20873e5e23eaa1a7a38808c",
+    "examples/models/llama/llama_transformer.py": "2ed974ac311d7ac4cec2990bc55ac0185e22f0b7f000d281fdbcfbe1a494a523",
+    "examples/models/llama/model_args.py": "dd31b256b1ed05ddd2b37dd05302df2618fa2794e607c6facf9f06e298260281",
+    "examples/models/llama/rope.py": "c7d59b0bfd689b2230bb1f348cfcd3aca520e53bbdbed5a98762c4f89eb74743",
+    "examples/models/qwen3/convert_weights.py": "d8201eb745ed0e0ffde3fea6ae2f5d06d2867a05d1b6e22653ab470ed3b9bbdb"
+  },
+  "layers": 28,
+  "limits": {
+    "cache_atol": 0.0005,
+    "eager_atol": 0.0005,
+    "min_adapter_signal": 0.001
+  },
+  "loading_counts": {
+    "error_msgs": 0,
+    "mismatched_keys": 0,
+    "missing_keys": 0,
+    "unexpected_keys": 0
+  },
+  "model_revision": "c1899de289a04d12100db370d81485cdf75e47ca",
+  "phase": "complete",
+  "prefixes": [
+    5,
+    7
+  ],
+  "run_id": "goal-qwen-full-graph-preflight-20261206",
+  "source_revision": "3b60683923245cf472b7323426920e15623ba361",
+  "status": "observed",
+  "synthetic_b_signal_max_abs": [
+    0.661383867263794,
+    0.3086697459220886
+  ],
+  "threads": 2
+}

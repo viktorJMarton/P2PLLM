@@ -107,6 +107,10 @@ decision is not an implemented capability.
    on Linux. An exact-zero residual reproduces in the fixed branch even
    without an adapter. Keep that failure explicit and verify full-graph
    fixed-prefix behavior before Android.
+   The [28-layer FP32 graph preflight](WORK-0006-private-shared-learning/qwen-full-graph-preflight-20261206.md)
+   ran on Linux, matched HF eager under the fixed limit and kept both adapter
+   buffers through strict capture. Next lower and reopen a real whole-model
+   quantized program with verified separate B; the FP32 capture is not deployment.
    Android activation/rollback and privacy remain pending.
 
 ## Working rules

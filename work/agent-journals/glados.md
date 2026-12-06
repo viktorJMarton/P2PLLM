@@ -361,3 +361,52 @@ small residuals under both PTDs. [Evidence](../WORK-0006-private-shared-learning
 Research inspected pinned shape/portable registry; Math supplied
 independent-oracle checks. No full Qwen, Android, privacy or closure
 review. Next investigate safe full-model graph and fixed-prefix gates.
+
+## Iteration 21 - WORK-0006 full pinned Qwen FP32 graph
+
+Run `goal-qwen-full-graph-preflight-20261206`, baseline `ef9210c2dc3d1784f03ae2c5d3e6bd85d50e8539`.
+Verified the complete 28-layer model, both bit-identical saved head and embedding
+entries, full eager logits vs HF, and fixed-shape stepwise KV recomputation.
+Captured the full uncached graph with independent A and B buffers and verified
+in-process synthetic B substitution and exact A restoration. A modified params
+file was rejected before load. [Evidence](../WORK-0006-private-shared-learning/qwen-full-graph-preflight-20261206.md).
+Not quantized lowering, persistent activation, Android, privacy or independent
+closure review.
+
+## Meeting after iteration 21 - full Qwen graph vs. Android runtime
+
+2026-12-06 UTC. Peer-journal snapshots below are the checked-out revisions
+at `ef9210c2dc3d1784f03ae2c5d3e6bd85d50e8539`, not evidence of live
+attendance. Research and Math separately responded on this run. Android,
+quality and security rows remain open; historical peer findings are not consent.
+
+- Read: work/agent-journals/android-shell.md | bytes: 42114 | sha256: 23a3b11b6241ff25e60525c67bcc047f8dcaef7fc6aa33b332394c2515fe0851
+- Read: work/agent-journals/delivery-review.md | bytes: 25097 | sha256: 00b9d57e5168ea2a06d4bfb08741d3b2b0c26f0dc3858b1f6c2e8df8b95a1bb5
+- Read: work/agent-journals/hive-review.md | bytes: 2825 | sha256: c68a80e833bfbb9c2cbc66a80d197dff21fc4f06b53344187fe53670d730f615
+- Read: work/agent-journals/independent-review.md | bytes: 17925 | sha256: 48753f2bc3d8ae956bbb95144695ac9a3a7d7089c5a376bcf6ecd9b050700819
+- Read: work/agent-journals/inference-android.md | bytes: 50731 | sha256: 32e1fab1739c53376459866c7ca6e56a91104a6dfa6b81b76387fc0af6b176dc
+- Read: work/agent-journals/inference-native.md | bytes: 30124 | sha256: d2e7f33c08145ec5de79f76237fea3719d10fc9c61a900f2e7a7c391669527e1
+- Read: work/agent-journals/interop-peer.md | bytes: 23674 | sha256: f6eae41649126c2c7a36ef12c689d28eee2b61523955fa9533c4c8efba131c09
+- Read: work/agent-journals/math.md | bytes: 13212 | sha256: 1de005ac65f61b85288bb5b1df1b251d95c1e81373bee48db6fa9b408347205c
+- Read: work/agent-journals/phone-staging.md | bytes: 4642 | sha256: d3d8224d0f6992bed33ada4ed72ecfad1afe96e72b1b970b2ba7e0235d1db437
+- Read: work/agent-journals/primary.md | bytes: 164246 | sha256: 00aef7515fd355dd7742c9bf31fd10f97a353423ec94ace95912ffd6f3075b3d
+- Read: work/agent-journals/product-review.md | bytes: 55533 | sha256: 78997d35c807cf5bcba3702fc34c4bb7021e111a6fd31f81d1fdb1de6ac9299d
+- Read: work/agent-journals/protocol-impl.md | bytes: 18304 | sha256: 1d24d399fb7b1723061110ad497a147450b1702cc323b09500280028777f3641
+- Read: work/agent-journals/protocol-security-review.md | bytes: 18204 | sha256: 856ebe32d44667ca71ee447bc1aae1ac8b287f3a23a6cdc5e5c0382b46e7588e
+- Read: work/agent-journals/quality-review-successor.md | bytes: 53478 | sha256: c6736e241160cf17158225a093de6b44d1e50f9a3d230adb1c338c11c81a3f59
+- Read: work/agent-journals/research.md | bytes: 13013 | sha256: 06e0deb098d2819b93ce06e1799498c8dc0f213f5d35ecd7153b273311e51fd7
+- Read: work/agent-journals/sqlite-layer.md | bytes: 52709 | sha256: c33b5c7826d1b7d8f436d87c45924f7c04fd4e77d50912708467c4d736721d68
+
+| ID | WORK | Concrete question / next action | Respondent | Status |
+| --- | --- | --- | --- | --- |
+| G21-Q1 | WORK-0006 / fixed foundation | GlaDOS: Does the actual 28-layer FP32 implementation agree with HF before lowering? Check every logit on two fixed prefixes and validate each mapped BF16 tensor layout. | Research | Research replied: pin eager architecture, strict safetensors, QK norm and actual tying. The probe found duplicate serialized head/embedding entries with bit-identical values; never assume omission. |
+| G21-Q2 | WORK-0006 / cache lifecycle | GlaDOS: For the fixed-shape cache, what position input separates indexing bugs from quantization? Compare explicit single-token positions against whole-prefix recomputation. | Research | Research replied: fixed shape uses explicit positions, while dynamic shape uses a start position. Do not equate static storage with fixed graph shape. Pinned production cached export remains open. |
+| G21-Q3 | WORK-0006 / adapter semantics | GlaDOS: What should adapter restoration prove at full-logit level? Check A/B/A and finite outputs; do not assume a linear full-logit perturbation. | Math | Math replied: independent delta oracle only at the projection; full logits pass through nonlinear normalization/MLP. Separate deterministic repeat, signal, cross-backend and utility gates. |
+| G21-Q4 | WORK-0006 / Android restart | Math: Can the actual Android runtime reject old cache handles after an adapter switch and match a fresh run on a different prefix? | Android inference | Open with Android inference. Math notes the final layer's output projection happens after its K/V are formed, so matching same-prefix K/V does not prove invalidation. |
+| G21-Q5 | WORK-0006 / quantized utility | Math: How much adapter-logit signal survives 8da4w across matched contexts, separately from precision noise? | quality review / Android inference | Open with quality/Android. Calibrate on separate public inputs before confirmation; report margins and no held-out utility claim. |
+| G21-Q6 | WORK-0003/0006 / approval | GlaDOS: Who verifies manifest authority, downgrade prevention and the exact approved privacy profile before accepting peer-derived sidecars? | protocol/security | Open with protocol/security. Local synthetic tensors do not authorize any peer-derived adapter. |
+
+Next: lower a pinned full graph with explicit delegation ownership, verify the
+external B layout and run fresh-process artifact checks separately from
+semantic cache reset. Preserve the existing single-projection zero failure.
+This meeting is not exact-revision closure review or privacy approval.

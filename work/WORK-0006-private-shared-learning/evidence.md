@@ -426,3 +426,15 @@ fixed-branch-only control reproduced the residual without an adapter.
 The ordinary numerical diagnostic passed; the BF16-scale-aligned
 diagnostic passed. Full-model/Android/private
 capabilities remain unverified.
+
+## Full pinned Qwen FP32 graph preflight
+
+[Setup and result](qwen-full-graph-preflight-20261206.md) and
+[aggregate receipt](qwen-full-graph-preflight-20261206.json). In a two-thread
+Linux CPU run, all 28 real layers executed. The full HF comparison (two
+prefixes) stayed within 0.000014; cached stepwise vs full-prefix computation
+stayed within 0.000023. After synthetic B changed the result, restore to A was
+bit-identical. The strict 2,770-node uncached graph kept A and B as distinct
+buffers, and ran the same in-process substitution control. Changed params
+failed closed. This does not demonstrate a full quantized executable,
+runtime-time external data, real device lifecycle, model utility, or privacy.
