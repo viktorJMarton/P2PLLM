@@ -803,3 +803,20 @@ Next isolate fixed input versus arithmetic in block 8 before claiming a
 cause; keep the two later positions and all phone/privacy gates separate.
 Review is pending; WIP development branch only. Next agent meeting is due
 after iteration 39, before iteration 40.
+
+## Iteration 38 - WORK-0006 R block-8 input/shape isolation
+
+Run `goal-qwen-r-mlp-control-20261206`, parent
+`27e60d44704b74f9af8d7d20aab4b56025f4e40a`. Both compact XNNPACK
+shapes use the three exact executed packed pairs of the archive and
+reproduce their natural output bitwise. At each fixed input, changing shape
+makes no difference. At either fixed shape, changing the captured residual
+reproduces the observed R row-2 transition from .000886917 max on input to
+.031887054 post-MLP; source-level grouped down signed-delta error is
+4.04e-8 (57 modeled input-code differences, not runtime readback).
+The preceding input source and block-9 late-row causality remain open. See
+[R MLP control evidence](../WORK-0006-private-shared-learning/qwen-r-mlp-20261206.md).
+Three focused tests and workflow (192, four skipped) passed. This is a
+WIP Linux numerical result, not review or device acceptance. Next use an
+explicit sham/reverse row-2 swap design or fixed S contrast; meeting due
+after iteration 39.

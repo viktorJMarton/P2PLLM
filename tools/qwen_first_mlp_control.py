@@ -71,7 +71,7 @@ def reference_trace(torch, args, config, packed, report):
     return full.validate_outputs(torch, module(tokens)), expected_mlp
 
 
-def capture_mlp(torch, args, config, x):
+def capture_mlp(torch, args, config, x, *, layer=0):
     from safetensors import safe_open
     from torchao.quantization import Int8DynamicActivationIntxWeightConfig, quantize_
     from torchao.quantization.granularity import PerGroup
@@ -80,8 +80,8 @@ def capture_mlp(torch, args, config, x):
     fp.require(config["dim"] == WIDTH and config["hidden_dim"] == HIDDEN and config["norm_eps"] == 1e-6,
                "unexpected_first_mlp_config")
     with safe_open(args.model_dir / "model.safetensors", framework="pt", device="cpu") as source:
-        norm = source.get_tensor("model.layers.0.post_attention_layernorm.weight")
-        weights = {key: source.get_tensor(f"model.layers.0.mlp.{key}_proj.weight") for key in NAMES}
+        norm = source.get_tensor(f"model.layers.{layer}.post_attention_layernorm.weight")
+        weights = {key: source.get_tensor(f"model.layers.{layer}.mlp.{key}_proj.weight") for key in NAMES}
     fp.require(norm.shape == (WIDTH,) and [tuple(weights[k].shape) for k in NAMES] ==
                [(HIDDEN, WIDTH), (HIDDEN, WIDTH), (WIDTH, HIDDEN)]
                and all(t.dtype == torch.bfloat16 and torch.isfinite(t).all().item()
@@ -128,11 +128,11 @@ def emit_mlp(graph, directory, report, *, delegate_count=len(NAMES)):
         program.write_to_file(file)
 
 
-def as_stages(torch, values):
+def as_stages(torch, values, *, length=LENGTH):
     fp.require(isinstance(values, (tuple, list)) and len(values) == len(STAGES),
                "unexpected_stage_count")
     for value, n in zip(values, (WIDTH, HIDDEN, HIDDEN, HIDDEN, WIDTH, WIDTH), strict=True):
-        fp.require(value.shape == (1, LENGTH, n) and value.dtype == torch.float32
+        fp.require(value.shape == (1, length, n) and value.dtype == torch.float32
                    and torch.isfinite(value).all().item(), "unexpected_first_mlp_stage")
     return dict(zip(STAGES, (value.clone() for value in values), strict=True))
 
