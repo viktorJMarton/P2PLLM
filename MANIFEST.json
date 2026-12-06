@@ -827,6 +827,11 @@
       "sha256": "5d03559c389a837adfbbb023b3f3979fe75d79223aa1cccae7c093535a2a4442"
     },
     {
+      "path": "tests/test_qwen_sib200_dev_baseline.py",
+      "bytes": 2230,
+      "sha256": "b2e19c136b39fa6346a307d46300f5e5cdc3a3e63bdb2a2152c2e798e495cc2d"
+    },
+    {
       "path": "tests/test_restore_qwen_lock.py",
       "bytes": 2466,
       "sha256": "05dff5f4802a84b60710eba315691855939feac88e311e1ce483a1d1c4e91cfa"
@@ -948,8 +953,13 @@
     },
     {
       "path": "tools/qwen_linux_reference.py",
-      "bytes": 8446,
-      "sha256": "9032d5a7bb25d13daa60c7486dec5e19eabf54421f96098b304641da7d8470f4"
+      "bytes": 8651,
+      "sha256": "d0ba8fe01d80fcfd3d64f44a22d72c8e0410715522120386bb55b7b4d1554696"
+    },
+    {
+      "path": "tools/qwen_sib200_dev_baseline.py",
+      "bytes": 5106,
+      "sha256": "8c5069e1ecb3353b7466f603b866cddf02f26be5ede1de739a269de6c4ce9df2"
     },
     {
       "path": "tools/regenerate-android-bindings.sh",
@@ -973,8 +983,8 @@
     },
     {
       "path": "tools/sib200_pilot.py",
-      "bytes": 8401,
-      "sha256": "2e66d1925d07088aa5a304fedb624e3bb3971b726f80dbfc5084e22c07dafc3e"
+      "bytes": 8551,
+      "sha256": "9f5f1f4716ec92ba8a5308712bd98d93a191230413374862ff89e14137184c56"
     },
     {
       "path": "tools/source_inventory.py",
@@ -1003,8 +1013,8 @@
     },
     {
       "path": "work/GOAL-MVP.md",
-      "bytes": 7704,
-      "sha256": "a36800e9f8d85edf13cafe7855a2401f240a5a24d83dc7200efad252ac287ecb"
+      "bytes": 7829,
+      "sha256": "b45583f24ac321aa340687192fcba6c8f3e93bbc621a16c4ab4a2421aa8aa613"
     },
     {
       "path": "work/INDEX.md",
@@ -1243,13 +1253,13 @@
     },
     {
       "path": "work/WORK-0006-private-shared-learning/events.jsonl",
-      "bytes": 962,
-      "sha256": "fec046328ebf4423f92f95625aa882975ecb4406bd48edad96a5169f8c82ce5b"
+      "bytes": 1396,
+      "sha256": "7b58ed5eba396bbde7e86ef52be1542e97afc53c2755e16bee458a186995bcdb"
     },
     {
       "path": "work/WORK-0006-private-shared-learning/evidence.md",
-      "bytes": 9147,
-      "sha256": "ec538e9a40f919cbcf2cba154699fb7ef8357a95d360d0f3bed79202caac9f9d"
+      "bytes": 11484,
+      "sha256": "fdc7e004d5601161158baed1a00355e6dbd3807abf68306561e39b0a8503aec2"
     },
     {
       "path": "work/WORK-0006-private-shared-learning/freeze-a-pooled-control-20261206.json",
@@ -1265,6 +1275,11 @@
       "path": "work/WORK-0006-private-shared-learning/sib200-public-pilot.md",
       "bytes": 4604,
       "sha256": "3b665ceeba265d654457820324a14f3f8f627e33b172a03163cb5607c2dc760a"
+    },
+    {
+      "path": "work/WORK-0006-private-shared-learning/sib200-qwen-dev-baseline-20261206.json",
+      "bytes": 2633,
+      "sha256": "895b49243bd7678879fd8c98c16540a5d158d1526bbe86286f5a5472660c8e15"
     },
     {
       "path": "work/WORK-0006-private-shared-learning/sib200-tokenizer-preflight-20261206.json",
@@ -1528,8 +1543,8 @@
     },
     {
       "path": "work/agent-journals/glados.md",
-      "bytes": 16883,
-      "sha256": "977c7f0b0aca9ec264ed369a6f5ec2c0b4f1f19580b9a3b9c44d0331ec79714b"
+      "bytes": 17478,
+      "sha256": "5a6499ded13f91877b0492f6e7bc7a9d4993ba9689d1b2e7766cfe9931eac99f"
     },
     {
       "path": "work/agent-journals/hive-review.md",

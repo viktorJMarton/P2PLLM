@@ -145,3 +145,45 @@ no text truncation or filtering was needed. No model was loaded or trained
 and no test group was evaluated. See the [scalar receipt](sib200-tokenizer-preflight-20261206.json).
 Five targeted tests verify masking, token-boundary rejection, logit tie
 rules, paired/reproducible metrics, and missing-group denial.
+
+## Unchanged Qwen dev comparator
+
+Run `goal-sib200-dev-baseline-20261206`, baseline `a672537188601c9fc7a9bbf15abdd093b5c292bb`.
+This runner opens and validates only the two pinned dev TSVs, requires the
+same 99 FLORES groups and labels in both languages, then scores the exact
+frozen protocol one row at a time. Each evaluation chooses the largest
+finite final-prefix logit from the seven label IDs only; it does not call
+text generation or use probabilities from sampled answers. The weights,
+tokenizer, 38-wheel Linux pin, CPU FP32 settings and four inference threads
+come from WORK-0002. The model fingerprint is required unchanged before
+and after scoring. It loads no adapter. Only aggregate metrics, code-array
+digests, counts and timing/memory are written; no per-row predictions.
+
+Example from the repository root, using the existing isolated CPython 3.12
+venv, pinned staging directories and a new private report filename:
+
+```sh
+timeout 300 "$VENV/bin/python" -I tools/qwen_sib200_dev_baseline.py \
+  "$SIB200_ROOT" "$MODEL_DIR" ./new-dev-baseline.json
+```
+
+These dev numbers are for selecting and testing future engineering
+controls. They are not a held-out final outcome, an Android benchmark or
+evidence that network learning is useful or secure.
+
+The unchanged baseline is weak on this specific frozen topic classifier:
+Hungarian 12/99 (12.12%; macro-F1 0.05048) and English 11/99
+(11.11%; macro-F1 0.02857). These results describe the exact seven-label
+prompt and scoring rule, not general Hungarian or English competence.
+Do not optimize the prompt on test or compare a future tuned procedure
+against a separately changed metric. Next is the numerical one-step
+equivalence check on public training groups, with all non-B weights frozen.
+
+Two fresh-process dev runs exited 0 with identical aggregate figures and
+classification digests for both languages. The repeat took 91.855 seconds
+for the 198 forward scores at about 4.52 GiB process peak RSS on the host.
+[Portable Qwen receipt](sib200-qwen-dev-baseline-20261206.json). A separate
+G01 run through the shared loader exited 0 and matched the corrected
+historical input, generated tokens, answer and model fingerprint.
+Repository docs/workflow and two targeted tests were run. Exact-revision
+independent review is still open; the SIB-200 test split remains untouched.

@@ -220,3 +220,12 @@ reply to the following questions, new release decision or review is inferred.
 
 Continue public synthetic and model-local work; no private data flow or
 shared product signoff is implied.
+
+## Iteration 13 - WORK-0006 unchanged Qwen bilingual development comparator
+
+Run `goal-sib200-dev-baseline-20261206`, baseline `a672537188601c9fc7a9bbf15abdd093b5c292bb`.
+Added a dev-only scorer using the shared pinned CPU runtime and restricted
+next-token logits. It opens only the two dev files and records aggregate
+scores, not raw predictions or prompts. [Evidence](../WORK-0006-private-shared-learning/evidence.md#unchanged-qwen-dev-comparator).
+No adapter fitting, test evaluation, release or privacy review. The next
+experiment for G12-Q1/Q2 is a small pooled-vs-sharded one-step check.

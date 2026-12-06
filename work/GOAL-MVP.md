@@ -87,10 +87,11 @@ decision is not an implemented capability.
    translations kept together. The [exact three-shard pooled control](WORK-0006-private-shared-learning/evidence.md#exact-pooled-sgd-control-2026-12-06)
    confirms synchronized SGD equality and possible divergence at the same
    budget when merging later. The [frozen bilingual protocol](WORK-0006-private-shared-learning/sib200-public-pilot.md)
-   now fixes masks and scoring; pinned-tokenizer preflight passed. Next run
-   the unmodified Qwen dev comparator and the small one-step public SGD
-   equality check before fitting. Test, Android activation/rollback and
-   privacy remain pending.
+   fixes masks and scoring; pinned-tokenizer preflight passed. The
+   [unchanged Qwen dev comparator](WORK-0006-private-shared-learning/evidence.md#unchanged-qwen-dev-comparator)
+   is measured and weak under this exact scoring rule. Next run the small
+   one-step public SGD equality check before fitting. Test, Android
+   activation/rollback and privacy remain pending.
 
 ## Working rules
 

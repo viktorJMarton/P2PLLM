@@ -126,7 +126,7 @@ def paired_scores(groups, baseline, candidate, rounds=BOOTSTRAP_ROUNDS):
                                                and min(delta.values()) >= -0.02 and low > 0)}
 
 
-def preflight(data_root, model_root):
+def pinned_encoding(model_root):
     manifest = json.loads((ROOT / "config/model-baselines.json").read_text(encoding="utf-8"))
     entry = next(e for e in pinned_entries(manifest) if e["path"] == "tokenizer.json")
     tokenizer_receipt = stage(model_root, entry, False)
@@ -135,7 +135,13 @@ def preflight(data_root, model_root):
     special = {i for i, t in tok.get_added_tokens_decoder().items() if t.special}
     encode = lambda s: tok.encode(s, add_special_tokens=False).ids
     codes = label_token_ids(encode, special)
+    digest = hashlib.sha256(json.dumps(codes, separators=(",", ":")).encode("ascii")).hexdigest()
+    return encode, codes, {"tokenizer_sha256": tokenizer_receipt["sha256"],
+                           "label_token_ids_sha256": digest}
 
+
+def preflight(data_root, model_root):
+    encode, codes, provenance = pinned_encoding(model_root)
     coverage = {}
     # Do not view/use test labels or prompts in preflight. Existing audit pins
     # their bytes and disjoint ids; reserve test for the frozen arm comparison.
@@ -156,9 +162,7 @@ def preflight(data_root, model_root):
             if count != len(audit.read_labels(raw)):
                 raise ValueError("unexpected preflight coverage")
             coverage[f"{lang}/{split}"] = {"encoded_rows": count, "max_sequence_tokens": largest}
-    digest = hashlib.sha256(json.dumps(codes, separators=(",", ":")).encode("ascii")).hexdigest()
-    return {"status": "verified", "dataset_revision": audit.REVISION,
-            "tokenizer_sha256": tokenizer_receipt["sha256"], "label_token_ids_sha256": digest,
+    return {"status": "verified", "dataset_revision": audit.REVISION, **provenance,
             "classes": len(codes), "nonignored_target_tokens_per_example": 1,
             "max_sequence_tokens": MAX_SEQUENCE_TOKENS, "coverage": coverage,
             "test_evaluated": False, "model_run": False, "data_payload_saved": False}

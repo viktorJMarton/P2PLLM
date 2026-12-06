@@ -47,11 +47,9 @@ def reference_cases(scope):
     raise ref.CheckError("unsupported_linux_reference_scope")
 
 
-def measure(directory, seed, scope, threads, deterministic_algorithms, receipt):
-    # This process is for public fixed fixtures only. Python hooks and offline
-    # flags are defense in depth, not a native-code/OS isolation guarantee.
-    import resource
-
+def load_pinned_cpu(directory, seed, threads, deterministic_algorithms, receipt):
+    """Load verified public safetensors under the pinned Linux CPU runtime."""
+    # Python hooks and offline flags are defense in depth, not OS isolation.
     if (sys.platform != "linux" or platform.machine() != "x86_64" or
             sys.implementation.name != "cpython" or sys.version_info[:2] != (3, 12) or
             sys.prefix == sys.base_prefix or not sys.flags.isolated):
@@ -69,15 +67,12 @@ def measure(directory, seed, scope, threads, deterministic_algorithms, receipt):
         raise ref.CheckError("expected_local_model_directory")
     entries = pinned_entries(manifest)
     input_receipt = {e["path"]: stage(directory, e, False) for e in entries}
-    cases = reference_cases(scope)
     receipt.update(phase="torch_import", seed=seed, python=platform.python_version(),
                    platform="linux-x86_64", device="cpu", dtype="float32", cpu_threads=threads,
-                   case_scope=scope, deterministic_algorithms=deterministic_algorithms,
+                   deterministic_algorithms=deterministic_algorithms,
                    model_revision=ref.MODEL_REVISION, packages=ROOT_PACKAGES,
                    lock_sha256=hashlib.sha256(raw_lock).hexdigest(),
-                   checkpoint_sha256=input_receipt["model.safetensors"]["sha256"],
-                   corpus_sha256=pilot.CORPUS_SHA256,
-                   max_new_tokens=ref.MAX_NEW_TOKENS, eos_token_ids=[ref.EOS_ID])
+                   checkpoint_sha256=input_receipt["model.safetensors"]["sha256"])
 
     for key in ("HF_HUB_OFFLINE", "TRANSFORMERS_OFFLINE", "HF_HUB_DISABLE_TELEMETRY"):
         os.environ[key] = "1"
@@ -97,11 +92,6 @@ def measure(directory, seed, scope, threads, deterministic_algorithms, receipt):
             or torch.are_deterministic_algorithms_enabled() != deterministic_algorithms):
         raise ref.CheckError("linux_reference_execution_controls_not_applied")
     torch.manual_seed(seed)
-    from transformers import AutoTokenizer, GenerationConfig
-
-    receipt["phase"] = "tokenizer"
-    tokenizer = AutoTokenizer.from_pretrained(str(directory), local_files_only=True,
-                                              trust_remote_code=False, use_fast=True)
     receipt["phase"] = "checkpoint"
     started = time.monotonic()
     model = ref.verified_float_model(directory, receipt)
@@ -109,6 +99,21 @@ def measure(directory, seed, scope, threads, deterministic_algorithms, receipt):
         raise ref.CheckError("linux_reference_unexpected_dtype_or_device")
     receipt.update(phase="state_hash", load_seconds=round(time.monotonic() - started, 3))
     receipt["model_state"] = ref.model_state_fingerprint(model)
+    return torch, model
+
+
+def measure(directory, seed, scope, threads, deterministic_algorithms, receipt):
+    import resource
+
+    cases = reference_cases(scope)
+    receipt.update(case_scope=scope, corpus_sha256=pilot.CORPUS_SHA256,
+                   max_new_tokens=ref.MAX_NEW_TOKENS, eos_token_ids=[ref.EOS_ID])
+    torch, model = load_pinned_cpu(directory, seed, threads, deterministic_algorithms, receipt)
+    from transformers import AutoTokenizer, GenerationConfig
+
+    receipt["phase"] = "tokenizer"
+    tokenizer = AutoTokenizer.from_pretrained(str(directory), local_files_only=True,
+                                              trust_remote_code=False, use_fast=True)
     receipt["phase"] = "generation_settings"
     kwargs = ref.greedy_generation(model, GenerationConfig, receipt)
     receipt["phase"] = "generate"
