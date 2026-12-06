@@ -153,6 +153,12 @@ localizes its compact row-0 replay error upstream of SDPA: from native
 operands each downstream stage replays bitwise. Cached stage binding
 and the actual row-2 exchange are still open.
 
+The [cached counterpart](WORK-0006-private-shared-learning/qwen-r-cached-attention-row0-20261206.md)
+also matches each downstream stage on actual native inputs, including a
+masked-cache-tail control. The original compact operand replay remains
+out of tolerance, and a signed actual K/V donor intervention is still
+needed to test local causality.
+
 ## Working rules
 
 Capture acceptance evidence and exact revision for each slice. Keep one

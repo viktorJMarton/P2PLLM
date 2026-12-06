@@ -25,18 +25,21 @@ SHAPES = ((1, N, 1024), *((1, 16, N, 128),)*3, (N, N),
 RUN = "goal-qwen-uncached-attention-taps-20261206"
 
 
-def append(graph, report, *, layer=cross.LAYER):
+def append(graph, report, *, layer=cross.LAYER, token_count=N, shapes=SHAPES):
     from torch.export.graph_signature import OutputKind, OutputSpec, TensorArgument
     from torch.fx import Node
     from torch.utils._pytree import tree_structure
 
-    out, logits, residuals = boundary.exact_boundaries(graph)
+    out, logits, residuals = boundary.exact_boundaries(graph, token_count=token_count)
     fp.require(1 <= layer < len(residuals) // 2, "invalid_attention_tap_layer")
     incoming, residual = residuals[2 * layer - 1:2 * layer + 1]
     attention = f"layers.{layer}.attention"
-    sdpa, = (n for n in graph.graph.nodes
-             if str(n.target) == "aten.scaled_dot_product_attention.default"
-             and boundary.owner(n) == attention)
+    sdpa_owner = attention if token_count == N else attention + ".SDPA"
+    sdpa_nodes = [n for n in graph.graph.nodes
+                  if str(n.target) == "aten.scaled_dot_product_attention.default"
+                  and boundary.owner(n) == sdpa_owner]
+    fp.require(len(sdpa_nodes) == 1, "unexpected_sdpa_node_count")
+    sdpa, = sdpa_nodes
     if len(sdpa.args) == 4 and not sdpa.kwargs:
         q, k, v, mask = sdpa.args
     else:
@@ -77,7 +80,7 @@ def append(graph, report, *, layer=cross.LAYER):
     fp.require(root is sdpa and structure == ["reshape", transpose], "pre_o_not_sourced_from_sdpa")
     taps = (incoming, q, k, v, mask, pre_o, projection, residual)
     fp.require(all(isinstance(n, Node) and tuple(n.meta["val"].shape) == shape
-                   for n, shape in zip(taps, SHAPES, strict=True)), "unexpected_attention_tap_shape")
+                   for n, shape in zip(taps, shapes, strict=True)), "unexpected_attention_tap_shape")
     sig = copy.deepcopy(graph.graph_signature)
     fp.require(len(sig.output_specs) == 1 and sig.output_specs[0].kind is OutputKind.USER_OUTPUT
                and sig.output_specs[0].arg.name == logits.name, "unexpected_original_output_signature")

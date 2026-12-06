@@ -542,3 +542,12 @@ operands, pre-O, and O replay each downstream stage bitwise. Reconstructed
 operands already differ on row 0; this is uncached-only, not an explanation
 of the native row-3/4 gap and not evidence for the cached route. Live
 diagnostic exit 0. Workflow: 202 tests, four skipped. Independent review open.
+
+
+## R block-9 actual cached operand stage replay
+
+[Report](qwen-r-cached-attention-row0-20261206.md) and
+[aggregate receipt](qwen-r-cached-attention-row0-20261206.json).
+Native cached stage replay matches all five positions exactly from
+actual operands. Compact reconstruction still exceeds the old gate;
+the donor intervention and physical Android remain open.

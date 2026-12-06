@@ -923,3 +923,44 @@ differs by 5.125999451e-6 and the compact residual by 6.103515625e-5.
 Keep the row-exchange gate and cache model unchanged. Next bind cached
 actual operands or implement a native no-op-equivalent hook. Meeting due
 after iteration 42. No device, privacy or independent-review claims.
+
+
+## Iteration 42 - WORK-0006 R block-9 cached operand replay
+
+Run `goal-qwen-r-cached-attention-row0-20261206` on parent
+`65554b03ec39c50026577f2fa0d1f06ba530037f`. Bound the layered cached
+SDPA owner and checked fresh output tape, original logits, taps 17/18,
+all 196 executed packs, both sidecars and actual masks. Matched SDPA,
+packed O, addition and masked-tail replay at zero measured error
+from actual operands across all five positions. Compact row-0 gate
+still fails at 6.103515625e-5. Failed attempts and serial exit 0 in
+[evidence](../WORK-0006-private-shared-learning/qwen-r-cached-attention-row0-20261206.md).
+Next use signed actual K/V slot swaps or independent authorized physical
+Android, never a tolerance waiver. No independent review or release.
+
+## Meeting after iteration 42 - actual asynchronous Math and Research answers
+
+2026-12-06 UTC. GlaDOS read the current Math and Research journal revisions
+and their unresolved device/quality boundaries. Both peers answered these
+questions directly before seeing iteration 42's runtime outcome. The
+responses are recorded here with attribution; neither peer changed a
+journal this time, or reviewed or approved the eventual patch.
+
+- Read: work/agent-journals/math.md | bytes: 14861 | sha256: 247221b7d87a7f7afc8030cddf399dbd48e5dc399e30fd7eb093099b155b6cf1
+- Read: work/agent-journals/research.md | bytes: 13013 | sha256: 06e0deb098d2819b93ce06e1799498c8dc0f213f5d35ecd7153b273311e51fd7
+- The other journals remain at the hashes listed in the prior meeting;
+  their latest section and SHA-256 were rechecked at the 65554b0 parent.
+
+| ID | WORK | GlaDOS question | Respondent | Status and next action |
+| --- | --- | --- | --- | --- |
+| G42-Q1 | WORK-0006 | How can separate K-only, V-only and combined row-2 interventions be evaluated? | Math | Answered: verify both native no-op routes first and use signed vector deltas at pre-O, O and residual. Measure interaction as combined change minus the two individual changes; compare with the observed gap and hold packed O fixed. |
+| G42-Q2 | WORK-0006 | Which controls and uncertainty summary show a credible effect? | Math | Answered: exact self-sham, earlier rows unchanged, two nonzero masked fills, donor reversal with coherent positions, identical orientation, overshoot/asymmetry and a frozen signal floor. Report each preregistered prefix; synthetic prefixes do not make a population CI. |
+| G42-Q3 | WORK-0002 / WORK-0006 | What would warrant promotion beyond a local layer effect? | Math | Answered: better raw and paired B−A final logits on held-out prefixes, no cache/mask/latency/RSS regressions, physical Android A→B→A and untouched bilingual quality. Privacy and review stay separate. |
+| G42-Q4 | WORK-0006 | How should native cached/uncached operands be aligned and exchanged? | Research | Answered: fresh method, fixed R positions 0–4, serialize immediately, bitwise reopen, original logits, tap17/18, all 196 executed packs and PTDs. Exchange post-RoPE K/V at key-position axis, all paired GQA copies, with per-query actual masks and fixed Q/O; check position-2 source consistency through cached steps 2–4. |
+| G42-Q5 | WORK-0002 / WORK-0006 | Which device tests can run independently from this Linux path? | Research | Answered: [physical arm64 API26+ toy runner](../WORK-0006-private-shared-learning/android-split-device-runner-20261206.md), shell_v2 and two-sided hashes, fresh A→B→A and five rejections. Then real app-private JNI and restart/rollback, invalid sidecar leaves active artifact unchanged. Linux does not cover OS, dispatch or app lifecycle. |
+| G42-Q6 | WORK-0006 | What if cached taps fail to preserve the original graph behavior? | Research | Answered: stop and retain failed evidence; prefer authorized physical toy test. Source fallback is exact pinned ExecuTorch KVCache.update/SDPA with a true runtime observer and digest/no-op checks, not a purported native result from Python reconstruction. |
+
+Coordinator disposition: no tolerance waiver and no privacy/profile, device
+or release gate closed here. Carry the signed two-direction design forward
+only after preserving both native paths. The actual answers above are
+methodological input, not a product decision or independent review.
