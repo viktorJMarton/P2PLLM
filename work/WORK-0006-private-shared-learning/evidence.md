@@ -632,3 +632,12 @@ rechecked the actual five-file staged fixture against the prior trust pins
 with no ADB lookup or execution. A same-size one-bit change was refused
 without a receipt. The [sanitized receipt](android-split-host-staging-20261206.json)
 is not device evidence and cannot waive target-side hashes and rejections.
+
+
+## Process-exit reference for a synthetic split composition
+
+[Design and observed results](android-split-activation-host-20261206.md).
+Four process exits on Linux before/after artifact and SQLite boundaries
+reopened A/A/A/B respectively; explicit rollback then reopened A. The
+existing pinned synthetic graph/sidecars were checked, not loaded.
+Android app integration and power-loss/security evidence remain open.

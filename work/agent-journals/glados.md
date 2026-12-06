@@ -1041,3 +1041,17 @@ scope is explicitly host only. [Evidence](../WORK-0006-private-shared-learning/a
 Next run the normal path only on an authorized physical arm64/API26+
 target; app-private restart/rejection and on-device model quality remain
 separate. No Android execution, release, or independent review.
+
+
+## Iteration 47 - WORK-0006 host split activation crash reference
+
+Run `goal-android-split-activation-host-20261206` on parent
+`30926e9f445aa6c48f055334ed3b5ae10c663e21`. Checked APK/JNI still
+uses one fixed PTE + tokenizer with no PTD or composition selector.
+Added isolated SQLite and verified immutable pair host prototype; exact
+four child-exit boundaries, launch/reopen, explicit rollback, corrupt
+candidate/active/previous guards. Seven focused tests and separate
+pinned fixture process exits observed. [Evidence](../WORK-0006-private-shared-learning/android-split-activation-host-20261206.md).
+No app path, Android, privacy, power-loss, or independent review claim.
+Next verify native compatible two-file app binding without relaxing
+the real hardware gate. Meeting due after 48.

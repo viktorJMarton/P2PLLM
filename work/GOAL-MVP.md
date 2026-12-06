@@ -181,6 +181,11 @@ rechecks the exact staged five-file synthetic fixture independently of
 ADB. The real authorized target, app-private restart and actual Qwen
 remain separate gates.
 
+The [host process-exit activation reference](WORK-0006-private-shared-learning/android-split-activation-host-20261206.md)
+preserves transaction boundaries and explicit rollback for the pinned
+synthetic pair, without loading it. Android still has no PTD activation
+binding and device replay remains open.
+
 ## Working rules
 
 Capture acceptance evidence and exact revision for each slice. Keep one
