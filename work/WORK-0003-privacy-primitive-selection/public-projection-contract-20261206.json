@@ -1,0 +1,31 @@
+{
+  "schema_version": 1,
+  "scope": "public_synthetic_owner_codec_only",
+  "backend_executed": false,
+  "network_used": false,
+  "user_data_used": false,
+  "deterministic_local_simulation": true,
+  "cryptographic_security_claim": false,
+  "outputs_saved": false,
+  "dequantization_denominator": 16384,
+  "arithmetic_only_modulus": 2147483647,
+  "shapes": [
+    {
+      "depth": 64,
+      "width": 128,
+      "fixture_cases": 35,
+      "exact_match": true,
+      "split_contribution_match": true,
+      "elapsed_ns": 263146076
+    },
+    {
+      "depth": 256,
+      "width": 512,
+      "fixture_cases": 35,
+      "exact_match": true,
+      "split_contribution_match": true,
+      "elapsed_ns": 4370403846
+    }
+  ],
+  "max_rss_kib": 20456
+}

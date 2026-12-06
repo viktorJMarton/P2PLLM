@@ -902,6 +902,11 @@
       "sha256": "ff4e96cd1ddf955930ff23961b265e99029554471fd209659bd211434e0790f6"
     },
     {
+      "path": "tests/test_projection_public_contract.py",
+      "bytes": 2685,
+      "sha256": "165a790b0545c54baa8eb5f63f779b981aa69640b4939e0ff27c657aa1e7cfac"
+    },
+    {
       "path": "tests/test_quality_pilot.py",
       "bytes": 2092,
       "sha256": "3e1fdf43edbf8116042e0893a63bcd4ce1f032b0bd8f31b92848ce3e28292b92"
@@ -1112,6 +1117,11 @@
       "sha256": "491e627b4c92e9656d480c2a2a25dc7955c614e3b2ba6e270b618ba3caecbe3e"
     },
     {
+      "path": "tools/check_public_projection_contract.py",
+      "bytes": 2704,
+      "sha256": "84f0b3ccbb2846a3b1c1780c7998a817a23ed7cf24424639cfdc601afc4b2b40"
+    },
+    {
       "path": "tools/check_sib200_semantic_repeat.py",
       "bytes": 4512,
       "sha256": "fae6097f60e8942f3996b193fa00d62861f7dce32b3058c2d5da9bfa4b536b32"
@@ -1170,6 +1180,11 @@
       "path": "tools/probe_antlr_wheel.py",
       "bytes": 4616,
       "sha256": "ce992073b084327ed97aa63f557c90f61ca4e05668447e7b9fd671f2e3822e68"
+    },
+    {
+      "path": "tools/projection_public_contract.py",
+      "bytes": 2075,
+      "sha256": "5afb95f39cad4269203faece04df76a8fc92e752ac08282eea8ad1e93df51a36"
     },
     {
       "path": "tools/quality_pilot.py",
@@ -1553,13 +1568,13 @@
     },
     {
       "path": "work/WORK-0003-privacy-primitive-selection/events.jsonl",
-      "bytes": 1,
-      "sha256": "01ba4719c80b6fe911b091a7c05124b64eeece964e09c058ef8f9805daca546b"
+      "bytes": 572,
+      "sha256": "9ac87356ad97033e132e88aa02f3eb4e3ae87e14105c09cd38844f6c60038408"
     },
     {
       "path": "work/WORK-0003-privacy-primitive-selection/evidence.md",
-      "bytes": 1286,
-      "sha256": "4614349ba7987ed9b76fa20712abdce4f452b865e69d2aa04260dfa8b26e3e75"
+      "bytes": 2982,
+      "sha256": "83dc1229e01c0274693a6823d2c549c16b1c3c096c2c1848b7780d387a6ae24e"
     },
     {
       "path": "work/WORK-0003-privacy-primitive-selection/experiment-plan.md",
@@ -1585,6 +1600,11 @@
       "path": "work/WORK-0003-privacy-primitive-selection/journal.md",
       "bytes": 91,
       "sha256": "fe545bc664bbf4ff8c11244198796e9b4d1d0ff55b424c571368e3d4953099ba"
+    },
+    {
+      "path": "work/WORK-0003-privacy-primitive-selection/public-projection-contract-20261206.json",
+      "bytes": 740,
+      "sha256": "d2bc030bccafc2d3a80a0f118732f040a6ffab400bfc1362f8f64b64468d6b39"
     },
     {
       "path": "work/WORK-0004-session-conformance/brief.md",
@@ -2323,8 +2343,8 @@
     },
     {
       "path": "work/agent-journals/glados.md",
-      "bytes": 100246,
-      "sha256": "c350238ed039b7a07f26f92f417ea2685e91aa4fe343d2179169316d11276f72"
+      "bytes": 103783,
+      "sha256": "c40baeee5bae59636cd871e7a4bfeb3f2a59f5c644c14fe2c122317a906beb96"
     },
     {
       "path": "work/agent-journals/hive-review.md",

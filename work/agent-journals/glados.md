@@ -1165,3 +1165,34 @@ target package, exact contents and signatures.
 [Evidence](../WORK-0006-private-shared-learning/android-split-apk-pair-20261206.md).
 No install, Android runtime, cloud upload, production package or
 independent review. Meeting due after 54.
+
+
+## Iteration 54 - WORK-0003 strict synthetic projection contract
+
+Run `goal-public-projection-contract-20261206` on parent
+`aa046c57e04e5e28749c8fbc1f4fd816f04646c3`. Defined checked
+fixed-point input/output boundary and observed exact integer and
+rescale agreement for 70 public fixtures, including recombined
+two-contribution arithmetic in one trusted process.
+[Evidence](../WORK-0003-privacy-primitive-selection/evidence.md#stage-a-contract-and-two-local-contributions-2026-12-06).
+No crypto, backend, privacy/phone acceptance or independent review.
+
+
+## Meeting after iteration 54 - test APK and arithmetic/quality boundaries
+
+- Read: work/agent-journals/math.md | bytes: 14861 | sha256: 247221b7d87a7f7afc8030cddf399dbd48e5dc399e30fd7eb093099b155b6cf1
+- Read: work/agent-journals/research.md | bytes: 13013 | sha256: 06e0deb098d2819b93ce06e1799498c8dc0f213f5d35ecd7153b273311e51fd7
+
+| ID | WORK | GlaDOS question | Respondent | Status and next action |
+| --- | --- | --- | --- | --- |
+| G54-Q1 | WORK-0006 | What proves the signed pair actually executes, and what differs in Firebase? | Research | Answered: verify signed artifact and require eight exact result cases and raw success marker on authorized ARM64. A hosted test additionally needs approved project and machine, recognizable runner results and a separate device receipt. Infrastructure/parser failure is not JNI failure. |
+| G54-Q2 | WORK-0006 | What non-repetitive test can probe meaning without opening the test split? | Research | Answered proposal: preregister a fixed within-language text permutation on the same dev groups, hold menus and objectives fixed, compare actual input vs matched distractor margin and accuracy with grouped uncertainty. It tests input dependence, not learning or generalization. |
+| G54-Q3 | WORK-0004 / WORK-0006 | Which Android proofs may share one handset without being conflated? | Research | Answered: signed fixture and authenticated Linux/Android toy tasks get separate receipts. Current APK has no network permission. Only a separate, authorized digest-bound synthetic delivery path could join transport and activation. |
+| G54-Q4 | WORK-0006 | What did aggregate repeat establish and what alternative control could falsify the weak Hungarian path? | Math | Answered proposal: it establishes repeated dev totals only. Freeze a crossed input and instruction language control and report HU separately; require practical paired HU improvement and no material EN regression before investigating further. No tuning on this evidence. |
+| G54-Q5 | WORK-0006 | What distinguishes exact toy A/B/A from application rollback? | Math | Answered: separate signed build is not even run evidence; A/B/A output is not crash recovery. One app installation must maintain immutable verified generations, survive interrupted commit/relaunch and explicit rollback without stale fallback. |
+| G54-Q6 | WORK-0003 | How do two local contributions respect the signed fixed-point contract? | Math | Answered: sum residue projections before centered decode and rescale once, reject type/shape and ambiguous bounds, compare against wide integer oracle. Here only prequantized inputs and deterministic local masks are used; no secure sharing or privacy assertion. |
+
+Research and Math actually replied read-only. This is coordination,
+not independent review. The two optional dev experiments are distinct
+hypotheses; neither promotes a rubric, opens holdout data, or modifies
+the frozen acceptance thresholds. No change to Android or the privacy registry.
