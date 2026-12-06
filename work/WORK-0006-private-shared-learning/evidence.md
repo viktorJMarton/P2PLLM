@@ -594,3 +594,32 @@ frozen v1 study and untouched test separate.
 
 Live diagnostic exited 0 in the pinned Linux CPU environment.
 Workflow profile ran 214 tests, four skipped, exit 0.
+
+
+## Frozen development menu-remapping diagnostic
+
+[Plan](sib200-letter-order-dev-20261206.md) and
+[aggregate receipt](sib200-letter-order-dev-20261206.json). Pinned Qwen
+reproduced the exact original scores/digests; none of the four arms fitted
+or read train/test. Composition of the same seven displayed options
+strongly changed which topic the model emitted.
+
+| Arm | English dominant decoded topic | Hungarian dominant decoded topic | EN/HU exact topic agreement vs original |
+| --- | --- | --- | ---: |
+| Original | Health 99/99 | Health 64/99 | 99 / 99 |
+| Remap only | Science/technology 99/99 | Geography 99/99 | 0 / 0 |
+| Reorder only | Travel 96/99 | Science/technology 98/99 | 0 / 35 |
+| Both | Geography 99/99 | Geography 99/99 | 0 / 0 |
+
+Neither a fixed-letter, fixed-rank nor fixed-topic rule explains all
+four arms. For example EN rank stability is 0/99 for reorder alone but
+99/99 for both; neither reaction generalizes to other layouts. All three
+paired mean macro-F1 intervals against original include zero, and this did
+not produce a useful corrected rubric. Treat layout sensitivity as a
+diagnostic on these prompts, not general Qwen weakness or a cause proven
+by these four variants. Do not select a new rubric for final test from
+these runs. If pursuing utility on this task, freeze a distinct semantic
+objective control before scoring; do not extend the same dose ladder
+just to improve a letter rubric. Keep the train-only character comparator
+and unchanged Qwen as distinct references and prioritize independent
+Android evidence. Exit 0; workflow ran 218 tests (four skipped).

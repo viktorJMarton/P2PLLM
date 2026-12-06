@@ -991,3 +991,40 @@ unchanged chose only health in EN and only two labels in HU.
 [Evidence](../WORK-0006-private-shared-learning/evidence.md#train-derived-public-development-comparators).
 Use train-derived strength as a reference, not evidence for federated
 improvement. No test read, device run, or review; next meeting after 45.
+
+
+## Iteration 45 - WORK-0006 bilingual letter/order controls
+
+Run `goal-sib200-letter-order-dev-20261206` on parent
+`87a275accd787bb3000151c0a6e93ac77dc92791`. In a frozen two-by-two dev
+diagnostic the original Qwen scores and output digests match the archive.
+Remapping or combining remap plus reorder changes every decoded topic in
+both languages; reordering alone preserves 0/99 EN and 35/99 HU.
+No universal letter/rank/semantic rule and no useful new rubric shown.
+[Evidence](../WORK-0006-private-shared-learning/evidence.md#frozen-development-menu-remapping-diagnostic).
+No training, final test, device claims or promotion. Next freeze a
+distinct control or work the Android staging gate independently.
+
+## Meeting after iteration 45 - actual asynchronous Math and Research answers
+
+2026-12-06 UTC. GlaDOS read both current journals and the device/quality
+handoff boundaries. Both peers answered directly before seeing iteration
+45's runtime receipt. Replies were transcribed here because neither peer
+edited a journal. No independent review or release approval follows.
+
+- Read: work/agent-journals/math.md | bytes: 14861 | sha256: 247221b7d87a7f7afc8030cddf399dbd48e5dc399e30fd7eb093099b155b6cf1
+- Read: work/agent-journals/research.md | bytes: 13013 | sha256: 06e0deb098d2819b93ce06e1799498c8dc0f213f5d35ecd7153b273311e51fd7
+
+| ID | WORK | GlaDOS question | Respondent | Status and next action |
+| --- | --- | --- | --- | --- |
+| G45-Q1 | WORK-0006 | What distinguishes code, rank and semantic-topic behavior? | Math | Answered: retain all three identities internally; use within-group comparisons, bijection control and deranged prompts, score decoded topic for each arm. Letter/topic or topic/rank are collinear in one-factor controls; report eligible contrast count and do not infer general effects from one rotation. |
+| G45-Q2 | WORK-0006 | How can dev diagnostics inform a fair model trial? | Math | Answered: bootstrap whole bilingual groups, show per-class support and compare unchanged, majority and train-only NB. Train local/pooled/federated on matched exposures with unique coverage separate. Restrict conclusions to dev; never select on final test. |
+| G45-Q3 | WORK-0006 | When should larger doses stop in favor of a different objective? | Math | Answered proposal only: freeze a 20pp code/rank-over-topic stickiness rule with paired lower bound above zero and no candidate clearing prior utility gate before any confirmation. Consider a separate semantic-label or restricted conditional loss control; no retrospective threshold or adaptive dose ladder. |
+| G45-Q4 | WORK-0002 / WORK-0006 | What device preparation proceeds while hardware is unattached? | Research | Answered: verify the exact five-file staged split bundle and app-private restart/rejection plan without hardware. On approved physical arm64 API26+, run pinned shell split A→B→A and five rejections; app-private kill/relaunch and rollback are separate. No fake ADB/QEMU equivalence. |
+| G45-Q5 | WORK-0002 / WORK-0006 | Which utility comparisons should stay frozen and separate? | Research | Answered: keep train-only NB as task reference and unchanged Qwen as anchor; retest a remapped prompt only as a distinct diagnostic. Match data/budgets among learning arms. Keep unchanged G01, physical rollback, security profile and device interop independently assessed. |
+| G45-Q6 | WORK-0002 / WORK-0006 | How do source citations and changes preserve original pins? | Research | Answered: use installed lock and primary research, immutable model/data snapshots and exact pinned implementation for effective options. Record hashes; stage any needed version experiment as separate pinned A/B, never silently change lock or model. |
+
+Coordinator disposition: this run does not adopt a retrospective stop rule
+or change v1. The next development choice is a separately frozen control or
+independent physical-device preparation. Device, privacy and approval gates
+remain open.

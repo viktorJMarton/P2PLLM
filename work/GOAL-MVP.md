@@ -171,6 +171,11 @@ Qwen's frozen letter rubric collapses to one English code and two
 Hungarian codes. A future adapter must earn a more meaningful comparison;
 the untouched test and actual product-quality gates remain open.
 
+The [fixed letter/order diagnostic](WORK-0006-private-shared-learning/evidence.md#frozen-development-menu-remapping-diagnostic)
+shows strong menu sensitivity in the frozen development rubric without
+a useful replacement. Keep v1 and its final test untouched. Test a
+separate semantic objective only if its design is frozen first.
+
 ## Working rules
 
 Capture acceptance evidence and exact revision for each slice. Keep one
