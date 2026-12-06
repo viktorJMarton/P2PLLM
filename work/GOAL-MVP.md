@@ -136,7 +136,11 @@ decision is not an implemented capability.
    was close locally against its matched reference but regressed aggregate
    A/B logit RMS versus the fixed original comparator. Keep the existing
    baseline; do not promote the larger variant.
-   Android activation/rollback and privacy remain pending.
+   The [fixed Linux cached split replay](WORK-0006-private-shared-learning/qwen-full-cached-split-20261206.md)
+   demonstrated cache history and exact A/B/A reopen with the same packed
+   matrices and PTDs, but one of two prefixes diverged numerically from the
+   uncached graph. Keep it as a laboratory candidate. Android execution,
+   activation/rollback and privacy remain pending.
 
 ## Working rules
 

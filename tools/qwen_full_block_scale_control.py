@@ -33,7 +33,8 @@ def frozen_receipt():
     return receipt
 
 
-def read_artifact(artifact_dir, previous, *, delegate_count=len(split.BASE_NAMES), ordered=False, executed=False):
+def read_artifact(artifact_dir, previous, *, delegate_count=len(split.BASE_NAMES), ordered=False,
+                  executed=False, token_count=split.TOKEN_COUNT):
     from executorch.exir._serialize._flatbuffer_program import _flatbuffer_to_program
     from executorch.exir._serialize._program import _get_extended_header
     from executorch.exir.schema import DataLocation, DelegateCall
@@ -96,7 +97,7 @@ def read_artifact(artifact_dir, previous, *, delegate_count=len(split.BASE_NAMES
             q = w["quant_params"]
             input_dims = x["tensor_value"]["dims"]
             fp.require(convert["xnode_union"]["output_id"] == node["input1_id"]
-                       and input_dims[-1] == k and math.prod(input_dims[:-1]) == split.TOKEN_COUNT
+                       and input_dims[-1] == k and math.prod(input_dims[:-1]) == token_count
                        and x["quant_params_type"] == "PerTokenDynamicQuant"
                        and x["tensor_value"]["datatype"] == "xnn_datatype_qdint8"
                        and w["quant_params_type"] == "PerChannelGroupQuant"

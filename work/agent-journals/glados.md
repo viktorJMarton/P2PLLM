@@ -642,3 +642,15 @@ Next: test the bounded full-Qwen cached path with independent no-cache
 reference and explicit stale-state controls, or use a verified authorized
 handset for the staged synthetic first step. Neither lane substitutes for the
 separate Android/Linux peer, quality, privacy or owner approval gates.
+
+## Iteration 31 - WORK-0006 full pinned Linux one-token cached split
+
+Run `goal-qwen-full-cached-split-20261206`, baseline `9e764b1c9c15963e824186207a945541602e554b`.
+All 196 ordered packed pairs and A/B external bytes matched the uncached
+comparator. Fresh A/B/A, rewriting a second prefix and a deliberate stale
+history control showed real cache behavior on Linux. An input-dependent gap
+remains (up to 0.7942 individual and 0.4109 paired), despite agreement on
+these 20 top-1 checks. No change to production Android, quality or privacy.
+[Evidence](../WORK-0006-private-shared-learning/qwen-full-cached-split-20261206.md).
+Keep the fixed baseline; next locate the first divergence and compare
+one/five-token quantization vs identical-tensor attention. Meeting after 33.
