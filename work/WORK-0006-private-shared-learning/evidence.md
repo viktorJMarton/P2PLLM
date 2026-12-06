@@ -706,3 +706,9 @@ nor generalization was tested. No model or recipe promotion.
 packaged test-only files passed local APK signature, manifest and payload
 checks. There is still no observed handset installation, ART test,
 app rollback or cloud test result.
+
+## Public bilingual dev text-substitution control
+
+[sib200-text-control-20261206](sib200-text-control-20261206.md) tests matching versus a previously frozen,
+same-language derangement under one fixed semantic scoring rule.
+The held-out set, Android, adaptation and privacy are out of scope.

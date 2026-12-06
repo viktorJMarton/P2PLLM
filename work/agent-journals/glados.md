@@ -1196,3 +1196,12 @@ Research and Math actually replied read-only. This is coordination,
 not independent review. The two optional dev experiments are distinct
 hypotheses; neither promotes a rubric, opens holdout data, or modifies
 the frozen acceptance thresholds. No change to Android or the privacy registry.
+
+
+## Iteration 55 - WORK-0006 public dev text-substitution control
+
+Run `goal-sib200-text-control-20261206` on parent
+`470be7b039a205a32e1bdad2c2d0672465cb0109`. Followed G54-Q2 with one
+pinned bilingual, label-blind derangement and matching-arm parity.
+[Evidence](../WORK-0006-private-shared-learning/sib200-text-control-20261206.md). No training, final evaluation,
+device/privacy evidence or independent review. Next meeting after 57.
