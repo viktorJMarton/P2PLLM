@@ -658,3 +658,35 @@ The test-only package has no permissions and is separate from the app.
 Both Java classes compile with the pinned Android platform jar. The
 manifest, eight-case sequence and four fixture pins were checked; the
 suite was not executed under Android ART. No handset or rollback evidence.
+
+
+## Frozen semantic continuation diagnostic: parity stop
+
+[Predeclared recipe](sib200-semantic-dev-20261206.md). The first complete-run
+attempt exited 1 in the forward-stage cache/uncached parity guard
+([sanitized failure receipt](sib200-semantic-failed-20261206.json)).
+Neither a new task score nor an unchanged-baseline fingerprint was obtained
+from that aborted run. The separate `--parity-only` run on the frozen neutral
+and first dev group in English and Hungarian passed the numeric bound:
+the maximum cached-versus-uncached difference across its four checks was
+0.0000371933, and reversing scoring order changed none of those scores.
+The [preflight receipt](sib200-semantic-parity-20261206.json) does not
+override the failed broader run. No threshold or scoring objective was
+changed, and no training or final test was run.
+
+
+A second complete attempt (351.12 seconds, Linux CPU) kept the same
+score arithmetic, cohorts and tolerance, adding only parity-failure
+reporting. Its four embedded oracle checks and archived A–G comparator
+digest passed. The [aggregate receipt](sib200-semantic-rerun-20261206.json)
+shows continued mode collapse without neutral subtraction. Average
+bilingual macro-F1 deltas vs the archived comparator: sum +0.0015
+(95% paired interval −0.0206 to +0.0208), mean +0.0268 (−0.0003 to
++0.0533), neutral-adjusted +0.3273 (+0.2562 to +0.3811).
+The last arm scored 0.5577 English and 0.1759 Hungarian (60/99 Hungarian
+predictions were health); the train-only character comparator remains
+ahead in both languages. These are dev-only observations from one
+completed, not independently repeated run. The unmatched first parity
+failure stays open. Do not select or deploy a recipe from this; next
+independently repeat and isolate the failed guard, or freeze a fresh
+comparison on a development cohort without touching the final split.

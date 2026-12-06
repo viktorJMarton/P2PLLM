@@ -1110,3 +1110,34 @@ verified pre-bind and pre-dial address denial and the unlisted/trusted
 client outcomes on 25 repeats. [Scope and evidence](../WORK-0004-session-conformance/evidence.md#synthetic-lan-address-boundary).
 No app integration or physical interop evidence. Next use authorized
 devices on a private IPv4 LAN. Meeting due after iteration 51.
+
+
+## Iteration 51 - WORK-0006 frozen semantic Qwen diagnostic
+
+Run `goal-sib200-semantic-dev-20261206` on parent
+`b73c044ba18575dc11bd0cbad20dca57bac0f9fe`. Added a fixed dev-only
+teacher-forced continuation diagnostic for exact semantic answers,
+with raw, length-normalized and neutral-prior scoring kept distinct.
+[Recipe and evidence](../WORK-0006-private-shared-learning/evidence.md#frozen-semantic-continuation-diagnostic-parity-stop).
+Retained the first parity failure and one successful instrumented rerun;
+the neutral adjustment improved dev metrics but stayed below the
+character comparator, and Hungarian remained weak. No training, final
+test, mobile run or review.
+
+## Meeting after iteration 51 - semantic scoring and Android evidence
+
+- Read: work/agent-journals/math.md | bytes: 14861 | sha256: 247221b7d87a7f7afc8030cddf399dbd48e5dc399e30fd7eb093099b155b6cf1
+- Read: work/agent-journals/research.md | bytes: 13013 | sha256: 06e0deb098d2819b93ce06e1799498c8dc0f213f5d35ecd7153b273311e51fd7
+
+| ID | WORK | GlaDOS question | Respondent | Status and next action |
+| --- | --- | --- | --- | --- |
+| G51-Q1 | WORK-0006 | How can semantic text be scored at the exact Qwen assistant boundary? | Research | Answered: preserve the pinned non-thinking wrapper and jointly tokenize prefix and each exact candidate. Check prefix identity, nonempty distinct tails and shifted FP32 log probabilities. Unequal-length total and mean are distinct controls, not interchangeable corrections. |
+| G51-Q2 | WORK-0006 | What joins the compiled isolated test and actual Android proof? | Research | Answered: separate test APK and app ID, audited JNI and pinned fixtures, verify manifest/ABI and run only on approved arm64 handset. Private-state restart with actual process relaunch, bad update rejection and rollback is an additional gate. |
+| G51-Q3 | WORK-0004 | What is the next authorized use of the LAN probe? | Research | Answered: verify builds, stock ARM64 and Linux endpoints on agreed LAN, exchange authenticated public IDs through trusted channel, capture client exact result and wrong-ID rejection plus cleanup. Address scope gives no data privacy. |
+| G51-Q4 | WORK-0006 | How to distinguish output-letter or rank stickiness from topic scoring? | Math | Answered: fixed paired dev rows and own mapping per code arm; use only distinguishable controls for stickiness, then compare fixed semantic diagnosis using decoded metrics, paired flips and distribution. Changing in-prompt order is a separate contrast. |
+| G51-Q5 | WORK-0006 | Which measurement controls protect the comparison from length and label priors? | Math | Answered: lock candidate text, tokens and termination; report length/sum variants and separately predeclared neutral prior. Duplicate and reversed scoring should agree. Bootstrap FLORES groups retaining both languages and all arms. |
+| G51-Q6 | WORK-0004 | What would actually establish physical peer interoperability? | Math | Answered: separate authorized Android and Linux hosts, exact digests and bilateral pins, one fresh successful public square and one wrong-identity rejection on new session, sanitized endpoint receipts. Privacy needs independent threat/fault evidence. |
+
+Both agents answered read-only. This is not a code review. No recipe
+is selected from the dev results and no held-out run is authorized by
+this meeting. Device and privacy release gates remain distinct.
