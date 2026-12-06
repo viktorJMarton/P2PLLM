@@ -1084,3 +1084,16 @@ Both agents answered read-only. This is a coordination meeting, not an
 independent code review or approval. Keep the synthetic JNI Lab outside
 the app. Next verify actual allowed debug-runtime integration separately,
 and do not treat compile output as a device or Qwen pass.
+
+
+## Iteration 49 - WORK-0006 isolated synthetic Android instrumentation
+
+Run `goal-android-toy-instrumentation-20261206` on parent
+`143e5dd8ce113a09869f8b891d99dac86ee0ba8a`. Added separate,
+test-only self-targeted instrumentation, bounded app-cache staging
+and eight observed-on-host-shell oracle cases mapped into Android JNI
+calls. Both Java sources compiled against the already approved API 35
+archive, and static checks confirmed manifest isolation, case order and
+four fixture pins. [Evidence and next gate](../../native/executorch-split-smoke/android-instrumentation/README.md).
+No APK or device execution; app restart, rollback, actual Qwen and review
+remain open. Do not mix in the production package.

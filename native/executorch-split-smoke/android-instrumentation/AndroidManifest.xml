@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<manifest xmlns:android="http://schemas.android.com/apk/res/android"
+    package="org.p2pai.splitlab">
+    <uses-sdk android:minSdkVersion="26" android:targetSdkVersion="35" />
+    <application android:allowBackup="false" android:hasCode="true"
+        android:label="P2PLLM synthetic adapter lab" android:testOnly="true" />
+    <instrumentation android:name=".FixtureInstrumentation"
+        android:targetPackage="org.p2pai.splitlab" />
+</manifest>

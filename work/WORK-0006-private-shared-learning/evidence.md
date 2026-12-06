@@ -649,3 +649,12 @@ Android app integration and power-loss/security evidence remain open.
 Opt-in JNI is isolated and does not change the app; the copied fixture
 contract and native CLI checks are shared. Android execution,
 app-private restart, rollback and independent review remain open.
+
+
+## Separate Android instrumentation source compiles
+
+[Compile and scope](../../native/executorch-split-smoke/android-instrumentation/README.md).
+The test-only package has no permissions and is separate from the app.
+Both Java classes compile with the pinned Android platform jar. The
+manifest, eight-case sequence and four fixture pins were checked; the
+suite was not executed under Android ART. No handset or rollback evidence.

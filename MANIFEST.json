@@ -662,6 +662,21 @@
       "sha256": "284253cb1390bd6f74b00144521c7300ed6e6dd80d513a22787a08180f8f2aff"
     },
     {
+      "path": "native/executorch-split-smoke/android-instrumentation/AndroidManifest.xml",
+      "bytes": 490,
+      "sha256": "6b6974d3dc2d5c54eef80074e51faf5a61831868a9276be9b4e49d5ffdcfe0a3"
+    },
+    {
+      "path": "native/executorch-split-smoke/android-instrumentation/README.md",
+      "bytes": 3100,
+      "sha256": "80159cf0a7169f1bd63e182f0dca5d8d7d07af5d371a417ae0e41a580adf6e8c"
+    },
+    {
+      "path": "native/executorch-split-smoke/android-instrumentation/java/org/p2pai/splitlab/FixtureInstrumentation.java",
+      "bytes": 3218,
+      "sha256": "e3ce2638b8391479fa795ee8f984c0db098c62b7d880dfa22b215ec0328c8455"
+    },
+    {
       "path": "native/executorch-split-smoke/android-r27.cmake",
       "bytes": 917,
       "sha256": "147636ab572d6b62b43cf20404c67e563dd62c0ea1ddd8977d11fe1363eb546c"
@@ -1618,13 +1633,13 @@
     },
     {
       "path": "work/WORK-0006-private-shared-learning/events.jsonl",
-      "bytes": 22132,
-      "sha256": "f5a1c307b11285d5d4e5c9c2a55567dac3f986714e4b41057cf6e7fc33d9f7e5"
+      "bytes": 22654,
+      "sha256": "df4005982dc558ef455d2f68ed3f48d79f8bcf88bc080f6eed442a6d84d8fb7b"
     },
     {
       "path": "work/WORK-0006-private-shared-learning/evidence.md",
-      "bytes": 36115,
-      "sha256": "bc7d5cbb77af8c09ef9a6f35b87751816261b1974ea13b2a9d84d24979bc41ab"
+      "bytes": 36546,
+      "sha256": "613729b8dc6f99cb867b593acd9e1c5f1f52ae21737212cf4e2bb0ba06dfaaaa"
     },
     {
       "path": "work/WORK-0006-private-shared-learning/freeze-a-pooled-control-20261206.json",
@@ -2223,8 +2238,8 @@
     },
     {
       "path": "work/agent-journals/glados.md",
-      "bytes": 94276,
-      "sha256": "987bba4e8a9b9f0ae0c6b4f7b171ba673f2f5a3ba871c4d9b0eb09c931b31ead"
+      "bytes": 94988,
+      "sha256": "144fddab151eef365abb25fb39763380ca2e1711977689a5f865f0da4346cf61"
     },
     {
       "path": "work/agent-journals/hive-review.md",

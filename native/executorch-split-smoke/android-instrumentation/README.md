@@ -1,0 +1,54 @@
+# Separate Android synthetic instrumentation
+
+This is source for a **test-only APK with its own package**
+(`org.p2pai.splitlab`), not an Android application module or a release.
+No Android permissions, network, user prompts or model files are required.
+The manifest instruments its own installed package. The harness stages
+only four bounded fixture files to a fresh directory inside its app cache.
+The [native lab](../../../work/WORK-0006-private-shared-learning/android-split-jni-lab-20261206.md)
+validates exact bytes, executes three fixed vectors per valid load, and
+rejects the other paths before parsing. It returns statuses only. The
+instrumentation removes its own staged files and returns a count.
+
+## Build inputs and next authorized handset run
+
+Use an already authorized Android 35 SDK/Build Tools installation; do
+not accept new terms silently. With the API 35 `android.jar` as the boot
+classpath, compile both Java sources (the lab's existing `NativeFixture`
+and this directory's `FixtureInstrumentation`) for Java 8 bytecode.
+Use API 26 as the minimum for the DEX and package. Bundle only:
+
+- This test-only manifest and those two classes in `classes.dex`.
+- The existing ARM64 `libp2p_split_jni_lab.so` in
+  `lib/arm64-v8a/`, built and verified using the isolated NDK recipe.
+- `toy.pte`, `adapter-a.ptd`, `adapter-b.ptd`, `corrupt.ptd` under
+  `assets/`, with the exact pins in `tools/check_android_split_device.py`.
+  Do not include an adapter named `missing.ptd`.
+
+Align and sign with a development key on that approved build machine.
+Do not use the release key. Inspect the built APK for manifest package,
+test-only flag, zero requested permissions, arm64 library and exact
+fixture digests before touching the device.
+
+On an explicitly authorized ARM64 API 26+ device, install the separate
+test package with `adb -s SERIAL install -t FILE.apk`, then use
+`adb -s SERIAL shell am instrument -w org.p2pai.splitlab/.FixtureInstrumentation`.
+Require `status=verified`, `passed_cases=8` and instrumentation result OK
+(`INSTRUMENTATION_CODE: -1`); the shell process exit alone is not proof.
+Record device, APK hash and instrumentation result. Remove this separate
+test app when finished. Do not select or uninstall the production app.
+There is no app process restart, activation or rollback in this test.
+
+## Observed compile checkpoint
+
+The exact owner-approved `platform-35_r02.zip` matched the SHA-256 in
+`config/development-windows.json`. Its cross-platform `android.jar`
+(SHA-256 `4566663c3876e022b4fa4ced8c8697c4ab1688267f090114fd92d027b32e619b`)
+compiled both Java classes on Linux, using
+`-source 8 -target 8 -bootclasspath android.jar`; both outputs had class
+major version 52. Static checks matched the self-targeted, test-only,
+no-permissions manifest, the same eight-case order as the shell probe,
+and exact sizes and SHA-256 pins of the four staged inputs.
+No new license was accepted. No compatible approved APK build tools
+or authorized handset were attached. No APK, DEX, installation, Android
+library load, instrumentation invocation, or real app rollback was observed.
