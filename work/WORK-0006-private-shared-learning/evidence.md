@@ -291,3 +291,51 @@ a stronger pooled control before blaming federation for low task scores.
 Separately, Research identified a guarded synthetic static-PTE feasibility
 route that preserves the immutable base checkpoint. It cannot replace the
 planned genuine split-artifact activation and rollback test.
+
+
+## Public Qwen pooled budget diagnostic
+
+The [pre-execution recipe](qwen-pooled-dose-dev.md) changes the optimization
+budget only; both fits see the same 28 public rows, with fixed order, rank,
+layer, basis and token mask. Short is two steps at 0.2 (56 target exposures).
+Strong continues six steps at 0.8 (224 total target exposures), so this is not
+a learning-rate-only ablation. The short B digest and dev summary match the
+previous pooled arm exactly, and unchanged dev digests match the standalone
+reference. The frozen basis and full base-model fingerprint are unchanged.
+
+```sh
+"$VENV/bin/python" -I tools/qwen_pooled_dose_dev.py   "$SIB200_ROOT" "$MODEL_DIR" ./new-public-pooled-dose-dev.json
+```
+
+One pinned Linux CPU run exited 0 in 436.865 s,
+4.53 GiB peak RSS; see the [scalar receipt](qwen-pooled-dose-dev-20261206.json).
+
+| Checkpoint | HU correct | EN correct | HU dev target CE | EN dev target CE | HU target margin | EN target margin |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: |
+| unchanged | 12/99 | 11/99 | 2.3195 | 3.6297 | -1.3231 | -3.1008 |
+| short | 13/99 | 11/99 | 2.3027 | 3.5935 | -1.2920 | -3.0541 |
+| strong | 22/99 | 10/99 | 2.1537 | 3.2384 | -1.0407 | -2.5723 |
+
+Same-row train target CE: 3.2655 before the
+first update, 3.2378 at the short
+checkpoint, 2.9711 at strong. B norm was
+0.105384 at short and 1.243331 at strong.
+Strong vs unchanged flipped HU 17 corrected, 7 regressed, 37 wrong-to-other-wrong; EN 0 corrected, 1 regressed, 1 wrong-to-other-wrong.
+Mean-language macro-F1 delta +0.00011, paired 95% interval [-0.01537, +0.01390];
+the strong checkpoint did not cross the frozen dev signal gate. Full-vocabulary CE, the seven-way margin,
+and actual classification utility measure distinct effects. Do not equate
+more probability assigned to label tokens with better choice among labels.
+
+This is exploratory development data, not held-out test performance,
+general answer quality, federation, privacy, Android or activation evidence.
+The run does not write rows, predictions, tensors, updates or weights.
+
+Next, Math and Research independently favored isolating coverage from
+capacity. Compare the rank-2 dose above to a run with four fixed, disjoint,
+class/client-balanced blocks of 28 rows, each visited twice, starting with
+the same first block. It preserves 224 exposures and the rate schedule but
+increases unique groups from 14 to 56. Report input-token work separately.
+Add seven-label conditional CE: full target CE equals conditional label CE
+plus the penalty for probability outside the eligible set. Do not change
+rank, layer or exposure in this experiment, infer generality from one
+fixed coverage procedure, or score final test.

@@ -837,6 +837,11 @@
       "sha256": "5d03559c389a837adfbbb023b3f3979fe75d79223aa1cccae7c093535a2a4442"
     },
     {
+      "path": "tests/test_qwen_pooled_dose_dev.py",
+      "bytes": 976,
+      "sha256": "cb4c977b34952460fe49cb9d6eb432154df190bcd2db6b32128d716ad951c730"
+    },
+    {
       "path": "tests/test_qwen_sib200_dev_baseline.py",
       "bytes": 2230,
       "sha256": "b2e19c136b39fa6346a307d46300f5e5cdc3a3e63bdb2a2152c2e798e495cc2d"
@@ -977,6 +982,11 @@
       "sha256": "d0ba8fe01d80fcfd3d64f44a22d72c8e0410715522120386bb55b7b4d1554696"
     },
     {
+      "path": "tools/qwen_pooled_dose_dev.py",
+      "bytes": 9208,
+      "sha256": "075b86c86a5aa5b4fda84327e857827d8f13a7b36230ef6480e9567bab465adf"
+    },
+    {
       "path": "tools/qwen_sib200_dev_baseline.py",
       "bytes": 5322,
       "sha256": "dd2c2faaaba48bc863adb40290b5040ae1a4ba15d24d2ca2e4c7ee841ea1cee5"
@@ -1033,8 +1043,8 @@
     },
     {
       "path": "work/GOAL-MVP.md",
-      "bytes": 8219,
-      "sha256": "a8eba273132a3606e54ac17e1a3d49ae9445c1e27092a962fce6a8263284d31d"
+      "bytes": 8445,
+      "sha256": "2ac51a7804949a862d48f5caad5adcd9f4902cd8e1f910ba28435f73398946fc"
     },
     {
       "path": "work/INDEX.md",
@@ -1273,13 +1283,13 @@
     },
     {
       "path": "work/WORK-0006-private-shared-learning/events.jsonl",
-      "bytes": 2283,
-      "sha256": "1001aebe1a7152a2b8093933fbe9705db1c7db435ba4fcde7af46ef9d9f8ab88"
+      "bytes": 2715,
+      "sha256": "6c589487129f5d903bd8f5979ad8817534fde5088f9ef996727eeea6f503c8f0"
     },
     {
       "path": "work/WORK-0006-private-shared-learning/evidence.md",
-      "bytes": 17170,
-      "sha256": "45c44cf41a8b31af487f745602850fb467b8b1be4c7c034d9e744f87c6a87519"
+      "bytes": 19861,
+      "sha256": "0ad8d4fff1c6ebeeb3716541fdf6da4ced39af27a8fec234adfa522d88cf20b2"
     },
     {
       "path": "work/WORK-0006-private-shared-learning/freeze-a-pooled-control-20261206.json",
@@ -1310,6 +1320,16 @@
       "path": "work/WORK-0006-private-shared-learning/qwen-one-step-control.md",
       "bytes": 2065,
       "sha256": "8f5ebfe3f1e7d0ecbd971fe5013abc59a66d42c09c7331442c7fd7415e98eaf4"
+    },
+    {
+      "path": "work/WORK-0006-private-shared-learning/qwen-pooled-dose-dev-20261206.json",
+      "bytes": 9396,
+      "sha256": "dddf56a339007a98e4672443d2b40d37400c684be04ce223981cc1245ab91d0c"
+    },
+    {
+      "path": "work/WORK-0006-private-shared-learning/qwen-pooled-dose-dev.md",
+      "bytes": 1788,
+      "sha256": "a50a3021b40646fdb20d2cf37e5548bbf3ec0bf75e74b5f07d715aa28a425e65"
     },
     {
       "path": "work/WORK-0006-private-shared-learning/sib200-public-pilot.md",
@@ -1583,8 +1603,8 @@
     },
     {
       "path": "work/agent-journals/glados.md",
-      "bytes": 21087,
-      "sha256": "7901103c25ea9f288544364866b6512e1261bf65f01d5969d93e65e622862b41"
+      "bytes": 21723,
+      "sha256": "565eb4a59bd3585b27b4a9b6daa9fbcc8b363d614e17e6f1f0b22fa27fe71ac2"
     },
     {
       "path": "work/agent-journals/hive-review.md",

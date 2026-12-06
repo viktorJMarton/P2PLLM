@@ -274,3 +274,14 @@ but do not answer all five next-work questions or supply release approval.
 
 Continue public lab work. Mathematical and artifact probes are independent
 of a qualified privacy profile and of the physical-phone product gate.
+
+
+## Iteration 16 - WORK-0006 pooled budget diagnostic
+
+Run `goal-qwen-pooled-dose-dev-20261206`, baseline `6eb130d093edb491fad52070b8698e33f28b7605`.
+Prespecified a stronger pooled-only trajectory, rechecked the prior short
+checkpoint exactly, and measured aggregate CE, eligible-label margins and
+pairwise prediction changes. [Evidence](../WORK-0006-private-shared-learning/evidence.md#public-qwen-pooled-budget-diagnostic).
+Math independently reviewed the diagnostics source; Research proposed a
+same-exposure repeat-versus-fresh-rows control. These are engineering handoffs,
+not closure review, mobile evidence or privacy approval.

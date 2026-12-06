@@ -92,10 +92,12 @@ decision is not an implemented capability.
    is measured and weak under this exact scoring rule. The
    [real Qwen one-step check](WORK-0006-private-shared-learning/evidence.md#public-qwen-one-step-control)
    passed twice. A [small matched-exposure dev comparison](WORK-0006-private-shared-learning/evidence.md#public-qwen-multi-step-development-control)
-   did not show a gain attributable to federation. Next check stronger pooled
-   dev training and synchronized rounds with target-loss/label-margin
-   diagnostics; do not score test or activate these adapters. Android
-   activation/rollback and privacy remain pending.
+   did not show a gain attributable to federation. A [stronger pooled check](WORK-0006-private-shared-learning/evidence.md#public-qwen-pooled-budget-diagnostic)
+   did not cross the fixed dev signal threshold. Next isolate broader train
+   coverage at the same rank, schedule and 224 target-token exposures, and
+   measure classification as well as seven-label conditional CE. Do not
+   score the final test or activate these adapters.
+   Android activation/rollback and privacy remain pending.
 
 ## Working rules
 
