@@ -112,7 +112,7 @@ def emit(torch, model_dir, config, directory, report):
     return a_ref, b_ref
 
 
-def lower_packed(torch, graph, directory, report, values):
+def lower_packed(torch, graph, directory, report, values, *, user_input_count=1, portable_where=False):
     from executorch.backends.xnnpack.partition.config.gemm_configs import LinearConfig
     from executorch.backends.xnnpack.partition.config.xnnpack_config import ConfigPrecisionType
     from executorch.backends.xnnpack.partition.xnnpack_partitioner import XnnpackDynamicallyQuantizedPartitioner
@@ -120,7 +120,7 @@ def lower_packed(torch, graph, directory, report, values):
     from executorch.exir.schema import DelegateCall
 
     b_node, = [name for name, key in graph.graph_signature.inputs_to_buffers.items() if key == B_KEY]
-    fp.require(A_KEY in graph.graph_signature.buffers and len(graph.graph_signature.user_inputs) == 1,
+    fp.require(A_KEY in graph.graph_signature.buffers and len(graph.graph_signature.user_inputs) == user_input_count,
                "missing_portable_adapter_buffers")
 
     # Use known graph-signature provenance rather than a spelling heuristic
@@ -157,6 +157,11 @@ def lower_packed(torch, graph, directory, report, values):
                    for buf in emitted.program.constant_buffer), "missing_internal_frozen_a")
     report["constant_a_verified"] = True
     plan, = emitted.program.execution_plan
+    fp.require(len(plan.inputs) == user_input_count, "serialized_user_input_count_changed")
+    if portable_where:
+        fp.require(any(op.name == "aten::where" and op.overload == "self_out" for op in plan.operators),
+                   "portable_where_op_missing")
+        report["portable_where_and_three_inputs_verified"] = True
     calls = [i.instr_args for chain in plan.chains for i in chain.instructions]
     counts = Counter(d.id for d in plan.delegates)
     report.update(delegate_count=dict(counts), delegate_calls=sum(type(c) is DelegateCall for c in calls),

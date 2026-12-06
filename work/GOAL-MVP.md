@@ -129,7 +129,10 @@ decision is not an implemented capability.
    block 1 attention. A [same-input MLP control](WORK-0006-private-shared-learning/qwen-first-mlp-20261206.md)
    reproduced the block-0 token-3 jump from one modeled activation-code
    change, not from using different down implementations on identical input.
-   Next isolate causal propagation to token 4 and test a bounded mitigation.
+   A [whole-model intervention](WORK-0006-private-shared-learning/qwen-full-seed-intervention-20261206.md)
+   removed almost all of the next-block discrepancy using one reference
+   residual row, but only partly reduced the final-logit and paired-adapter
+   gaps. Next test an implementable precision variant without reference inputs.
    Android activation/rollback and privacy remain pending.
 
 ## Working rules

@@ -517,3 +517,53 @@ contrast. No dispatched kernel code readback, general parity inference, mobile,
 utility, private learning or independent review. [Evidence](../WORK-0006-private-shared-learning/qwen-first-mlp-20261206.md).
 Next test block-1 causal propagation and bounded arithmetic mitigation.
 Formal meeting remains due after iteration 27, before 28.
+
+## Iteration 27 - WORK-0006 whole-model causal suppression test
+
+Run `goal-qwen-full-seed-intervention-20261206`, baseline `3580b9d2ca7e7ff9ad8e06977fb1df9fa620b1ff`.
+Inserted a real selectable probe input at one pinned early residual. Unpatched
+native A/B and reopened A, the first two blocks' no-op check values, and all
+196 ordered packed payloads preserved prior evidence. A row-3 replacement
+removed over 99.96% of next-block attention RMS error at both later positions,
+but final RMS and B−A only partly improved. Reverse substitution and future
+control separated causal contribution from general parity or benefit.
+[Evidence](../WORK-0006-private-shared-learning/qwen-full-seed-intervention-20261206.md).
+No physical device, cache, exact-zero, private learning or release gate
+closed. Diagnostic uses a reference row and is not a deployable fix.
+
+## Meeting after iteration 27 - whole-model suppression versus product evidence
+
+2026-12-06 UTC. These checked-out peer journal snapshots correspond to
+3580b9d2ca7e7ff9ad8e06977fb1df9fa620b1ff. Research and Math replied separately
+in this run; historical journals do not imply any other live participation,
+qualified sign-off or approval.
+
+- Read: work/agent-journals/android-shell.md | bytes: 42114 | sha256: 23a3b11b6241ff25e60525c67bcc047f8dcaef7fc6aa33b332394c2515fe0851
+- Read: work/agent-journals/delivery-review.md | bytes: 25097 | sha256: 00b9d57e5168ea2a06d4bfb08741d3b2b0c26f0dc3858b1f6c2e8df8b95a1bb5
+- Read: work/agent-journals/hive-review.md | bytes: 2825 | sha256: c68a80e833bfbb9c2cbc66a80d197dff21fc4f06b53344187fe53670d730f615
+- Read: work/agent-journals/independent-review.md | bytes: 17925 | sha256: 48753f2bc3d8ae956bbb95144695ac9a3a7d7089c5a376bcf6ecd9b050700819
+- Read: work/agent-journals/inference-android.md | bytes: 50731 | sha256: 32e1fab1739c53376459866c7ca6e56a91104a6dfa6b81b76387fc0af6b176dc
+- Read: work/agent-journals/inference-native.md | bytes: 30124 | sha256: d2e7f33c08145ec5de79f76237fea3719d10fc9c61a900f2e7a7c391669527e1
+- Read: work/agent-journals/interop-peer.md | bytes: 23674 | sha256: f6eae41649126c2c7a36ef12c689d28eee2b61523955fa9533c4c8efba131c09
+- Read: work/agent-journals/math.md | bytes: 13212 | sha256: 1de005ac65f61b85288bb5b1df1b251d95c1e81373bee48db6fa9b408347205c
+- Read: work/agent-journals/phone-staging.md | bytes: 4642 | sha256: d3d8224d0f6992bed33ada4ed72ecfad1afe96e72b1b970b2ba7e0235d1db437
+- Read: work/agent-journals/primary.md | bytes: 164246 | sha256: 00aef7515fd355dd7742c9bf31fd10f97a353423ec94ace95912ffd6f3075b3d
+- Read: work/agent-journals/product-review.md | bytes: 55533 | sha256: 78997d35c807cf5bcba3702fc34c4bb7021e111a6fd31f81d1fdb1de6ac9299d
+- Read: work/agent-journals/protocol-impl.md | bytes: 18304 | sha256: 1d24d399fb7b1723061110ad497a147450b1702cc323b09500280028777f3641
+- Read: work/agent-journals/protocol-security-review.md | bytes: 18204 | sha256: 856ebe32d44667ca71ee447bc1aae1ac8b287f3a23a6cdc5e5c0382b46e7588e
+- Read: work/agent-journals/quality-review-successor.md | bytes: 53478 | sha256: c6736e241160cf17158225a093de6b44d1e50f9a3d230adb1c338c11c81a3f59
+- Read: work/agent-journals/research.md | bytes: 13013 | sha256: 06e0deb098d2819b93ce06e1799498c8dc0f213f5d35ecd7153b273311e51fd7
+- Read: work/agent-journals/sqlite-layer.md | bytes: 52709 | sha256: c33b5c7826d1b7d8f436d87c45924f7c04fd4e77d50912708467c4d736721d68
+
+| ID | WORK | Concrete question / next action | Respondent | Status |
+| --- | --- | --- | --- | --- |
+| G27-Q1 | WORK-0006 / tap provenance | GlaDOS: How should one row be replaced without changing unchanged rows by arithmetic or aliasing? | Research | Research replied: insert a true tensor-bool where, keep raw and selected taps, validate fake input/output metadata, and redirect only the original consumers. |
+| G27-Q2 | WORK-0006 / artifact identity | GlaDOS: Do output-preserving controls require the same PTE hash, or the same execution behavior and packed data? | Research | Research replied: instrumented PTE may have a new hash; require ordered 196 code/scale fingerprints, the same B-only sidecar hashes, and bitwise original logits/taps on false and self-patch controls. |
+| G27-Q3 | WORK-0006 / causal inference | GlaDOS: How much of the original error is removed, and could two backends react differently? | Math | Math replied: compare forward and reverse vector effects in the same orientation; report remaining RMS, directional gain and sign without equating a smaller max with a general fix. |
+| G27-Q4 | WORK-0006 / adapter effect | Math: Does improving a single arm preserve or improve prediction of the paired adapter effect? | GlaDOS | Separate B−A comparisons, A/B/A reopen and same masks; paired effect cannot be inferred from A or B alone. |
+| G27-Q5 | WORK-0006 / mobile cache | GlaDOS: What must a future Android cache proof control when intervention or adapter switches change K/V? | Math / Android inference | Math replied: rebuild or verify fresh cache from the same forced prefix, verify A after B, and test stale cache rejection. Real Android response and evidence still open. |
+| G27-Q6 | WORK-0003/0006 / release authority | GlaDOS: May local public-fixture substitutions be used to admit learned sidecars or substitute for privacy review? | protocol/security and independent reviewer | No new evidence or approval. Keep network-derived updates and any release gated by exact privacy, physical-device and review evidence. |
+
+The next bounded slice may test a practical precision variant independently.
+No agreement about changing a dependency pin, safety profile, acceptance
+criterion or release status was accepted at this meeting.

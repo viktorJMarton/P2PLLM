@@ -491,3 +491,14 @@ one-channel threshold perturbation reproduced the predicted vector, and
 its channel matched the only modeled code change in the real product pair.
 This explains the early discrepancy on this fixture, not the remaining
 full-model mismatch or a product-quality gain.
+
+## Whole-model causal suppression from one early Qwen residual
+
+[Setup and result](qwen-full-seed-intervention-20261206.md) and
+[aggregate receipt](qwen-full-seed-intervention-20261206.json). In a
+full Linux PTE with pinned no-patch logits and all 196 packed pairs
+unchanged, replacing only the early token-3 residual suppressed over
+99.96% of the next-block attention RMS discrepancy at tokens 3/4.
+Final discrepancy fell only partly: most-affected final-token RMS down
+4.2% (A) / 30.3% (B), paired adapter effect down 15.6%. This is a
+reference-based intervention, not an available runtime remedy.
