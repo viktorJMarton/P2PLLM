@@ -1,0 +1,11 @@
+{
+  "schema_version": 1,
+  "status": "match",
+  "identity_fields_match": true,
+  "changed_aggregate_fields": [],
+  "max_observed_parity_error": 3.719329833984375e-05,
+  "frozen_parity_bound": 0.0003,
+  "scope": "aggregate_only_not_per_group_reproducibility",
+  "reference_sha256": "428fdeb37bb5e06d6778ce1ab908d9310c2da45686e44793b57a1830287f54e5",
+  "candidate_sha256": "65e100548e5650f581be713e9599e4c490338fdee1f5f2e882d4c76b5367fddc"
+}

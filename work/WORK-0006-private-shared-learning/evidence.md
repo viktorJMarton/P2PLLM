@@ -690,3 +690,11 @@ completed, not independently repeated run. The unmatched first parity
 failure stays open. Do not select or deploy a recipe from this; next
 independently repeat and isolate the failed guard, or freeze a fresh
 comparison on a development cohort without touching the final split.
+
+
+## Cold-process repeat of the semantic diagnostic
+
+[Fresh Linux repeat and comparator](sib200-semantic-repeat-20261206.md).
+The aggregate tables from the two completed runs matched exactly. The
+first parity failure is still recorded, and neither per-group equality
+nor generalization was tested. No model or recipe promotion.

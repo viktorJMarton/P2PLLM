@@ -1017,6 +1017,11 @@
       "sha256": "fc12d6f9d652adbcf4d7315b5fb9ed820e8a3e8b3e4a56b10ba61307a3ee625d"
     },
     {
+      "path": "tests/test_sib200_semantic_repeat.py",
+      "bytes": 2215,
+      "sha256": "c97e8079dc19cca99456616c42ef0dcc2a016e2589295dd049199b8107b5ef28"
+    },
+    {
       "path": "tests/test_sib200_train_baselines.py",
       "bytes": 1495,
       "sha256": "fabde05a6353b08d16c1ff764fc0ca7f3e2f07f945c2f3d45d31bfbcd83c72e3"
@@ -1085,6 +1090,11 @@
       "path": "tools/check_native_split_smoke.py",
       "bytes": 2763,
       "sha256": "491e627b4c92e9656d480c2a2a25dc7955c614e3b2ba6e270b618ba3caecbe3e"
+    },
+    {
+      "path": "tools/check_sib200_semantic_repeat.py",
+      "bytes": 4512,
+      "sha256": "fae6097f60e8942f3996b193fa00d62861f7dce32b3058c2d5da9bfa4b536b32"
     },
     {
       "path": "tools/compare_quality_pilots.py",
@@ -1643,13 +1653,13 @@
     },
     {
       "path": "work/WORK-0006-private-shared-learning/events.jsonl",
-      "bytes": 23474,
-      "sha256": "f6ed1bdf596f32e6762af9bfdcbb3039416962cdb07c6f2ccba3082024b686a1"
+      "bytes": 23994,
+      "sha256": "e3dec5603b51d007e72856dd1070bdaa45283dffcb83abbdaa135e6e19c0247f"
     },
     {
       "path": "work/WORK-0006-private-shared-learning/evidence.md",
-      "bytes": 38412,
-      "sha256": "f63a4252294de44319d9e6190f2e7277b13be5b90a6bef11acf062c691e185be"
+      "bytes": 38740,
+      "sha256": "af2e3e3524a61d637a6c9333b06da75118d3f19eb0fdfc4c974fc8b24c0f5606"
     },
     {
       "path": "work/WORK-0006-private-shared-learning/freeze-a-pooled-control-20261206.json",
@@ -1982,6 +1992,21 @@
       "sha256": "f1d72787bfd52985f48c7830d72c32773a405e704e95fc6b2ee43fc55a60cdb7"
     },
     {
+      "path": "work/WORK-0006-private-shared-learning/sib200-semantic-repeat-20261206.md",
+      "bytes": 2209,
+      "sha256": "720182dd1936477a8562c62208c7972f500deed5b006178c252970ad82bfa582"
+    },
+    {
+      "path": "work/WORK-0006-private-shared-learning/sib200-semantic-repeat-comparison-20261206.json",
+      "bytes": 440,
+      "sha256": "957d0823fd91bfed8a49b7e1811a6c368a9b6442939a3b54b669e146a1addf35"
+    },
+    {
+      "path": "work/WORK-0006-private-shared-learning/sib200-semantic-repeat-run-20261206.json",
+      "bytes": 6061,
+      "sha256": "65e100548e5650f581be713e9599e4c490338fdee1f5f2e882d4c76b5367fddc"
+    },
+    {
       "path": "work/WORK-0006-private-shared-learning/sib200-semantic-rerun-20261206.json",
       "bytes": 6059,
       "sha256": "428fdeb37bb5e06d6778ce1ab908d9310c2da45686e44793b57a1830287f54e5"
@@ -2268,8 +2293,8 @@
     },
     {
       "path": "work/agent-journals/glados.md",
-      "bytes": 99111,
-      "sha256": "0b6d1c6c3aa891755187285abe2342b619d0b2ed0b94e5509436de028c05a64d"
+      "bytes": 99691,
+      "sha256": "1c8110087798952848fbbf66e6a7a808d1aedbe24a0ef5362efa36c36d79a0da"
     },
     {
       "path": "work/agent-journals/hive-review.md",

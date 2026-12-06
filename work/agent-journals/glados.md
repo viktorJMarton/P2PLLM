@@ -1141,3 +1141,15 @@ test, mobile run or review.
 Both agents answered read-only. This is not a code review. No recipe
 is selected from the dev results and no held-out run is authorized by
 this meeting. Device and privacy release gates remain distinct.
+
+
+## Iteration 52 - WORK-0006 reproducible aggregate comparison
+
+Run `goal-sib200-semantic-repeat-20261206` on parent
+`acb5899b0056f01ecd8fb12cf90d21ce0015d984`. Repeated the frozen
+semantic diagnostic in a fresh pinned Linux CPU process, no score
+changes. Added a strict receipt comparator. Aggregate results matched,
+including the weak Hungarian outcome, with no row-by-row claim.
+[Evidence](../WORK-0006-private-shared-learning/sib200-semantic-repeat-20261206.md).
+The earlier parity denial remains unresolved; no training, final
+test, device or review. Next meeting after 54.
