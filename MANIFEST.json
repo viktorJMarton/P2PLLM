@@ -658,8 +658,8 @@
     },
     {
       "path": "native/executorch-split-smoke/CMakeLists.txt",
-      "bytes": 3231,
-      "sha256": "fb5fbbd57ba66a82a3fe168eba164c22194d9fdb145609c1a4fb883860cdae80"
+      "bytes": 4232,
+      "sha256": "284253cb1390bd6f74b00144521c7300ed6e6dd80d513a22787a08180f8f2aff"
     },
     {
       "path": "native/executorch-split-smoke/android-r27.cmake",
@@ -667,9 +667,29 @@
       "sha256": "147636ab572d6b62b43cf20404c67e563dd62c0ea1ddd8977d11fe1363eb546c"
     },
     {
+      "path": "native/executorch-split-smoke/fixture_probe.h",
+      "bytes": 172,
+      "sha256": "bc00075051f66aef72bc8d7482fdba287e949085a92f03c90e4605951b3f7d7f"
+    },
+    {
+      "path": "native/executorch-split-smoke/java/org/p2pai/splitlab/NativeFixture.java",
+      "bytes": 406,
+      "sha256": "10352256456af77779e2c5f82eaf3d25c4a47b4269832dfa2b695dee0e901e79"
+    },
+    {
+      "path": "native/executorch-split-smoke/jni_lab.cpp",
+      "bytes": 1074,
+      "sha256": "21cc983e9fc04d6392e132e59cd55b1a28c089518b5e0e53c911ce8f61e182dd"
+    },
+    {
       "path": "native/executorch-split-smoke/smoke.cpp",
-      "bytes": 4872,
-      "sha256": "22c75c9137e7b2e45882351390419f82a6d8cd67105132b56f652127613557a0"
+      "bytes": 4757,
+      "sha256": "16a2a7d25bd2a277a6d5d975e48bd4681437abb874dcb534e6275d3af396e90f"
+    },
+    {
+      "path": "native/executorch-split-smoke/standalone.cpp",
+      "bytes": 574,
+      "sha256": "a4211a040523cdbd5f4ec8918d18fbbb52f1f2cca5739b56ba240f98701e923e"
     },
     {
       "path": "native/executorch-split-smoke/static_bionic_tls.S",
@@ -1577,6 +1597,11 @@
       "sha256": "5fdee88b2f7530d76f7d5daa6adacd16042d2647560d7a4386c439f70e18f91d"
     },
     {
+      "path": "work/WORK-0006-private-shared-learning/android-split-jni-lab-20261206.md",
+      "bytes": 4516,
+      "sha256": "4dfb8b2a27cf6227d646bdf5cd8054c3ac2e80445a6165193680f61b733301fb"
+    },
+    {
       "path": "work/WORK-0006-private-shared-learning/android-split-native-smoke-20261206.json",
       "bytes": 3845,
       "sha256": "12ffbe5f28b31eb8e5f41e051fc2c7ce243caffaf682f18ee1cfacb94f4a5378"
@@ -1593,13 +1618,13 @@
     },
     {
       "path": "work/WORK-0006-private-shared-learning/events.jsonl",
-      "bytes": 21537,
-      "sha256": "3c87fa0d38048ddca5bdb7282f3b27a8399a1e975f5033b79f55c68237709ebb"
+      "bytes": 22132,
+      "sha256": "f5a1c307b11285d5d4e5c9c2a55567dac3f986714e4b41057cf6e7fc33d9f7e5"
     },
     {
       "path": "work/WORK-0006-private-shared-learning/evidence.md",
-      "bytes": 35770,
-      "sha256": "c3f8319d952fe0046bfa8b52d60a5f46837223668878053e9d4048e7ed30f4d4"
+      "bytes": 36115,
+      "sha256": "bc7d5cbb77af8c09ef9a6f35b87751816261b1974ea13b2a9d84d24979bc41ab"
     },
     {
       "path": "work/WORK-0006-private-shared-learning/freeze-a-pooled-control-20261206.json",
@@ -2198,8 +2223,8 @@
     },
     {
       "path": "work/agent-journals/glados.md",
-      "bytes": 91287,
-      "sha256": "c917dbd7a2a27a5c4985cb6bd32f87e4975ec54c2b2e44ec073b17a3b03a4beb"
+      "bytes": 94276,
+      "sha256": "987bba4e8a9b9f0ae0c6b4f7b171ba673f2f5a3ba871c4d9b0eb09c931b31ead"
     },
     {
       "path": "work/agent-journals/hive-review.md",

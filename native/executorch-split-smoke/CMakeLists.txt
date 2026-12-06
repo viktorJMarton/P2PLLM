@@ -39,7 +39,7 @@ endforeach()
 set(EXECUTORCH_ENABLE_LOGGING OFF CACHE BOOL "" FORCE)
 set(EXECUTORCH_ENABLE_EVENT_TRACER OFF CACHE BOOL "" FORCE)
 add_subdirectory("${EXECUTORCH_SOURCE}" et-build EXCLUDE_FROM_ALL)
-add_executable(p2p_split_smoke smoke.cpp)
+add_executable(p2p_split_smoke smoke.cpp standalone.cpp)
 target_include_directories(p2p_split_smoke PRIVATE "${FIXTURE_HEADER_DIR}")
 target_link_libraries(p2p_split_smoke PRIVATE executorch extension_module_static extension_tensor
                        portable_ops_lib)
@@ -55,9 +55,26 @@ if(P2P_BIONIC_USER_EMULATION)
     message(FATAL_ERROR "Static Bionic emulation requires the pinned Android cross toolchain")
   endif()
   enable_language(ASM)
-  add_executable(p2p_split_smoke_static smoke.cpp static_bionic_tls.S)
+  add_executable(p2p_split_smoke_static smoke.cpp standalone.cpp static_bionic_tls.S)
   target_include_directories(p2p_split_smoke_static PRIVATE "${FIXTURE_HEADER_DIR}")
   target_link_libraries(p2p_split_smoke_static PRIVATE executorch extension_module_static
                         extension_tensor portable_ops_lib)
   target_link_options(p2p_split_smoke_static PRIVATE -static -Wl,--undefined=p2p_tls_align)
+endif()
+
+option(P2P_BUILD_SPLIT_JNI_LAB "Build the standalone Android synthetic JNI library" OFF)
+if(P2P_BUILD_SPLIT_JNI_LAB)
+  if(NOT P2P_ANDROID_CLANG)
+    message(FATAL_ERROR "The synthetic JNI library requires the pinned Android cross toolchain")
+  endif()
+  # Not registered with Gradle or used by the production app. Hide the toy
+  # fixture internals and linked static symbols from other native libraries.
+  add_library(p2p_split_jni_lab SHARED smoke.cpp jni_lab.cpp)
+  set_target_properties(p2p_split_jni_lab PROPERTIES CXX_VISIBILITY_PRESET hidden
+                        VISIBILITY_INLINES_HIDDEN YES)
+  target_include_directories(p2p_split_jni_lab PRIVATE "${FIXTURE_HEADER_DIR}")
+  target_link_libraries(p2p_split_jni_lab PRIVATE executorch extension_module_static
+                        extension_tensor portable_ops_lib log)
+  target_link_options(p2p_split_jni_lab PRIVATE -static-libstdc++
+                      -Wl,--exclude-libs,ALL -Wl,--no-undefined)
 endif()

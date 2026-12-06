@@ -2,6 +2,7 @@
 #include <executorch/extension/tensor/tensor.h>
 #include <executorch/runtime/platform/runtime.h>
 #include "fixture_bytes.h"
+#include "fixture_probe.h"
 
 #include <array>
 #include <cerrno>
@@ -89,7 +90,10 @@ int smoke(const std::string& base, const std::string& selection, bool arm_b) {
   const auto adapter_path = verified.directory + "/adapter.ptd";
   if (!write_exact(model_path, fixture_pte) || !write_exact(adapter_path, adapter)) return 4;
 
-  executorch::runtime::runtime_init();
+  [[maybe_unused]] static const bool runtime_ready = [] {
+    executorch::runtime::runtime_init();
+    return true;
+  }();
   Module module(model_path, adapter_path, Module::LoadMode::File);
   if (module.load_method("forward") != executorch::runtime::Error::Ok) return 5;
   constexpr std::array<std::array<float, 2>, 3> input{{{1, 2}, {3, -1}, {0, 0}}};
@@ -110,18 +114,15 @@ int smoke(const std::string& base, const std::string& selection, bool arm_b) {
 }
 }  // namespace
 
-int main(int argc, char** argv) {
-  if (argc != 4) return 2;
-  const std::string arm = argv[1], scenario = argv[2], base = argv[3];
-  if ((arm != "a" && arm != "b") || base.empty() || base.front() != '/' || base.size() > 1024) return 2;
-  const bool b = arm == "b";
-  std::string read_name;
-  if (scenario == "valid") read_name = b ? "adapter-b.ptd" : "adapter-a.ptd";
-  else if (scenario == "wrong-valid") read_name = b ? "adapter-a.ptd" : "adapter-b.ptd";
-  else if (scenario == "corrupt") read_name = "corrupt.ptd";
-  else if (scenario == "missing") read_name = "missing.ptd";
-  else return 2;
-  const int code = smoke(base, read_name, b);
-  std::puts(code == 0 ? "verified" : code == 3 ? "rejected_before_load" : "fixture_failed");
-  return code;
+int p2p_split_fixture_probe(const char* root, bool arm_b, int scenario) {
+  if (!root) return 2;
+  const std::string base(root);
+  if (base.empty() || base.front() != '/' || base.size() > 1024) return 2;
+  switch (scenario) {
+    case 0: return smoke(base, arm_b ? "adapter-b.ptd" : "adapter-a.ptd", arm_b);
+    case 1: return smoke(base, arm_b ? "adapter-a.ptd" : "adapter-b.ptd", arm_b);
+    case 2: return smoke(base, "corrupt.ptd", arm_b);
+    case 3: return smoke(base, "missing.ptd", arm_b);
+    default: return 2;
+  }
 }

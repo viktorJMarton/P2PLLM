@@ -1055,3 +1055,32 @@ pinned fixture process exits observed. [Evidence](../WORK-0006-private-shared-le
 No app path, Android, privacy, power-loss, or independent review claim.
 Next verify native compatible two-file app binding without relaxing
 the real hardware gate. Meeting due after 48.
+
+## Iteration 48 - WORK-0006 isolated synthetic Android-target JNI
+
+Run `goal-android-toy-jni-20261206` on parent
+`bde2aa232f56047a2e0b13838b93209750325d2f`. Separated the toy fixture
+probe from the CLI entry point and added an opt-in Android-target JNI
+library and Java declaration outside the Android app. See
+[bounded build and checks](../WORK-0006-private-shared-learning/android-split-jni-lab-20261206.md).
+No production runner, Gradle, APK or hardware change. Independent review
+and actual ART/runtime remain open.
+
+## Meeting after iteration 48 - WORK-0006 JNI scope and app restart
+
+- Read: work/agent-journals/math.md | bytes: 14861 | sha256: 247221b7d87a7f7afc8030cddf399dbd48e5dc399e30fd7eb093099b155b6cf1
+- Read: work/agent-journals/research.md | bytes: 13013 | sha256: 06e0deb098d2819b93ce06e1799498c8dc0f213f5d35ecd7153b273311e51fd7
+
+| ID | WORK | GlaDOS question | Respondent | Status and next action |
+| --- | --- | --- | --- | --- |
+| G48-Q1 | WORK-0006 | Which two-file API exists at the pin and is the app using it? | Research | Answered: generic Module takes model path and external data-map path, but the distinct text runner takes tokenizer and optional sidecars; current JNI passes empty vector. Keep these paths distinct. |
+| G48-Q2 | WORK-0006 | What does an Android-target JNI link actually show? | Research | Answered: exact headers, ABI/export and link closure, not class loading, Android dependency namespace, SELinux, JNI execution or lifecycle. Record only observed build evidence. |
+| G48-Q3 | WORK-0006 | How can the toy reach Android without altering the release runner? | Research | Answered: separate debug-only bridge and arm64 library/test assets, app-private verified fixtures, exact output and restart/rollback assertions; do not wire release packaging. |
+| G48-Q4 | WORK-0006 | What proves the toy consumed the distinct PTDs? | Math | Answered: identical graph with three signed A/B/A vector oracles, including zero input isolating the bias, and swapped-valid or corrupt/missing inputs rejected before load. Compilation cannot show these. |
+| G48-Q5 | WORK-0006 | What controls does real app rollback need? | Math | Answered: immutable verified generation consumed by fresh invocation; cold B restart, explicit rollback and cold A restart. Kill at commit boundaries; wrong candidate, damaged active/previous and stale cache must fail closed, not silently fallback. |
+| G48-Q6 | WORK-0006 | Which real performance and privacy gates are separate? | Math | Answered: real pinned Qwen sidecar and fixed-token cache/fresh parity, separate held-out HU/EN quality under matched resource budgets; approved threat profile and leakage/dropout/integrity/peer review independently. |
+
+Both agents answered read-only. This is a coordination meeting, not an
+independent code review or approval. Keep the synthetic JNI Lab outside
+the app. Next verify actual allowed debug-runtime integration separately,
+and do not treat compile output as a device or Qwen pass.

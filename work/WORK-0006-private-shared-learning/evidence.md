@@ -641,3 +641,11 @@ Four process exits on Linux before/after artifact and SQLite boundaries
 reopened A/A/A/B respectively; explicit rollback then reopened A. The
 existing pinned synthetic graph/sidecars were checked, not loaded.
 Android app integration and power-loss/security evidence remain open.
+
+
+## Synthetic JNI boundary prepared for an Android runtime test
+
+[Build evidence and remaining runtime gate](android-split-jni-lab-20261206.md).
+Opt-in JNI is isolated and does not change the app; the copied fixture
+contract and native CLI checks are shared. Android execution,
+app-private restart, rollback and independent review remain open.
