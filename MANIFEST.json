@@ -667,9 +667,19 @@
       "sha256": "6b6974d3dc2d5c54eef80074e51faf5a61831868a9276be9b4e49d5ffdcfe0a3"
     },
     {
+      "path": "native/executorch-split-smoke/android-instrumentation/AndroidTargetManifest.xml",
+      "bytes": 476,
+      "sha256": "9b9f32ce0fded945b4fc71b79e881829b846aea37c81fdd5fd33576b16b002f5"
+    },
+    {
+      "path": "native/executorch-split-smoke/android-instrumentation/AndroidTestManifest.xml",
+      "bytes": 584,
+      "sha256": "348a2c26e7ef3bdf2149550615fc48634c2d106bfc6e22235b1f016190e5ce21"
+    },
+    {
       "path": "native/executorch-split-smoke/android-instrumentation/README.md",
-      "bytes": 3100,
-      "sha256": "80159cf0a7169f1bd63e182f0dca5d8d7d07af5d371a417ae0e41a580adf6e8c"
+      "bytes": 3630,
+      "sha256": "c1834e2d3e54db1b2e9c38faebce022b5b57f01649f47157eb1b63b866993afb"
     },
     {
       "path": "native/executorch-split-smoke/android-instrumentation/java/org/p2pai/splitlab/FixtureInstrumentation.java",
@@ -820,6 +830,11 @@
       "path": "tests/test_audit_sib200_split.py",
       "bytes": 1829,
       "sha256": "04ee0eda61a30dedeb83cc1cf5890891b737f8f8c9b3d920f564d4dceeade2ff"
+    },
+    {
+      "path": "tests/test_build_split_android_apks.py",
+      "bytes": 1860,
+      "sha256": "296e9b17cc5fb87d8b4a20f47d9270c7fcfb0fc0d99b3e6ab0a98d5d86ddefbe"
     },
     {
       "path": "tests/test_check_interop_lab.py",
@@ -1065,6 +1080,11 @@
       "path": "tools/build_phone_runner.py",
       "bytes": 8030,
       "sha256": "3329d84dd31efbad4b9e6e0070478e74ef444dcf20d2b97808d0d49c29f91f10"
+    },
+    {
+      "path": "tools/build_split_android_apks.py",
+      "bytes": 7529,
+      "sha256": "aeae16d641ecf4f82213e31aa8bf32b8abc516fb9bdfe3003e73429c84fc3175"
     },
     {
       "path": "tools/check_android_split_device.py",
@@ -1622,6 +1642,16 @@
       "sha256": "dc356d3f5f1283bee48808353611fbf5bb0ce157e6f66025e973815a49645b83"
     },
     {
+      "path": "work/WORK-0006-private-shared-learning/android-split-apk-pair-20261206.json",
+      "bytes": 519,
+      "sha256": "2f4d72ecd4f7f3a26def44f60c54d26e346e2f720477b025b71754cd18e18bfa"
+    },
+    {
+      "path": "work/WORK-0006-private-shared-learning/android-split-apk-pair-20261206.md",
+      "bytes": 2778,
+      "sha256": "d76ccb42b32c916f2654b4b673d0c9cd0cdbd1aa5581819a61ac0fb403f7661d"
+    },
+    {
       "path": "work/WORK-0006-private-shared-learning/android-split-device-runner-20261206.md",
       "bytes": 4803,
       "sha256": "b86c6ab423d54a62e520b5920bd2ce41d455d29c04d29c825a8988b31f2a6345"
@@ -1653,13 +1683,13 @@
     },
     {
       "path": "work/WORK-0006-private-shared-learning/events.jsonl",
-      "bytes": 23994,
-      "sha256": "e3dec5603b51d007e72856dd1070bdaa45283dffcb83abbdaa135e6e19c0247f"
+      "bytes": 24528,
+      "sha256": "8d381bf2d07b2096502d8c60004b0ade6b177771e7ecfaf06c3467f7645ffe12"
     },
     {
       "path": "work/WORK-0006-private-shared-learning/evidence.md",
-      "bytes": 38740,
-      "sha256": "af2e3e3524a61d637a6c9333b06da75118d3f19eb0fdfc4c974fc8b24c0f5606"
+      "bytes": 39050,
+      "sha256": "a6db4c1465f0bc97c0af1f04d982d9665a3d8b96193ad9ed7a01ebee72aafb61"
     },
     {
       "path": "work/WORK-0006-private-shared-learning/freeze-a-pooled-control-20261206.json",
@@ -2293,8 +2323,8 @@
     },
     {
       "path": "work/agent-journals/glados.md",
-      "bytes": 99691,
-      "sha256": "1c8110087798952848fbbf66e6a7a808d1aedbe24a0ef5362efa36c36d79a0da"
+      "bytes": 100246,
+      "sha256": "c350238ed039b7a07f26f92f417ea2685e91aa4fe343d2179169316d11276f72"
     },
     {
       "path": "work/agent-journals/hive-review.md",

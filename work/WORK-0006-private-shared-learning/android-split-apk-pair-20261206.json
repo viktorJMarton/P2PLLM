@@ -1,0 +1,17 @@
+{
+  "schema_version": 1,
+  "scope": "verified_local_build_only",
+  "android_run": false,
+  "firebase_run": false,
+  "debug_certificate_sha256": "b334c16a273d36313045202f271bc48ca566a218d60b43a92976ee8e19ca6522",
+  "apks": {
+    "app": {
+      "package": "org.p2pai.splitlab",
+      "sha256": "1ac195dd6b2f39d29d1f9b3d2f75ec14e8280aba5965f43034fe845a1be1396d"
+    },
+    "test": {
+      "package": "org.p2pai.splitlab.test",
+      "sha256": "b96b4ad4f62ab86716093766d0eb7c3824385e121543b871ea8cf339e57d131c"
+    }
+  }
+}

@@ -698,3 +698,11 @@ comparison on a development cohort without touching the final split.
 The aggregate tables from the two completed runs matched exactly. The
 first parity failure is still recorded, and neither per-group equality
 nor generalization was tested. No model or recipe promotion.
+
+
+## Synthetic Android target and instrumentation APKs built
+
+[Build evidence](android-split-apk-pair-20261206.md). The independently
+packaged test-only files passed local APK signature, manifest and payload
+checks. There is still no observed handset installation, ART test,
+app rollback or cloud test result.

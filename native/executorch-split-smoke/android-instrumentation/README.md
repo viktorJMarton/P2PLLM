@@ -52,3 +52,13 @@ and exact sizes and SHA-256 pins of the four staged inputs.
 No new license was accepted. No compatible approved APK build tools
 or authorized handset were attached. No APK, DEX, installation, Android
 library load, instrumentation invocation, or real app rollback was observed.
+
+## Split APK option
+
+For separate target and instrumentation packages, see the
+[verified local APK build](../../../work/WORK-0006-private-shared-learning/android-split-apk-pair-20261206.md).
+On an authorized handset only, use `adb -s SERIAL install -t` for the
+two APKs, then run
+`adb -s SERIAL shell am instrument -w org.p2pai.splitlab.test/org.p2pai.splitlab.FixtureInstrumentation`.
+Do not use the single-APK component name for the split pair. Require the
+same verified eight-case result and remove only the two lab packages.
