@@ -52,19 +52,21 @@ def predict_dev(groups, rows, predict):
     return predictions
 
 
-def score_dev(groups, rows, predict):
+def score_codes(groups, predictions):
     indices = sorted(groups)
-    scores = {}
-    for lang, codes in predict_dev(groups, rows, predict).items():
-        scores[lang] = {**pilot.metrics(groups, codes, indices),
-                        "correct": sum(codes[i] == groups[i] for i in indices),
-                        "rows": len(codes),
-                        "classified_codes_sha256": hashlib.sha256(
-                            "".join(codes[i] for i in indices).encode("ascii")).hexdigest()}
-    return scores
+    return {lang: {**pilot.metrics(groups, codes, indices),
+                   "correct": sum(codes[i] == groups[i] for i in indices),
+                   "rows": len(codes),
+                   "classified_codes_sha256": hashlib.sha256(
+                       "".join(codes[i] for i in indices).encode("ascii")).hexdigest()}
+            for lang, codes in predictions.items()}
 
 
-def measure(data_root, model_root, receipt):
+def score_dev(groups, rows, predict):
+    return score_codes(groups, predict_dev(groups, rows, predict))
+
+
+def measure(data_root, model_root, receipt, *, summarize=score_codes):
     import resource
 
     groups, rows = read_dev(data_root)
@@ -86,7 +88,7 @@ def measure(data_root, model_root, receipt):
 
     started = time.monotonic()
     with torch.inference_mode():
-        scores = score_dev(groups, rows, predict)
+        scores = summarize(groups, predict_dev(groups, rows, predict))
     elapsed = time.monotonic() - started
     if ref.model_state_fingerprint(model) != receipt["model_state"]:
         raise ref.CheckError("immutable_base_reference_changed")

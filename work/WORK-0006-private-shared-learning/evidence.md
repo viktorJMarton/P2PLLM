@@ -561,3 +561,36 @@ donor directions, the paired native K/V slot-2 swap reproduced the signed
 later residual gap within 9.54e-7 max; K-only and V-only did not. Sham,
 two filler and earlier-row controls passed. This local result does not
 establish source, generality, full-model effect, or a cache fix.
+
+
+## Train-derived public development comparators
+
+[Fixed recipe](sib200-train-baselines-dev-20261206.md) and
+[aggregate receipt](sib200-train-baselines-dev-20261206.json).
+The character NB comparator trained separately per language using all
+701 immutable training groups; neither test data nor row-level scores
+were read into the receipt. The unchanged Qwen outputs re-matched both
+archived digest/score pairs on the same 99 bilingual dev groups.
+
+| Arm | Hungarian macro-F1 / correct | English macro-F1 / correct |
+| --- | ---: | ---: |
+| Unchanged Qwen | 0.0505 / 12 | 0.0286 / 11 |
+| Train-majority | 0.0576 / 25 | 0.0576 / 25 |
+| Train character NB | 0.5939 / 67 | 0.5800 / 66 |
+
+Qwen predicted health for all 99 English groups, and only health
+(64) or science/technology (35) for Hungarian. This identifies collapse
+under the frozen next-letter rule, not poor general Qwen performance.
+NB made predictions in all seven classes but often assigned the first
+two. Macro-F1 gain vs unchanged averaged +0.5474, paired group 95%
+bootstrap [+0.4377, +0.6333]; the majority mean-F1 contrast was +0.0181
+[−0.0067, +0.0398]. NB consumes train labels; unchanged Qwen is a
+zero-fit comparator. This is a practical task baseline and a warning
+against using a weak unchanged model as the only bar for federated
+utility, not equal training exposure, an adapter/Android result or
+evidence of differential privacy. Test remains unopened. Next separate
+letter/prompt effects from actual topic modeling on dev; keep the
+frozen v1 study and untouched test separate.
+
+Live diagnostic exited 0 in the pinned Linux CPU environment.
+Workflow profile ran 214 tests, four skipped, exit 0.

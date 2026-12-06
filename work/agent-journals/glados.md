@@ -978,3 +978,16 @@ in both directions within 9.54e-7; either branch on its own does not.
 [Evidence](../WORK-0006-private-shared-learning/qwen-r-attention-kv-exchange-20261206.md).
 Keep claims local and unmerged. Follow-up independent contrast and real
 Android remain open. Next meeting due after iteration 45.
+
+
+## Iteration 44 - WORK-0006 independent bilingual task baselines
+
+Run `goal-sib200-train-baselines-dev-20261206` on parent
+`a87aab6a54ba9fabedab5e6a5654502d66697b12`. Reproduced unchanged Qwen
+score and code digests, fit only a majority and a fixed char ngram
+comparator on pinned public train, scored same 99 paired dev groups.
+NB reached HU/EN macro-F1 .5939/.5800 versus unchanged .0505/.0286;
+unchanged chose only health in EN and only two labels in HU.
+[Evidence](../WORK-0006-private-shared-learning/evidence.md#train-derived-public-development-comparators).
+Use train-derived strength as a reference, not evidence for federated
+improvement. No test read, device run, or review; next meeting after 45.

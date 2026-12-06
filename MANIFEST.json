@@ -972,6 +972,11 @@
       "sha256": "d6e4de378571a3b5ab5b62e93a4c053b6adeff728e86c1121de9790928fc1607"
     },
     {
+      "path": "tests/test_sib200_train_baselines.py",
+      "bytes": 1495,
+      "sha256": "fabde05a6353b08d16c1ff764fc0ca7f3e2f07f945c2f3d45d31bfbcd83c72e3"
+    },
+    {
       "path": "tests/test_source_inventory.py",
       "bytes": 1471,
       "sha256": "23d5ee48d06602abcefd2a048fe2472a7608fd6a748888bb04554303db92a2bc"
@@ -1233,8 +1238,8 @@
     },
     {
       "path": "tools/qwen_sib200_dev_baseline.py",
-      "bytes": 5322,
-      "sha256": "dd2c2faaaba48bc863adb40290b5040ae1a4ba15d24d2ca2e4c7ee841ea1cee5"
+      "bytes": 5402,
+      "sha256": "232aaf4e79908c5737e54b91348efcb608f2c408560e0c2405c23249c8a13431"
     },
     {
       "path": "tools/qwen_uncached_attention_taps.py",
@@ -1265,6 +1270,11 @@
       "path": "tools/sib200_pilot.py",
       "bytes": 8551,
       "sha256": "9f5f1f4716ec92ba8a5308712bd98d93a191230413374862ff89e14137184c56"
+    },
+    {
+      "path": "tools/sib200_train_baselines.py",
+      "bytes": 6060,
+      "sha256": "c2fde858b475246826259ff10aeb4e8ed040dd387eb7a2cce8f87567eca24e39"
     },
     {
       "path": "tools/source_inventory.py",
@@ -1298,8 +1308,8 @@
     },
     {
       "path": "work/GOAL-MVP.md",
-      "bytes": 13509,
-      "sha256": "cc66b299d3e9fcce25a75f8eb16ebc348e0a3a4ff49935e4db48880d31439f9b"
+      "bytes": 13922,
+      "sha256": "7931fbe38c7b05db568d2d02691c4a85ef5b96c69783ae9334a2385660a7a64b"
     },
     {
       "path": "work/INDEX.md",
@@ -1553,13 +1563,13 @@
     },
     {
       "path": "work/WORK-0006-private-shared-learning/events.jsonl",
-      "bytes": 19102,
-      "sha256": "cc1d4c12d3c161eadd2da3c3cb1ebea0e94f35d105865e382784817afd338fdb"
+      "bytes": 19770,
+      "sha256": "0cf45f7ac3ac47e57fd1b034d25e2382a788cfed9c60c46fd4fb14c2bebd65e0"
     },
     {
       "path": "work/WORK-0006-private-shared-learning/evidence.md",
-      "bytes": 31582,
-      "sha256": "c847dbd1ef55018c236e62c872364cb0b0ab47188e41494e069b89f03858b2d4"
+      "bytes": 33254,
+      "sha256": "6d168006e7f7f72e11146ffa5ce7bcd5748cd0ea2ab700f488b2ae0e4f2df656"
     },
     {
       "path": "work/WORK-0006-private-shared-learning/freeze-a-pooled-control-20261206.json",
@@ -1872,6 +1882,16 @@
       "sha256": "d999ce8a1d5f85720aa323443452e0bb542b1bb0b00b5bb605b9f22ac8f09950"
     },
     {
+      "path": "work/WORK-0006-private-shared-learning/sib200-train-baselines-dev-20261206.json",
+      "bytes": 13953,
+      "sha256": "8cb4a0197e8b28d5f96445145244fc6f98497b6da816f3b4eef8c0daccc060b1"
+    },
+    {
+      "path": "work/WORK-0006-private-shared-learning/sib200-train-baselines-dev-20261206.md",
+      "bytes": 1511,
+      "sha256": "3620e04b3887f5fd5fcf694c1aa49f28acf6a18be8c5e32a2756e87eb93b5001"
+    },
+    {
       "path": "work/WORK-0006-private-shared-learning/xnnpack-8da4w-split-control-20261206.json",
       "bytes": 1663,
       "sha256": "b137ac35a998364373b2c5a693d6abf3208c6dd7fd3f788dfe524f81a290efed"
@@ -2138,8 +2158,8 @@
     },
     {
       "path": "work/agent-journals/glados.md",
-      "bytes": 85051,
-      "sha256": "091d1b10d00aefca7c05535c2f49a1ee127364627c52329f2f9c0aa12aa3606c"
+      "bytes": 85761,
+      "sha256": "60830d5ac33a25c0a33ef32e55d236cd1d766e9026b9f2c448980e9735396de3"
     },
     {
       "path": "work/agent-journals/hive-review.md",

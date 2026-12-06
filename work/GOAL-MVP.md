@@ -165,6 +165,12 @@ both directions when both parts of slot 2 are exchanged. This scoped
 result is neither an implementation fix nor a result on real Android
 outputs, generalization, or private network operation.
 
+The [train-derived bilingual task comparator](WORK-0006-private-shared-learning/evidence.md#train-derived-public-development-comparators)
+outscored unchanged Qwen by a wide margin in the development cohort.
+Qwen's frozen letter rubric collapses to one English code and two
+Hungarian codes. A future adapter must earn a more meaningful comparison;
+the untouched test and actual product-quality gates remain open.
+
 ## Working rules
 
 Capture acceptance evidence and exact revision for each slice. Keep one
