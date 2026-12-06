@@ -132,7 +132,10 @@ decision is not an implemented capability.
    A [whole-model intervention](WORK-0006-private-shared-learning/qwen-full-seed-intervention-20261206.md)
    removed almost all of the next-block discrepancy using one reference
    residual row, but only partly reduced the final-logit and paired-adapter
-   gaps. Next test an implementable precision variant without reference inputs.
+   gaps. A [self-contained one-layer FP32 path](WORK-0006-private-shared-learning/qwen-full-first-down-fp32-20261206.md)
+   was close locally against its matched reference but regressed aggregate
+   A/B logit RMS versus the fixed original comparator. Keep the existing
+   baseline; do not promote the larger variant.
    Android activation/rollback and privacy remain pending.
 
 ## Working rules

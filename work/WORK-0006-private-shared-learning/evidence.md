@@ -502,3 +502,14 @@ unchanged, replacing only the early token-3 residual suppressed over
 Final discrepancy fell only partly: most-affected final-token RMS down
 4.2% (A) / 30.3% (B), paired adapter effect down 15.6%. This is a
 reference-based intervention, not an available runtime remedy.
+
+## Self-contained one-projection FP32 Qwen alternate path
+
+[Setup and result](qwen-full-first-down-fp32-20261206.md) and
+[aggregate receipt](qwen-full-first-down-fp32-20261206.json). One portable
+FP32 down projection emitted from verified original int4/BF16 weights
+ran without reference inputs, preserving 195 executed packed pairs and
+both adapter sidecars. It removed the local discrepancy relative to the
+matched variant, but increased whole-output logit RMS versus the fixed
+original comparator while decreasing paired adapter-effect error. The
+10.45 MiB-larger candidate was not selected as default.

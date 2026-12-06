@@ -567,3 +567,17 @@ qualified sign-off or approval.
 The next bounded slice may test a practical precision variant independently.
 No agreement about changing a dependency pin, safety profile, acceptance
 criterion or release status was accepted at this meeting.
+
+## Iteration 28 - WORK-0006 self-contained first-down alternate arithmetic
+
+Run `goal-qwen-first-down-fp32-20261206`, baseline `15c4aba9372c65cd87b5652234d4544072ac24ba`.
+Replaced one verified down projection with FP32 activation on the actual
+int4/BF16 contents expanded once. All other 195 packed delegates and both
+PTDs preserved. This ran without reference row inputs, removed most local
+matched-backend differences and improved paired adapter RMS, but worsened
+both raw output RMS values against the fixed original reference and added
+10.45 MiB. Keep the baseline. Research supplied exact executed-FQN and
+weight expansion controls; Math supplied paired-effect and cost analysis.
+No independent review or product acceptance. [Evidence](../WORK-0006-private-shared-learning/qwen-full-first-down-fp32-20261206.md).
+Next prioritize bounded mobile/cache and true hardware evidence rather
+than promote a one-prefix precision toggle. Meeting due after 30.

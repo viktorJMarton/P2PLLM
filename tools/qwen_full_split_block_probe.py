@@ -112,7 +112,8 @@ def emit(torch, model_dir, config, directory, report):
     return a_ref, b_ref
 
 
-def lower_packed(torch, graph, directory, report, values, *, user_input_count=1, portable_where=False):
+def lower_packed(torch, graph, directory, report, values, *, user_input_count=1,
+                 portable_where=False, packed_keys=PACKED_KEYS, portable_constant=None):
     from executorch.backends.xnnpack.partition.config.gemm_configs import LinearConfig
     from executorch.backends.xnnpack.partition.config.xnnpack_config import ConfigPrecisionType
     from executorch.backends.xnnpack.partition.xnnpack_partitioner import XnnpackDynamicallyQuantizedPartitioner
@@ -133,7 +134,7 @@ def lower_packed(torch, graph, directory, report, values, *, user_input_count=1,
                 return False
             weight = node.args[1].args[0]
             key = node_key(ep, weight.name)
-            if key not in PACKED_KEYS:
+            if key not in packed_keys:
                 return False
             if super().check_constraints(node, ep):
                 owned.add(key)
@@ -144,7 +145,7 @@ def lower_packed(torch, graph, directory, report, values, *, user_input_count=1,
     edge = to_edge_transform_and_lower(graph, partitioner=[
         XnnpackDynamicallyQuantizedPartitioner(configs=[OwnedLinear], per_op_mode=True)])
     report["admitted_packed_weights"] = len(owned)
-    fp.require(owned == PACKED_KEYS, "full_block_delegation_not_observed")
+    fp.require(owned == packed_keys, "full_block_delegation_not_observed")
     phase(report, "emission")
     program = edge.to_executorch(config=ExecutorchBackendConfig(
         external_constants=lambda node: "adapter" if node.name == b_node else None))
@@ -156,6 +157,10 @@ def lower_packed(torch, graph, directory, report, values, *, user_input_count=1,
     fp.require(any(len(buf.storage) == len(a_payload) and bytes(buf.storage) == a_payload
                    for buf in emitted.program.constant_buffer), "missing_internal_frozen_a")
     report["constant_a_verified"] = True
+    if portable_constant is not None:
+        fp.require(any(len(buf.storage) == len(portable_constant) and bytes(buf.storage) == portable_constant
+                       for buf in emitted.program.constant_buffer), "missing_internal_expanded_weight")
+        report["portable_expanded_constant_verified"] = True
     plan, = emitted.program.execution_plan
     fp.require(len(plan.inputs) == user_input_count, "serialized_user_input_count_changed")
     if portable_where:
@@ -166,8 +171,8 @@ def lower_packed(torch, graph, directory, report, values, *, user_input_count=1,
     counts = Counter(d.id for d in plan.delegates)
     report.update(delegate_count=dict(counts), delegate_calls=sum(type(c) is DelegateCall for c in calls),
                   portable_operator_count=len(plan.operators))
-    fp.require(counts == {"XnnpackBackend": len(BASE_NAMES)}
-               and report["delegate_calls"] == len(BASE_NAMES), "unexpected_full_graph_delegates")
+    fp.require(counts == {"XnnpackBackend": len(packed_keys)}
+               and report["delegate_calls"] == len(packed_keys), "unexpected_full_graph_delegates")
     with (directory / GRAPH).open("xb") as file:
         program.write_to_file(file)
     program.write_tensor_data_to_file(directory)
