@@ -1,0 +1,158 @@
+{
+  "actual_llm_exercised": false,
+  "android_arm64_dynamic_binary": {
+    "elf_machine": "AArch64",
+    "interpreter": "/system/bin/linker64",
+    "minimum_api": 26,
+    "ndk": "27.0.12077973",
+    "needed": [
+      "liblog.so",
+      "libm.so",
+      "libdl.so",
+      "libc.so"
+    ],
+    "sha256": "10b205e702c044e9d685c66260c1f41ad8960d351df109a453a7fe6833523dce",
+    "size": 3656048
+  },
+  "android_arm64_static_emulation_binary": {
+    "elf_machine": "AArch64",
+    "minimum_api": 26,
+    "sha256": "aa3bab4235a1711f05f01fdfa86b33ae6d3115a4d92bea7696eb989f16b633e5",
+    "size": 5928960,
+    "tls_alignment": 64
+  },
+  "android_os_exercised": false,
+  "cmake_version": "3.31.6",
+  "debian_qemu_package_sha256": "ca6ede739327a20ae5a3498230c8a3a9a072c586e131bc6bcc1201eb1725e336",
+  "durable_activation_exercised": false,
+  "emulation_receipt_bitwise_repeat": true,
+  "fixture": {
+    "ptd": {
+      "a": {
+        "sha256": "ffc63ca55c87c49e6dd6b5e6595d8ede93fc16ba399d056fc49979f63e0a22f8",
+        "size": 264
+      },
+      "b": {
+        "sha256": "598118fe4643b87c52f1991c6fd75540ad235e06ec4b0c2d67c240192dd8b396",
+        "size": 264
+      }
+    },
+    "pte": {
+      "sha256": "5be76ce4fe97d4850a03114eeb3b66a3a16d348db0602b1826dfdb8c42cd4783",
+      "size": 1416
+    },
+    "source_revision": "3b60683923245cf472b7323426920e15623ba361",
+    "synthetic_only": true
+  },
+  "fixture_stage_bitwise_repeat": true,
+  "host": {
+    "actual_model_exercised": false,
+    "android_exercised": false,
+    "binary_sha256": "c228a8db5fe4798b18a26af0747cc922350a835963d11ebd03fc7206e1613fef",
+    "emulator_version": null,
+    "exact_inputs_per_success": 3,
+    "network_exercised": false,
+    "observed": [
+      {
+        "arm": "a",
+        "exit": 0,
+        "scenario": "valid"
+      },
+      {
+        "arm": "b",
+        "exit": 0,
+        "scenario": "valid"
+      },
+      {
+        "arm": "a",
+        "exit": 0,
+        "scenario": "valid"
+      },
+      {
+        "arm": "a",
+        "exit": 3,
+        "scenario": "wrong-valid"
+      },
+      {
+        "arm": "a",
+        "exit": 3,
+        "scenario": "corrupt"
+      },
+      {
+        "arm": "a",
+        "exit": 3,
+        "scenario": "missing"
+      },
+      {
+        "arm": "b",
+        "exit": 3,
+        "scenario": "wrong-valid"
+      },
+      {
+        "arm": "b",
+        "exit": 3,
+        "scenario": "missing"
+      }
+    ],
+    "scope": "host_runtime_only",
+    "synthetic_only": true
+  },
+  "host_flatc_version": "24.3.25",
+  "linux_arm64_user_emulation": {
+    "actual_model_exercised": false,
+    "android_exercised": false,
+    "binary_sha256": "aa3bab4235a1711f05f01fdfa86b33ae6d3115a4d92bea7696eb989f16b633e5",
+    "emulator_version": "qemu-aarch64 version 10.0.13 (Debian 1:10.0.13+ds-0+deb13u1)",
+    "exact_inputs_per_success": 3,
+    "network_exercised": false,
+    "observed": [
+      {
+        "arm": "a",
+        "exit": 0,
+        "scenario": "valid"
+      },
+      {
+        "arm": "b",
+        "exit": 0,
+        "scenario": "valid"
+      },
+      {
+        "arm": "a",
+        "exit": 0,
+        "scenario": "valid"
+      },
+      {
+        "arm": "a",
+        "exit": 3,
+        "scenario": "wrong-valid"
+      },
+      {
+        "arm": "a",
+        "exit": 3,
+        "scenario": "corrupt"
+      },
+      {
+        "arm": "a",
+        "exit": 3,
+        "scenario": "missing"
+      },
+      {
+        "arm": "b",
+        "exit": 3,
+        "scenario": "wrong-valid"
+      },
+      {
+        "arm": "b",
+        "exit": 3,
+        "scenario": "missing"
+      }
+    ],
+    "scope": "linux_qemu_user_arm64_bionic",
+    "synthetic_only": true
+  },
+  "network_exercised": false,
+  "physical_android_exercised": false,
+  "run_id": "goal-android-split-smoke-20261206",
+  "schema_version": 1,
+  "status": "observed_host_and_user_emulation_not_device"
+}

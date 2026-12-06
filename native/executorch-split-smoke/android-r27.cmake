@@ -1,0 +1,18 @@
+# The lab uses the NDK's target-specific entry points directly so it also
+# works with an extraction of only source.properties + toolchains/.
+set(CMAKE_SYSTEM_NAME Linux)
+set(CMAKE_SYSTEM_PROCESSOR aarch64)
+if(NOT DEFINED ENV{P2P_ANDROID_NDK_ROOT})
+  message(FATAL_ERROR "P2P_ANDROID_NDK_ROOT is required")
+endif()
+set(_ndk "$ENV{P2P_ANDROID_NDK_ROOT}")
+file(READ "${_ndk}/source.properties" _properties)
+if(NOT _properties MATCHES "Pkg.Revision[ \t]*=[ \t]*27\\.0\\.12077973")
+  message(FATAL_ERROR "This isolated probe requires Android NDK r27.0.12077973")
+endif()
+set(_llvm "${_ndk}/toolchains/llvm/prebuilt/linux-x86_64/bin")
+set(CMAKE_C_COMPILER "${_llvm}/aarch64-linux-android26-clang")
+set(CMAKE_CXX_COMPILER "${_llvm}/aarch64-linux-android26-clang++")
+set(CMAKE_AR "${_llvm}/llvm-ar")
+set(CMAKE_RANLIB "${_llvm}/llvm-ranlib")
+set(P2P_ANDROID_CLANG ON CACHE BOOL "Use Android Bionic through pinned NDK Clang")

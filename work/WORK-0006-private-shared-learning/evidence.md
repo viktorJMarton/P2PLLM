@@ -513,3 +513,12 @@ both adapter sidecars. It removed the local discrepancy relative to the
 matched variant, but increased whole-output logit RMS versus the fixed
 original comparator while decreasing paired adapter-effect error. The
 10.45 MiB-larger candidate was not selected as default.
+
+## Synthetic native Android-target split-loader probe
+
+[Setup and result](android-split-native-smoke-20261206.md) and
+[aggregate receipt](android-split-native-smoke-20261206.json). Linked
+a separate Android arm64/Bionic executable from pinned ExecuTorch.
+The C++ fixture passed host A/B/A plus five pre-load rejections and
+the isolated static target repeated the same cases in QEMU user mode.
+No Android OS or device was exercised, and the live JNI was not changed.

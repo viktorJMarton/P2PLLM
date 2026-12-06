@@ -581,3 +581,17 @@ weight expansion controls; Math supplied paired-effect and cost analysis.
 No independent review or product acceptance. [Evidence](../WORK-0006-private-shared-learning/qwen-full-first-down-fp32-20261206.md).
 Next prioritize bounded mobile/cache and true hardware evidence rather
 than promote a one-prefix precision toggle. Meeting due after 30.
+
+## Iteration 29 - WORK-0006 synthetic native sidecar probe for Android arm64
+
+Run `goal-android-split-smoke-20261206`, baseline `ec81120d6766c486f125ee0e406879aba5390d4e`.
+Built separate host and Android-target C++ Module loaders from the pinned
+source. Exact fixture, three arithmetic checks per fresh open, A/B/A and
+five pre-load negatives succeeded on host and twice under AArch64 QEMU
+user emulation of a static Bionic target. Verified the distinct normal
+Android PIE's ELF and system linker; did not run Android OS or a handset.
+Research distinguished the generic native and text Kotlin APIs. Math
+supplied the independent oracle and real-device scope.
+[Evidence](../WORK-0006-private-shared-learning/android-split-native-smoke-20261206.md).
+Keep live JNI unchanged, and do not claim Qwen, model speed, privacy or
+release acceptance. Next formal meeting due after 30, before 31.
