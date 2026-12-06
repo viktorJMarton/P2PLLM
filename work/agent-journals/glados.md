@@ -895,3 +895,16 @@ Coordinator disposition: independent diagnostic work can continue without
 Android; hold any cache-parity fix until a signed, reversible intervention
 identifies the responsible path. No approval of product, protocol, privacy,
 release or independent PR review was recorded.
+
+
+## Iteration 40 - WORK-0006 R block-9 native replay gate
+
+Run `goal-qwen-r-attention-seed-20261206` on parent
+`d03b2e1115b5b4bfcc563bb702a00c328ffc4383`. Both native traces and exact
+Q/K/V/O packed pairs matched; identity shams passed. Native row-3/4 gaps
+repeated. Compact replay failed the fixed whole-row 5e-5 binding on row 0
+(6.103515625e-5 in both routes); row-2 exchange is implemented but was not
+run. [Evidence](../WORK-0006-private-shared-learning/qwen-r-attention-seed-20261206.md).
+Keep the all-row gate and isolate the row-0 pre-O, O and residual terms
+or move the intervention into native full graphs with unchanged no-op
+results. No Android execution, release acceptance or independent review.

@@ -142,6 +142,12 @@ decision is not an implemented capability.
    uncached graph. Keep it as a laboratory candidate. Android execution,
    activation/rollback and privacy remain pending.
 
+The [R block-9 native replay probe](WORK-0006-private-shared-learning/qwen-r-attention-seed-20261206.md)
+matched the original trace and executed Q/K/V/O weights, but the compact
+replay exceeded its fixed row-0 tolerance in both modes. Resolve the common
+replay error before attributing the later gap to a row-2 exchange. This
+does not supersede the S holdout or Android/device gates.
+
 ## Working rules
 
 Capture acceptance evidence and exact revision for each slice. Keep one

@@ -522,3 +522,13 @@ a separate Android arm64/Bionic executable from pinned ExecuTorch.
 The C++ fixture passed host A/B/A plus five pre-load rejections and
 the isolated static target repeated the same cases in QEMU user mode.
 No Android OS or device was exercised, and the live JNI was not changed.
+
+
+## R block-9 compact replay stops before row exchange
+
+[Report](qwen-r-attention-seed-20261206.md) and
+[aggregate receipt](qwen-r-attention-seed-20261206.json). Four executed packed
+pairs and natural trace digests matched, but a common row-0 maximum replay
+error of 6.103515625e-5 exceeded the predeclared 5e-5 limit. No substitution
+or causal conclusion. Keep the archived baseline and localize the common
+row-0 replay error separately from the native row-3/4 gap.

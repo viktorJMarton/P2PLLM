@@ -35,7 +35,7 @@ def read_trace(torch, args, expected):
             "uncached": [trace.trace_tensor(torch, t) for t in ref]}
 
 
-def layer_weights(torch, model_dir, config):
+def layer_weights(torch, model_dir, config, *, layer=LAYER):
     from safetensors import safe_open
     from executorch.examples.models.llama.model_args import ModelArgs
     from executorch.examples.models.llama.norm import RMSNorm
@@ -48,7 +48,7 @@ def layer_weights(torch, model_dir, config):
                and not args.use_attn_o_gate and not args.use_attn_o_norm and not args.use_q_gate,
                "unsupported_layer_attention_config")
     with safe_open(model_dir / "model.safetensors", framework="pt", device="cpu") as src:
-        p = f"model.layers.{LAYER}."
+        p = f"model.layers.{layer}."
         weights = [src.get_tensor(p + f"self_attn.{name}_proj.weight")
                    for name in ("q", "k", "v", "o")]
         normvecs = [src.get_tensor(p + "input_layernorm.weight"),
@@ -65,14 +65,14 @@ def layer_weights(torch, model_dir, config):
     return weights, norms, Rope(args).eval()
 
 
-def geometry(torch, args, report, expected, root):
+def geometry(torch, args, report, expected, root, *, layer=LAYER):
     from executorch.exir import to_edge
     from executorch.runtime import Runtime
 
     normal = cache.packed.read_artifact(args.traced_cached, expected, executed=True, token_count=1)
-    expected_projs = normal[LAYER*7:LAYER*7+4]
+    expected_projs = normal[layer*7:layer*7+4]
     fp.require(len(normal) == 196 and tuple((n,k) for n,k,_,_ in expected_projs)
-               == ((2048,1024),(1024,1024),(1024,1024),(1024,2048)), "unexpected_l12_projection_sequence")
+               == ((2048,1024),(1024,1024),(1024,1024),(1024,2048)), "unexpected_layer_projection_sequence")
 
     def runtime(path):
         program = Runtime.get().load_program(path)
@@ -89,16 +89,16 @@ def geometry(torch, args, report, expected, root):
         x = torch.zeros(1, n, weight[0].shape[1], dtype=torch.float32)
         graph = proj.project(torch, weight, x, names)
         _, _, keyed = proj.quantized_weights(torch, graph, names, with_keys=True)
-        fp.require(tuple(keyed[name] for name in names) == pins, "replay_weights_do_not_match_l12")
+        fp.require(tuple(keyed[name] for name in names) == pins, "replay_weights_do_not_match_layer")
         proj.emit(graph, d, names)
         pte = d/base.GRAPH
         item = base.artifact_digest(pte)
         emitted = cache.packed.read_artifact(d, {"pte":item}, executed=True, token_count=n,
                                              delegate_count=len(names))
-        fp.require(emitted == pins, "emitted_replay_weight_bytes_do_not_match_l12")
+        fp.require(emitted == pins, "emitted_replay_weight_bytes_do_not_match_layer")
         return runtime(pte), item
 
-    w, norms, rope = layer_weights(torch, args.model_dir, args.config)
+    w, norms, rope = layer_weights(torch, args.model_dir, args.config, layer=layer)
     qkv = {}; output = {}; cores = {}; artifact = {}
     for n in (1, cache.ROWS):
         qkv[n], artifact[f"qkv{n}"] = make(w[:3], ("q","k","v"), n, f"qkv{n}", expected_projs[:3])
@@ -119,7 +119,7 @@ def geometry(torch, args, report, expected, root):
         with path.open("xb") as f: program.write_to_file(f)
         cores[name]=runtime(path)
         artifact[name]=base.artifact_digest(path)
-    report["exact_cached_l12_weight_pairs"] = 4
+    report[f"exact_cached_l{layer}_weight_pairs"] = 4
     report["replay_artifacts"]=artifact
     return qkv,output,cores,norms,rope
 
