@@ -80,3 +80,51 @@ matched-data/steps-budget and federated arms; tie fit/activation decisions to
 pre-registered thresholds. Prior base-model exposure is unknown. This audit
 did not train or run a model and does not establish quality, a privacy
 profile, or acceptable use of any personally derived update.
+
+## Exact pooled SGD control, 2026-12-06
+
+Run `goal-freeze-a-pooled-control-20261206`, baseline `5c9937200d4dd066ac02fe820515518cde31ff9f`.
+This is a fixed public synthetic linear-regression fixture, not a model or
+network experiment. The same rank-one basis A, same starting B, unit adapter
+scale and exact rational SGD step (1/10) apply to all three shards (1, 2, 4
+examples). The loss is the sum of squared residuals divided by twice the
+sample count. Test inputs are disjoint from training. The pooled reference
+derives the gradient directly from the union's first and second moments; it
+does not call local gradient or aggregation code.
+
+The sample-weighted local gradient matches the pooled gradient exactly;
+equal weighting of peers does not. One synchronized step, and two
+successive synchronized steps, each match the corresponding pooled updates
+exactly. Merging after two local steps on each shard, instead of synchronizing
+every step, gives a different result even at the same example exposure.
+[Portable scalar evidence](freeze-a-pooled-control-20261206.json):
+
+| Arm | Example-gradient evaluations | Aggregation rounds | Held-out half-squared loss |
+| --- | ---: | ---: | ---: |
+| Unchanged | 0 | 0 | 42 |
+| Pooled on public data | 14 | 0 | 261/40 |
+| Synchronized every step | 14 | 2 | 261/40 |
+| Two local steps before one merge | 14 | 1 | 262597/31360 |
+
+The last arm's squared parameter distance from pooled is 1697/78400.
+This is a counterexample to assuming that equal compute/exposure makes
+multi-local-step averaging equivalent to pooled SGD, not a verdict on
+which approach is best for real tasks. No encryption, model upgrade,
+personal data, or end-to-end privacy was tested. The Math handoff supplied
+the chosen unequal-shard oracle; exact-revision review remains open.
+
+Linux/Python 3.12.16: `python tools/check_freeze_a_pooled.py` and
+`python -m unittest discover -s tests -p test_freeze_a_pooled.py -v`
+both exited 0; four tests cover exact arithmetic, unequal weighting, changed
+participant order, equal-budget drift, and empty-shard/pool rejection.
+
+For the next public Qwen control: freeze base, A, B0, scale, tokenizer,
+shifted label masks and shard/group hashes. Normalize the accumulated
+cross-entropy gradient by actual supervised non-ignored target tokens,
+not total sequence length, example count or peer count. Use plain SGD
+without dropout, clipping or optimizer momentum for the equivalence check;
+test that non-B tensors are unchanged. Fix numeric tolerances and held-out
+scoring before fitting. Compare unchanged, local-only compute matched
+(with less unique data explicitly), pooled matched union, and federated,
+and count communication separately. Private-profile, Android-activation,
+held-out quality and independent review requirements remain unchanged.

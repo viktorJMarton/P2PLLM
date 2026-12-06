@@ -777,6 +777,11 @@
       "sha256": "91d3386663960af23fd7366538dcbbe44cc3d1de776349378fc252d1bc216966"
     },
     {
+      "path": "tests/test_freeze_a_pooled.py",
+      "bytes": 2511,
+      "sha256": "90db746f910f6fe6e74f4800798c80ee4b5be27dfb0b0ebe91df3d451ba5c6be"
+    },
+    {
       "path": "tests/test_freeze_a_round.py",
       "bytes": 1563,
       "sha256": "684a13eaceaaee62591c7d22f52ed757ba3f29cb0e1195768228de18b5acb61f"
@@ -865,6 +870,11 @@
       "path": "tools/build_phone_runner.py",
       "bytes": 8030,
       "sha256": "3329d84dd31efbad4b9e6e0070478e74ef444dcf20d2b97808d0d49c29f91f10"
+    },
+    {
+      "path": "tools/check_freeze_a_pooled.py",
+      "bytes": 4917,
+      "sha256": "a6b6ff13832583f543b0a064d47ab1605fb0eda523fae1755955df4156c41785"
     },
     {
       "path": "tools/check_freeze_a_round.py",
@@ -983,8 +993,8 @@
     },
     {
       "path": "work/GOAL-MVP.md",
-      "bytes": 7370,
-      "sha256": "ff71c9f7a2704eea9e6a8166433076a09290f9b907431759b4eac40db64ad00f"
+      "bytes": 7544,
+      "sha256": "ae94d87b5e3d9d784af7d2c2c61cf4f71f8284d107c425a53225944390ff75d0"
     },
     {
       "path": "work/INDEX.md",
@@ -1223,13 +1233,18 @@
     },
     {
       "path": "work/WORK-0006-private-shared-learning/events.jsonl",
-      "bytes": 1,
-      "sha256": "01ba4719c80b6fe911b091a7c05124b64eeece964e09c058ef8f9805daca546b"
+      "bytes": 456,
+      "sha256": "1eb0712f17acea142cee4e99e409ad79796f1128566d8cd8cd955d3673c7b844"
     },
     {
       "path": "work/WORK-0006-private-shared-learning/evidence.md",
-      "bytes": 5322,
-      "sha256": "3fe9ebb16fac0bb575993d9ebbf925ec5bd287ca9d0e4d0db36ee438d16b75cf"
+      "bytes": 8122,
+      "sha256": "c3b4544dc26e13921c0913ba7b5804ac451ff61ffe40f982b895c6f2f07bb2a8"
+    },
+    {
+      "path": "work/WORK-0006-private-shared-learning/freeze-a-pooled-control-20261206.json",
+      "bytes": 1027,
+      "sha256": "11abe34b1bda3f9ff70f7539929ffaddc530b211526676000c0e555144162c42"
     },
     {
       "path": "work/WORK-0006-private-shared-learning/journal.md",
@@ -1493,8 +1508,8 @@
     },
     {
       "path": "work/agent-journals/glados.md",
-      "bytes": 13316,
-      "sha256": "05478fecef441efecf6c6bc8eb9482f8e78b21635989d0483b6c674b869dbe06"
+      "bytes": 14016,
+      "sha256": "4967479beeeee8e9cc9869aa51eb02627ad9e25fa2ab9739620991c168ac4269"
     },
     {
       "path": "work/agent-journals/hive-review.md",

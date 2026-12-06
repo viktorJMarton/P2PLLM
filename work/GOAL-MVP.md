@@ -84,10 +84,11 @@ decision is not an implemented capability.
    matches the dense update oracle and records a synthetic learning score.
    The [pinned bilingual split audit](WORK-0006-private-shared-learning/evidence.md#bilingual-holdout-split-audit-2026-12-05)
    verified 701/99/204 non-overlapping groups and two training shards with
-   translations kept together. Next implement the exact three-shard
-   pooled-gradient equality and same-budget drift control, then freeze
-   bilingual held-out metrics and thresholds before training. Android
-   activation/rollback and privacy remain pending.
+   translations kept together. The [exact three-shard pooled control](WORK-0006-private-shared-learning/evidence.md#exact-pooled-sgd-control-2026-12-06)
+   confirms synchronized SGD equality and possible divergence at the same
+   budget when merging later. Next freeze supervised token masks, bilingual
+   held-out metrics and thresholds before public Qwen adapter training.
+   Android activation/rollback and privacy remain pending.
 
 ## Working rules
 

@@ -1,1 +1,2 @@
 
+{"schema_version":1,"time":"2026-12-06T00:12:35+00:00","work_id":"WORK-0006","run_id":"goal-freeze-a-pooled-control-20261206","role":"delivery-coordinator","event":"handoff","summary":"Exact pooled and synchronized SGD agree for one and two steps; delaying one merge changes the update at equal example exposure. Public synthetic arithmetic only.","evidence":["work/WORK-0006-private-shared-learning/freeze-a-pooled-control-20261206.json"],"commit":null}

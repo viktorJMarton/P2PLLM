@@ -1,0 +1,38 @@
+{
+  "mode": "synthetic-plaintext-frozen-a-pooled-control",
+  "shard_counts": [
+    1,
+    2,
+    4
+  ],
+  "heldout_count": 2,
+  "learning_rate": "1/10",
+  "weighted_gradient_equals_pooled": true,
+  "equal_peer_weighting_equals_pooled": false,
+  "one_sync_step_equals_pooled": true,
+  "two_sync_steps_equal_pooled": true,
+  "two_local_steps_equal_pooled": false,
+  "local2_delta_from_pooled_l2_squared": "1697/78400",
+  "arms": {
+    "unchanged": {
+      "example_gradient_evaluations": 0,
+      "aggregation_rounds": 0,
+      "heldout_half_squared_loss": "42"
+    },
+    "pooled": {
+      "example_gradient_evaluations": 14,
+      "aggregation_rounds": 0,
+      "heldout_half_squared_loss": "261/40"
+    },
+    "sync_each_step": {
+      "example_gradient_evaluations": 14,
+      "aggregation_rounds": 2,
+      "heldout_half_squared_loss": "261/40"
+    },
+    "merge_after_two_local_steps": {
+      "example_gradient_evaluations": 14,
+      "aggregation_rounds": 1,
+      "heldout_half_squared_loss": "262597/31360"
+    }
+  }
+}

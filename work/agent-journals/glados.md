@@ -176,3 +176,14 @@ Math independently supplied a proposed three-peer exact pooled-gradient
 oracle and a same-exposure, multi-local-step counterexample. These handoffs
 are not independent exact-revision review. Android and learning acceptance
 stay open; neither the model weights nor device sampler changed.
+
+## Iteration 11 - WORK-0006 pooled SGD equality and local-step drift
+
+Run `goal-freeze-a-pooled-control-20261206`, baseline `5c9937200d4dd066ac02fe820515518cde31ff9f`.
+Used Math's three uneven synthetic shards to compare an independently
+computed pooled gradient against synchronized and multi-local-step
+updates. Sample count weighting is explicit; identical exposure is not
+equivalent to identical parameter trajectories. Four targeted tests
+passed. [Evidence](../WORK-0006-private-shared-learning/evidence.md#exact-pooled-sgd-control-2026-12-06).
+No new peer decision on G9-Q3, model training, device result or privacy claim;
+next freeze target masks and bilingual metrics under a common budget.
