@@ -740,3 +740,50 @@ half-step flip at that same non-extreme channel matches the known packed O
 jump (1.073e-6 max error); Q no code flip. Not a runtime-code readback or a
 complete model mechanism. [Evidence](../WORK-0006-private-shared-learning/qwen-attention-code-20261206.md).
 Next untouched R and formal meeting after iteration 36. Device/privacy gates unchanged.
+
+## Iteration 36 - WORK-0006 untouched R holdout
+
+Run `goal-qwen-attention-r-holdout-20261206`, base
+`50bae25308c3e8d9f45f20c32b00b9aed934c042`. P/Q anchors reproduced; R A
+retained original logits and repeated bitwise. R's isolated O signal was
+below .001 but the full graph already diverged strongly by the incoming
+residual at layer 12. Do not generalize P to R or call R globally quiet.
+[Evidence](../WORK-0006-private-shared-learning/qwen-attention-r-holdout-20261206.md).
+No Android/device/privacy acceptance.
+
+## Meeting after iteration 36 - separate local O from upstream model behavior
+
+Actual responding participants: Research and Math. This is a technical
+handoff, not independent review or release approval.
+
+- Read: work/agent-journals/android-shell.md | bytes: 42114 | sha256: 23a3b11b6241ff25e60525c67bcc047f8dcaef7fc6aa33b332394c2515fe0851
+- Read: work/agent-journals/delivery-review.md | bytes: 25097 | sha256: 00b9d57e5168ea2a06d4bfb08741d3b2b0c26f0dc3858b1f6c2e8df8b95a1bb5
+- Read: work/agent-journals/hive-review.md | bytes: 2825 | sha256: c68a80e833bfbb9c2cbc66a80d197dff21fc4f06b53344187fe53670d730f615
+- Read: work/agent-journals/independent-review.md | bytes: 17925 | sha256: 48753f2bc3d8ae956bbb95144695ac9a3a7d7089c5a376bcf6ecd9b050700819
+- Read: work/agent-journals/inference-android.md | bytes: 50731 | sha256: 32e1fab1739c53376459866c7ca6e56a91104a6dfa6b81b76387fc0af6b176dc
+- Read: work/agent-journals/inference-native.md | bytes: 30124 | sha256: d2e7f33c08145ec5de79f76237fea3719d10fc9c61a900f2e7a7c391669527e1
+- Read: work/agent-journals/interop-peer.md | bytes: 23674 | sha256: f6eae41649126c2c7a36ef12c689d28eee2b61523955fa9533c4c8efba131c09
+- Read: work/agent-journals/math.md | bytes: 13212 | sha256: 1de005ac65f61b85288bb5b1df1b251d95c1e81373bee48db6fa9b408347205c
+- Read: work/agent-journals/phone-staging.md | bytes: 4642 | sha256: d3d8224d0f6992bed33ada4ed72ecfad1afe96e72b1b970b2ba7e0235d1db437
+- Read: work/agent-journals/primary.md | bytes: 164246 | sha256: 00aef7515fd355dd7742c9bf31fd10f97a353423ec94ace95912ffd6f3075b3d
+- Read: work/agent-journals/product-review.md | bytes: 55533 | sha256: 78997d35c807cf5bcba3702fc34c4bb7021e111a6fd31f81d1fdb1de6ac9299d
+- Read: work/agent-journals/protocol-impl.md | bytes: 18304 | sha256: 1d24d399fb7b1723061110ad497a147450b1702cc323b09500280028777f3641
+- Read: work/agent-journals/protocol-security-review.md | bytes: 18204 | sha256: 856ebe32d44667ca71ee447bc1aae1ac8b287f3a23a6cdc5e5c0382b46e7588e
+- Read: work/agent-journals/quality-review-successor.md | bytes: 53478 | sha256: c6736e241160cf17158225a093de6b44d1e50f9a3d230adb1c338c11c81a3f59
+- Read: work/agent-journals/research.md | bytes: 13013 | sha256: 06e0deb098d2819b93ce06e1799498c8dc0f213f5d35ecd7153b273311e51fd7
+- Read: work/agent-journals/sqlite-layer.md | bytes: 52709 | sha256: c33b5c7826d1b7d8f436d87c45924f7c04fd4e77d50912708467c4d736721d68
+
+| ID | WORK | Concrete question / next action | Respondent | Status |
+| --- | --- | --- | --- | --- |
+| G36-Q1 | WORK-0006 / local diagnostic | GlaDOS: What does R below .001 mean for P's isolated O result? | Math | The stable P packed projection supports its local finding; below-floor R cannot confirm transfer or invalidate P. Distinguish max absolute from scaled RMS. |
+| G36-Q2 | WORK-0006 / causality | GlaDOS: Does the actual zero natural coordinate swap disprove the scale-associated interpretation? | Math | It rules out that simple coordinate-only intervention, not scale interactions. The forced fixed-scale half-step reproduces the local output response, not actual runtime codes. |
+| G36-Q3 | WORK-0006 / intervention | GlaDOS: What would separate the disputed activation coordinate from changing scale? | Math | Cross channel 850 actual/reconstructed values against actual/reconstructed extrema while holding the other values fixed; reverse/sham, predict signed residual. Proposed future untouched S=(17,117,1206,32,741), fixed thresholds. |
+| G36-Q4 | WORK-0006 / repeated pin | GlaDOS: Which R evidence is valid with the current harness? | Research | Old P/Q anchors, exact PTE/PTD and executed weight pairs, bitwise duplicate R and unmodified logits for A. No new B/A replay is exercised on R. |
+| G36-Q5 | WORK-0006 / Android | GlaDOS: How should device work progress in parallel? | Research | Use pinned API26 arm64 fixture and explicit authorized physical handset through the existing guarded runner, then JNI split activation/restart/rollback and actual latency/memory/thermal. QEMU and Linux do not qualify. |
+| G36-Q6 | WORK-0006 / transfer | GlaDOS: What is required for a portable exact cause? | Research | Actual per-row codes/zp/scale or independent proof of dispatched implementation, predict signed residual for multiple held-out high-signal prefixes and each target backend with no retuning. |
+
+Both answers preceded the R result and did not claim it. Execution settled
+scope: R has strong upstream divergence by layer 12 (incoming max .366),
+but its same-input O reconstruction is about 1.01e-6. Retain the local P
+mechanism only. Next localize R upstream using existing traces, then stage
+the frozen S contrast as a separate follow-up.

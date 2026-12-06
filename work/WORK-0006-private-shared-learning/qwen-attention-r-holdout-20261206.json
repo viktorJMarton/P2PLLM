@@ -1,0 +1,91 @@
+{
+  "android_exercised": false,
+  "checkpoint_sha256": "f47f71177f32bcd101b7573ec9171e6a57f4f4d31148d38e382306f42996874b",
+  "config_sha256": "5326149faf54e58e5f57d91d656cffecd266452c85749c292828755b5bfa501f",
+  "controls": {
+    "p": {
+      "code_oracle_max_error": 4.6951640797487926e-08,
+      "modeled_last_row_code_changes": 1,
+      "standalone_O_mismatch": 0.001432269811630249
+    },
+    "q": {
+      "code_oracle_max_error": 7.071088248267188e-08,
+      "modeled_last_row_code_changes": 0,
+      "standalone_O_mismatch": 8.344650268554688e-07
+    },
+    "r": {
+      "code_oracle_max_error": 5.0088374337065034e-08,
+      "modeled_last_row_code_changes": 0,
+      "standalone_O_mismatch": 1.0132789611816406e-06
+    }
+  },
+  "diagnostic_code_error": 5e-05,
+  "diagnostic_max_abs": 0.001,
+  "exact_cached_l12_weight_pairs": 4,
+  "export_lock_sha256": "e276bf5204ab4181d351b90b1e575f28147370dfc4cfdf7a61d4f1361df35707",
+  "frozen_result": "below_floor_no_transfer_claim",
+  "key_source_files": {
+    "examples/models/llama/attention.py": "3b1c7f4e4f4155bb40e2939cffabdd4026e5a81ac20873e5e23eaa1a7a38808c",
+    "examples/models/llama/llama_transformer.py": "2ed974ac311d7ac4cec2990bc55ac0185e22f0b7f000d281fdbcfbe1a494a523",
+    "examples/models/llama/model_args.py": "dd31b256b1ed05ddd2b37dd05302df2618fa2794e607c6facf9f06e298260281",
+    "examples/models/llama/rope.py": "c7d59b0bfd689b2230bb1f348cfcd3aca520e53bbdbed5a98762c4f89eb74743",
+    "examples/models/qwen3/convert_weights.py": "d8201eb745ed0e0ffde3fea6ae2f5d06d2867a05d1b6e22653ab470ed3b9bbdb"
+  },
+  "model_revision": "c1899de289a04d12100db370d81485cdf75e47ca",
+  "original_logits_bitwise": true,
+  "phase": "complete",
+  "r_full_residual_gap": {
+    "max_abs": 0.3315696716308594,
+    "rms": 0.04111366534895239
+  },
+  "r_incoming_gap": {
+    "max_abs": 0.3661212921142578,
+    "rms": 0.03009574907659956
+  },
+  "r_logit_gap": {
+    "max_abs": 0.7900629043579102,
+    "rms": 0.09039905275843059
+  },
+  "r_replay_bitwise": true,
+  "repeat_reconstruction_gate": 5e-05,
+  "replay_artifacts": {
+    "batch5": {
+      "sha256": "0f121d94cb17623b17bef6c4ea6f8b96be9c61330402ac665fb1f9d9e3e22041",
+      "size": 6760
+    },
+    "out1": {
+      "sha256": "2d248570526d80a5e78cd7696ecb67ea21e686f12126d350a76ce7eca5a4264c",
+      "size": 1083776
+    },
+    "out5": {
+      "sha256": "56e7ef24686cffd46c19a85635ffeba9770a89e9392aa64b2dd896c51e82340d",
+      "size": 1083776
+    },
+    "qkv1": {
+      "sha256": "2e39a02e62bb157f441e44f1eef826b0d317c9dc1c5473a70833ab9263660c11",
+      "size": 2168064
+    },
+    "qkv5": {
+      "sha256": "a308ad708c8855c836b44c8052aa2be1487ad3c3cab79558745fd341009200ff",
+      "size": 2168064
+    },
+    "row16": {
+      "sha256": "4aa1653abca5437ea3c61856b33950ec750a1f99ac30639c3b9df0f10f82696b",
+      "size": 6400
+    },
+    "row5": {
+      "sha256": "410ef1bb6ba9559d9a28e194d581abbfb5c2ae4678e147252e40796e1bad3389",
+      "size": 6400
+    }
+  },
+  "run_id": "goal-qwen-attention-r-holdout-20261206",
+  "source_revision": "3b60683923245cf472b7323426920e15623ba361",
+  "status": "observed",
+  "synthetic_R": [
+    117,
+    17,
+    1206,
+    32,
+    741
+  ]
+}

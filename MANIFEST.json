@@ -1067,6 +1067,11 @@
       "sha256": "451eff6880c3c4ae08e24a899a543b1511882b7e3114a662ebb41a1500e738db"
     },
     {
+      "path": "tools/qwen_attention_r_holdout.py",
+      "bytes": 7620,
+      "sha256": "aa49efe7e8515fea31fe7ec884ce588b31f91dc77a2e80b7d82a75e6b2330e72"
+    },
+    {
       "path": "tools/qwen_cached_attention_cross.py",
       "bytes": 15104,
       "sha256": "32a39a4f8ec97ecc2c00d96b3b9672f798e774c2f451cfd606d70e1b8282f31e"
@@ -1478,8 +1483,8 @@
     },
     {
       "path": "work/WORK-0006-private-shared-learning/events.jsonl",
-      "bytes": 14396,
-      "sha256": "e70baeac4c851878364f657c1cbcf287458994910d8e3c45a2866a3aea8785f1"
+      "bytes": 14972,
+      "sha256": "62f56cc5d1741f11771a4f1b1f632760e812be06b2c6702a61ed9d9b41c29738"
     },
     {
       "path": "work/WORK-0006-private-shared-learning/evidence.md",
@@ -1520,6 +1525,16 @@
       "path": "work/WORK-0006-private-shared-learning/qwen-attention-code-20261206.md",
       "bytes": 2449,
       "sha256": "2077e4b7a07bf910b63330c7c044d9f1215033f7a17a3073556dd82ae4881837"
+    },
+    {
+      "path": "work/WORK-0006-private-shared-learning/qwen-attention-r-holdout-20261206.json",
+      "bytes": 3160,
+      "sha256": "e9ab278a8e82d996ab0ae01b97b1cd5b13c8137e91451cc1ca64716932c102af"
+    },
+    {
+      "path": "work/WORK-0006-private-shared-learning/qwen-attention-r-holdout-20261206.md",
+      "bytes": 2511,
+      "sha256": "4d3222e93a83320ec16612de1a2d77740e41a40621fb73ae2837130dad257fbf"
     },
     {
       "path": "work/WORK-0006-private-shared-learning/qwen-cache-attention-cross-20261206.json",
@@ -1983,8 +1998,8 @@
     },
     {
       "path": "work/agent-journals/glados.md",
-      "bytes": 64122,
-      "sha256": "c7bb3f80114477bf934e382a8f1aaa9db82eae582fb8662443a45db74e191fdf"
+      "bytes": 69284,
+      "sha256": "7531e353b63bd9819387b16997f1c6bb5177cb242da147e70882c54e636e4d92"
     },
     {
       "path": "work/agent-journals/hive-review.md",
