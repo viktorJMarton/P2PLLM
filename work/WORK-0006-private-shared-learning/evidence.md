@@ -447,3 +447,14 @@ with 196 8da4w XNNPACK block linears ran two FP32 B sidecars and restored A
 bit-for-bit in a fresh process. The fixed prefix and FP32 tied embedding/head
 make this distinct from a compact cached Android runtime. No utility, private
 learning or verified product rollout is claimed.
+
+## Full-block packed-code and BF16 scale control
+
+[Setup and result](qwen-full-block-scale-control-20261206.md) and
+[aggregate receipt](qwen-full-block-scale-control-20261206.json). Read
+all 196 packed filter/scale pairs directly from the prior digest-bound PTE;
+their fingerprints matched the independently rebuilt TorchAO multiset. The
+five-token runtime output hashes reproduced. Substituting matched BF16
+scales reduced A/B RMS about 33%/30%, but did not reduce the paired adapter
+error. Pure scale rounding does not explain the full gap. No deployment,
+mobile cache, privacy or utility gate has closed.

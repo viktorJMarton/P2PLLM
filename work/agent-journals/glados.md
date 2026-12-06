@@ -425,3 +425,17 @@ the adapter signal. Preserve that as an open numerical issue, not parity.
 No packed cached-decode artifact, device proof, quality, privacy, or
 independent sprint closure review. The previous meeting governs this
 iteration; next meeting due after 24 and before 25.
+
+## Iteration 23 - WORK-0006 full-block paired packed-byte and scale control
+
+Run `goal-qwen-full-block-scale-control-20261206`, baseline `345f82b0d445fad0154acc2f7fc7764bd9705e34`.
+Audited actual digest-bound PTE segment contents, avoiding re-lowering.
+All 196 shape/weight/BF16-scale tuples matched as a multiset. Replayed
+both output hashes and saw lower RMS of each arm under scale alignment,
+but no reduction in paired adapter RMS. Later-position residuals
+remained. [Evidence](../WORK-0006-private-shared-learning/qwen-full-block-scale-control-20261206.md).
+Research inspected filter/segment addressing and scale rounding;
+Math separated same-input activation and weight-scale contrasts
+from nonlinear suffix propagation. No live reviewer approved the latest
+commit, no parity threshold was waived, and the next formal meeting is
+due after iteration 24, before 25.

@@ -116,6 +116,10 @@ decision is not an implemented capability.
    program; the tied embedding and head remained FP32. The initial TorchAO
    comparison showed a sizeable logit discrepancy. Cache-on decode,
    compact embedding/head and real-device gates still need evidence.
+   The [packed scale control](WORK-0006-private-shared-learning/qwen-full-block-scale-control-20261206.md)
+   matched all 196 packed code/scale pairs but still saw a large paired
+   adapter gap after alignment; isolate activation arithmetic and sequence
+   position effects next.
    Android activation/rollback and privacy remain pending.
 
 ## Working rules
