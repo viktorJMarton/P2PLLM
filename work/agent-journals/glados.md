@@ -787,3 +787,19 @@ scope: R has strong upstream divergence by layer 12 (incoming max .366),
 but its same-input O reconstruction is about 1.01e-6. Retain the local P
 mechanism only. Next localize R upstream using existing traces, then stage
 the frozen S contrast as a separate follow-up.
+
+## Iteration 37 - WORK-0006 early R residual localization
+
+Run `goal-qwen-r-boundary-localization-20261206`, parent
+`9ab332c778c371b89c3a58d400c7f92de3610cfd`. Reopened the existing pinned
+Linux worker artifacts, two processes per tapped path, A only, with each
+tapped output verified against its original untraced logits. The first
+crossing of both fixed diagnostic thresholds is block 8 MLP at position 2
+(max .03188705), followed by block 9 attention at positions 3 and 4.
+The first two positions do not cross either threshold at any tap.
+The three previously published R anchors are exact. Four new wire-format
+tests passed; workflow 189 tests, four skipped. See [R boundary evidence](../WORK-0006-private-shared-learning/qwen-r-boundaries-20261206.md).
+Next isolate fixed input versus arithmetic in block 8 before claiming a
+cause; keep the two later positions and all phone/privacy gates separate.
+Review is pending; WIP development branch only. Next agent meeting is due
+after iteration 39, before iteration 40.
