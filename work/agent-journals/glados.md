@@ -410,3 +410,18 @@ Next: lower a pinned full graph with explicit delegation ownership, verify the
 external B layout and run fresh-process artifact checks separately from
 semantic cache reset. Preserve the existing single-projection zero failure.
 This meeting is not exact-revision closure review or privacy approval.
+
+## Iteration 22 - WORK-0006 full-block 8da4w split artifact
+
+Run `goal-qwen-full-split-blocks-20261206`, baseline `2e9bf6b1b6a90753a0caed6ca6c8706056b55966`.
+Executed the five-token full Qwen forward through one Linux ExecuTorch
+file, with all 196 block linears delegated, FP32 tied embedding/head and
+an external synthetic B in either of two sidecars. Fresh process A→B→A
+showed a real signal and exact A restoration; wrong digest was rejected
+before loading. [Evidence](../WORK-0006-private-shared-learning/qwen-full-block-split-20261206.md).
+The stricter serial repeat reproduced the three artifact digests and both
+output digests exactly; its TorchAO delta disagreement was comparable to
+the adapter signal. Preserve that as an open numerical issue, not parity.
+No packed cached-decode artifact, device proof, quality, privacy, or
+independent sprint closure review. The previous meeting governs this
+iteration; next meeting due after 24 and before 25.

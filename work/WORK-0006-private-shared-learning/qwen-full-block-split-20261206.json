@@ -1,0 +1,66 @@
+{
+  "a_reopen_bitwise": true,
+  "a_sha256": "306a605f6bb0928ebe918be416e8f245def94cddb7f3df73d806add7b8c38d97",
+  "adapter_signal_max_abs": 0.6253721714019775,
+  "admitted_packed_weights": 196,
+  "b_sha256": "6cc9c8686152d37b7beb5f4c84a0397839e7dfbb64fa73c1775c30cad1b812bb",
+  "block_group_size": 128,
+  "checkpoint_sha256": "f47f71177f32bcd101b7573ec9171e6a57f4f4d31148d38e382306f42996874b",
+  "config_sha256": "5326149faf54e58e5f57d91d656cffecd266452c85749c292828755b5bfa501f",
+  "constant_a_verified": true,
+  "delegate_calls": 196,
+  "delegate_count": {
+    "XnnpackBackend": 196
+  },
+  "duplicate_checkpoint_head_bitwise": true,
+  "embedding_and_head": "tied_fp32",
+  "export_lock_sha256": "e276bf5204ab4181d351b90b1e575f28147370dfc4cfdf7a61d4f1361df35707",
+  "external_keys": [
+    "layers.27.attention.wo.adapter_b"
+  ],
+  "independent_build_repeat": {
+    "a_and_b_output_digests_equal": true,
+    "first_receipt_sha256": "7aef95c92f8458ed947e65fd5f53ce1053b7938877b4bad4d86fdef325532922",
+    "pte_and_ptds_equal": true,
+    "strict_receipt_sha256": "ee74de9c68348ea8e9668b5a3ae42b66c76427c6b3362c109b5356e59fc24bef"
+  },
+  "key_source_files": {
+    "examples/models/llama/attention.py": "3b1c7f4e4f4155bb40e2939cffabdd4026e5a81ac20873e5e23eaa1a7a38808c",
+    "examples/models/llama/llama_transformer.py": "2ed974ac311d7ac4cec2990bc55ac0185e22f0b7f000d281fdbcfbe1a494a523",
+    "examples/models/llama/model_args.py": "dd31b256b1ed05ddd2b37dd05302df2618fa2794e607c6facf9f06e298260281",
+    "examples/models/llama/rope.py": "c7d59b0bfd689b2230bb1f348cfcd3aca520e53bbdbed5a98762c4f89eb74743",
+    "examples/models/qwen3/convert_weights.py": "d8201eb745ed0e0ffde3fea6ae2f5d06d2867a05d1b6e22653ab470ed3b9bbdb"
+  },
+  "model_revision": "c1899de289a04d12100db370d81485cdf75e47ca",
+  "phase": "complete",
+  "portable_operator_count": 25,
+  "prefix_length": 5,
+  "ptd": {
+    "a": {
+      "sha256": "6adb07f806aa1dd3a590df061eede1e512fca691fdab407ad52fa82f5fa860b4",
+      "size": 8448
+    },
+    "b": {
+      "sha256": "d78ce3a9c8bd95175d5b2cbd27009264b67fe4919edce9768e809cddd0dacc04",
+      "size": 8448
+    }
+  },
+  "pte": {
+    "sha256": "4c2afed5f809cc9338ccf309404e4ba94c5338cfbe935e25cfb531a3e87d3905",
+    "size": 850485632
+  },
+  "quantized_block_linears": 196,
+  "run_id": "goal-qwen-full-split-blocks-20261206",
+  "source_revision": "3b60683923245cf472b7323426920e15623ba361",
+  "status": "observed",
+  "torchao_graph_diagnostic": {
+    "a_max_abs": 1.4834705591201782,
+    "b_max_abs": 1.5007908344268799,
+    "delta_max_abs": 0.6396050453186035,
+    "reference_signal_max_abs": 0.7484742403030396
+  },
+  "wrong_sidecar_digest_control": {
+    "exit_code": 1,
+    "lastrun_output_bytes": 0
+  }
+}

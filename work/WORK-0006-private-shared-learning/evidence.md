@@ -438,3 +438,12 @@ bit-identical. The strict 2,770-node uncached graph kept A and B as distinct
 buffers, and ran the same in-process substitution control. Changed params
 failed closed. This does not demonstrate a full quantized executable,
 runtime-time external data, real device lifecycle, model utility, or privacy.
+
+## Full-model Linux block-quantized artifact split
+
+[Setup and result](qwen-full-block-split-20261206.md) and
+[aggregate receipt](qwen-full-block-split-20261206.json). A single Linux PTE
+with 196 8da4w XNNPACK block linears ran two FP32 B sidecars and restored A
+bit-for-bit in a fresh process. The fixed prefix and FP32 tied embedding/head
+make this distinct from a compact cached Android runtime. No utility, private
+learning or verified product rollout is claimed.

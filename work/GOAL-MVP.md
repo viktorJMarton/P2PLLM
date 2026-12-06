@@ -111,6 +111,11 @@ decision is not an implemented capability.
    ran on Linux, matched HF eager under the fixed limit and kept both adapter
    buffers through strict capture. Next lower and reopen a real whole-model
    quantized program with verified separate B; the FP32 capture is not deployment.
+   The [fixed Linux full-model block-quantized replay](WORK-0006-private-shared-learning/qwen-full-block-split-20261206.md)
+   ran all 196 packed block linears and two separate sidecars with a single
+   program; the tied embedding and head remained FP32. The initial TorchAO
+   comparison showed a sizeable logit discrepancy. Cache-on decode,
+   compact embedding/head and real-device gates still need evidence.
    Android activation/rollback and privacy remain pending.
 
 ## Working rules

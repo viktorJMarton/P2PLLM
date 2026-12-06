@@ -102,6 +102,46 @@ def build(torch, config, weights, cached):
     return model.requires_grad_(False).eval()
 
 
+def strict_model_weights(torch, model_dir, report):
+    from safetensors.torch import load_file
+    from executorch.examples.models.qwen3.convert_weights import qwen_3_tune_to_meta
+
+    state = load_file(model_dir / "model.safetensors", device="cpu")
+    require(len(state) == 311 and all(t.dtype == torch.bfloat16 for t in state.values()),
+            "unexpected_source_checkpoint")
+    require("lm_head.weight" in state and "model.embed_tokens.weight" in state
+            and torch.equal(state["lm_head.weight"].view(torch.int16),
+                            state["model.embed_tokens.weight"].view(torch.int16)),
+            "pinned_duplicate_head_bytes_differ")
+    report["duplicate_checkpoint_head_bitwise"] = True
+    weights = qwen_3_tune_to_meta(state)
+    require(weights["output.weight"] is state["lm_head.weight"]
+            and weights["tok_embeddings.weight"] is state["model.embed_tokens.weight"],
+            "unexpected_source_head_mapping")
+    del state
+    weights = {k: v.float() for k, v in weights.items() if k != "output.weight"}
+    weights["output.weight"] = weights["tok_embeddings.weight"]
+    return weights
+
+
+def install_synthetic_adapter(torch, model, base_b):
+    a = projection.frozen_a(torch)
+
+    class Adapter(torch.nn.Module):
+        def __init__(self, fixed):
+            super().__init__()
+            self.fixed = fixed
+            self.register_buffer("adapter_a", a)
+            self.register_buffer("adapter_b", base_b.clone())
+
+        def forward(self, x):
+            return self.fixed(x) + torch.nn.functional.linear(
+                torch.nn.functional.linear(x, self.adapter_a), self.adapter_b)
+
+    attn = model.layers[-1].attention
+    attn.wo = Adapter(attn.wo)
+
+
 def fixed_logits(torch, out, length):
     require(out.dtype == torch.float32 and out.shape == (1, length, 151936)
             and torch.isfinite(out).all().item(), "unexpected_full_logits")
@@ -128,8 +168,6 @@ def run(model_dir, params, report):
     import gc
     import torch
     from transformers.utils.logging import disable_progress_bar
-    from safetensors.torch import load_file
-    from executorch.examples.models.qwen3.convert_weights import qwen_3_tune_to_meta
 
     disable_progress_bar()
     torch.load = torch.save = guards.forbidden_serialization
@@ -145,45 +183,19 @@ def run(model_dir, params, report):
     del baseline
     gc.collect()
     report["phase"] = "full_checkpoint_rekey"
-    state = load_file(model_dir / "model.safetensors", device="cpu")
-    require(len(state) == 311 and all(t.dtype == torch.bfloat16 for t in state.values()),
-            "unexpected_source_checkpoint")
-    require("lm_head.weight" in state and "model.embed_tokens.weight" in state
-            and torch.equal(state["lm_head.weight"].view(torch.int16),
-                            state["model.embed_tokens.weight"].view(torch.int16)),
-            "pinned_duplicate_head_bytes_differ")
-    report["duplicate_checkpoint_head_bitwise"] = True
-    weights = qwen_3_tune_to_meta(state)
-    require(weights["output.weight"] is state["lm_head.weight"]
-            and weights["tok_embeddings.weight"] is state["model.embed_tokens.weight"],
-            "unexpected_source_head_mapping")
-    del state
-    weights = {k: v.float() for k, v in weights.items() if k != "output.weight"}
-    weights["output.weight"] = weights["tok_embeddings.weight"]
+    weights = strict_model_weights(torch, model_dir, report)
     report["phase"] = "full_eager_reference"
     uncached = build(torch, config, weights, False)
     cached = build(torch, config, weights, True)
     del weights
-    a = projection.frozen_a(torch)
     sides = projection.b_values(torch)
-
-    class Adapter(torch.nn.Module):
-        def __init__(self, fixed):
-            super().__init__()
-            self.fixed = fixed
-            self.register_buffer("adapter_a", a)
-            self.register_buffer("adapter_b", sides["a"].clone())
-
-        def forward(self, x):
-            return self.fixed(x) + torch.nn.functional.linear(
-                torch.nn.functional.linear(x, self.adapter_a), self.adapter_b)
 
     with torch.no_grad():
         fixed = [fixed_logits(torch, uncached(ids), ids.size(1)) for ids in inputs]
         report["hf_max_abs"] = [max_error(x, y) for x, y in zip(fixed, hf, strict=True)]
         require(all(x <= EAGER_ATOL for x in report["hf_max_abs"]), "eager_hf_reference_difference")
-        cached.layers[-1].attention.wo = Adapter(cached.layers[-1].attention.wo)
-        uncached.layers[-1].attention.wo = Adapter(uncached.layers[-1].attention.wo)
+        install_synthetic_adapter(torch, cached, sides["a"])
+        install_synthetic_adapter(torch, uncached, sides["a"])
 
         def cached_logits(model, ids):
             return fixed_logits(torch, torch.cat([model(ids[:, i:i+1],
