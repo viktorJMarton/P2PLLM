@@ -76,3 +76,14 @@ separated by one space on the phone's standard input. Verify the IDs through
 an already trusted channel. The server window is 30 seconds; it handles one
 job. Expected client output: `SQUARE_OK 49`. Record the device result
 distinctly from the cross-build and the Linux process tests.
+
+For the square modes, use exact `/ip4/<address>/tcp/<port>` only.
+Both listen and dial accept explicit loopback or RFC1918 IPv4.
+The listener may use port 0 for an ephemeral test port, but the client
+must dial the concrete port from `READY`. Wildcard, public, link-local,
+DNS, IPv6 and extended multiaddresses are not accepted in this lab.
+The pairing line consumes at most 513 bytes and rejects more than
+512; the limit includes any line ending. This is intentionally narrow
+for a private-network test, not a discovery rule, firewall, or proof
+of peer trust. Use only a verified mutually authorized device pair.
+The original ping probe's address rules are unchanged.

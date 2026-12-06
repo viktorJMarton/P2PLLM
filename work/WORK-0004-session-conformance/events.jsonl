@@ -1,1 +1,2 @@
 
+{"schema_version":1,"time":"2026-12-06T19:43:08+00:00","work_id":"WORK-0004","run_id":"goal-noise-lan-guard-20261206","role":"delivery-coordinator","event":"handoff","summary":"Bound isolated square LAN addresses and local pairing input; verified four Rust tests, 25 independent Linux process trials and Android ARM64 linkage. No Android execution.","evidence":["experiments/p2p-noise-host/README.md","work/WORK-0004-session-conformance/evidence.md"],"commit":null}

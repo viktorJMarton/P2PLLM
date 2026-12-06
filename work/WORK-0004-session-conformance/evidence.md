@@ -183,3 +183,26 @@ product pairing, independent peer conformance, private processing, or
 independent code review is claimed. Next: use the same binary on a real
 Android/Linux lab pair, and design reviewed pairing and resource policy before
 app integration.
+
+
+## Synthetic LAN address boundary
+
+Run `goal-noise-lan-guard-20261206`, parent
+`0276c89aedccbaeb23d34ce39318381f44cc3d6e`. The two square commands
+require exact IPv4/TCP multiaddresses: incoming interface and target
+must be loopback or RFC1918, and only the listener may use port 0.
+The pairing reader consumes at most 513 bytes and rejects more
+than 512. The pinned-identity rules and fixed public task are unchanged.
+
+Rust 1.88.0 offline lock build, format check and four unit tests
+passed. The independent ping client still accepted the exact peer,
+rejected a different ID and accepted a clean retry. On Linux x86_64
+25 independent process trials each rejected off-LAN listen and dial
+before network setup, denied an unlisted client's request, and
+verified that the trusted client got 49. Server success alone is
+not the oracle. The offline locked NDK r27 API-26 cross-link passed:
+AArch64 dynamic executable using `/system/bin/linker64`, with SHA-256
+`1a2c799b6d8a118cae74c40152795d7d3efcd83abe0d4f77decf9cd8a0514fda`.
+No phone, Android execution, release app, or independent review.
+The address check limits input shape, not who operates a LAN or how
+it is routed. Continue with the authorized Android/Linux pair only.

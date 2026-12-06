@@ -1097,3 +1097,16 @@ archive, and static checks confirmed manifest isolation, case order and
 four fixture pins. [Evidence and next gate](../../native/executorch-split-smoke/android-instrumentation/README.md).
 No APK or device execution; app restart, rollback, actual Qwen and review
 remain open. Do not mix in the production package.
+
+
+## Iteration 50 - WORK-0004 authenticated synthetic LAN boundary
+
+Run `goal-noise-lan-guard-20261206` on parent
+`0276c89aedccbaeb23d34ce39318381f44cc3d6e`. Restricted the isolated
+square transport to explicit loopback/RFC1918 IPv4 TCP and bounded
+local pairing input before allocation and network setup. Existing
+bilateral peer pins stay mandatory. Independent Linux processes
+verified pre-bind and pre-dial address denial and the unlisted/trusted
+client outcomes on 25 repeats. [Scope and evidence](../WORK-0004-session-conformance/evidence.md#synthetic-lan-address-boundary).
+No app integration or physical interop evidence. Next use authorized
+devices on a private IPv4 LAN. Meeting due after iteration 51.

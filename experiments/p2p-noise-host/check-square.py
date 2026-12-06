@@ -30,6 +30,22 @@ def send(peer, value):
     peer.stdin.flush()
 
 
+def check_off_lan_denial(binary):
+    address = "/ip4/192.0.2.1/tcp/4100"  # Documentation address, never dialed.
+    denied = subprocess.run([binary, "square-listen", address], input="",
+                            capture_output=True, text=True, timeout=5)
+    marker = "expected explicit private IPv4/TCP lab address"
+    if denied.returncode == 0 or denied.stdout or marker not in denied.stderr:
+        raise RuntimeError("expected pre-bind address denial")
+    with process(binary, "square-probe", "7") as client:
+        pin = receive(client, "PEER")
+        send(client, f"{pin} {address}")
+        out, err = client.communicate(timeout=5)
+        if client.returncode == 0 or out or marker not in err:
+            raise RuntimeError("expected pre-dial address denial")
+    print("PASS off-LAN listen and dial rejected before network setup")
+
+
 def check(binary):
     with ExitStack() as stack:
         listener = stack.enter_context(process(binary, "square-listen", "/ip4/127.0.0.1/tcp/0"))
@@ -59,4 +75,6 @@ def check(binary):
 if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("binary")
-    check(parser.parse_args().binary)
+    binary = parser.parse_args().binary
+    check_off_lan_denial(binary)
+    check(binary)

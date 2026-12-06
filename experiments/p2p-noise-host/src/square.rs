@@ -5,16 +5,45 @@ use libp2p::{
     allow_block_list::{AllowedPeers, Behaviour as AllowList},
     futures::{AsyncRead, AsyncReadExt, AsyncWrite, AsyncWriteExt, StreamExt},
     identity::Keypair,
+    multiaddr::Protocol,
     noise, request_response as rr,
     swarm::{dial_opts::DialOpts, NetworkBehaviour, SwarmEvent},
     tcp, yamux, Multiaddr, PeerId, StreamProtocol, Swarm, SwarmBuilder,
 };
-use std::{io, time::Duration};
+use std::{
+    io::{self, BufRead},
+    time::Duration,
+};
 
 use super::Result;
 
 const PROTOCOL: StreamProtocol = StreamProtocol::new("/p2pllm/dev-square/1");
 const MAX_INPUT: u16 = 10_000;
+const MAX_PAIRING_BYTES: u64 = 512;
+
+fn lab_address(address: &Multiaddr, allow_ephemeral_port: bool) -> Result<()> {
+    // Limit this lab to explicit loopback or RFC1918 IPv4 on known devices.
+    // A private address is not proof of authorization or network isolation.
+    let mut parts = address.iter();
+    match (parts.next(), parts.next(), parts.next()) {
+        (Some(Protocol::Ip4(ip)), Some(Protocol::Tcp(port)), None)
+            if (ip.is_loopback() || ip.is_private()) && (allow_ephemeral_port || port != 0) =>
+        {
+            Ok(())
+        }
+        _ => Err("expected explicit private IPv4/TCP lab address".into()),
+    }
+}
+
+fn read_pairing_line(source: impl BufRead) -> Result<String> {
+    let mut input = io::Read::take(source, MAX_PAIRING_BYTES + 1);
+    let mut line = String::new();
+    let n = input.read_line(&mut line)?;
+    if n == 0 || n as u64 > MAX_PAIRING_BYTES {
+        return Err("missing or oversized local pairing configuration".into());
+    }
+    Ok(line)
+}
 
 #[derive(Clone, Default)]
 struct SquareCodec;
@@ -111,14 +140,11 @@ fn build(key: Keypair, expected: PeerId, support: rr::ProtocolSupport) -> Result
 fn rendezvous() -> Result<(Keypair, String)> {
     let key = Keypair::generate_ed25519();
     println!("PEER {}", key.public().to_peer_id());
-    let mut line = String::new();
-    if io::stdin().read_line(&mut line)? == 0 || line.len() > 512 {
-        return Err("missing or oversized local pairing configuration".into());
-    }
-    Ok((key, line))
+    Ok((key, read_pairing_line(io::stdin().lock())?))
 }
 
 pub async fn server(address: Multiaddr) -> Result<()> {
+    lab_address(&address, true)?;
     let (key, pin) = rendezvous()?;
     let expected: PeerId = pin.trim().parse()?;
     let mut swarm = build(key, expected, rr::ProtocolSupport::Inbound)?;
@@ -187,12 +213,10 @@ pub async fn client(input: u16) -> Result<()> {
         .split_once(' ')
         .ok_or("expected peer-id and multiaddr")?;
     let expected: PeerId = peer.parse()?;
+    let address = address.parse()?;
+    lab_address(&address, false)?;
     let mut swarm = build(key, expected, rr::ProtocolSupport::Outbound)?;
-    swarm.dial(
-        DialOpts::peer_id(expected)
-            .addresses(vec![address.parse()?])
-            .build(),
-    )?;
+    swarm.dial(DialOpts::peer_id(expected).addresses(vec![address]).build())?;
     tokio::time::timeout(Duration::from_secs(8), async {
         let mut pending = None;
         while let Some(event) = swarm.next().await {
@@ -235,6 +259,46 @@ mod tests {
     use super::*;
     use libp2p::futures::io::Cursor;
     use rr::Codec;
+
+    #[test]
+    fn restricts_the_synthetic_lab_address_before_network_io() {
+        for valid in [
+            "/ip4/127.0.0.1/tcp/4100",
+            "/ip4/10.0.0.2/tcp/4100",
+            "/ip4/172.31.0.3/tcp/4100",
+            "/ip4/192.168.9.4/tcp/4100",
+        ] {
+            assert!(lab_address(&valid.parse().unwrap(), false).is_ok());
+        }
+        for invalid in [
+            "/ip4/0.0.0.0/tcp/4100",
+            "/ip4/192.0.2.1/tcp/4100",
+            "/ip4/169.254.1.2/tcp/4100",
+            "/ip6/::1/tcp/4100",
+            "/dns4/localhost/tcp/4100",
+            "/ip4/127.0.0.1/udp/4100",
+            "/ip4/127.0.0.1/tcp/4100/ws",
+        ] {
+            assert!(lab_address(&invalid.parse().unwrap(), true).is_err());
+            assert!(lab_address(&invalid.parse().unwrap(), false).is_err());
+        }
+        let dynamic: Multiaddr = "/ip4/127.0.0.1/tcp/0".parse().unwrap();
+        assert!(lab_address(&dynamic, true).is_ok());
+        assert!(lab_address(&dynamic, false).is_err());
+    }
+
+    #[test]
+    fn bounds_pairing_input_even_without_a_newline() {
+        let mut endless = io::Cursor::new(vec![b'x'; 65_536]);
+        assert!(read_pairing_line(&mut endless).is_err());
+        assert_eq!(endless.position(), MAX_PAIRING_BYTES + 1);
+        assert!(read_pairing_line(io::Cursor::new([])).is_err());
+        assert!(read_pairing_line(io::Cursor::new([b'x'; 512])).is_ok());
+        assert_eq!(
+            read_pairing_line(io::Cursor::new(b"peer\n")).unwrap(),
+            "peer\n"
+        );
+    }
 
     #[tokio::test]
     async fn rejects_truncated_trailing_and_out_of_range_requests() {

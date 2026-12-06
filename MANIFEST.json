@@ -593,8 +593,8 @@
     },
     {
       "path": "experiments/p2p-noise-host/README.md",
-      "bytes": 3784,
-      "sha256": "2e710e75bd19a380082ceafe4bfab99786ea96faaf115e8724f6e016b63e6922"
+      "bytes": 4453,
+      "sha256": "dd370d213c383bcb984db7cd2fb3e323a8720e74dd402508852c6a5f847442c8"
     },
     {
       "path": "experiments/p2p-noise-host/build-android.sh",
@@ -603,8 +603,8 @@
     },
     {
       "path": "experiments/p2p-noise-host/check-square.py",
-      "bytes": 2413,
-      "sha256": "148152f39aba64982158badb6dccae2c1b696f35a6e4a745bdc0170462b58afc"
+      "bytes": 3318,
+      "sha256": "8803716f4b02573126f325ccf9fad358ff4ca445ab60e25ae0fef133f0b3da11"
     },
     {
       "path": "experiments/p2p-noise-host/check.py",
@@ -618,8 +618,8 @@
     },
     {
       "path": "experiments/p2p-noise-host/src/square.rs",
-      "bytes": 9207,
-      "sha256": "c4ccd6fd86e0fbcfdf77b00925605802026b7902c7fd50d14286fbbada4caa70"
+      "bytes": 11697,
+      "sha256": "2eb8b0419937dbee7614badc8d65336c7f08398cbf39695d51d22216e9559de7"
     },
     {
       "path": "justfile",
@@ -1553,13 +1553,13 @@
     },
     {
       "path": "work/WORK-0004-session-conformance/events.jsonl",
-      "bytes": 1,
-      "sha256": "01ba4719c80b6fe911b091a7c05124b64eeece964e09c058ef8f9805daca546b"
+      "bytes": 467,
+      "sha256": "915ae595c161b1cf10697fdcd6be10c6c6d901ed8b75369db74552799e7e4b6f"
     },
     {
       "path": "work/WORK-0004-session-conformance/evidence.md",
-      "bytes": 10912,
-      "sha256": "b4fab93cb531fbf16503de0aa0a77b2dbc8a18d417b6cfcc8ecef72d2aba39a9"
+      "bytes": 12138,
+      "sha256": "51cf5d553d5262dab31ada3926be60ef6a965b4d1d3b891ca99473bd347ebaa3"
     },
     {
       "path": "work/WORK-0004-session-conformance/handoff-loopback-lab.md",
@@ -2238,8 +2238,8 @@
     },
     {
       "path": "work/agent-journals/glados.md",
-      "bytes": 94988,
-      "sha256": "144fddab151eef365abb25fb39763380ca2e1711977689a5f865f0da4346cf61"
+      "bytes": 95700,
+      "sha256": "42e7910d5f17f518004e0e7bb7992572702a7fc551aa5e84c2237058e9868359"
     },
     {
       "path": "work/agent-journals/hive-review.md",
