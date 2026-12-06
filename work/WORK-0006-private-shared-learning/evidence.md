@@ -339,3 +339,55 @@ Add seven-label conditional CE: full target CE equals conditional label CE
 plus the penalty for probability outside the eligible set. Do not change
 rank, layer or exposure in this experiment, infer generality from one
 fixed coverage procedure, or score final test.
+
+
+## Public Qwen coverage control
+
+The [frozen recipe](qwen-pooled-coverage-dev.md) prescribed the same
+eight SGD steps, rank, rate schedule and 224 supervised exposures/arm.
+Narrow revisited 14 paired groups; broad rotated through 56, including
+the identical first 14 groups. The held-fixed first update matches the
+previous digest, all eight narrow B fingerprints match, and the previous
+narrow dev summary (not row-level predictions) reproduces. Unchanged
+classification digests independently match the old baseline. The base
+model fingerprint and frozen A did not change.
+
+```sh
+timeout 1150 "$VENV/bin/python" -I tools/qwen_pooled_coverage_dev.py   "$SIB200_ROOT" "$MODEL_DIR" ./new-public-pooled-coverage-dev.json
+```
+
+One pinned Linux CPU run exited 0 in 567.037 s
+(4.53 GiB peak RSS).
+See the [scalar receipt](qwen-pooled-coverage-dev-20261206.json). Input work differed:
+25,096 narrow vs
+24,824 broad prefix-token exposures.
+
+| Arm / language | Correct | Macro-F1 | Full target CE | Seven-label CE | Outside penalty | Target margin |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: |
+| unchanged / HU | 12/99 | 0.05048 | 2.3195 | 2.3191 | 0.0005 | -1.3231 |
+| unchanged / EN | 11/99 | 0.02857 | 3.6297 | 3.6297 | 0.0000 | -3.1008 |
+| narrow / HU | 22/99 | 0.05282 | 2.1537 | 2.1530 | 0.0006 | -1.0407 |
+| narrow / EN | 10/99 | 0.02646 | 3.2384 | 3.2384 | 0.0000 | -2.5723 |
+| broad / HU | 23/99 | 0.05476 | 2.1525 | 2.1519 | 0.0006 | -1.0421 |
+| broad / EN | 10/99 | 0.02670 | 3.2254 | 3.2254 | 0.0000 | -2.5498 |
+
+Broad vs narrow: +0.00109 mean macro-F1 delta with paired 95% interval
+[+0.00000, +0.00353]. It did not pass the frozen signal threshold
+against narrow and did not pass against unchanged. Flips versus
+narrow: HU 1 corrected, 0 regressed, 0 wrong-to-other-wrong; EN 0 corrected, 0 regressed, 1 wrong-to-other-wrong.
+The conditional loss separates discrimination among the allowed labels
+from the full-vocab penalty for assigning probability elsewhere. This
+varies a fixed presentation mix and repetition policy, not arbitrary
+sample count or FLOPs. No test split, G01, true federation, device,
+privacy or adapter activation executed.
+
+The next quality diagnostic can be readout-only: add per-class counts
+and train-derived majority or lexical baselines under a frozen dev rule,
+before spending more CPU on another optimizer sweep. A stronger layer
+or rank is a separate hypothesis and should not be combined with coverage.
+
+The mobile path advances independently. In the
+[Linux split artifact preflight](linux-split-export-preflight-20261206.md),
+we checked the exact official matching wheel and selected pinned source
+files without installing the wheel. The project still needs a separate
+Linux export closure and a tiny same-PTE/two-sidecar runtime test.

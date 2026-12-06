@@ -285,3 +285,16 @@ pairwise prediction changes. [Evidence](../WORK-0006-private-shared-learning/evi
 Math independently reviewed the diagnostics source; Research proposed a
 same-exposure repeat-versus-fresh-rows control. These are engineering handoffs,
 not closure review, mobile evidence or privacy approval.
+
+
+## Iteration 17 - WORK-0006 pooled coverage and mobile dependency preflight
+
+Run `goal-qwen-pooled-coverage-dev-20261206`, baseline `db12873cafdc350d5d8acbf160602bafc7735cd4`.
+Predeclared a narrow/broad coverage contrast and reproduced the narrow
+update digests. Math independently checked cohort construction, exposure
+and estimand; no generality beyond the fixed block policy.
+[Coverage evidence](../WORK-0006-private-shared-learning/evidence.md#public-qwen-coverage-control).
+Research confirmed the Windows wheel mismatch and found a tiny external-
+constant runtime gate. Staged and statically checked the same-revision
+Linux wheel. No export, installed closure or Android acceptance.
+This is not independent exact-revision closure review.

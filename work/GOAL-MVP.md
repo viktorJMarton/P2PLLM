@@ -93,10 +93,13 @@ decision is not an implemented capability.
    [real Qwen one-step check](WORK-0006-private-shared-learning/evidence.md#public-qwen-one-step-control)
    passed twice. A [small matched-exposure dev comparison](WORK-0006-private-shared-learning/evidence.md#public-qwen-multi-step-development-control)
    did not show a gain attributable to federation. A [stronger pooled check](WORK-0006-private-shared-learning/evidence.md#public-qwen-pooled-budget-diagnostic)
-   did not cross the fixed dev signal threshold. Next isolate broader train
-   coverage at the same rank, schedule and 224 target-token exposures, and
-   measure classification as well as seven-label conditional CE. Do not
+   did not cross the fixed dev signal threshold. The [coverage control](WORK-0006-private-shared-learning/evidence.md#public-qwen-coverage-control)
+   did not establish a useful bilingual gain. Next use per-class and
+   train-derived baselines before another training-budget sweep. Do not
    score the final test or activate these adapters.
+   For Android artifact work, the [verified Linux wheel candidate](WORK-0006-private-shared-learning/linux-split-export-preflight-20261206.md)
+   is staged, not installed. Next: separate pinned Linux export closure and
+   a tiny single-PTE/two-sidecar host proof, then a quantized Qwen check.
    Android activation/rollback and privacy remain pending.
 
 ## Working rules
