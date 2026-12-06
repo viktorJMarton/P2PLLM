@@ -52,3 +52,10 @@ No real parties, secure setup, integrity check, privacy profile,
 network, Android or independent approval. The candidate gate is still
 immutable build and parameter pins plus reviewed real preprocessing
 and owner-only cryptographic output. No approved profile changed.
+
+## Stage B preparation: immutable compiler-only projection
+
+[Compile-only candidate](mascot-compile-probe-20261206.md) records the pinned
+MP-SPDZ source and the 64×128 public-W program's designated output, check and
+conditional print order. No native execution, private result or profile was
+verified. Stage B remains unpassed.

@@ -1,0 +1,42 @@
+{
+  "scope": "compile_only_candidate",
+  "runtime_executed": false,
+  "crypto_or_privacy_evidence": false,
+  "assembly_sha256": "75015789597bce508758fc51058df82f49e071395cfdc81414506f098a12a24b",
+  "owner_input_scalars": 64,
+  "clear_coefficient_vector_multiplies": 64,
+  "private_output_player_operand": 0,
+  "private_output_width": 128,
+  "check_opcode_after_private_output_before_conditional_print": true,
+  "schema_version": 1,
+  "candidate": {
+    "remote": "https://github.com/data61/MP-SPDZ.git",
+    "tag_label": "v0.4.4",
+    "commit": "113c4e47dd94bca9ecab029d2f0abe649bea5c52",
+    "tree": "2b94edf774dce15d2d91654c94428ad5b090d169",
+    "root_gitlinks": {
+      "Programs/Circuits": "1603ed6aa12348c2ef15ed8395b9b96e4c558b7f",
+      "deps/SimpleOT": "44aac605389d6478a75b172a9cf6e76e3c964ce7",
+      "deps/SimplestOT_C": "7ef7666909e493a18c99efe56f97cc4d13723005",
+      "deps/libOTe": "558f74d5b6bd557b62bfb06699f014c0931da466",
+      "deps/libOTe2": "fe6b2ff82a976a5332b3a2efe325831588b1324a",
+      "deps/secure-join": "335a7ac8f05d8096071a847f905ba74e824c2958",
+      "deps/simde": "0ba20859e9f557cee161d2cab2728b56dca7ec38",
+      "deps/sse2neon": "ddca67108e3e96a288e9aa7e31bfacca2309f624"
+    }
+  },
+  "source_schedule_bytecode_sha256": {
+    "source": "e6827f82a991cbd4115c94ede094ffab40a9c23a0a136fbffed224986c68995f",
+    "schedule": "277c9caff7ba6abb609209a42910b22700ed97071baec432754774415dc7dbc9",
+    "bytecode": "ddec733ef224e552a0e9461c1e950e44bca432e371a367547710a32e80acf8f7"
+  },
+  "compiler_python": "3.12.16",
+  "usable_bits_requested": 32,
+  "vm_field_modulus": null,
+  "native_build_pinned": false,
+  "backend_approved": false,
+  "submodule_downloaded": false,
+  "runtime_network_used": false,
+  "fixture_secret_input_written": false,
+  "input_count_reported_with_output_masks": 192
+}

@@ -1246,3 +1246,14 @@ journals were read, not modified on their behalf. No independent review,
 Android/hosted run, privacy approval or model promotion occurred.
 Continue independent Stage B preparation; remote/generated model data
 and any approved-backend claims remain held to their existing gates.
+
+
+## Iteration 58 - WORK-0003 MP-SPDZ public-W compiler preparation
+
+Run `goal-mascot-public-w-compile-20261206` on parent
+`64d164447da7944d574dadb746a72c71f674691a`. Followed G57-Q3/Q6
+with an immutable upstream pin and two identical compile-only outputs,
+plus four listing regressions. [Evidence](../WORK-0003-privacy-primitive-selection/mascot-compile-probe-20261206.md).
+No private computation, native VM execution or approval; actual field,
+preprocessing, party binding, output release and native review stay open.
+Next meeting after 60.
