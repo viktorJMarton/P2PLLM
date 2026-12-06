@@ -777,6 +777,11 @@
       "sha256": "f2200af533f441259c938739685f51c60235ed5a800b85bde74a79ee4f214cd5"
     },
     {
+      "path": "tests/test_android_split_device.py",
+      "bytes": 7150,
+      "sha256": "22b7d0ce3aa552f58d7f0876236727220889062076a3be3c61be671e14522b2b"
+    },
+    {
       "path": "tests/test_audit_sib200_split.py",
       "bytes": 1829,
       "sha256": "04ee0eda61a30dedeb83cc1cf5890891b737f8f8c9b3d920f564d4dceeade2ff"
@@ -955,6 +960,11 @@
       "path": "tools/build_phone_runner.py",
       "bytes": 8030,
       "sha256": "3329d84dd31efbad4b9e6e0070478e74ef444dcf20d2b97808d0d49c29f91f10"
+    },
+    {
+      "path": "tools/check_android_split_device.py",
+      "bytes": 6651,
+      "sha256": "71226069ed173a31d8692afbd6138252fefadee3924b0f910be9c86c4cae057a"
     },
     {
       "path": "tools/check_freeze_a_pooled.py",
@@ -1412,14 +1422,19 @@
       "sha256": "b767c37215c09291e77b31fb52c8ef2e4abd7e6c0de538d720651ba9f3fb4733"
     },
     {
+      "path": "work/WORK-0006-private-shared-learning/android-split-device-runner-20261206.md",
+      "bytes": 3877,
+      "sha256": "84eb5db047a0a5e700b8887733934f66a318e5d7325262148f8e01e0102822be"
+    },
+    {
       "path": "work/WORK-0006-private-shared-learning/android-split-native-smoke-20261206.json",
       "bytes": 3845,
       "sha256": "12ffbe5f28b31eb8e5f41e051fc2c7ce243caffaf682f18ee1cfacb94f4a5378"
     },
     {
       "path": "work/WORK-0006-private-shared-learning/android-split-native-smoke-20261206.md",
-      "bytes": 5861,
-      "sha256": "8cf3c068553e891b6add834817fabdfaa44d79bb22a895ba197b79718978a5ee"
+      "bytes": 6025,
+      "sha256": "2f232f0e5d7080769fb35f765352077945d73bf3b39254d6a72fde2b0bd627e8"
     },
     {
       "path": "work/WORK-0006-private-shared-learning/brief.md",
@@ -1428,8 +1443,8 @@
     },
     {
       "path": "work/WORK-0006-private-shared-learning/events.jsonl",
-      "bytes": 10540,
-      "sha256": "aa688e706e48e5373f5b7d286233f9fdd63cb8af2d6df2531fb69ef819b86046"
+      "bytes": 11071,
+      "sha256": "99f77df6afa3ce1fc8a84b1e35f57fc1b1afc9797aa81ea5417b8a3377ce018f"
     },
     {
       "path": "work/WORK-0006-private-shared-learning/evidence.md",
@@ -1883,8 +1898,8 @@
     },
     {
       "path": "work/agent-journals/glados.md",
-      "bytes": 50301,
-      "sha256": "e8330bad6d8021866b56a672c79c9ddd33c47087736c99ca761e9e187112bb1d"
+      "bytes": 55867,
+      "sha256": "d548bb51dfef88a13d90346ef142516788ce2f69e56164601bb6a037136e5e4a"
     },
     {
       "path": "work/agent-journals/hive-review.md",

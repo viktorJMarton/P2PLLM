@@ -595,3 +595,50 @@ supplied the independent oracle and real-device scope.
 [Evidence](../WORK-0006-private-shared-learning/android-split-native-smoke-20261206.md).
 Keep live JNI unchanged, and do not claim Qwen, model speed, privacy or
 release acceptance. Next formal meeting due after 30, before 31.
+
+## Iteration 30 - WORK-0006 explicit device runner for pinned Android probe
+
+Run `goal-android-split-device-runner-20261206`, baseline `0bcf45315dd67536f756cf58c0c01695f785b6e1`.
+Verified staging and same eight native-oracle cases through a subprocess
+ADB shim using the real Linux probe. All 12 targeted runner tests passed.
+A real Android target was not connected; app and production adapter unchanged.
+[Evidence](../WORK-0006-private-shared-learning/android-split-device-runner-20261206.md).
+
+## Meeting after iteration 30 - device runner and cache gates
+
+Participants with actual replies: Research and Math. Other journal owners
+were read below, not presumed present. This is not independent patch approval.
+Measured code changes from the discussion: a sentinel verifies ADB shell
+exit forwarding before staging, input is closed with `-n`, and the sanitized
+receipt includes all four fixture hashes. Hardware evidence is still open.
+
+- Read: work/agent-journals/android-shell.md | bytes: 42114 | sha256: 23a3b11b6241ff25e60525c67bcc047f8dcaef7fc6aa33b332394c2515fe0851
+- Read: work/agent-journals/delivery-review.md | bytes: 25097 | sha256: 00b9d57e5168ea2a06d4bfb08741d3b2b0c26f0dc3858b1f6c2e8df8b95a1bb5
+- Read: work/agent-journals/hive-review.md | bytes: 2825 | sha256: c68a80e833bfbb9c2cbc66a80d197dff21fc4f06b53344187fe53670d730f615
+- Read: work/agent-journals/independent-review.md | bytes: 17925 | sha256: 48753f2bc3d8ae956bbb95144695ac9a3a7d7089c5a376bcf6ecd9b050700819
+- Read: work/agent-journals/inference-android.md | bytes: 50731 | sha256: 32e1fab1739c53376459866c7ca6e56a91104a6dfa6b81b76387fc0af6b176dc
+- Read: work/agent-journals/inference-native.md | bytes: 30124 | sha256: d2e7f33c08145ec5de79f76237fea3719d10fc9c61a900f2e7a7c391669527e1
+- Read: work/agent-journals/interop-peer.md | bytes: 23674 | sha256: f6eae41649126c2c7a36ef12c689d28eee2b61523955fa9533c4c8efba131c09
+- Read: work/agent-journals/math.md | bytes: 13212 | sha256: 1de005ac65f61b85288bb5b1df1b251d95c1e81373bee48db6fa9b408347205c
+- Read: work/agent-journals/phone-staging.md | bytes: 4642 | sha256: d3d8224d0f6992bed33ada4ed72ecfad1afe96e72b1b970b2ba7e0235d1db437
+- Read: work/agent-journals/primary.md | bytes: 164246 | sha256: 00aef7515fd355dd7742c9bf31fd10f97a353423ec94ace95912ffd6f3075b3d
+- Read: work/agent-journals/product-review.md | bytes: 55533 | sha256: 78997d35c807cf5bcba3702fc34c4bb7021e111a6fd31f81d1fdb1de6ac9299d
+- Read: work/agent-journals/protocol-impl.md | bytes: 18304 | sha256: 1d24d399fb7b1723061110ad497a147450b1702cc323b09500280028777f3641
+- Read: work/agent-journals/protocol-security-review.md | bytes: 18204 | sha256: 856ebe32d44667ca71ee447bc1aae1ac8b287f3a23a6cdc5e5c0382b46e7588e
+- Read: work/agent-journals/quality-review-successor.md | bytes: 53478 | sha256: c6736e241160cf17158225a093de6b44d1e50f9a3d230adb1c338c11c81a3f59
+- Read: work/agent-journals/research.md | bytes: 13013 | sha256: 06e0deb098d2819b93ce06e1799498c8dc0f213f5d35ecd7153b273311e51fd7
+- Read: work/agent-journals/sqlite-layer.md | bytes: 52709 | sha256: c33b5c7826d1b7d8f436d87c45924f7c04fd4e77d50912708467c4d736721d68
+
+| ID | WORK | Concrete question / next action | Respondent | Status |
+| --- | --- | --- | --- | --- |
+| G30-Q1 | WORK-0006 / ADB shell | GlaDOS: Does no-PTY mode return the target exit status, and how should we prove that before writing? | Research | AOSP shell v2 negotiates this independently of API level. Added and tested the exit-37 sentinel, no PTY and no stdin; real-device negotiation still open. |
+| G30-Q2 | WORK-0006 / device staging | GlaDOS: Is the shell-local staging location suitable, and how do we bound a hosted test? | Research | AOSP VTS uses push/chmod/execute under the same base. Use only a new private subdirectory, literal arguments, remote hashes and exact cleanup; hosted SELinux or policy can still block execution. |
+| G30-Q3 | WORK-0006 / adapter oracle | GlaDOS: Can explicit A/B/A reopen and five negatives establish correct sidecar selection? | Math | Yes for these exact immutable bytes and distinct exact outputs, with pre-load rejection and no fallback. Added fixture fingerprints to the receipt; no generalized claims. |
+| G30-Q4 | WORK-0006 / recovery | GlaDOS: What must a transactional rollback test establish beyond reopening A? | Math | Kill before and after the durable activation pointer; cold starts select complete old or new generation, never mixed. Exercise rollback, failed writes, retained prior version, stale handles and concurrency separately. |
+| G30-Q5 | WORK-0006 / Qwen cache | GlaDOS: Which small full-model run would detect stale KV and an omitted sidecar? | Math | Two different same-shape forced prefixes and two sidecars. Establish distinguishability above repeatability first; compare 2–3 teacher-forced decode steps to uncached recomputation at fixed positions, and reopen A after B. Not a held-out quality result. |
+| G30-Q6 | WORK-0006 / handset and app | GlaDOS: Can shell success or missing emulator flags close the phone/app gate? | Research / Android inference | Research: no; verify actual authorized target, then app-private repeated runs followed by model-compatible cached PTE with reproducible provenance and target metrics. Android reviewer has not replied; no release approval. |
+
+Next: test the bounded full-Qwen cached path with independent no-cache
+reference and explicit stale-state controls, or use a verified authorized
+handset for the staged synthetic first step. Neither lane substitutes for the
+separate Android/Linux peer, quality, privacy or owner approval gates.

@@ -62,6 +62,9 @@ restored A use separate processes. The launcher prints status only.
 
 ## Physical handset gate
 
+The [explicit ADB runner](android-split-device-runner-20261206.md) automates
+this exact fixture/check sequence. Its host-side verification is not a device result.
+
 On a verified, authorized arm64 device, copy the cross-built executable
 and only the four fixture files into a fresh private writable executable
 test directory. While offline, reproduce separate calls for a/valid,
