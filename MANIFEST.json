@@ -1062,6 +1062,11 @@
       "sha256": "a5ba6a34ab041e78f98f6c24e804ccb4d78b4eb5399330d4919aff3504164806"
     },
     {
+      "path": "tools/qwen_attention_code_control.py",
+      "bytes": 7496,
+      "sha256": "451eff6880c3c4ae08e24a899a543b1511882b7e3114a662ebb41a1500e738db"
+    },
+    {
       "path": "tools/qwen_cached_attention_cross.py",
       "bytes": 15104,
       "sha256": "32a39a4f8ec97ecc2c00d96b3b9672f798e774c2f451cfd606d70e1b8282f31e"
@@ -1473,8 +1478,8 @@
     },
     {
       "path": "work/WORK-0006-private-shared-learning/events.jsonl",
-      "bytes": 13777,
-      "sha256": "a0424eb76569ea147c74b679dce0e479c31235dab7db5fb2c223a2e9ef1f42e5"
+      "bytes": 14396,
+      "sha256": "e70baeac4c851878364f657c1cbcf287458994910d8e3c45a2866a3aea8785f1"
     },
     {
       "path": "work/WORK-0006-private-shared-learning/evidence.md",
@@ -1505,6 +1510,16 @@
       "path": "work/WORK-0006-private-shared-learning/linux-split-host-control-20261206.md",
       "bytes": 4266,
       "sha256": "8de0ef19fb94065ee61f707da7c021c3eacda015736d23b990d23b435b45867f"
+    },
+    {
+      "path": "work/WORK-0006-private-shared-learning/qwen-attention-code-20261206.json",
+      "bytes": 5660,
+      "sha256": "c9b60472d59e9fa59dd3fa988a3080df068614a1cfe4809f107ce700c4439fe9"
+    },
+    {
+      "path": "work/WORK-0006-private-shared-learning/qwen-attention-code-20261206.md",
+      "bytes": 2449,
+      "sha256": "2077e4b7a07bf910b63330c7c044d9f1215033f7a17a3073556dd82ae4881837"
     },
     {
       "path": "work/WORK-0006-private-shared-learning/qwen-cache-attention-cross-20261206.json",
@@ -1968,8 +1983,8 @@
     },
     {
       "path": "work/agent-journals/glados.md",
-      "bytes": 63485,
-      "sha256": "1a86f67bf6e572c9092a6e293fd4111c009c296365f3ef4bb56209fca3bc1676"
+      "bytes": 64122,
+      "sha256": "c7bb3f80114477bf934e382a8f1aaa9db82eae582fb8662443a45db74e191fdf"
     },
     {
       "path": "work/agent-journals/hive-review.md",

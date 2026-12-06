@@ -729,3 +729,14 @@ does not identify the exact activation code or earliest source; next cross
 actual pre-O inputs at the quantizer and apply the frozen R holdout separately.
 [Evidence](../WORK-0006-private-shared-learning/qwen-uncached-attention-taps-20261206.md).
 No Android or product acceptance. Formal meeting after iteration 36.
+
+## Iteration 35 - WORK-0006 layer-12 O code intervention
+
+Run `goal-qwen-attention-code-20261206`, base
+`ad25a1693f13896e7e448826f2549ce1674d9b27`.
+Natural P changes one modeled code with changing scale; freezing scale or
+swapping its lone natural coordinate gives zero. Actual controlled
+half-step flip at that same non-extreme channel matches the known packed O
+jump (1.073e-6 max error); Q no code flip. Not a runtime-code readback or a
+complete model mechanism. [Evidence](../WORK-0006-private-shared-learning/qwen-attention-code-20261206.md).
+Next untouched R and formal meeting after iteration 36. Device/privacy gates unchanged.
