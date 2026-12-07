@@ -1332,6 +1332,11 @@
       "sha256": "661a17dc27283f84dff80de02c1342d91ecf56e256e4814aec48f9ab6c0eb5ce"
     },
     {
+      "path": "tools/probe_mascot_sodium_static.sh",
+      "bytes": 2548,
+      "sha256": "81e50775cbce1ac142e500515b82f124783e1825d562de1fba22780b467074f4"
+    },
+    {
       "path": "tools/projection_public_contract.py",
       "bytes": 2075,
       "sha256": "5afb95f39cad4269203faece04df76a8fc92e752ac08282eea8ad1e93df51a36"
@@ -1748,8 +1753,8 @@
     },
     {
       "path": "work/WORK-0003-privacy-primitive-selection/events.jsonl",
-      "bytes": 4750,
-      "sha256": "e33fa2a7285f65536cababa92a5befd78c96c820bc175ff16291dc3332e9b645"
+      "bytes": 5267,
+      "sha256": "cc2ed5f12d8e31b0e19017fc00ffc15f29084a3f399227f5dc4f6ff20c10543b"
     },
     {
       "path": "work/WORK-0003-privacy-primitive-selection/evidence.md",
@@ -1850,6 +1855,11 @@
       "path": "work/WORK-0003-privacy-primitive-selection/mascot-socket-deny-build-probe-20261207.md",
       "bytes": 2655,
       "sha256": "6fe78f1a402cb618a062ca5f911728fbc95f94da6466fc5d2fd6b11e23b18d51"
+    },
+    {
+      "path": "work/WORK-0003-privacy-primitive-selection/mascot-sodium-static-20261207.md",
+      "bytes": 3524,
+      "sha256": "49811104f7235499f444baa4e789c9323d55b069f08b10cdd436354dded0f63f"
     },
     {
       "path": "work/WORK-0003-privacy-primitive-selection/public-projection-contract-20261206.json",
@@ -2688,8 +2698,8 @@
     },
     {
       "path": "work/agent-journals/glados.md",
-      "bytes": 137703,
-      "sha256": "685d1dd49fdce431996455357cd661c8a5fdb9e8abc4e62fc9ce25b81449ef25"
+      "bytes": 138301,
+      "sha256": "fbe2328e5717922d53725a21070623529bbaad3834283dffb7d2bda9a7ca39d0"
     },
     {
       "path": "work/agent-journals/hive-review.md",

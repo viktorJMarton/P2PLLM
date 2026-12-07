@@ -1561,3 +1561,14 @@ Only the existing durable peer journals were available; no new answer or
 approval is recorded. Do not advance dependent physical acceptance or claim
 MASCOT configuration/runtime success. Independent source inspection and
 existing synthetic regression work can continue without those decisions.
+
+## Iteration 76 - WORK-0003 exact static Sodium prerequisite
+
+Run `goal-mascot-sodium-static-20261207`, parent
+`555e02a87e9fbceda583a3ad9fd423386c3ffff1`. The
+[static lab check](../WORK-0003-privacy-primitive-selection/mascot-sodium-static-20261207.md)
+confirmed stock Sodium supports the scoped Ristretto smoke but lacks the
+custom Montgomery symbols. The source observations distinguish the
+SoftSpoken/Silent extension from the caller's own base OT. No guarded
+libOTe configure, application/privacy claim or peer approval. G75-Q3/Q5
+remain open for peer review; next meeting after iteration 78.
