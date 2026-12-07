@@ -1,0 +1,71 @@
+{
+  "schema_version": 1,
+  "sources": {
+    "libOTe2": {
+      "origin": "https://github.com/mkskeller/libOTe.git",
+      "commit": "fe6b2ff82a976a5332b3a2efe325831588b1324a",
+      "tree": "9b7392e7d3d1ad65a279d7582124ce33ded7e858",
+      "direct_gitlinks": {
+        "cryptoTools": "f70175e0cbd36b808475c0c1bbf585304e43d3d0"
+      },
+      "reviewed_files": {
+        "CMakeLists.txt": "ed9ef69136e47f78a7ccb3f3cdef2d686eb63a4097f884ae265313bf5cbd2de6",
+        "cmake/buildOptions.cmake": "cfee15c3a72e1401636a09299967ab08485237e11a137e02e2b746f45189b503"
+      }
+    },
+    "cryptoTools": {
+      "origin": "https://github.com/mkskeller/cryptotools",
+      "commit": "f70175e0cbd36b808475c0c1bbf585304e43d3d0",
+      "tree": "bea58bb169f6c628d2a1d012928de2c0d2408a35",
+      "direct_gitlinks": {
+        "thirdparty/simde": "0ba20859e9f557cee161d2cab2728b56dca7ec38",
+        "thirdparty/sse2neon": "29716df957401e9c357348e9b73c95a38cdcd34f"
+      },
+      "reviewed_files": {
+        "thirdparty/getCoproto.cmake": "57e12a62976539a19460dac6be20b96dcb1775453d87312882591d1c680b9773",
+        "cmake/cryptoToolsDepHelper.cmake": "694fe54862b6edb4b3656962a638e3785dd554aadd8abce5f2d4ebc68d145c76"
+      }
+    },
+    "coproto": {
+      "origin": "https://github.com/mkskeller/coproto.git",
+      "commit": "8dce3918b06c80dbcd65baeb899f1a694433f926",
+      "tree": "7f5e12998737b1eff22cba0ab7c00d5cd32ad9f1",
+      "direct_gitlinks": {},
+      "reviewed_files": {
+        "thirdparty/getMacoro.cmake": "1ddfeae5721240ca4eb9a2b55d62e8190603f1f01a5f1756da062b8ee410b4c2",
+        "thirdparty/getFunction2.cmake": "3841946f1378688a335d82fd72189426850dbdf945a58ecaf1a47711e916facf",
+        "cmake/coprotoFindDeps.cmake": "938a0060cb6016113addf7673be42bd8998006fb82448a00d1efebcb9b1d9ed6"
+      }
+    },
+    "macoro": {
+      "origin": "https://github.com/mkskeller/macoro.git",
+      "commit": "ee5fa61a9bc2e4cd4cdddea8d4a6485332e8d58e",
+      "tree": "d91d094b841b6b197e87e0de59e5b93b59bf9265",
+      "direct_gitlinks": {},
+      "reviewed_files": {
+        "cmake/macoroBuildOptions.cmake": "7e82ebc97e1d821811489c530bd58b5ef616b73c159f8b1837d7e5e91a1d1265",
+        "cmake/macoroFindDeps.cmake": "fb093cb2655401a0a5e8fb1fc7a62b0999910be43859f3e341d26d988d7532b1"
+      }
+    },
+    "function2": {
+      "origin": "https://github.com/Naios/function2.git",
+      "commit": "02ca99831de59c7c3a4b834789260253cace0ced",
+      "tree": "9cf9b8aa8644f53d625ef696d290187e8d4cc661",
+      "direct_gitlinks": {
+        "test/googletest": "7d955430d1f5fa3652000e407f2a46a9bfccbca3"
+      },
+      "reviewed_files": {
+        "CMakeLists.txt": "b27aad131b8e10e722f581956a8df9bf2f9cff44811f2fc2e9259adb190c670b"
+      }
+    }
+  },
+  "reviewed_fetch_subset": {
+    "cryptoTools": [
+      "coproto"
+    ],
+    "coproto": [
+      "macoro",
+      "function2"
+    ]
+  }
+}

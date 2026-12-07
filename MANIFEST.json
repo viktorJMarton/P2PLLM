@@ -857,6 +857,11 @@
       "sha256": "7ee3882ac0f31664013330fec140d70d3bb78c13efdf803ef17d3ffc44ddfe49"
     },
     {
+      "path": "tests/test_check_mascot_ot_sources.py",
+      "bytes": 1816,
+      "sha256": "e6061fbf3747edfe60a3da6333d2a83dee288fd00942493269930fab7fd46439"
+    },
+    {
       "path": "tests/test_check_mascot_source_tree.py",
       "bytes": 3093,
       "sha256": "3c92f160757ad0426f3142ff50794d4a43222881b4a330cf70b4691be52eca86"
@@ -1170,6 +1175,11 @@
       "path": "tools/check_mascot_native_prereqs.py",
       "bytes": 6477,
       "sha256": "ff6580813cb22cada04583c4d813bab9ba4f7d30f63c76525174e17cedbf4b97"
+    },
+    {
+      "path": "tools/check_mascot_ot_sources.py",
+      "bytes": 3702,
+      "sha256": "a2e15c205dac6cb5bbda28b2831969cf17a84ff9f33898f5cc0fa19814af700a"
     },
     {
       "path": "tools/check_mascot_source_tree.py",
@@ -1663,8 +1673,8 @@
     },
     {
       "path": "work/WORK-0003-privacy-primitive-selection/events.jsonl",
-      "bytes": 2729,
-      "sha256": "9a0d14503c58e2394782b83fc0caef2993044a178fd176ed698fc80466d9f04e"
+      "bytes": 3242,
+      "sha256": "95d70676400f3f22c4006e39f69ceff3a4e7609009fc5798d276b21df796200c"
     },
     {
       "path": "work/WORK-0003-privacy-primitive-selection/evidence.md",
@@ -1740,6 +1750,16 @@
       "path": "work/WORK-0003-privacy-primitive-selection/mascot-native-staged-probes-20261207.md",
       "bytes": 2582,
       "sha256": "2bd540d73a917edfcea6aa57b0448ad014d4ebeee6016b8e1740e997a75980b6"
+    },
+    {
+      "path": "work/WORK-0003-privacy-primitive-selection/mascot-ot-build-sources-20261207.json",
+      "bytes": 2853,
+      "sha256": "a91ebf4100b79afd03c8da122052e8bd0b2283fde941abeb9f378691c5d8f2ec"
+    },
+    {
+      "path": "work/WORK-0003-privacy-primitive-selection/mascot-ot-build-sources-20261207.md",
+      "bytes": 2807,
+      "sha256": "4526c73fbce814fb373a7e8e89199788434998db337a125ea4228b47697c1b31"
     },
     {
       "path": "work/WORK-0003-privacy-primitive-selection/public-projection-contract-20261206.json",
@@ -2553,8 +2573,8 @@
     },
     {
       "path": "work/agent-journals/glados.md",
-      "bytes": 120056,
-      "sha256": "1c698601e4f5400a28b04081698067fbfff09bd8377432f5748a77d6a7a9be11"
+      "bytes": 124368,
+      "sha256": "f85d7bd7150c7bd97dffa8654501bf944afde4367cf3afb6f0acda930e5e1a97"
     },
     {
       "path": "work/agent-journals/hive-review.md",

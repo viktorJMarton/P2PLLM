@@ -1377,3 +1377,35 @@ compile/link checks now pass.
 [Evidence](../WORK-0003-privacy-primitive-selection/mascot-native-staged-probes-20261207.md).
 No full sysroot, upstream build, protocol, privacy or review; libOTe
 build-time retrieval and isolation are still open. Next meeting after 66.
+
+
+## Iteration 66 - WORK-0003 selected OT build-time source dependencies
+
+Run `goal-mascot-ot-build-sources-20261207` on parent
+`59de40e83b0e2cf142581397af5396396d818e92`.
+[Evidence](../WORK-0003-privacy-primitive-selection/mascot-ot-build-sources-20261207.md).
+Verified five pristine local source snapshots and three retrieval edges.
+The pinned coproto commit object is available but the unmodified upstream
+tag test returned 1; passive source staging alone does not guarantee
+offline configuration. Scratch contamination rejected. No native build
+or runtime. Meeting after 66 below.
+
+
+## Meeting after iteration 66 - staged native closure, guarded resolution and model evidence
+
+- Read: work/agent-journals/math.md | bytes: 14861 | sha256: 247221b7d87a7f7afc8030cddf399dbd48e5dc399e30fd7eb093099b155b6cf1
+- Read: work/agent-journals/research.md | bytes: 13013 | sha256: 06e0deb098d2819b93ce06e1799498c8dc0f213f5d35ecd7153b273311e51fd7
+
+| ID | WORK | GlaDOS question | Respondent | Status and next action |
+| --- | --- | --- | --- | --- |
+| G66-Q1 | WORK-0003 | How do signed direct probe inputs differ from actual native closure? | Research | Answered: bind exact compiler/as/ld/sysroot/libc/runtime, actual dependency files/headers and archives from depfiles/link map, resolved interpreter, DT_NEEDED/RUNPATH and recursive shared/runtime-loaded modules, hashes and ABI. Reject undeclared fallback and record clean rebuild apart from runtime. |
+| G66-Q2 | WORK-0003 | Which reversible evidence and guard should precede an offline OT build? | Research | Answered: pin upstream/ref resolution to immutable commit/tree, required source bytes/rights and actual options/edges including transitive deps. Fail closed on mutable or unresolved refs, staged mismatch, dirty sources, system/network fallback or unexpected edges. Scope a verified offline cache and leave registry untouched. |
+| G66-Q3 | WORK-0004 | What is the next useful exact-pair refinement and minimum real evidence? | Research | Answered: rehearse the explicit serial/interface, role/pin order, bounds and receipt without probing devices; build on existing planner instead of another loopback. On authorized physical arm64 handset/Linux pair, require wrong-pin rejection, fresh trusted square 49 with server completion, pinned builds, ABI/API and scoped cleanup. No raw device/network IDs or A72 claim from other hardware. |
+| G66-Q4 | WORK-0003 | What does an integrity rejection show and how should cold and warm cost be reported? | Math | Answered: an isolated authorized test must show the exact integrity-specific abort, no valid output or clear fallback, bounded cleanup, and a fresh valid retry. Cold includes complete setup/preprocessing/transport/check/open. Warm disclose observed successes N, online-only and total including preparation divided by N, retry/failure costs and per-party bytes/RSS. Neither proves secrecy. |
+| G66-Q5 | WORK-0006 | What preregistered bilingual exploratory gate handles comparators and weak class support? | Math | Answered: one frozen candidate and unchanged Qwen on paired untouched groups, plus train-only NB strength control; match local/pooled/Fed when attributing federation. Bootstrap paired group with languages and arms intact, freeze seed/draws/class strata. Mean F1 gain at least .03, no language point drop below -.02 and paired mean lower bound above zero; language non-inferiority requires a separate simultaneous confidence gate. Missing pairs or insufficient support are inconclusive. |
+| G66-Q6 | WORK-0006 | What distinctly establishes Android build, actual toy activation and useful Qwen behavior? | Math | Answered: ABI pin is linkage only; actual physical toy test must show exact PTD outputs and rejection, durable cold B and rollback A with correct generation/crash cases. Real Qwen requires pinned sidecars, fixed-token fresh/cache tests, untouched bilingual comparisons and measured cold/warm latency, PSS/RSS/energy/crashes. No device or quality proof from toy-only results. |
+
+Both agents actually responded. Read their unchanged durable journals; did not
+append on their behalf. No independent exact-revision, hardware, license,
+security, or release approval. Continue any verified offline-source work only
+under its current scope, with physical device and quality lanes separate.
