@@ -87,3 +87,12 @@ The pairing line consumes at most 513 bytes and rejects more than
 for a private-network test, not a discovery rule, firewall, or proof
 of peer trust. Use only a verified mutually authorized device pair.
 The original ping probe's address rules are unchanged.
+
+### Offline command plan for a dedicated Android/Linux pair
+
+Use the [preflight procedure](../../work/WORK-0004-session-conformance/noise-android-pair-preflight-20261207.md)
+to prepare the square-only run with exact binaries, one selected local
+interface and one operator-selected USB ADB serial. The planner prints
+commands; it does not run them, find peers, detect devices or authorize the
+pair. Keep the plan and all real addresses, serials and PeerIds local. This
+procedure does not apply to the stock ping commands above.

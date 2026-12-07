@@ -206,3 +206,12 @@ AArch64 dynamic executable using `/system/bin/linker64`, with SHA-256
 No phone, Android execution, release app, or independent review.
 The address check limits input shape, not who operates a LAN or how
 it is routed. Continue with the authorized Android/Linux pair only.
+
+### Selected Android/Linux pair preparation
+
+[Offline two-endpoint plan](noise-android-pair-preflight-20261207.md) checks
+selected interface/subnet, USB serial syntax, Android ABI/API and both binary
+digests before printing any scoped command. The exact Android cross-build SHA
+was reproduced. Planner positive and rejected scenarios only used synthetic
+endpoint metadata; neither staged executable was run. Hardware and exact
+revision review remain pending.

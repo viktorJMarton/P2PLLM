@@ -1300,3 +1300,14 @@ review or approval. Keep the handset, model, protected backend, and market
 claims gated independently. The next bounded host preflight can proceed with
 fixed public test fixtures; no scan, authorization inference or user-data
 test was approved.
+
+
+## Iteration 61 - WORK-0004 exact-target Android/Linux square preparation
+
+Run `goal-noise-pair-plan-20261207` on parent
+`77646c646c0ced866a1c32db4eeb3792dae76c0e`. Implemented G60-Q2 as an
+[offline command planner and two-endpoint acceptance procedure](../WORK-0004-session-conformance/noise-android-pair-preflight-20261207.md).
+Rebuilt exact Android ARM64 bytes and a locked Linux x86-64 probe, then
+verified five focused tests and CLI acceptance/rejection with fake endpoint
+metadata. No device, ADB, listener, product integration or review.
+Next meeting after 63.

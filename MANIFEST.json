@@ -593,8 +593,8 @@
     },
     {
       "path": "experiments/p2p-noise-host/README.md",
-      "bytes": 4453,
-      "sha256": "dd370d213c383bcb984db7cd2fb3e323a8720e74dd402508852c6a5f847442c8"
+      "bytes": 4981,
+      "sha256": "7c3e96fa6033dd006908fff336b7bf9faa321acff8ba795129bae64936be842b"
     },
     {
       "path": "experiments/p2p-noise-host/build-android.sh",
@@ -900,6 +900,11 @@
       "path": "tests/test_phone_benchmark.py",
       "bytes": 18989,
       "sha256": "5d85ca9264967ddd4be9ae6371874dd4fb1a8d98480393442638588b8a2e0c64"
+    },
+    {
+      "path": "tests/test_plan_noise_android_pair.py",
+      "bytes": 4755,
+      "sha256": "f683b4df1e8d4b32a444c451370f73d657972242f0cb38474b2d6c2360ba9071"
     },
     {
       "path": "tests/test_prepare_android_inference.py",
@@ -1210,6 +1215,11 @@
       "path": "tools/phone_benchmark.py",
       "bytes": 22919,
       "sha256": "a36fb2a3d96a1daeaf3c65f26768bb0fa3ac88f03249472c9d4df9c7bdb9968a"
+    },
+    {
+      "path": "tools/plan_noise_android_pair.py",
+      "bytes": 7490,
+      "sha256": "c188882683975f807f3561a80a25685eba351534fdeee3b7a77ada6710e240e7"
     },
     {
       "path": "tools/prepare_android_inference.py",
@@ -1678,13 +1688,13 @@
     },
     {
       "path": "work/WORK-0004-session-conformance/events.jsonl",
-      "bytes": 467,
-      "sha256": "915ae595c161b1cf10697fdcd6be10c6c6d901ed8b75369db74552799e7e4b6f"
+      "bytes": 969,
+      "sha256": "1dd304fe0caba87991bd916cff4f2644ac7b321c14752373aa58b09abb1bca79"
     },
     {
       "path": "work/WORK-0004-session-conformance/evidence.md",
-      "bytes": 12138,
-      "sha256": "51cf5d553d5262dab31ada3926be60ef6a965b4d1d3b891ca99473bd347ebaa3"
+      "bytes": 12598,
+      "sha256": "61dc0a7fa547b967ab0b374578c2169116f75ca2307715d4891a09472827a5bf"
     },
     {
       "path": "work/WORK-0004-session-conformance/handoff-loopback-lab.md",
@@ -1695,6 +1705,11 @@
       "path": "work/WORK-0004-session-conformance/journal.md",
       "bytes": 7740,
       "sha256": "1edd608aed0f774d7a7d051fb4f02e6274e5f2e8f79bcfe23abd699f0341acd1"
+    },
+    {
+      "path": "work/WORK-0004-session-conformance/noise-android-pair-preflight-20261207.md",
+      "bytes": 5393,
+      "sha256": "0815758b8c96d08d7428254b64e96c173184de27cd976dcb21eed9d516e358a3"
     },
     {
       "path": "work/WORK-0005-private-shared-compute/brief.md",
@@ -2468,8 +2483,8 @@
     },
     {
       "path": "work/agent-journals/glados.md",
-      "bytes": 113524,
-      "sha256": "9dbd480dfe245ffd1154182a77e66c36f7771e9d380f114dbcfc4458e2db3874"
+      "bytes": 114094,
+      "sha256": "b586f1fbcdf4508fa8e45e9c12a1fafe6918ef0d07c6a7752362cf08fbd473d4"
     },
     {
       "path": "work/agent-journals/hive-review.md",
