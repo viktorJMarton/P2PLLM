@@ -1483,3 +1483,32 @@ Run `goal-noise-marker-v2-pair-20261207` on parent
 and prevented legacy operator reports from satisfying that marker gate.
 No phone exposure, physical corroboration, app rollout or security acceptance.
 Meeting after 72.
+
+
+## Iteration 72 - WORK-0006 one frozen prompt-routing candidate
+
+Run `goal-dev-confirm-prompt-candidate-20261207` on parent
+`0ca94ada5ee765c7dee0c1a78d08b8a4bdbbc056`. The
+[recipe](../WORK-0006-private-shared-learning/dev-confirm-prompt-candidate-20261207.md)
+fixes Hungarian input plus the entire English block and its own neutral prior,
+reuses English exactly, and fails closed on unstable score paths.
+No new cohort chosen/scored, test split, training or promotion. Meeting below.
+
+
+## Meeting after iteration 72 - confirmation and physical evidence
+
+- Read: work/agent-journals/math.md | bytes: 14861 | sha256: 247221b7d87a7f7afc8030cddf399dbd48e5dc399e30fd7eb093099b155b6cf1
+- Read: work/agent-journals/research.md | bytes: 13013 | sha256: 06e0deb098d2819b93ce06e1799498c8dc0f213f5d35ecd7153b273311e51fd7
+
+| ID | WORK | GlaDOS question | Respondent | Status and next action |
+| --- | --- | --- | --- | --- |
+| G72-Q1 | WORK-0006 | What is one falsifiable path to rights-cleared original bilingual topics and independent clusters? | Research | Answered: propose newly authored texts with explicit original/translation grants, prefreeze topic × original-language balance and minimum independent sources, blind native label and translation QA; independent custodian hashes manifests and dedups before score. Reject missing rights, quotas, QA or overlap conditions. Proposal only, no recruitment or row selection authorized. |
+| G72-Q2 | WORK-0006 | What must be frozen before a whole-English-block switch is measurable? | Research | Answered: exact HU route plus neutral prior, unchanged HU control/EN anchor, model/tokenizer/template/runtime and original-train-only NB; prefreeze cohort/group/exclusions and separate digest. Fix paired metric, grouping, thresholds, failure and cache/oracle parity; no decomposition of the combined switch or retrospective rubric choice. |
+| G72-Q3 | WORK-0004 | What separates the exact typed-marker builds from proof of physical interop? | Research | Answered: use both new hashes on independent authorized physical arm64 handset/Linux endpoints over the agreed LAN; verify pins out of band and require attributable typed refusal plus client failure and no handler/job, with a separate fresh trusted 49 and server completion. Record sanitized endpoint evidence and ABI/API; no old log/timeout, loopback substitution or privacy claim. |
+| G72-Q4 | WORK-0006 | What is the effect of exact English prediction reuse on the frozen gate? | Math | Answered: EN delta exactly zero on point and each draw, mean and interval half HU, mean ≥ .03 implies HU ≥ .06 with lower >0; exact rational point comparison and existing degeneracy rule. EN preservation is by construction, not a new equivalence estimate. Report absolute EN and NB. |
+| G72-Q5 | WORK-0006 | Which unit and invalid-run rules protect the confirmation? | Math | Answered: unique independently verified source-origin groups, all paired language/arm predictions, at least 12 per class (a floor), stratified draws. Before outputs bind provenance, rights, mapping, overlap and controls. No dropped rows or selective retries; predeclared identical recovery only without result exposure, else inconclusive. This recipe chooses no automatic retry. |
+| G72-Q6 | WORK-0006 / WORK-0004 | What blocks candidate progression, and what claims remain unsupported after a positive result or typed receipt? | Math | Answered: eligible failure does not support progression; upper HU bound below +.06 contradicts the practical claim on that cohort, while wide bounds/ineligible support leave it unconfirmed. Passing is routing, not learning or Android. Typed diagnostic still needs authorized physical paired trial, known-good bookends, no negative result and sanitized receipts; reviewed private compute is separate. |
+
+Both agents actually answered; their durable journals were read without
+editing them. No exact-revision approval, deployment, license, privacy
+or device outcome inferred. Next meeting after iteration 75.
