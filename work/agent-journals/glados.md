@@ -1617,3 +1617,12 @@ Run `goal-mascot-matrix-object-20261208` on
 targets the real caller and checks its generated headers and symbol
 references. This is separate from linking the full program; G78
 ownership and protocol questions remain open. Next meeting after 81.
+
+## Iteration 80 - WORK-0003 ref10 base-OT partial link
+
+Run `goal-mascot-baseot-ref10-20261208` on
+`e3e3a21c8ce9f5e01c3c61ff138ea39108fc86e7`. The
+[ref10 build and caller binding](../WORK-0003-privacy-primitive-selection/mascot-baseot-ref10-20261208.md)
+resolved all six expected symbols in a partial object; omitting the archive
+left them unresolved. No final executable, party or privacy. Outstanding
+G78 questions remain open; meeting after iteration 81.
