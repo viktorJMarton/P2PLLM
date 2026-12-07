@@ -1307,6 +1307,11 @@
       "sha256": "f34a1df249c2f4308fafb6460962481d1797fb594f81208102e08533eca36c31"
     },
     {
+      "path": "tools/mascot_libote_consumer.cpp",
+      "bytes": 1138,
+      "sha256": "1cdec5a671040b6eedce07e2b2236b09a6c54e2860eb12670c73aff9130ccac3"
+    },
+    {
       "path": "tools/measure_projection_reference.py",
       "bytes": 3057,
       "sha256": "df17c6ee2f8a36a5e0861a26d71086d8e1cd1e9456415930d2c1321233a7e81b"
@@ -1340,6 +1345,11 @@
       "path": "tools/probe_mascot_libote_config.sh",
       "bytes": 3986,
       "sha256": "04e1090c15262ac1ab308390e57ffa0fde9e3b7c3df598786f54d5106bf53c9f"
+    },
+    {
+      "path": "tools/probe_mascot_libote_consumer.sh",
+      "bytes": 3917,
+      "sha256": "dd28f5b398ff18b73f1a64ee19242041062f957e0876fa9aabfb791303e03831"
     },
     {
       "path": "tools/probe_mascot_ot_lower_build.sh",
@@ -1768,8 +1778,8 @@
     },
     {
       "path": "work/WORK-0003-privacy-primitive-selection/events.jsonl",
-      "bytes": 5776,
-      "sha256": "5f12e17bb31561aed643e3a50bdf1664f99745ede3b5ae9ae4c6ed6269acbb79"
+      "bytes": 6323,
+      "sha256": "95a427fbdc4bf0fa847b7c6f7c6ac0fe6b3941c1accea055a9533e968db738af"
     },
     {
       "path": "work/WORK-0003-privacy-primitive-selection/evidence.md",
@@ -1820,6 +1830,11 @@
       "path": "work/WORK-0003-privacy-primitive-selection/mascot-libote-config-20261207.md",
       "bytes": 3356,
       "sha256": "16336e850be0125767a2a90d74b64254c620e40032d50598345fa39d85dbcbb5"
+    },
+    {
+      "path": "work/WORK-0003-privacy-primitive-selection/mascot-libote-consumer-20261207.md",
+      "bytes": 3281,
+      "sha256": "3b494f5d0b45f5d73c3372b1ce6609240fc2cc0fbcf54a47154ec8965f42a685"
     },
     {
       "path": "work/WORK-0003-privacy-primitive-selection/mascot-lower-ot-build-20261207.md",
@@ -2718,8 +2733,8 @@
     },
     {
       "path": "work/agent-journals/glados.md",
-      "bytes": 138837,
-      "sha256": "9f65f2c82d0738a4a1d8c64d29d0095ec2ae6dde5d47003eb5b811a3c1094b23"
+      "bytes": 141202,
+      "sha256": "1ac276a5d27fe18b202085910dd28574a2616b8d76947566a866ae71b6bd77b6"
     },
     {
       "path": "work/agent-journals/hive-review.md",

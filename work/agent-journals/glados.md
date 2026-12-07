@@ -1582,3 +1582,29 @@ binds staged Sodium and checks effective flags, including PPRF despite
 the cached OFF value. Missing explicit Sodium input is rejected. A separate
 guarded build produced a 33-member libOTe archive; no consumer executable,
 protocol, privacy or peer approval. Meeting due after iteration 78.
+
+## Iteration 78 - WORK-0003 scoped native consumer link
+
+Run `goal-mascot-libote-consumer-20261207` on
+`6cf7d52d6c3d36972ea8e1d94919088a2a576e61`. The
+[separate consumer](../WORK-0003-privacy-primitive-selection/mascot-libote-consumer-20261207.md)
+tests one local executable with explicit archive inputs and a missing
+Sodium control. No MASCOT party, OT exchange, privacy or approval.
+
+## Meeting after iteration 78 - link evidence and first party boundary
+
+- Read: work/agent-journals/math.md | bytes: 14861 | sha256: 247221b7d87a7f7afc8030cddf48e5dc399e30fd7eb093099b155b6cf1
+- Read: work/agent-journals/research.md | bytes: 13013 | sha256: 06e0deb098d2819b93ce06e1799498c8dc0f213f5d35ecd7153b273311e51fd7
+
+| ID | WORK | Coordinator question | Respondent | Status and next action |
+| --- | --- | --- | --- | --- |
+| G78-Q1 | WORK-0003 | Which MP-SPDZ-only transitive prerequisites and build rules are still outside the consumer link closure? | Research | Open: reconcile pinned Makefile and source lock before running any full build recipe. |
+| G78-Q2 | WORK-0003 | Which executable-selection observation will prove the actual party uses the intended extension and checking path rather than merely linking it? | Math | Open: require a separately specified runtime check before attaching any protocol conclusion. |
+| G78-Q3 | WORK-0003 | How can native dependency provenance remain reproducible across separate build paths despite embedded debug paths? | Research | Open: compare declared toolchain and debug-path normalization before interpreting digests across hosts. |
+| G78-Q4 | WORK-0003 | What is the smallest fixed circuit that exercises a checked real party operation without conflating correctness with privacy? | Math | Open: qualify the disposable fixture and expected output/error boundaries before any party run. |
+| G78-Q5 | WORK-0004 | Which operator-supplied receipt still distinguishes the Android peer path from host-only library linkage and route planning? | Research | Open: require the actual paired test with independent endpoints and neither host-only substitute. |
+
+Only existing durable journals were available; no new reply, agreement or
+approval. Independent source checks and local synthetic regressions may
+proceed. Do not treat unresolved shared questions as acceptance of a party
+run, physical-device evidence or a privacy profile.
