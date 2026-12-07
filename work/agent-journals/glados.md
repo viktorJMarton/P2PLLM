@@ -1353,3 +1353,15 @@ not modified on their behalf. No independent review or release approval.
 Keep the hardware check dependent on authorized real endpoints. Next
 reversible backend work is to freeze the native build input closure,
 including audit of upstream build-time retrieval, without admitting a backend.
+
+
+## Iteration 64 - WORK-0003 observed native prerequisites
+
+Run `goal-mascot-native-prereqs-20261207` on parent
+`023a41babb7c5d12847c16cd4894138dd3630ae0`. Applied G63-Q2 by running
+local independent compile/link probes: GMP and OpenSSL passed; Sodium and
+two Boost development headers blocked compilation. The pinned upstream
+recipe's build-time fetch and unavailable network isolation separately
+block the offline build. [Evidence](../WORK-0003-privacy-primitive-selection/mascot-native-prereqs-20261207.md).
+No upstream build, native party or security verification. Next meeting
+after 66; keep independent handset and evaluation gates separate.
