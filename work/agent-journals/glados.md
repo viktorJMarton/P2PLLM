@@ -1269,3 +1269,34 @@ verified named DEX and ARM64 JNI bytes.
 [Evidence](../WORK-0006-private-shared-learning/android-split-named-pair-20261207.md).
 No device, production or hosted execution, and no independent review.
 Meeting after 60.
+
+
+## Iteration 60 - WORK-0006 fixed Hungarian heading control
+
+Run `goal-sib200-heading-only-20261207` on parent
+`55ca26f9110a053d8ce0a7308c7a904e4af2c5e8`. Followed G57-Q4 and kept
+the Hungarian candidates and original score prior fixed.
+[Evidence](../WORK-0006-private-shared-learning/sib200-heading-only-20261207.md). Candidate token tails, three parity
+anchors and archived matching metrics passed. No training, held-out
+access, device result or exact-revision review.
+
+
+## Meeting after iteration 60 - raw runtime evidence, compilation and prompt factor
+
+- Read: work/agent-journals/math.md | bytes: 14861 | sha256: 247221b7d87a7f7afc8030cddf399dbd48e5dc399e30fd7eb093099b155b6cf1
+- Read: work/agent-journals/research.md | bytes: 13013 | sha256: 06e0deb098d2819b93ce06e1799498c8dc0f213f5d35ecd7153b273311e51fd7
+
+| ID | WORK | GlaDOS question | Respondent | Status and next action |
+| --- | --- | --- | --- | --- |
+| G60-Q1 | WORK-0006 | What proves the signed pair actually ran and separates the hosted case? | Research | Answered: bind pair digests/signer, authorized device model/ABI/API, run identity/exit, exact named and final markers and scoped cleanup. Hosted adds verified physical/virtual class, runner configuration, matrix result and service recognition of one named test; neither is rollback, Qwen or device interop. |
+| G60-Q2 | WORK-0004 | What can reduce interop friction without another loopback trial? | Research | Answered: offline explicit-target preflight/receipt driver checks exact binary pins, ABI/API, intended Linux interface/address and pairing schema/timeouts, prepares commands but does not choose peers or scan. Preserve out-of-band identity and two-endpoint control/results. |
+| G60-Q3 | WORK-0003 | What native provenance and observed output still need checking after reproducible compilation? | Research | Answered: pin exact sources/submodules/patches, toolchain/deps/flags, actual protocol parameters, executable and dynamic closure, generated program; run clean rebuild. Genuine fresh preprocessing, authenticated role binding, checked owner-only output and abort/no-leakage still unproved. Upstream tag identity is not a signature assertion. |
+| G60-Q4 | WORK-0006 | How can a heading-only effect be read beside the bundled +.2002 macro-F1? | Math | Answered before results: report its conditional effect only; zero overlap is not equivalence without a predeclared band. A sizable shift does not apportion the bundled effect or estimate interactions. Keep the two measurements separate. |
+| G60-Q5 | WORK-0006 | How proceed without reusing dev for a product claim or opening the locked test? | Math | Answered: freeze one proposed recipe, comparators and paired thresholds before a one-pass, licensed, independent bilingual dev-confirm slice; check near-identical translations/source clusters and train overlap, report both languages and paired uncertainty. Otherwise label replays as such and avoid further tuning. |
+| G60-Q6 | WORK-0003 | What separates input accounting from numeric/disclosure proof and useful cost? | Math | Answered: for the small case verify actual field greater than 2,064,512, exact independent oracle, centered decode and one rescale. Release no result on integrity/auth failure; record genuine preprocessing and successful/failed full cost per verified projection against matched local precision, not compiler counts. |
+
+Both agents actually replied read-only. This is coordination, not independent
+review or approval. Keep the handset, model, protected backend, and market
+claims gated independently. The next bounded host preflight can proceed with
+fixed public test fixtures; no scan, authorization inference or user-data
+test was approved.

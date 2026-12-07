@@ -731,3 +731,9 @@ metrics. No trained adapter, held-out result or model promotion.
 [Raw output and refreshed build evidence](android-split-named-pair-20261207.md)
 tie the one named case to the eight-test final report and reject partial
 or repeated results. No physical or hosted Android run.
+
+## Hungarian-only fixed heading control
+
+[sib200-heading-only-20261207](sib200-heading-only-20261207.md) tests one heading factor while keeping the localized
+menu and neutral prior fixed, after the bundled 2×2 dev contrast. No model
+training, held-out rows or device validation.

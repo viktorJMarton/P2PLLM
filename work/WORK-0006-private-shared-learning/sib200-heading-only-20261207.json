@@ -1,0 +1,81 @@
+{
+  "schema_version": 1,
+  "run_kind": "unchanged_qwen_hu_heading_only_dev",
+  "status": "observed",
+  "phase": "complete",
+  "split": "dev",
+  "training_run": false,
+  "test_evaluated": false,
+  "data_payload_saved": false,
+  "seed": 0,
+  "python": "3.12.16",
+  "platform": "linux-x86_64",
+  "device": "cpu",
+  "dtype": "float32",
+  "cpu_threads": 4,
+  "deterministic_algorithms": false,
+  "model_revision": "c1899de289a04d12100db370d81485cdf75e47ca",
+  "packages": {
+    "torch": "2.14.0+cpu",
+    "transformers": "5.0.0rc1"
+  },
+  "lock_sha256": "5c21d62378cad52e9774facb626970fa495f3926376c205d47989e73c2c194d6",
+  "checkpoint_sha256": "f47f71177f32bcd101b7573ec9171e6a57f4f4d31148d38e382306f42996874b",
+  "loading_counts": {
+    "missing_keys": 0,
+    "unexpected_keys": 0,
+    "mismatched_keys": 0,
+    "error_msgs": 0
+  },
+  "load_seconds": 5.393,
+  "model_state": {
+    "format": "named-parameters-and-all-buffers-v1",
+    "sha256": "e168c86e5bfb4cef1c4dbc2591fd192f4bfdc21b2832ed8c39ce0c0fe68bcb4c",
+    "tensor_count": 312,
+    "tensor_bytes": 3006529792
+  },
+  "tokenizer_sha256": "aeb13307a71acd8fe81861d94ad54ab689df773318809eed3cbe794b4492dae4",
+  "label_token_ids_sha256": "9e63e8c6ecde3d36f44e5d73c67bfc5889569405fa2da38d751f281809021fa8",
+  "plan_sha256": "6da0c2ee9d0ed5e9fb760dcad78946fde4b34368df7ae5d9cbcb62a5510316ba",
+  "crossed_reference_sha256": "33d50a03b2fe4ed716b16b0658d8b7c77172f5c875ec597af2aa893f8c84ef77",
+  "dataset_revision": "38977a667f6fc264d5c26ec57a01e16db040b358",
+  "group_ids_sha256": "d8f5a307e84262994ff53e52f2feb8f7faca1de8645b89a89a104410134c7387",
+  "groups": 99,
+  "tolerances": {
+    "original_neutral": {
+      "uncached_max_abs": 2.193450927734375e-05,
+      "reverse_order_max_abs": 0.0
+    },
+    "matched": {
+      "uncached_max_abs": 3.719329833984375e-05,
+      "reverse_order_max_abs": 0.0
+    },
+    "heading_only": {
+      "uncached_max_abs": 1.1444091796875e-05,
+      "reverse_order_max_abs": 0.0
+    }
+  },
+  "bootstrap_seed": 20261206,
+  "bootstrap_draws": 2000,
+  "elapsed_s": 326.865,
+  "matching_aggregate_exact": true,
+  "frozen_model_state_unchanged": true,
+  "shared_original_neutral_prior": true,
+  "candidate_token_tails_unchanged": true,
+  "results": {
+    "matched": {
+      "macro_f1": 0.17592807227388912,
+      "accuracy": 0.1919191919191919
+    },
+    "heading_only": {
+      "macro_f1": 0.13492728469686993,
+      "accuracy": 0.16161616161616163
+    },
+    "macro_f1_delta": -0.04100078757701919,
+    "descriptive95": [
+      -0.08681058141342518,
+      -1.7601446172882396e-05
+    ],
+    "changed_winners": 24
+  }
+}
