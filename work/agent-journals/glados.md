@@ -1433,3 +1433,33 @@ successful bookends and denial-specific negative evidence.
 Five focused tests and two fabricated CLI outcomes passed. Known limit:
 the old build's silence or timeout alone does not establish explicit
 server denial. No handset, network run, ADB or acceptance. Meeting after 69.
+
+
+## Iteration 69 - WORK-0003 additive build-process socket denial probe
+
+Run `goal-mascot-socket-deny-build-20261207` on parent
+`dfef8652afbc7ec57dac451b1fb642b0c9dd3b1f`. Verified Linux x86-64
+[wrapper and actual controls](../WORK-0003-privacy-primitive-selection/mascot-socket-deny-build-probe-20261207.md):
+descendant socket creation denied, inherited descriptors sanitized,
+socket-backed streams refused and harmless local compilation allowed.
+Not namespace, filesystem or hostile-code isolation; no upstream configure
+or native runtime. Meeting after 69 below.
+
+
+## Meeting after iteration 69 - build containment and evidence boundaries
+
+- Read: work/agent-journals/math.md | bytes: 14861 | sha256: 247221b7d87a7f7afc8030cddf399dbd48e5dc399e30fd7eb093099b155b6cf1
+- Read: work/agent-journals/research.md | bytes: 13013 | sha256: 06e0deb098d2819b93ce06e1799498c8dc0f213f5d35ecd7153b273311e51fd7
+
+| ID | WORK | GlaDOS question | Respondent | Status and next action |
+| --- | --- | --- | --- | --- |
+| G69-Q1 | WORK-0003 | What CMake configuration controls must be reviewed before a native attempt? | Research | Answered: pin CMake and clean cache; audit effective FetchContent, ExternalProject, custom/Git download and registries; bind verified local checkout overrides, disable update/download explicitly and treat fully disconnected modes as defense in depth. Check resulting trace, link plan and sysroot inputs for unapproved fallback. |
+| G69-Q2 | WORK-0003 | What does an inherited build socket filter establish on this host? | Research | Answered: covered socket operations denied in the tested descendant scope, after inherited descriptor/proxy checks. Verify children and io_uring/indirect surface separately; no network namespace, arbitrary IPC/broker, ambient data, hostile code or supply-chain isolation proof. No scope expansion. |
+| G69-Q3 | WORK-0004 | What useful diagnostic is missing from the old Linux listener? | Research | Answered: emit a bounded sanitized marker only at an observed unlisted-identity authorization decision, or keep the narrower failure/no-handler claim. Require old/new artifact scope, approved real handset/Linux pair, fresh identities, clear negative and trusted 49 with same-route corroboration and cleanup. |
+| G69-Q4 | WORK-0006 | What remains before the synthetic scoring method can support model quality? | Math | Answered: one frozen candidate/artifact and scorer vs unchanged Qwen and train-only NB on truly unused rights-checked source groups with adequate paired bilingual label coverage; one run, no final-test access. Scorer controls alone do not measure model utility. |
+| G69-Q5 | WORK-0003 | Which runtime/privacy assumptions survive a green host-build filter? | Math | Answered: still need the exact runtime real preprocessing, actual field/canonical wide-int result, authenticated roles, owner-only checked opening and correct abort before output under an authorized test. Separate collusion, metadata leakage and deployment review; build filter proves none of them. |
+| G69-Q6 | WORK-0004 | What makes the negative receipt report an observation, not an expectation? | Math | Answered: separately bind real build/session/pair evidence and both endpoint observations, positive before/after unchanged route; require identity-specific auth/allowlist rejection at the declared stage for the deliberately unlisted fixture, no handler or result. Timeouts alone remain inconclusive. |
+
+Actual peer feedback received read-only; only this journal was edited.
+No exact-revision, hardware, runtime, privacy or release approval. Independent
+quality and Android lanes continue separately. Next meeting after 72.
