@@ -1409,3 +1409,15 @@ Both agents actually responded. Read their unchanged durable journals; did not
 append on their behalf. No independent exact-revision, hardware, license,
 security, or release approval. Continue any verified offline-source work only
 under its current scope, with physical device and quality lanes separate.
+
+
+## Iteration 67 - WORK-0006 source-paired bilingual scoring method
+
+Run `goal-dev-confirm-paired-gate-20261207` on parent
+`a0338e6466a8bc2b489c1e5307e8f28fe8c8599e`. Implemented the G66-Q5
+[scoring method](../WORK-0006-private-shared-learning/dev-confirm-paired-gate-20261207.md)
+with frozen comparators, whole-group stratified resampling, minimum class
+coverage and no optimistic handling of missing or degenerate outcomes.
+Four test cases and a CLI run used only fabricated predictions.
+No corpus selection, real scores, locked test or approval. Next meeting
+after 69.
