@@ -27,7 +27,7 @@ class NoisePairPlanTests(unittest.TestCase):
             android_binary=android, linux_binary=linux,
             linux_sha256=sha(linux.read_bytes()), interface="lan0",
             linux_address="192.168.53.20", android_address="192.168.53.21",
-            port=4410, android_serial="Example123", android_abi="arm64-v8a", android_api=34,
+            port=4410, pair_profile="legacy-v1", android_serial="Example123", android_abi="arm64-v8a", android_api=34,
         )
         self.row = {"ifname": "lan0", "flags": ["UP"], "addr_info": [
             {"family": "inet", "local": "192.168.53.20", "prefixlen": 24, "scope": "global"},
@@ -88,6 +88,24 @@ class NoisePairPlanTests(unittest.TestCase):
         self.args.android_binary.write_bytes(b"modified")
         with self.assertRaisesRegex(planner.PlanError, "SHA-256"):
             self.plan()
+
+    def test_marker_profile_bindings_and_separate_phone_path(self):
+        with patch.object(planner, "V2_ANDROID_SHA", planner.ANDROID_SHA), \
+                patch.object(planner, "V2_LINUX_SHA", self.args.linux_sha256):
+            result = self.plan(pair_profile="marker-v2")
+            self.assertEqual(result["observation_schema_version"], 2)
+            self.assertEqual(result["lab_revision"], planner.V2_LAB_REVISION)
+            self.assertEqual(result["pins"], {
+                "android": planner.V2_ANDROID_SHA, "linux": planner.V2_LINUX_SHA,
+            })
+            self.assertIn(planner.V2_DEVICE_PATH, result["commands"]["android_client"])
+            self.assertNotEqual(planner.V2_DEVICE_PATH, planner.DEVICE_PATH)
+            self.assertIn("UNLISTED_IDENTITY_DENIED", result["expected"]["negative"])
+            with self.assertRaisesRegex(planner.PlanError, "fixed Linux"):
+                self.plan(pair_profile="marker-v2", linux_sha256="0" * 64)
+            self.args.android_binary.write_bytes(b"other build")
+            with self.assertRaisesRegex(planner.PlanError, "SHA-256"):
+                self.plan(pair_profile="marker-v2")
 
     def test_linux_executable_not_android(self):
         self.args.linux_binary.chmod(0o600)

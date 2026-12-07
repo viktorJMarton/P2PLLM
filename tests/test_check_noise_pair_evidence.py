@@ -30,6 +30,26 @@ class NoisePairEvidenceTests(unittest.TestCase):
         self.assertFalse(outcome["device_attested"])
         self.assertFalse(outcome["device_runs_by_tool"])
 
+    def test_legacy_physical_observation_cannot_assert_typed_denial(self):
+        env = fixture() | {"source": "operator_observation", "device_class": "Galaxy_A72"}
+        self.assertEqual(check.observe(env)["outcome"], "inconclusive_legacy_denial_unavailable")
+        env["trials"][1].update(server_outcome="served", server_exit=0)
+        self.assertEqual(check.observe(env)["outcome"], "negative_result_unexpectedly_observed")
+
+    def test_v2_requires_exact_two_artifacts_and_revision(self):
+        env = fixture() | {"schema_version": 2, "lab_revision": check.plan.V2_LAB_REVISION,
+                           "android_sha256": check.plan.V2_ANDROID_SHA,
+                           "linux_sha256": check.plan.V2_LINUX_SHA}
+        result = check.observe(env)
+        self.assertEqual((result["schema_version"], result["outcome"]), (2, "reported_conditions_match"))
+        self.assertTrue(result["fixture"])
+        self.assertFalse(result["device_attested"])
+        for key in ("schema_version", "lab_revision", "android_sha256", "linux_sha256"):
+            with self.subTest(key=key), self.assertRaisesRegex(ValueError, "artifact"):
+                check.observe(env | {key: fixture()[key]})
+        env["trials"][1].update(server_outcome="timeout")
+        self.assertEqual(check.observe(env)["outcome"], "inconclusive_negative_cause")
+
     def test_timeout_unreachable_and_no_handler_alone_are_inconclusive(self):
         for state in ("timeout", "listen_failed", "no_handler_result"):
             env = fixture()

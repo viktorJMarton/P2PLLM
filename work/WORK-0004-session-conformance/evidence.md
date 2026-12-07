@@ -221,3 +221,7 @@ revision review remain pending.
 [Local listener marker](noise-local-denial-marker-20261207.md) distinguishes a
 real allowlist refusal from a generic close in the synthetic Linux lab.
 The previous exact-pair pins remain immutable. No Android execution.
+
+[Marker-v2 exact-pair profile](noise-marker-v2-pair-20261207.md) keeps the
+new binary identities separate from the legacy plan and prevents an old
+physical report from claiming the new marker gate. Phone run not performed.

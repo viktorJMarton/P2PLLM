@@ -13,6 +13,10 @@ import stat
 ANDROID_SHA = "1a2c799b6d8a118cae74c40152795d7d3efcd83abe0d4f77decf9cd8a0514fda"
 DEVICE_PATH = "/data/local/tmp/p2pllm-square-b73c044"
 LAB_REVISION = "b73c044ba18575dc11bd0cbad20dca57bac0f9fe"
+V2_LAB_REVISION = "ecf1013bcf536fb98eb15b938c9b408216a4a713"
+V2_ANDROID_SHA = "1087dd223a61130b5d0fa7c1f7872feabade4d64c6262614254cba121a4cdcd3"
+V2_LINUX_SHA = "5a014e3b62f5f71f81dc01a52da5a54e3b3c2c0ee1723158ef2147f174d0b847"
+V2_DEVICE_PATH = "/data/local/tmp/p2pllm-square-ecf1013"
 PRIVATE = tuple(map(ipaddress.IPv4Network, ("10.0.0.0/8", "172.16.0.0/12", "192.168.0.0/16")))
 
 
@@ -79,27 +83,42 @@ def make_plan(args, snapshot):
         raise PlanError("supply the independently approved Linux build digest")
     local, phone = rfc1918(args.linux_address), rfc1918(args.android_address)
     check_subnet(snapshot, args.interface, local, phone)
-    android = verify_binary(args.android_binary, ANDROID_SHA)
+    if args.pair_profile == "marker-v2":
+        android_sha, revision, device_path = V2_ANDROID_SHA, V2_LAB_REVISION, V2_DEVICE_PATH
+        if args.linux_sha256 != V2_LINUX_SHA:
+            raise PlanError("marker-v2 requires its fixed Linux SHA-256")
+        pins = {"android": android_sha, "linux": V2_LINUX_SHA}
+        negative = "fresh unlisted trial: exact Linux UNLISTED_IDENTITY_DENIED, no client result"
+        schema_version = 2
+    elif args.pair_profile == "legacy-v1":
+        android_sha, revision, device_path = ANDROID_SHA, LAB_REVISION, DEVICE_PATH
+        pins = {"android": android_sha, "linux_operator_supplied": args.linux_sha256}
+        negative = "fresh unlisted trial: no result; this build cannot report the specific denial"
+        schema_version = 1
+    else:
+        raise PlanError("unknown pair profile")
+    android = verify_binary(args.android_binary, android_sha)
     linux = verify_binary(args.linux_binary, args.linux_sha256)
     if not linux.stat().st_mode & 0o111:
         raise PlanError("the Linux lab binary must be executable")
-    if args.linux_sha256 == ANDROID_SHA:
+    if args.linux_sha256 == android_sha:
         raise PlanError("do not use the Android binary as the Linux probe")
     adb = ["adb", "-s", args.android_serial]
     multiaddr = f"/ip4/{local}/tcp/{args.port}"
     return {
         "scope": "local operator plan only; no commands executed; not an acceptance receipt",
-        "lab_revision": LAB_REVISION,
-        "pins": {"android": ANDROID_SHA, "linux_operator_supplied": args.linux_sha256},
+        "lab_revision": revision,
+        "observation_schema_version": schema_version,
+        "pins": pins,
         "commands": {
-            "confirm_unused_phone_path": shlex.join(adb + ["shell", "ls", "-ld", DEVICE_PATH]),
-            "stage_after_confirming_unused": shlex.join(adb + ["push", str(android), DEVICE_PATH]),
-            "set_exec": shlex.join(adb + ["shell", "chmod", "700", DEVICE_PATH]),
-            "verify_staged_phone_sha256": shlex.join(adb + ["shell", "sha256sum", DEVICE_PATH]),
+            "confirm_unused_phone_path": shlex.join(adb + ["shell", "ls", "-ld", device_path]),
+            "stage_after_confirming_unused": shlex.join(adb + ["push", str(android), device_path]),
+            "set_exec": shlex.join(adb + ["shell", "chmod", "700", device_path]),
+            "verify_staged_phone_sha256": shlex.join(adb + ["shell", "sha256sum", device_path]),
             "linux_listener": shlex.join(["timeout", "-k", "2s", "60s", str(linux),
                                           "square-listen", multiaddr]),
-            "android_client": shlex.join(adb + ["shell", "-t", DEVICE_PATH, "square-probe", "7"]),
-            "remove_only_this_run_artifact": shlex.join(adb + ["shell", "rm", DEVICE_PATH]),
+            "android_client": shlex.join(adb + ["shell", "-t", device_path, "square-probe", "7"]),
+            "remove_only_this_run_artifact": shlex.join(adb + ["shell", "rm", device_path]),
         },
         "pairing": {
             "linux_stdin": "verified Android PEER ID only",
@@ -110,7 +129,7 @@ def make_plan(args, snapshot):
         },
         "expected": {
             "positive": {"android": "SQUARE_OK 49", "linux": "SERVED", "both_exit": 0},
-            "negative": "separate run with fresh identities; unlisted client must not succeed",
+            "negative": negative,
         },
     }
 
@@ -129,6 +148,7 @@ def main():
     parser.add_argument("--android-binary", type=Path, required=True)
     parser.add_argument("--linux-binary", type=Path, required=True)
     parser.add_argument("--linux-sha256", required=True)
+    parser.add_argument("--pair-profile", choices=("legacy-v1", "marker-v2"), default="legacy-v1")
     args = parser.parse_args()
     try:
         if not args.interface_snapshot.is_file():

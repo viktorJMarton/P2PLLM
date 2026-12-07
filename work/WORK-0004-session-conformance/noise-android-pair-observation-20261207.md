@@ -51,3 +51,9 @@ Five focused tests passed on Linux Python 3.12.16. CLI exited 0 on a
 complete labeled synthetic fixture; changing the negative to timeouts
 returned 1 and `inconclusive_negative_cause`. No ADB, listener, external
 endpoint, physical handset or independently reviewed result.
+
+The separate [marker-v2 pair](noise-marker-v2-pair-20261207.md) now supports
+a typed local denial observation. The legacy schema stays readable, but
+an operator report cannot pass the typed-denial gate with those old
+binary identities. The schema-1 synthetic fixture still tests the former
+input shape without making any hardware claim.

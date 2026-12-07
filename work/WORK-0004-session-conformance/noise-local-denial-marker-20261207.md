@@ -47,3 +47,6 @@ or independent review. WIP branch only.
   SHA-256 `1087dd223a61130b5d0fa7c1f7872feabade4d64c6262614254cba121a4cdcd3`.
 - `experiments/p2p-noise-host/src/square.rs` SHA-256
   `06548432cd73a86df783ab49fd3519bab729e24fb1a0b0bab3660b0eadbc0990`.
+
+Iteration 71 adds a separate [marker-v2 plan and receipt](noise-marker-v2-pair-20261207.md);
+the old artifact identities did not change.

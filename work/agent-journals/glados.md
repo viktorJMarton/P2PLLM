@@ -1473,3 +1473,13 @@ Run `goal-noise-listener-denial-marker-20261207` on parent
 with no identifier in the marker and no listener termination. The old
 receipt artifact pins remain unchanged. No physical pair, device or review
 accepted. Next meeting after 72.
+
+
+## Iteration 71 - WORK-0004 exact typed-denial pair profile
+
+Run `goal-noise-marker-v2-pair-20261207` on parent
+`ecf1013bcf536fb98eb15b938c9b408216a4a713`. Bound the listener's
+[typed marker to two exact build hashes](../WORK-0004-session-conformance/noise-marker-v2-pair-20261207.md)
+and prevented legacy operator reports from satisfying that marker gate.
+No phone exposure, physical corroboration, app rollout or security acceptance.
+Meeting after 72.

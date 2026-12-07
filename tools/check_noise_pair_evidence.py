@@ -33,12 +33,14 @@ def fields(obj, names):
 def observe(obj):
     fields(obj, "schema_version source lab_revision android_sha256 linux_sha256 "
                 "device_class android_abi android_api pairing_scope trials")
-    if type(obj["schema_version"]) is not int or obj["schema_version"] != 1:
+    version = obj["schema_version"]
+    if type(version) is not int or version not in (1, 2):
         raise ValueError("unsupported schema")
     if obj["source"] not in ("operator_observation", "synthetic_fixture"):
         raise ValueError("unsupported observation source")
-    if (obj["lab_revision"], obj["android_sha256"], obj["linux_sha256"]) != (
-            plan.LAB_REVISION, plan.ANDROID_SHA, LINUX_SHA):
+    expected_pins = ((plan.V2_LAB_REVISION, plan.V2_ANDROID_SHA, plan.V2_LINUX_SHA)
+                     if version == 2 else (plan.LAB_REVISION, plan.ANDROID_SHA, LINUX_SHA))
+    if (obj["lab_revision"], obj["android_sha256"], obj["linux_sha256"]) != expected_pins:
         raise ValueError("wrong lab artifact identity")
     if (obj["device_class"] not in ("Galaxy_A72", "other_physical_arm64", "fixture")
             or obj["android_abi"] != "arm64-v8a" or type(obj["android_api"]) is not int
@@ -81,9 +83,11 @@ def observe(obj):
         outcome = "negative_result_unexpectedly_observed"
     elif not negative_clear:
         outcome = "inconclusive_negative_cause"
+    elif version == 1 and obj["source"] == "operator_observation":
+        outcome = "inconclusive_legacy_denial_unavailable"
     else:
         outcome = "reported_conditions_match"
-    return {"schema_version": 1, "scope": "observation_check_only", "outcome": outcome,
+    return {"schema_version": version, "scope": "observation_check_only", "outcome": outcome,
             "fixture": obj["source"] == "synthetic_fixture", "raw_transcripts_consumed": False,
             "device_runs_by_tool": False, "device_attested": False, "privacy_verified": False}
 
