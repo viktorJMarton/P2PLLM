@@ -53,3 +53,27 @@ CLI passed a labeled V2 synthetic fixture (exit 0) and returned the expected
 legacy-inconclusive classification (exit 1) for a fabricated V1 operator-shape
 record. Thirteen focused Python tests passed. These were local evidence and
 command-planning checks, not device execution or independent review.
+## Optional Linux route consistency check (iteration 75)
+
+On the selected Linux host, run the following as the same user and in the
+same network namespace as the listener, using the exact addresses from the
+plan. This is a local kernel route lookup, not a ping or discovery.
+
+```sh
+ip -j -4 route get PHONE_IPV4 from HOST_IPV4 > linux-route.json
+```
+
+Continue only if the lookup succeeds, and add
+`--linux-route-snapshot linux-route.json` to the planner. The planner requires
+one direct unicast route for the exact destination, source and interface;
+VPN/interface changes, gateways and explicit alternate nexthops are rejected.
+Keep the raw file local. Older commands without a snapshot still work and the
+plan explicitly says `not_provided`. Even `snapshot_consistent` says nothing
+about the Android route, actual TCP delivery, device presence, or later
+routing changes. The observation receipt and acceptance thresholds are unchanged.
+
+Run `goal-noise-linux-route-20261207`, baseline `7005424`: route JSON fields
+cross-checked against [iproute2 v6.15.0 source](https://github.com/iproute2/iproute2/blob/v6.15.0/ip/iproute.c).
+Eight focused Python tests passed on Linux with synthetic snapshots. A local
+read-only loopback lookup could not open a netlink socket in the execution
+environment; no live route, ADB, listener or physical test was executed.

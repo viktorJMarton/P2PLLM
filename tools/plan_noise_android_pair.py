@@ -58,6 +58,30 @@ def check_subnet(snapshot, name, local, phone):
         raise PlanError("neither endpoint may be the subnet or broadcast address")
 
 
+def check_linux_route(snapshot, interface, local, phone):
+    if not isinstance(snapshot, list) or len(snapshot) != 1 or not isinstance(snapshot[0], dict):
+        raise PlanError("capture one source-bound route lookup for the selected phone")
+    route = snapshot[0]
+    if (route.get("dst"), route.get("from"), route.get("dev")) != (
+        str(phone), str(local), interface
+    ):
+        raise PlanError("Linux route must match the selected phone, source and interface")
+    if route.get("type", "unicast") != "unicast" or any(
+        field in route for field in ("gateway", "via", "multipath", "nexthops", "nhid", "encap")
+    ):
+        raise PlanError("Linux route must be direct unicast without a gateway or nexthop")
+
+
+def read_snapshot(path: Path):
+    if not path.is_file():
+        raise PlanError("expected a local snapshot file")
+    with path.open("rb") as stream:
+        data = stream.read(32769)
+    if len(data) > 32768:
+        raise PlanError("snapshot exceeds 32 KiB")
+    return json.loads(data)
+
+
 def verify_binary(path: Path, expected: str) -> Path:
     path = path.resolve(strict=True)
     metadata = path.stat()
@@ -70,7 +94,7 @@ def verify_binary(path: Path, expected: str) -> Path:
     return path
 
 
-def make_plan(args, snapshot):
+def make_plan(args, snapshot, linux_route=None):
     if not re.fullmatch(r"[A-Za-z0-9][A-Za-z0-9_.-]{0,14}", args.interface):
         raise PlanError("supply one explicit Linux interface name")
     if not re.fullmatch(r"[A-Za-z0-9][A-Za-z0-9_.-]{0,63}", args.android_serial):
@@ -83,6 +107,8 @@ def make_plan(args, snapshot):
         raise PlanError("supply the independently approved Linux build digest")
     local, phone = rfc1918(args.linux_address), rfc1918(args.android_address)
     check_subnet(snapshot, args.interface, local, phone)
+    if linux_route is not None:
+        check_linux_route(linux_route, args.interface, local, phone)
     if args.pair_profile == "marker-v2":
         android_sha, revision, device_path = V2_ANDROID_SHA, V2_LAB_REVISION, V2_DEVICE_PATH
         if args.linux_sha256 != V2_LINUX_SHA:
@@ -107,6 +133,7 @@ def make_plan(args, snapshot):
     multiaddr = f"/ip4/{local}/tcp/{args.port}"
     return {
         "scope": "local operator plan only; no commands executed; not an acceptance receipt",
+        "linux_route_check": "snapshot_consistent" if linux_route is not None else "not_provided",
         "lab_revision": revision,
         "observation_schema_version": schema_version,
         "pins": pins,
@@ -142,6 +169,8 @@ def main():
     parser.add_argument("--port", type=int, required=True)
     parser.add_argument("--interface-snapshot", type=Path, required=True,
                         help="local file from ip -j -4 addr show dev for the selected interface")
+    parser.add_argument("--linux-route-snapshot", type=Path,
+                        help="local file from ip -j -4 route get PHONE from HOST")
     parser.add_argument("--android-serial", required=True)
     parser.add_argument("--android-abi", required=True)
     parser.add_argument("--android-api", type=int, required=True)
@@ -151,13 +180,14 @@ def main():
     parser.add_argument("--pair-profile", choices=("legacy-v1", "marker-v2"), default="legacy-v1")
     args = parser.parse_args()
     try:
-        if not args.interface_snapshot.is_file():
-            raise PlanError("expected a local interface snapshot file")
-        with args.interface_snapshot.open("rb") as stream:
-            data = stream.read(32769)
-        if len(data) > 32768:
-            raise PlanError("interface snapshot exceeds 32 KiB")
-        plan = make_plan(args, json.loads(data))
+        interface = read_snapshot(args.interface_snapshot)
+        if args.linux_route_snapshot is None:
+            plan = make_plan(args, interface)
+        else:
+            route = read_snapshot(args.linux_route_snapshot)
+            if route is None:
+                raise PlanError("expected a Linux route snapshot, not null")
+            plan = make_plan(args, interface, route)
     except (OSError, ValueError, RuntimeError) as error:
         # In particular, do not print absolute paths from OSError or raw JSON.
         message = str(error) if isinstance(error, PlanError) else "unreadable or invalid local inputs"

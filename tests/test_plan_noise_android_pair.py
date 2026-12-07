@@ -36,9 +36,9 @@ class NoisePairPlanTests(unittest.TestCase):
         marker.start()
         self.addCleanup(marker.stop)
 
-    def plan(self, **overrides):
+    def plan(self, route=None, **overrides):
         args = argparse.Namespace(**(vars(self.args) | overrides))
-        return planner.make_plan(args, [self.row])
+        return planner.make_plan(args, [self.row], route)
 
     def test_explicit_scoped_plan_and_quoting(self):
         plan = self.plan()
@@ -79,6 +79,27 @@ class NoisePairPlanTests(unittest.TestCase):
             with self.subTest(records=records), self.assertRaises(planner.PlanError):
                 self.row["addr_info"] = records
                 self.plan()
+
+    def test_explicit_source_bound_linux_route(self):
+        row = {"dst": self.args.android_address, "from": self.args.linux_address,
+               "dev": self.args.interface, "uid": 1000, "flags": [], "cache": []}
+        self.assertEqual(self.plan(route=[row])["linux_route_check"], "snapshot_consistent")
+        self.assertEqual(self.plan()["linux_route_check"], "not_provided")
+        for bad in ([], [row, row], [None], [row | {"dev": "tun0"}],
+                    [row | {"dst": "192.168.53.22"}], [row | {"from": "192.168.53.23"}],
+                    [{k: v for k, v in row.items() if k != "from"}],
+                    [row | {"gateway": "192.168.53.1"}], [row | {"nexthops": []}],
+                    [row | {"type": "blackhole"}], [row | {"encap": {}}]):
+            with self.subTest(bad=bad), self.assertRaises(planner.PlanError):
+                self.plan(route=bad)
+
+    def test_route_snapshot_bound(self):
+        path = self.args.android_binary.parent / "route.json"
+        path.write_bytes(b" " * 32769)
+        with self.assertRaisesRegex(planner.PlanError, "32 KiB"):
+            planner.read_snapshot(path)
+        path.write_text('[{"dev": "lan0"}]', encoding="utf-8")
+        self.assertEqual(planner.read_snapshot(path), [{"dev": "lan0"}])
 
     def test_exact_both_pins_and_regular_file(self):
         with self.assertRaisesRegex(planner.PlanError, "SHA-256"):

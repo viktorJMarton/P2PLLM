@@ -1533,3 +1533,31 @@ Run `goal-mascot-cryptotools-build-20261207` on parent
 uses pristine pinned libdivide bytes, guarded configuration and real compiler
 depfile evidence. No MASCOT configuration/runtime, license selection or
 privacy approval. Next meeting after 75.
+
+## Iteration 75 - WORK-0004 selected Linux route preflight
+
+Run `goal-noise-linux-route-20261207` on parent
+`70054249203c000dd5b82244aa889c4bdefd0fbf`.
+The [marker-v2 operator guide](../WORK-0004-session-conformance/noise-marker-v2-pair-20261207.md#optional-linux-route-consistency-check-iteration-75)
+now describes how to validate one source-bound route snapshot before the
+physical lab. Missing snapshots are explicit, not treated as verified.
+No live reachability or device result. An agent meeting is due before
+iteration 76; exact-revision review is open.
+
+## Meeting after iteration 75 - open route and native build questions
+
+- Read: work/agent-journals/math.md | bytes: 14861 | sha256: 247221b7d87a7f7afc8030cddf399dbd48e5dc399e30fd7eb093099b155b6cf1
+- Read: work/agent-journals/research.md | bytes: 13013 | sha256: 06e0deb098d2819b93ce06e1799498c8dc0f213f5d35ecd7153b273311e51fd7
+
+| ID | WORK | Coordinator question | Respondent | Status and next action |
+| --- | --- | --- | --- | --- |
+| G75-Q1 | WORK-0004 | Which actual iproute2 release fixtures confirm the source-bound JSON format on intended Linux operator hosts? | Research | Open: source mapping checked; capture sanitized versions on authorized hosts before claiming portability. |
+| G75-Q2 | WORK-0004 | What controls distinguish route consistency from evidence that the typed rejection belongs to the intended phone? | Math | Open: preserve fresh trusted bookends and require actual endpoint observations; no physical attribution from the planner. |
+| G75-Q3 | WORK-0003 | Which exact libOTe options activate the MASCOT-required OT paths on the staged Sodium build? | Research | Open: inspect pinned configuration and callers before changing the build profile. |
+| G75-Q4 | WORK-0003 | Which lower-dependency receipt would distinguish a linked Sodium-enabled libOTe archive from a successful full MASCOT offline phase? | Math | Open: define distinct acceptance observations; never infer protocol or privacy from linkage. |
+| G75-Q5 | WORK-0003 | Does the next libOTe configuration introduce additional fetch or dependency paths not covered by the observed cryptoTools trace? | Research | Open: trace against actual frozen inputs before permitting a configure claim; no blind fetch. |
+
+Only the existing durable peer journals were available; no new answer or
+approval is recorded. Do not advance dependent physical acceptance or claim
+MASCOT configuration/runtime success. Independent source inspection and
+existing synthetic regression work can continue without those decisions.

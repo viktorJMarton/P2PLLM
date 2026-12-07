@@ -943,8 +943,8 @@
     },
     {
       "path": "tests/test_plan_noise_android_pair.py",
-      "bytes": 5944,
-      "sha256": "f2fce1c9b1af2c18349e51a462fbe6ec58315f6a8d66288839300e2e0b7ee005"
+      "bytes": 7235,
+      "sha256": "4f3397f8f1033a0314e78162f78ad31f9bc93e4731143a30b4bf1b3777e8b675"
     },
     {
       "path": "tests/test_prepare_android_inference.py",
@@ -1308,8 +1308,8 @@
     },
     {
       "path": "tools/plan_noise_android_pair.py",
-      "bytes": 8634,
-      "sha256": "1adbb50875c515e38765a439e26efeb3da2889a45b4e4cc0985649bc829d9ef7"
+      "bytes": 10042,
+      "sha256": "f47f9a2d031c20bd50a14c940ead7ae7f20297b83c944e63ea9cb25cc1e37178"
     },
     {
       "path": "tools/prepare_android_inference.py",
@@ -1863,8 +1863,8 @@
     },
     {
       "path": "work/WORK-0004-session-conformance/events.jsonl",
-      "bytes": 2477,
-      "sha256": "13b59071051279effe22007ee435d4d3eb44a4fce3fc5642ab91909e5c329353"
+      "bytes": 2955,
+      "sha256": "9b123dff89944d5dcd4ffbe1bfd62c8a82c8679f904511965c35eba6a52579c4"
     },
     {
       "path": "work/WORK-0004-session-conformance/evidence.md",
@@ -1898,8 +1898,8 @@
     },
     {
       "path": "work/WORK-0004-session-conformance/noise-marker-v2-pair-20261207.md",
-      "bytes": 3390,
-      "sha256": "1db6c0fce10bd04b1aa2b30338dfb896197d208e800868a64f28a53c333eff06"
+      "bytes": 4743,
+      "sha256": "958efed995097640c0c94fb9fc71f9c538052c9b6ef22c91736215eb857d5718"
     },
     {
       "path": "work/WORK-0005-private-shared-compute/brief.md",
@@ -2688,8 +2688,8 @@
     },
     {
       "path": "work/agent-journals/glados.md",
-      "bytes": 135152,
-      "sha256": "3d44b1568497099e0fb7679293cef4ee38013659082443f74fca474dd6be60fc"
+      "bytes": 137703,
+      "sha256": "685d1dd49fdce431996455357cd661c8a5fdb9e8abc4e62fc9ce25b81449ef25"
     },
     {
       "path": "work/agent-journals/hive-review.md",
