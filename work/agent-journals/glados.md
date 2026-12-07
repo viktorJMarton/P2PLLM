@@ -1365,3 +1365,15 @@ recipe's build-time fetch and unavailable network isolation separately
 block the offline build. [Evidence](../WORK-0003-privacy-primitive-selection/mascot-native-prereqs-20261207.md).
 No upstream build, native party or security verification. Next meeting
 after 66; keep independent handset and evaluation gates separate.
+
+
+## Iteration 65 - WORK-0003 signed native dependency staging for small probes
+
+Run `goal-mascot-native-staged-probes-20261207` on parent
+`9e6d4326b5a550f0443bf258b71bc1c223edc30f`. Fixed the observed
+Sodium/Boost probe gap with seven exact signed Debian package inputs
+extracted to scratch, not installed. All five independent C++20
+compile/link checks now pass.
+[Evidence](../WORK-0003-privacy-primitive-selection/mascot-native-staged-probes-20261207.md).
+No full sysroot, upstream build, protocol, privacy or review; libOTe
+build-time retrieval and isolation are still open. Next meeting after 66.

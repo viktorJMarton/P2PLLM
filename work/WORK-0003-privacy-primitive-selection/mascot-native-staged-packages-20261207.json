@@ -1,0 +1,74 @@
+{
+  "schema_version": 1,
+  "scope": "signed_debian_amd64_probe_inputs_not_native_backend_closure",
+  "origin": "https://deb.debian.org/debian",
+  "suite": "trixie",
+  "component": "main",
+  "inrelease_sha256": "bfacad4ca61899ce20d4a0d439f29339f66541561b67506364efb88e27dee870",
+  "checked_keyring_sha256": "506b815cbb32d9b6066b4a2aa524071e071761e7e7f68c3ac74f3061ba852017",
+  "signers": [
+    "04B54C3CDCA79751B16BC6B5225629DF75B188BD",
+    "41587F7DB8C774BCCF131416762F67A0B2C39DE4",
+    "B8B80B5B623EAB6AD8775C45B7C5D7D6350947F8"
+  ],
+  "packages_index_sha256": "2efd6103f013081f8118f4c9f228739bc97bff2e4e1de496f80458c7e72a24ac",
+  "packages_index_bytes": 56634892,
+  "packages": [
+    {
+      "Package": "libboost-filesystem1.83-dev",
+      "Version": "1.83.0-4.2",
+      "Architecture": "amd64",
+      "Size": "297460",
+      "SHA256": "9a50fa4c8da94cef192a9139a9d26961689f8bc901ea4fdd5e5a912581f4a135",
+      "Filename": "pool/main/b/boost1.83/libboost-filesystem1.83-dev_1.83.0-4.2_amd64.deb"
+    },
+    {
+      "Package": "libboost-filesystem1.83.0",
+      "Version": "1.83.0-4.2",
+      "Architecture": "amd64",
+      "Size": "281648",
+      "SHA256": "6b587623a4fd1824613e7ee02ba35b84cd9534b520b7f3d08d15f9ed85f28cf3",
+      "Filename": "pool/main/b/boost1.83/libboost-filesystem1.83.0_1.83.0-4.2_amd64.deb"
+    },
+    {
+      "Package": "libboost-iostreams1.83-dev",
+      "Version": "1.83.0-4.2",
+      "Architecture": "amd64",
+      "Size": "261324",
+      "SHA256": "16eef0d86b58be09d9bec002775c35a969694650ef9bf01072776dc41b5561d8",
+      "Filename": "pool/main/b/boost1.83/libboost-iostreams1.83-dev_1.83.0-4.2_amd64.deb"
+    },
+    {
+      "Package": "libboost-iostreams1.83.0",
+      "Version": "1.83.0-4.2",
+      "Architecture": "amd64",
+      "Size": "253636",
+      "SHA256": "65db6c6900a35c44a23e680aa9f5b93ce6fd51c6b18eb74f64cecbd824077386",
+      "Filename": "pool/main/b/boost1.83/libboost-iostreams1.83.0_1.83.0-4.2_amd64.deb"
+    },
+    {
+      "Package": "libboost1.83-dev",
+      "Version": "1.83.0-4.2",
+      "Architecture": "amd64",
+      "Size": "10588968",
+      "SHA256": "1f11fc6fb2ffe9378a0f0ebc8f2fd9223fb958b4a40bb9381c67a8857d947ca3",
+      "Filename": "pool/main/b/boost1.83/libboost1.83-dev_1.83.0-4.2_amd64.deb"
+    },
+    {
+      "Package": "libsodium-dev",
+      "Version": "1.0.18-1+deb13u1",
+      "Architecture": "amd64",
+      "Size": "184532",
+      "SHA256": "eb6425199b9ecd4a997a834be40dbef6ccf3974da9fe6b2c07cfed5d56423c40",
+      "Filename": "pool/main/libs/libsodium/libsodium-dev_1.0.18-1+deb13u1_amd64.deb"
+    },
+    {
+      "Package": "libsodium23",
+      "Version": "1.0.18-1+deb13u1",
+      "Architecture": "amd64",
+      "Size": "165028",
+      "SHA256": "9ff9d97bb7ce3aee7f6e6ec3a785cdbe237454a7b9fd84728121bc4ef2bebebe",
+      "Filename": "pool/main/libs/libsodium/libsodium23_1.0.18-1+deb13u1_amd64.deb"
+    }
+  ]
+}

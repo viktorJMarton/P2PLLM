@@ -853,8 +853,8 @@
     },
     {
       "path": "tests/test_check_mascot_native_prereqs.py",
-      "bytes": 2177,
-      "sha256": "5dc8a02c00f39ad908300bf62b87e86bce61eb24638a57aa52aa3616da3b5492"
+      "bytes": 3752,
+      "sha256": "7ee3882ac0f31664013330fec140d70d3bb78c13efdf803ef17d3ffc44ddfe49"
     },
     {
       "path": "tests/test_check_mascot_source_tree.py",
@@ -1168,8 +1168,8 @@
     },
     {
       "path": "tools/check_mascot_native_prereqs.py",
-      "bytes": 4813,
-      "sha256": "9f427a0e5a69ba7fb6c66c621c6aa8102b5cfa4f0d16ae895057bc8afa9b9030"
+      "bytes": 6477,
+      "sha256": "ff6580813cb22cada04583c4d813bab9ba4f7d30f63c76525174e17cedbf4b97"
     },
     {
       "path": "tools/check_mascot_source_tree.py",
@@ -1663,8 +1663,8 @@
     },
     {
       "path": "work/WORK-0003-privacy-primitive-selection/events.jsonl",
-      "bytes": 2222,
-      "sha256": "43e8ab7ebe98be7ac56806df7157c423442742725f6b62acc56a8262f72b4359"
+      "bytes": 2729,
+      "sha256": "9a0d14503c58e2394782b83fc0caef2993044a178fd176ed698fc80466d9f04e"
     },
     {
       "path": "work/WORK-0003-privacy-primitive-selection/evidence.md",
@@ -1725,6 +1725,21 @@
       "path": "work/WORK-0003-privacy-primitive-selection/mascot-native-source-lock-20261207.md",
       "bytes": 2471,
       "sha256": "b1fa0fd8286b5ea1756d2485a69cfe1ba892e075a9bd94cad23e7fe32bd614cb"
+    },
+    {
+      "path": "work/WORK-0003-privacy-primitive-selection/mascot-native-staged-packages-20261207.json",
+      "bytes": 2881,
+      "sha256": "8efd39f1596fff3d2a9996c6ed1b58651eb01c93fe748704920a2d68901b15db"
+    },
+    {
+      "path": "work/WORK-0003-privacy-primitive-selection/mascot-native-staged-probes-20261207.json",
+      "bytes": 2595,
+      "sha256": "df778a25207c470a975ab3f888d7b908b7361225952ef73f30b954e3ffa671d5"
+    },
+    {
+      "path": "work/WORK-0003-privacy-primitive-selection/mascot-native-staged-probes-20261207.md",
+      "bytes": 2582,
+      "sha256": "2bd540d73a917edfcea6aa57b0448ad014d4ebeee6016b8e1740e997a75980b6"
     },
     {
       "path": "work/WORK-0003-privacy-primitive-selection/public-projection-contract-20261206.json",
@@ -2538,8 +2553,8 @@
     },
     {
       "path": "work/agent-journals/glados.md",
-      "bytes": 119454,
-      "sha256": "de5b6d5dbfe53a16b506355d4ff7c6556946bf68bbcd9e51528658cce960058d"
+      "bytes": 120056,
+      "sha256": "1c698601e4f5400a28b04081698067fbfff09bd8377432f5748a77d6a7a9be11"
     },
     {
       "path": "work/agent-journals/hive-review.md",

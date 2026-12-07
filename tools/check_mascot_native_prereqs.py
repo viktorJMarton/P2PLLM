@@ -35,6 +35,11 @@ PROBES = {
         ("boost_iostreams",),
     ),
 }
+STAGED_HEADERS = {
+    "sodium": "sodium.h",
+    "boost_filesystem": "boost/filesystem.hpp",
+    "boost_iostreams": "boost/iostreams/filter/gzip.hpp",
+}
 
 
 def which(command):
@@ -67,18 +72,38 @@ def phase(argv):
         return "unavailable"
 
 
-def probe(compiler, directory, source, libraries):
+def probe(compiler, directory, source, libraries, include=None):
     # Link checks never execute their generated test programs.
     src, obj, exe = (directory / name for name in ("probe.cpp", "probe.o", "probe.bin"))
     src.write_text(source, encoding="ascii")
-    compile_status = phase([str(compiler), "-std=c++20", "-c", str(src), "-o", str(obj)])
+    flags = ["-isystem", str(include)] if include else []
+    compile_status = phase([str(compiler), "-std=c++20", *flags, "-c", str(src), "-o", str(obj)])
     link_status = "not_attempted"
     if compile_status == "ok":
-        link_status = phase([str(compiler), str(obj), *[f"-l{lib}" for lib in libraries], "-o", str(exe)])
+        link_inputs = [str(lib) if isinstance(lib, Path) else f"-l{lib}" for lib in libraries]
+        link_status = phase([str(compiler), str(obj), *link_inputs, "-o", str(exe)])
     return {"compile": compile_status, "link": link_status}
 
 
-def inspect(compiler, cmake):
+def exact_file(root, relative):
+    resolved = (root / relative).resolve(strict=True)
+    if not resolved.is_file() or not resolved.is_relative_to(root):
+        raise ValueError("staged input is not a regular file inside its root")
+    return resolved
+
+
+def dev_inputs(root, key, libraries):
+    header = exact_file(root, Path("usr/include") / STAGED_HEADERS[key])
+    linked = tuple(exact_file(root, Path("usr/lib/x86_64-linux-gnu") / f"lib{lib}.so")
+                   for lib in libraries)
+    identities = {}
+    for path in (header, *linked):
+        with path.open("rb") as stream:
+            identities[path.relative_to(root).as_posix()] = hashlib.file_digest(stream, "sha256").hexdigest()
+    return linked, identities
+
+
+def inspect(compiler, cmake, dev_root=None):
     binaries = {"cxx": compiler, "make": which("make"), "cmake": cmake,
                 "readelf": which("readelf")}
     if compiler is not None:
@@ -87,19 +112,27 @@ def inspect(compiler, cmake):
             name = result.stdout.decode("utf-8", "replace").strip()
             binaries[component] = which(name) if result.returncode == 0 and name else None
     identity = {k: tool_identity(v) for k, v in binaries.items()}
-    checks = {}
+    checks, staged = {}, {}
+    if dev_root is not None:
+        dev_root = dev_root.resolve(strict=True)
+        if (platform.system(), platform.machine()) != ("Linux", "x86_64"):
+            raise ValueError("staged inputs are Debian Linux x86_64 only")
     with tempfile.TemporaryDirectory(prefix="mascot-native-probes-") as tmp:
         for key, (source, libraries) in PROBES.items():
             directory = Path(tmp) / key
             directory.mkdir()
-            checks[key] = (probe(compiler, directory, source, libraries) if compiler
+            include = None
+            if dev_root is not None and key in STAGED_HEADERS:
+                libraries, staged[key] = dev_inputs(dev_root, key, libraries)
+                include = dev_root / "usr/include"
+            checks[key] = (probe(compiler, directory, source, libraries, include) if compiler
                            else {"compile": "unavailable", "link": "not_attempted"})
     complete = (all(identity.values()) and compiler is not None
                 and all(v["link"] == "ok" for v in checks.values()))
     return {
         "schema_version": 1, "status": "host_probes_passed_only" if complete else "host_prereqs_incomplete",
         "platform": {"os": platform.system(), "machine": platform.machine()},
-        "tools": identity, "checks": checks,
+        "tools": identity, "checks": checks, "explicit_staged_inputs": staged,
         "upstream_build_executed": False, "probe_executables_run": False,
         "ot_dependency_closure_verified": False, "runtime_executed": False,
         "privacy_verified": False,
@@ -110,9 +143,10 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--compiler", default="g++", help="explicit local GCC C++ driver")
     parser.add_argument("--cmake", default="cmake", help="explicit local CMake")
+    parser.add_argument("--dev-root", type=Path, help="trusted extracted Debian amd64 inputs")
     args = parser.parse_args()
     try:
-        result = inspect(which(args.compiler), which(args.cmake))
+        result = inspect(which(args.compiler), which(args.cmake), args.dev_root)
     except (OSError, ValueError, subprocess.SubprocessError):
         parser.exit(2, "could not collect local toolchain identity\n")
     print(json.dumps(result, indent=2))

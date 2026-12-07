@@ -43,6 +43,34 @@ class NativePrereqTests(unittest.TestCase):
         self.assertEqual(result["link"], "ok")
         self.assertTrue(all(c.args[0][0] == str(self.compiler) for c in call.call_args_list))
 
+    def test_explicit_header_and_shared_file_replace_host_link_lookup(self):
+        include = self.directory / "usr/include"
+        include.mkdir(parents=True)
+        (include / "sodium.h").write_text("fixture header")
+        lib = self.directory / "usr/lib/x86_64-linux-gnu"
+        lib.mkdir(parents=True)
+        soname = lib / "libsodium.so.23"
+        soname.write_bytes(b"fixture bytes")
+        (lib / "libsodium.so").symlink_to(soname.name)
+        files, digests = check.dev_inputs(self.directory.resolve(), "sodium", ("sodium",))
+        self.assertEqual(files, (soname.resolve(),))
+        self.assertEqual(set(digests), {"usr/include/sodium.h", "usr/lib/x86_64-linux-gnu/libsodium.so.23"})
+        with patch.object(check, "phase", return_value="ok") as run:
+            check.probe(self.compiler, self.directory, "int main(){}\n", files, include)
+        self.assertIn(str(include), run.call_args_list[0].args[0])
+        self.assertIn(str(soname), run.call_args_list[1].args[0])
+        self.assertNotIn("-lsodium", run.call_args_list[1].args[0])
+
+    def test_staged_file_cannot_fall_back_to_host_path(self):
+        include = self.directory / "usr/include"
+        include.mkdir(parents=True)
+        node = include / "sodium.h"
+        with self.assertRaises(FileNotFoundError):
+            check.dev_inputs(self.directory.resolve(), "sodium", ("sodium",))
+        node.symlink_to(Path(__file__).resolve())
+        with self.assertRaisesRegex(ValueError, "inside its root"):
+            check.dev_inputs(self.directory.resolve(), "sodium", ("sodium",))
+
 
 if __name__ == "__main__":
     unittest.main()
