@@ -593,8 +593,8 @@
     },
     {
       "path": "experiments/p2p-noise-host/README.md",
-      "bytes": 4981,
-      "sha256": "7c3e96fa6033dd006908fff336b7bf9faa321acff8ba795129bae64936be842b"
+      "bytes": 5505,
+      "sha256": "163e820755b7c2be56f667e2d77784cc408af063ba6df23ae24f9f36202a7780"
     },
     {
       "path": "experiments/p2p-noise-host/build-android.sh",
@@ -603,8 +603,8 @@
     },
     {
       "path": "experiments/p2p-noise-host/check-square.py",
-      "bytes": 3318,
-      "sha256": "8803716f4b02573126f325ccf9fad358ff4ca445ab60e25ae0fef133f0b3da11"
+      "bytes": 4399,
+      "sha256": "8bad8d6e45059d3749d8b5fec1c06d5ad0a32a2f3c9bed4e2a68654156391f31"
     },
     {
       "path": "experiments/p2p-noise-host/check.py",
@@ -618,8 +618,8 @@
     },
     {
       "path": "experiments/p2p-noise-host/src/square.rs",
-      "bytes": 11697,
-      "sha256": "2eb8b0419937dbee7614badc8d65336c7f08398cbf39695d51d22216e9559de7"
+      "bytes": 12288,
+      "sha256": "06548432cd73a86df783ab49fd3519bab729e24fb1a0b0bab3660b0eadbc0990"
     },
     {
       "path": "justfile",
@@ -1808,13 +1808,13 @@
     },
     {
       "path": "work/WORK-0004-session-conformance/events.jsonl",
-      "bytes": 1456,
-      "sha256": "08f127aa4265d799eed051240dfef069a320364d5a86aeb2a8b4358ade3a2d3e"
+      "bytes": 1943,
+      "sha256": "8021310a8bb37249093b11aabdf86c88811a485f195821bcb9d31941dc0b68fb"
     },
     {
       "path": "work/WORK-0004-session-conformance/evidence.md",
-      "bytes": 12598,
-      "sha256": "61dc0a7fa547b967ab0b374578c2169116f75ca2307715d4891a09472827a5bf"
+      "bytes": 12854,
+      "sha256": "667663fc60750c2b87333b965141e5a72d340123106c713fef4397123968945c"
     },
     {
       "path": "work/WORK-0004-session-conformance/handoff-loopback-lab.md",
@@ -1835,6 +1835,11 @@
       "path": "work/WORK-0004-session-conformance/noise-android-pair-preflight-20261207.md",
       "bytes": 5393,
       "sha256": "0815758b8c96d08d7428254b64e96c173184de27cd976dcb21eed9d516e358a3"
+    },
+    {
+      "path": "work/WORK-0004-session-conformance/noise-local-denial-marker-20261207.md",
+      "bytes": 2896,
+      "sha256": "b04e8b58e3da2804bfab0132907346b52bec8f4688505ace9224dff671668f8d"
     },
     {
       "path": "work/WORK-0005-private-shared-compute/brief.md",
@@ -2618,8 +2623,8 @@
     },
     {
       "path": "work/agent-journals/glados.md",
-      "bytes": 129247,
-      "sha256": "754f8cc045fe0da09b385bb3b552f2b257baba1d4d311c42aee354b8cd4ace34"
+      "bytes": 129711,
+      "sha256": "38e26c6d6a08af41eee84704ae6f6792c924fb8d3f4cd9126a5907bb2791281a"
     },
     {
       "path": "work/agent-journals/hive-review.md",

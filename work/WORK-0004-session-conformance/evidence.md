@@ -215,3 +215,9 @@ digests before printing any scoped command. The exact Android cross-build SHA
 was reproduced. Planner positive and rejected scenarios only used synthetic
 endpoint metadata; neither staged executable was run. Hardware and exact
 revision review remain pending.
+
+### Typed denial receipt producer
+
+[Local listener marker](noise-local-denial-marker-20261207.md) distinguishes a
+real allowlist refusal from a generic close in the synthetic Linux lab.
+The previous exact-pair pins remain immutable. No Android execution.

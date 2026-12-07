@@ -1463,3 +1463,13 @@ or native runtime. Meeting after 69 below.
 Actual peer feedback received read-only; only this journal was edited.
 No exact-revision, hardware, runtime, privacy or release approval. Independent
 quality and Android lanes continue separately. Next meeting after 72.
+
+
+## Iteration 70 - WORK-0004 typed listener denial marker
+
+Run `goal-noise-listener-denial-marker-20261207` on parent
+`69ae2f1d315a07789796fe1d2b7202317f5cd071`. Implemented the G69-Q3
+[typed one-shot diagnostic](../WORK-0004-session-conformance/noise-local-denial-marker-20261207.md)
+with no identifier in the marker and no listener termination. The old
+receipt artifact pins remain unchanged. No physical pair, device or review
+accepted. Next meeting after 72.

@@ -77,6 +77,14 @@ an already trusted channel. The server window is 30 seconds; it handles one
 job. Expected client output: `SQUARE_OK 49`. Record the device result
 distinctly from the cross-build and the Linux process tests.
 
+The updated listener emits `UNLISTED_IDENTITY_DENIED` only for the typed
+inbound allowlist rejection after Noise authenticates an identity. It logs
+no identity or address in that marker and emits it at most once per listener.
+The marker is local, not a wire response; it does not stop the listener. A
+plain TCP close, other transport error, or absence of a marker is not a
+confirmed identity refusal. Keep the trial isolated: the marker cannot say
+which connection caused the refusal if another unlisted client is present.
+
 For the square modes, use exact `/ip4/<address>/tcp/<port>` only.
 Both listen and dial accept explicit loopback or RFC1918 IPv4.
 The listener may use port 0 for an ephemeral test port, but the client

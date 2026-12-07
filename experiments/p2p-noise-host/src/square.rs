@@ -2,12 +2,12 @@
 
 use async_trait::async_trait;
 use libp2p::{
-    allow_block_list::{AllowedPeers, Behaviour as AllowList},
+    allow_block_list::{AllowedPeers, Behaviour as AllowList, NotAllowed},
     futures::{AsyncRead, AsyncReadExt, AsyncWrite, AsyncWriteExt, StreamExt},
     identity::Keypair,
     multiaddr::Protocol,
     noise, request_response as rr,
-    swarm::{dial_opts::DialOpts, NetworkBehaviour, SwarmEvent},
+    swarm::{dial_opts::DialOpts, ListenError, NetworkBehaviour, SwarmEvent},
     tcp, yamux, Multiaddr, PeerId, StreamProtocol, Swarm, SwarmBuilder,
 };
 use std::{
@@ -152,9 +152,19 @@ pub async fn server(address: Multiaddr) -> Result<()> {
     tokio::time::timeout(Duration::from_secs(30), async {
         let mut pending = None;
         let mut sent = false;
+        let mut denial_reported = false;
         while let Some(event) = swarm.next().await {
             match event {
                 SwarmEvent::NewListenAddr { address, .. } => println!("READY {address}"),
+                SwarmEvent::IncomingConnectionError {
+                    error: ListenError::Denied { cause },
+                    ..
+                } if !denial_reported && cause.downcast_ref::<NotAllowed>().is_some() => {
+                    // After Noise authentication: record the typed local authorization
+                    // decision, not a generic transport failure or the rejected identity.
+                    println!("UNLISTED_IDENTITY_DENIED");
+                    denial_reported = true;
+                }
                 SwarmEvent::Behaviour(SquareEvent::Work(rr::Event::Message {
                     peer,
                     connection_id,
