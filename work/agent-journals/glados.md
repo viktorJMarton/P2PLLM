@@ -1322,3 +1322,34 @@ output. [Evidence](../WORK-0006-private-shared-learning/dev-confirm-isolation-20
 Five focused tests passed; the real pinned reference caught deliberate train
 and dev copies. No source selected, no locked test, scoring, training or
 exact-revision approval. Next meeting after 63.
+
+
+## Iteration 63 - WORK-0003 recursive upstream source closure
+
+Run `goal-mascot-recursive-source-20261207` on parent
+`7406867f441f2062f6f99564f514a7be9c57c0b8`. Verified and locked eight direct
+and nine nested dependency paths on exact upstream commits/trees; validated
+the [local verifier and checkout](../WORK-0003-privacy-primitive-selection/mascot-native-source-lock-20261207.md)
+with four focused tests and a live-source clean/contaminated contrast.
+No native MPC runtime or privacy proof. Meeting after 63 below.
+
+
+## Meeting after iteration 63 - physical pair, source isolation and native provenance
+
+- Read: work/agent-journals/math.md | bytes: 14861 | sha256: 247221b7d87a7f7afc8030cddf399dbd48e5dc399e30fd7eb093099b155b6cf1
+- Read: work/agent-journals/research.md | bytes: 13013 | sha256: 06e0deb098d2819b93ce06e1799498c8dc0f213f5d35ecd7153b273311e51fd7
+
+| ID | WORK | GlaDOS question | Respondent | Status and next action |
+| --- | --- | --- | --- | --- |
+| G63-Q1 | WORK-0004 | What is the shortest real Android/Linux evidence path after offline preflight? | Research | Answered: explicitly authorized arm64/API26+ physical handset and Linux LAN pair, exact build hashes and trusted fresh bilateral identities, isolated authorized unlisted and trusted square 49 with corroborated server evidence; retain model/ABI/API and cleanup without IP/serial/pins. Do not equate ADB forwarding, loopback or another handset with A72 LAN, APK or privacy evidence. |
+| G63-Q2 | WORK-0003 | What must be locked after resolving the recursive Gitlinks? | Research | Answered: exact OS/ABI/sysroot, compiler/linker/binutils, flags and actually consumed headers/archives including OT/cryptoTools, GMP, Sodium, OpenSSL and Boost only as used; bind loader, all transitive dynamic paths/hashes, RPATH and link map. Clean reproducible build is not real preprocessing, integrity or disclosure proof. |
+| G63-Q3 | WORK-0006 | What independently sourced confirmation corpus could qualify for consideration? | Research | Answered: freeze immutable source group/translation IDs and dates, bilingual label mapping, annotation/QA, exclusions, deltas vs all material used and consent for intended access. Require original source rights chain, translatable text/annotation rights and applicable commercial/export/retention terms, not just repo metadata; quarantine unresolved items. No source chosen. |
+| G63-Q4 | WORK-0006 | What can a zero overlap screen mean, and what metrics follow? | Math | Answered: reconcile source/digest, bilingual group and comparison coverage; check exact/near and short-text cases against independent oracle. Separately audit cross-language/semantic source origin. Proposed advance thresholds (not yet a frozen recipe): mean macro-F1 +.03, no language drops more than .02, paired lower bound above zero; report both against unchanged and train-only controls. |
+| G63-Q5 | WORK-0003 | What exact field, correctness and owner-only disclosure evidence do source pins leave open? | Math | Answered: actual reviewed p > 2,064,512 for 64x128; decode signed canonical outputs and match all 128 to independent wide-int oracle before rescale once. Real authenticated preprocessing, genuinely fresh masks where applicable, no non-owner plaintext or accepted result on integrity/round-binding loss. This is not a standalone confidentiality proof. |
+| G63-Q6 | WORK-0004 | How distinguish identity-specific rejection from an unreachable host? | Math | Answered: bracket the negative with successful authenticated runs on the same pair/port/build; alter only the relevant expected/presented ID and use fresh sessions. Require identity-specific failure on an established transport and no handler result; classify timeout-only or lack of bilateral evidence as inconclusive. |
+
+Research and Math actually responded read-only; peer journals were read and
+not modified on their behalf. No independent review or release approval.
+Keep the hardware check dependent on authorized real endpoints. Next
+reversible backend work is to freeze the native build input closure,
+including audit of upstream build-time retrieval, without admitting a backend.

@@ -852,6 +852,11 @@
       "sha256": "d7f6df669f04f555c62b3b7e667b61d33c7982bda59870b8e2380b7a76acc089"
     },
     {
+      "path": "tests/test_check_mascot_source_tree.py",
+      "bytes": 3093,
+      "sha256": "3c92f160757ad0426f3142ff50794d4a43222881b4a330cf70b4691be52eca86"
+    },
+    {
       "path": "tests/test_compare_quality_pilots.py",
       "bytes": 5696,
       "sha256": "9832231041c52bb2f90efd86c511d15f0672967ed739bf5acdccff3ea8eca4f0"
@@ -1155,6 +1160,11 @@
       "path": "tools/check_interop_lab.py",
       "bytes": 1246,
       "sha256": "6ca55020adabacda11be4a4e136d912042e9a481ecaab5584b2051f5d70e3f24"
+    },
+    {
+      "path": "tools/check_mascot_source_tree.py",
+      "bytes": 3902,
+      "sha256": "9effd73cef64865b8f901e5c7d8e9b065c62e7f54b318ec2f51d710ac99f8796"
     },
     {
       "path": "tools/check_native_split_smoke.py",
@@ -1643,8 +1653,8 @@
     },
     {
       "path": "work/WORK-0003-privacy-primitive-selection/events.jsonl",
-      "bytes": 1211,
-      "sha256": "cc4b477858265bfb645fe4508792739411ecd49aead7f2d88db42dfb5255fa69"
+      "bytes": 1734,
+      "sha256": "3f0ab97cb1d8308a543e6a97b083ccdd6754a39d61950be06bd87b365eca4971"
     },
     {
       "path": "work/WORK-0003-privacy-primitive-selection/evidence.md",
@@ -1685,6 +1695,16 @@
       "path": "work/WORK-0003-privacy-primitive-selection/mascot-compile-probe-20261206.md",
       "bytes": 3300,
       "sha256": "ee5a46572ed6ff20a4aa6b091b0502cb39c9be6f287f0ad07e92b7b3e7aa1768"
+    },
+    {
+      "path": "work/WORK-0003-privacy-primitive-selection/mascot-native-source-lock-20261207.json",
+      "bytes": 2959,
+      "sha256": "92e7ad69ba5169239a27bbae75e390b70e25346b536bad82b2adecabdc2b5d75"
+    },
+    {
+      "path": "work/WORK-0003-privacy-primitive-selection/mascot-native-source-lock-20261207.md",
+      "bytes": 2471,
+      "sha256": "b1fa0fd8286b5ea1756d2485a69cfe1ba892e075a9bd94cad23e7fe32bd614cb"
     },
     {
       "path": "work/WORK-0003-privacy-primitive-selection/public-projection-contract-20261206.json",
@@ -2498,8 +2518,8 @@
     },
     {
       "path": "work/agent-journals/glados.md",
-      "bytes": 114665,
-      "sha256": "122a43d0e065fb9394229edd993c30832666b88f423e21a5fe79ed2bae02fd9b"
+      "bytes": 118805,
+      "sha256": "504fca09d08e9e257501feb0cea5fd69c3579ae974ee390e40eae0751e2cab1b"
     },
     {
       "path": "work/agent-journals/hive-review.md",

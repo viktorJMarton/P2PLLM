@@ -1,0 +1,78 @@
+{
+  "schema_version": 1,
+  "upstream": "https://github.com/data61/MP-SPDZ",
+  "checkouts": {
+    ".": {
+      "commit": "113c4e47dd94bca9ecab029d2f0abe649bea5c52",
+      "tree": "2b94edf774dce15d2d91654c94428ad5b090d169"
+    },
+    "Programs/Circuits": {
+      "commit": "1603ed6aa12348c2ef15ed8395b9b96e4c558b7f",
+      "tree": "0183ed755f8983050c5a76c157bb420b1a4a6c2b"
+    },
+    "deps/SimpleOT": {
+      "commit": "44aac605389d6478a75b172a9cf6e76e3c964ce7",
+      "tree": "3628a0cb2a6026e1ea2bb7bfe4a29f930bde0a6b"
+    },
+    "deps/SimplestOT_C": {
+      "commit": "7ef7666909e493a18c99efe56f97cc4d13723005",
+      "tree": "173ab2fe7e93a66a26a07e196728ea8972cc2c8f"
+    },
+    "deps/libOTe": {
+      "commit": "558f74d5b6bd557b62bfb06699f014c0931da466",
+      "tree": "8ca247968bfd3ead30caef10831d6a9104f722f3"
+    },
+    "deps/libOTe/cryptoTools": {
+      "commit": "99ad8c3112efb4bbeaebe574a0acc1d41c19ef7a",
+      "tree": "632321bfa7485dd62af1fb9d612bc11f5f250da9"
+    },
+    "deps/libOTe/cryptoTools/thirdparty/simde": {
+      "commit": "0ba20859e9f557cee161d2cab2728b56dca7ec38",
+      "tree": "843da82c97b620dd92c3f925bdd9705c1bfa935c"
+    },
+    "deps/libOTe/cryptoTools/thirdparty/simde/test/munit": {
+      "commit": "da8f73412998e4f1adf1100dc187533a51af77fd",
+      "tree": "abcefac57595af6cb90c2df18292ae09a7d1468a"
+    },
+    "deps/libOTe/cryptoTools/thirdparty/sse2neon": {
+      "commit": "29716df957401e9c357348e9b73c95a38cdcd34f",
+      "tree": "1f968fa8333b979356b30cd17f38db4ccba439f5"
+    },
+    "deps/libOTe2": {
+      "commit": "fe6b2ff82a976a5332b3a2efe325831588b1324a",
+      "tree": "9b7392e7d3d1ad65a279d7582124ce33ded7e858"
+    },
+    "deps/libOTe2/cryptoTools": {
+      "commit": "f70175e0cbd36b808475c0c1bbf585304e43d3d0",
+      "tree": "bea58bb169f6c628d2a1d012928de2c0d2408a35"
+    },
+    "deps/libOTe2/cryptoTools/thirdparty/simde": {
+      "commit": "0ba20859e9f557cee161d2cab2728b56dca7ec38",
+      "tree": "843da82c97b620dd92c3f925bdd9705c1bfa935c"
+    },
+    "deps/libOTe2/cryptoTools/thirdparty/simde/test/munit": {
+      "commit": "da8f73412998e4f1adf1100dc187533a51af77fd",
+      "tree": "abcefac57595af6cb90c2df18292ae09a7d1468a"
+    },
+    "deps/libOTe2/cryptoTools/thirdparty/sse2neon": {
+      "commit": "29716df957401e9c357348e9b73c95a38cdcd34f",
+      "tree": "1f968fa8333b979356b30cd17f38db4ccba439f5"
+    },
+    "deps/secure-join": {
+      "commit": "335a7ac8f05d8096071a847f905ba74e824c2958",
+      "tree": "9b2ca288a6beec1477252a093c63d4cf6e140c5f"
+    },
+    "deps/simde": {
+      "commit": "0ba20859e9f557cee161d2cab2728b56dca7ec38",
+      "tree": "843da82c97b620dd92c3f925bdd9705c1bfa935c"
+    },
+    "deps/simde/test/munit": {
+      "commit": "da8f73412998e4f1adf1100dc187533a51af77fd",
+      "tree": "abcefac57595af6cb90c2df18292ae09a7d1468a"
+    },
+    "deps/sse2neon": {
+      "commit": "ddca67108e3e96a288e9aa7e31bfacca2309f624",
+      "tree": "d1125d49af815899ca2d35a67cee78a9a59d7f85"
+    }
+  }
+}
