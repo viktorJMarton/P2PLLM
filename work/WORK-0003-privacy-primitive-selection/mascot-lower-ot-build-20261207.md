@@ -57,3 +57,6 @@ and header and stage it explicitly with no network retrieval inside
 configure. Then verify approved sodium/other exact dependency path,
 config features, CMake and native links. Do not select mock OT or weaken
 the protocol to make a build succeed.
+
+Iteration 74: a [separately scoped cryptoTools probe](mascot-cryptotools-build-20261207.md)
+pins and uses libdivide without enabling the final OT configuration.

@@ -1523,3 +1523,13 @@ staged function2 in scratch and produced Macoro and coproto archives with
 the additive guard and observed CMake-language package paths. No full
 provider/MP-SPDZ native build, runtime, privacy or independent review.
 Next meeting after 75.
+
+
+## Iteration 74 - WORK-0003 pinned cryptoTools dependency and build
+
+Run `goal-mascot-cryptotools-build-20261207` on parent
+`2ecbd0f1160c4840e1d90ed8fdc9e50e800457ae`. The
+[scoped cryptoTools build](../WORK-0003-privacy-primitive-selection/mascot-cryptotools-build-20261207.md)
+uses pristine pinned libdivide bytes, guarded configuration and real compiler
+depfile evidence. No MASCOT configuration/runtime, license selection or
+privacy approval. Next meeting after 75.

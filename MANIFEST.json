@@ -868,8 +868,8 @@
     },
     {
       "path": "tests/test_check_mascot_ot_trace.py",
-      "bytes": 2705,
-      "sha256": "ba6446deb7e4d7c4b48b93877f08b5ccd93b6cd2e55b358a8863b7bcbc0765b8"
+      "bytes": 4086,
+      "sha256": "40da4af81c333167e4931f950bac92e037e3d0953a98cd40ea4fb571131fa7cf"
     },
     {
       "path": "tests/test_check_mascot_source_tree.py",
@@ -1142,6 +1142,11 @@
       "sha256": "53c1cd1405a62ccf1a001cc056db73e92ebd8bfa22556a98082e5379fe991f41"
     },
     {
+      "path": "tests/test_stage_mascot_libdivide.py",
+      "bytes": 1986,
+      "sha256": "53e27d794703dfaeeb76f31aa3184b9ca193daa82a738f217253df2bf3864e83"
+    },
+    {
       "path": "tests/test_stage_qwen_reference_inputs.py",
       "bytes": 2459,
       "sha256": "d56f8bd8a24545fb9bb4b6d5b2ca0957ccdd249c29fe482434c5cfb78f359e80"
@@ -1213,8 +1218,8 @@
     },
     {
       "path": "tools/check_mascot_ot_trace.py",
-      "bytes": 3582,
-      "sha256": "4928dbeccbc14f31d6732422636b5976ec07b2bce7f27e8276ffb58715720829"
+      "bytes": 5548,
+      "sha256": "352ba712bbe20667c2b17c6fcc3e0a3872b1138817c6fbbc5ceb1d095a2009ec"
     },
     {
       "path": "tools/check_mascot_source_tree.py",
@@ -1315,6 +1320,11 @@
       "path": "tools/probe_antlr_wheel.py",
       "bytes": 4616,
       "sha256": "ce992073b084327ed97aa63f557c90f61ca4e05668447e7b9fd671f2e3822e68"
+    },
+    {
+      "path": "tools/probe_mascot_cryptotools_build.sh",
+      "bytes": 4030,
+      "sha256": "b867b9a26364153f9b500a786180869eca60623bde8f4ad6cab97b4ae56aa416"
     },
     {
       "path": "tools/probe_mascot_ot_lower_build.sh",
@@ -1562,6 +1572,11 @@
       "sha256": "c415de6cd2aad32a1fe6a70e77bdbaab0e955d06aff08bc1cc25b0099bf2c085"
     },
     {
+      "path": "tools/stage_mascot_libdivide.py",
+      "bytes": 2787,
+      "sha256": "eefe4d4ce32cd64c812898bef2eaa2686e7a967cdcde3d6998756603ba0bf68d"
+    },
+    {
       "path": "tools/stage_qwen_reference_inputs.py",
       "bytes": 3950,
       "sha256": "4fa4bef2a2273b7baf7ca7d2c8e01903fcf00d5b44e67b180f752f52e89ef27c"
@@ -1733,8 +1748,8 @@
     },
     {
       "path": "work/WORK-0003-privacy-primitive-selection/events.jsonl",
-      "bytes": 4246,
-      "sha256": "ce2ccbae366b64c471eb4f2242e30ddaf707f7c380b30a28ef8cb7664989e85b"
+      "bytes": 4750,
+      "sha256": "e33fa2a7285f65536cababa92a5befd78c96c820bc175ff16291dc3332e9b645"
     },
     {
       "path": "work/WORK-0003-privacy-primitive-selection/evidence.md",
@@ -1777,9 +1792,14 @@
       "sha256": "ee5a46572ed6ff20a4aa6b091b0502cb39c9be6f287f0ad07e92b7b3e7aa1768"
     },
     {
+      "path": "work/WORK-0003-privacy-primitive-selection/mascot-cryptotools-build-20261207.md",
+      "bytes": 3381,
+      "sha256": "63bce68f2e90869037ef0f07ebdb2a0e9c69be4074537e059ec8614488b699ee"
+    },
+    {
       "path": "work/WORK-0003-privacy-primitive-selection/mascot-lower-ot-build-20261207.md",
-      "bytes": 3262,
-      "sha256": "4664f9c6e8bd494358d98e3bdb76790e17389a4bab964ba43af606ab3ef95382"
+      "bytes": 3424,
+      "sha256": "e349b06cc05c3025a9ade4cd310497742dc5489be93823ee924f855ed3216886"
     },
     {
       "path": "work/WORK-0003-privacy-primitive-selection/mascot-native-prereqs-20261207.json",
@@ -2668,8 +2688,8 @@
     },
     {
       "path": "work/agent-journals/glados.md",
-      "bytes": 134681,
-      "sha256": "dba1f695c4270084950b1b417a2f0df79ec7be5775ec107a1c5a7736a6e16b42"
+      "bytes": 135152,
+      "sha256": "3d44b1568497099e0fb7679293cef4ee38013659082443f74fca474dd6be60fc"
     },
     {
       "path": "work/agent-journals/hive-review.md",

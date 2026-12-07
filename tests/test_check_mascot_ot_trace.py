@@ -13,12 +13,12 @@ class LowerOtTraceTests(unittest.TestCase):
         self.root = Path(scratch.name)
         self.trace = self.root / "cmake.trace"
 
-    def run_trace(self, commands, phase="coproto-config"):
+    def run_trace(self, commands, phase="coproto-config", **pins):
         rows = [{"version": {"major": 1, "minor": 2}}]
         rows.extend({"cmd": cmd, "args": args, "file": str(self.root / path)}
                     for cmd, args, path in commands)
         self.trace.write_text("\n".join(map(json.dumps, rows)) + "\n")
-        return check.gate(self.trace, self.root, phase)
+        return check.gate(self.trace, self.root, phase, **pins)
 
     def test_requires_exact_observed_config_paths(self):
         commands = [
@@ -46,6 +46,24 @@ class LowerOtTraceTests(unittest.TestCase):
         ]:
             with self.subTest(command=command), self.assertRaises(ValueError):
                 self.run_trace([command], phase="function-config")
+
+    def test_cryptotools_requires_exact_include_and_toolchain_isa_sources(self):
+        args = {"cmake_modules": self.root / "modules", "libdivide_include": self.root / "headers"}
+        commands = [("find_package", [p], "CMakeLists.txt") for p in check.PHASE_PACKAGES["crypto-config"]]
+        commands.extend(("include", [], path) for path in (
+            "coproto/coproto/coprotoConfig.cmake", "macoro/macoro/macoroConfig.cmake",
+            "stage/lib/cmake/function2/function2Config.cmake"))
+        commands.extend(("try_run", [name], "modules/Internal/CheckSourceRuns.cmake")
+                        for name in sorted(check.ISA_TESTS))
+        include_options = ["libdivide", "INTERFACE", f"$<BUILD_INTERFACE:{self.root / 'headers'}>",
+                           "$<INSTALL_INTERFACE:>"]
+        commands.append(("target_include_directories", include_options, "CMakeLists.txt"))
+        self.assertIn("coproto", self.run_trace(commands, "crypto-config", **args)["packages"])
+        with self.assertRaisesRegex(ValueError, "include path"):
+            self.run_trace(commands, "crypto-config", **(args | {"libdivide_include": self.root / "other"}))
+        with self.assertRaisesRegex(ValueError, "execution"):
+            self.run_trace(commands + [("try_run", ["RUN_UNPLANNED"], "CMakeLists.txt")],
+                           "crypto-config", **args)
 
     def test_requires_nonempty_valid_trace(self):
         with self.assertRaises(ValueError):
