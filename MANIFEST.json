@@ -832,6 +832,11 @@
       "sha256": "220134a357ca9cd6e3925c85e24d25d00b663e50054731f38fa197d62a55b906"
     },
     {
+      "path": "tests/test_audit_dev_confirm_isolation.py",
+      "bytes": 3886,
+      "sha256": "954325bf275294e95fd1fde0c5aa62dbed3d0ca03b8e4fb3aee0dead3a76a888"
+    },
+    {
       "path": "tests/test_audit_sib200_split.py",
       "bytes": 1829,
       "sha256": "04ee0eda61a30dedeb83cc1cf5890891b737f8f8c9b3d920f564d4dceeade2ff"
@@ -1100,6 +1105,11 @@
       "path": "tools/android/bench_exec.c",
       "bytes": 2655,
       "sha256": "7adbf204556b15d60fa1a2c0b440403e0f545aa1fc8d0430d1c4d2dfc633c76d"
+    },
+    {
+      "path": "tools/audit_dev_confirm_isolation.py",
+      "bytes": 6709,
+      "sha256": "10fcf24ee42947aa4f8b10aa6d0bec36492356ec51be8ec8169689a7226c72a4"
     },
     {
       "path": "tools/audit_sib200_split.py",
@@ -1797,9 +1807,14 @@
       "sha256": "3926af5a37820efbb47ebd0b390fdb2a3adfa471b72d95f831c53bbf41621269"
     },
     {
+      "path": "work/WORK-0006-private-shared-learning/dev-confirm-isolation-20261207.md",
+      "bytes": 3317,
+      "sha256": "78459d0bd84341edd51d66ff5d6901ec032cab1e5568e48cfc09f0ce7a9e016e"
+    },
+    {
       "path": "work/WORK-0006-private-shared-learning/events.jsonl",
-      "bytes": 27419,
-      "sha256": "f1a3084c8e6926f5c7d7146b385cded2c33d4e89c015815603971440d2f19928"
+      "bytes": 27900,
+      "sha256": "5b495fe7b59a815df26b7f80f8d2fa37c54af056370ebcb1d5ee13a1b2de3d0d"
     },
     {
       "path": "work/WORK-0006-private-shared-learning/evidence.md",
@@ -2483,8 +2498,8 @@
     },
     {
       "path": "work/agent-journals/glados.md",
-      "bytes": 114094,
-      "sha256": "b586f1fbcdf4508fa8e45e9c12a1fafe6918ef0d07c6a7752362cf08fbd473d4"
+      "bytes": 114665,
+      "sha256": "122a43d0e065fb9394229edd993c30832666b88f423e21a5fe79ed2bae02fd9b"
     },
     {
       "path": "work/agent-journals/hive-review.md",

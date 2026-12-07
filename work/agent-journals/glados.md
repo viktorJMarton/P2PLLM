@@ -1311,3 +1311,14 @@ Rebuilt exact Android ARM64 bytes and a locked Linux x86-64 probe, then
 verified five focused tests and CLI acceptance/rejection with fake endpoint
 metadata. No device, ADB, listener, product integration or review.
 Next meeting after 63.
+
+
+## Iteration 62 - WORK-0006 bilingual dev-confirm contamination preflight
+
+Run `goal-dev-confirm-isolation-20261207` on parent
+`fda2c0dfa92e3a7002002d159032acf5819ba232`. Followed G60-Q5: stop prompt
+tuning on the seen 99 and add an offline train/dev overlap gate with aggregate
+output. [Evidence](../WORK-0006-private-shared-learning/dev-confirm-isolation-20261207.md).
+Five focused tests passed; the real pinned reference caught deliberate train
+and dev copies. No source selected, no locked test, scoring, training or
+exact-revision approval. Next meeting after 63.
