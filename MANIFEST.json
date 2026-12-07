@@ -1352,6 +1352,11 @@
       "sha256": "dd28f5b398ff18b73f1a64ee19242041062f957e0876fa9aabfb791303e03831"
     },
     {
+      "path": "tools/probe_mascot_matrix_object.sh",
+      "bytes": 3832,
+      "sha256": "a981343a034ef2df9e140bc5852434088f2ae8c2fa9ef1f1da0778a459aeccc9"
+    },
+    {
       "path": "tools/probe_mascot_ot_lower_build.sh",
       "bytes": 3447,
       "sha256": "661a17dc27283f84dff80de02c1342d91ecf56e256e4814aec48f9ab6c0eb5ce"
@@ -1778,8 +1783,8 @@
     },
     {
       "path": "work/WORK-0003-privacy-primitive-selection/events.jsonl",
-      "bytes": 6323,
-      "sha256": "95a427fbdc4bf0fa847b7c6f7c6ac0fe6b3941c1accea055a9533e968db738af"
+      "bytes": 6855,
+      "sha256": "2fe43349ed562124bb79589bde832b31086b8366de7e76abefc7a745f6083ec7"
     },
     {
       "path": "work/WORK-0003-privacy-primitive-selection/evidence.md",
@@ -1840,6 +1845,11 @@
       "path": "work/WORK-0003-privacy-primitive-selection/mascot-lower-ot-build-20261207.md",
       "bytes": 3424,
       "sha256": "e349b06cc05c3025a9ade4cd310497742dc5489be93823ee924f855ed3216886"
+    },
+    {
+      "path": "work/WORK-0003-privacy-primitive-selection/mascot-matrix-object-20261208.md",
+      "bytes": 2992,
+      "sha256": "aceab087d5d072eecdc5e52c4825a12dd74ea064a154f7277f7fea0c64e3d5b3"
     },
     {
       "path": "work/WORK-0003-privacy-primitive-selection/mascot-native-prereqs-20261207.json",
@@ -2733,8 +2743,8 @@
     },
     {
       "path": "work/agent-journals/glados.md",
-      "bytes": 141202,
-      "sha256": "1ac276a5d27fe18b202085910dd28574a2616b8d76947566a866ae71b6bd77b6"
+      "bytes": 141657,
+      "sha256": "c2f03ae37bd64e429956cd039c6dc8401a10226e28716c958e19e2cc0102468e"
     },
     {
       "path": "work/agent-journals/hive-review.md",

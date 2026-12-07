@@ -1608,3 +1608,12 @@ Only existing durable journals were available; no new reply, agreement or
 approval. Independent source checks and local synthetic regressions may
 proceed. Do not treat unresolved shared questions as acceptance of a party
 run, physical-device evidence or a privacy profile.
+
+## Iteration 79 - WORK-0003 actual MP-SPDZ OT adapter object
+
+Run `goal-mascot-matrix-object-20261208` on
+`8ad8a7f90818d4948bd82531a4651da4d7b38ea5`. The
+[adapter compile check](../WORK-0003-privacy-primitive-selection/mascot-matrix-object-20261208.md)
+targets the real caller and checks its generated headers and symbol
+references. This is separate from linking the full program; G78
+ownership and protocol questions remain open. Next meeting after 81.
