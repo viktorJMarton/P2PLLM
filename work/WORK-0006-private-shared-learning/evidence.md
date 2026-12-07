@@ -725,3 +725,9 @@ or hosted parser behavior was measured.
 [Crossed prompt evidence](sib200-crossed-prompt-20261206.md) compares both fixed prompt blocks
 on the same paired public dev input. Matching cells reproduced archived
 metrics. No trained adapter, held-out result or model promotion.
+
+## Named Android fixture raw output gate
+
+[Raw output and refreshed build evidence](android-split-named-pair-20261207.md)
+tie the one named case to the eight-test final report and reject partial
+or repeated results. No physical or hosted Android run.

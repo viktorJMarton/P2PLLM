@@ -77,3 +77,18 @@ and cleanup errors emit case code -1 even when eight assertions ran.
 The custom instrumentation is **not** AndroidJUnitRunner. See the
 [host-only reporting evidence](../../../work/WORK-0006-private-shared-learning/android-split-instrumentation-report-20261206.md)
 before choosing a hosted execution environment.
+
+## Verify one raw device report
+
+On the specifically authorized device, after installing and recording
+the exact pair, capture stdout of only one invocation:
+
+    adb -s SERIAL shell am instrument -w -r org.p2pai.splitlab.test/org.p2pai.splitlab.FixtureInstrumentation > splitlab.raw.txt
+    python tools/check_split_instrumentation_report.py splitlab.raw.txt
+
+Keep the command exit, device identity (model/ABI/API), and installed APK
+digests in a separate run receipt. A checker pass means the file contains
+the exact ordered marker bundles. It does not authenticate the device,
+APK, data provenance, service parser, or represent a production app test.
+No unrecognized output is accepted; inspect unexpected device output
+locally, without publishing private raw logs.

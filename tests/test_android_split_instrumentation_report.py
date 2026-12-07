@@ -5,6 +5,8 @@ import subprocess
 import tempfile
 import unittest
 
+from tools import check_split_instrumentation_report as report
+
 
 SOURCE = (Path(__file__).resolve().parents[1] /
           "native/executorch-split-smoke/android-instrumentation/java/org/p2pai/splitlab/"
@@ -43,12 +45,27 @@ public class Instrumentation {
     public void onStart() {}
     public void start() { onStart(); }
     public Context getTargetContext() { return new Context(); }
+    private void raw(String prefix, Bundle b) {
+        for (String key : new java.util.TreeSet<String>(b.keySet())) {
+            System.out.printf("INSTRUMENTATION_%s: %s=%s%n", prefix, key, b.get(key));
+        }
+    }
     public void sendStatus(int n, Bundle b) {
+        if (Boolean.getBoolean("lab.raw")) {
+            raw("STATUS", b);
+            System.out.printf("INSTRUMENTATION_STATUS_CODE: %d%n", n);
+            return;
+        }
         System.out.printf("CASE:%d:%s:%s:%s:%s:%s:%s%n", n,
             b.get("id"), b.get("class"), b.get("test"), b.get("numtests"),
             b.get("current"), b.get("stack"));
     }
     public void finish(int n, Bundle b) {
+        if (Boolean.getBoolean("lab.raw")) {
+            raw("RESULT", b);
+            System.out.printf("INSTRUMENTATION_CODE: %d%n", n);
+            return;
+        }
         System.out.printf("END:%d:%s:%s:%s%n", n, b.get("status"),
             b.get("passed_cases"), b.get("failure_type"));
     }
@@ -95,11 +112,12 @@ class ReportTests(unittest.TestCase):
             [JAVA, "-m", "jdk.compiler/com.sun.tools.javac.Main", "-source", "8", "-target", "8",
              "-d", cls.classes, SOURCE, *sources], check=True, capture_output=True, timeout=30)
 
-    def simulate(self, name):
-        cache = self.root / name
+    def simulate(self, name, raw=False):
+        cache = self.root / (name + ("-raw" if raw else ""))
         cache.mkdir()
         result = subprocess.run(
-            [JAVA, f"-Dlab.mode={name}", f"-Dlab.cache={cache}", "-cp", self.classes, "Probe"],
+            [JAVA, f"-Dlab.mode={name}", f"-Dlab.cache={cache}", f"-Dlab.raw={str(raw).lower()}",
+             "-cp", self.classes, "Probe"],
             check=True, capture_output=True, text=True, timeout=10)
         return result.stdout.splitlines(), cache
 
@@ -123,3 +141,13 @@ class ReportTests(unittest.TestCase):
         cache = self.assert_case("cleanup_error", -1, "lab_error",
                                  "END:0:lab_error:8:DirectoryNotEmptyException")
         self.assertEqual(len(list(cache.glob("*/unowned"))), 1)
+
+    def test_parser_consumes_wrapper_reports_but_rejects_cleanup_failure(self):
+        for name in ("success", "cleanup_error"):
+            lines, _ = self.simulate(name, raw=True)
+            data = ("\n".join(lines) + "\n").encode("ascii")
+            if name == "success":
+                self.assertEqual(report.parse(data)["reported_passed_cases"], 8)
+            else:
+                with self.assertRaises(report.ReportError):
+                    report.parse(data)

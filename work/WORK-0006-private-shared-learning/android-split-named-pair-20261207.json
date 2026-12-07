@@ -1,0 +1,22 @@
+{
+  "schema_version": 1,
+  "scope": "verified_local_build_only",
+  "android_run": false,
+  "firebase_run": false,
+  "debug_certificate_sha256": "4239320b7171c7a7e4150c79cc4285ed15c9dc1c621427fa7f9763f7921ca86e",
+  "apks": {
+    "app": {
+      "package": "org.p2pai.splitlab",
+      "sha256": "2a07889f570273741f254d06be1362ab047508575fde7e89ad64b13a3bba38d3",
+      "dex_sha256": "356ce7cbe01368a7352f0f722c39f173f696c40f60b4150adb22d44a5687ba7d"
+    },
+    "test": {
+      "package": "org.p2pai.splitlab.test",
+      "sha256": "5ab002f57aed8df822f0568707d3938bf4efb144f1259a06b56c44c862b4b279",
+      "dex_sha256": "6a736f69c13f83221207a5a0617049f8dc0e208fa5b8bf9c0422210a855801c2"
+    }
+  },
+  "physical_device_attested": false,
+  "expected_runner_class": "org.p2pai.splitlab.FixtureInstrumentation",
+  "pinned_jni_sha256": "79db0a2d3ce464a3a36b1b322b2426e38ee0cd523702e8e150403379c41e1e08"
+}

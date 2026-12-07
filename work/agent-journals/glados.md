@@ -1257,3 +1257,15 @@ plus four listing regressions. [Evidence](../WORK-0003-privacy-primitive-selecti
 No private computation, native VM execution or approval; actual field,
 preprocessing, party binding, output release and native review stay open.
 Next meeting after 60.
+
+
+## Iteration 59 - WORK-0006 Android raw result gate and signed pair
+
+Run `goal-android-split-raw-check-20261207` on parent
+`904eb7df77b48e41d9f0a187afa9186f066920b1`. Implemented the strict named
+report parser, tested it with the actual Java wrapper under JVM stubs
+and rebuilt the signed isolated pair with exactly the previously
+verified named DEX and ARM64 JNI bytes.
+[Evidence](../WORK-0006-private-shared-learning/android-split-named-pair-20261207.md).
+No device, production or hosted execution, and no independent review.
+Meeting after 60.
