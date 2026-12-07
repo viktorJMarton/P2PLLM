@@ -47,3 +47,7 @@ Local pristine check exited 0; a deliberately altered scratch CMake file
 caused exit 2 with no positive receipt. Restoring it returned exit 0.
 Three unit tests passed. No native build, VM/party, approved backend or
 privacy evidence.
+
+The separate [lower build probe](mascot-lower-ot-build-20261207.md) now
+exercises configuration and archives for function2/Macoro/coproto only.
+It does not upgrade the source lock to full libOTe or privacy evidence.

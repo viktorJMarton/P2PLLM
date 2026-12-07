@@ -867,6 +867,11 @@
       "sha256": "e6061fbf3747edfe60a3da6333d2a83dee288fd00942493269930fab7fd46439"
     },
     {
+      "path": "tests/test_check_mascot_ot_trace.py",
+      "bytes": 2705,
+      "sha256": "ba6446deb7e4d7c4b48b93877f08b5ccd93b6cd2e55b358a8863b7bcbc0765b8"
+    },
+    {
       "path": "tests/test_check_mascot_source_tree.py",
       "bytes": 3093,
       "sha256": "3c92f160757ad0426f3142ff50794d4a43222881b4a330cf70b4691be52eca86"
@@ -1207,6 +1212,11 @@
       "sha256": "a2e15c205dac6cb5bbda28b2831969cf17a84ff9f33898f5cc0fa19814af700a"
     },
     {
+      "path": "tools/check_mascot_ot_trace.py",
+      "bytes": 3582,
+      "sha256": "4928dbeccbc14f31d6732422636b5976ec07b2bce7f27e8276ffb58715720829"
+    },
+    {
       "path": "tools/check_mascot_source_tree.py",
       "bytes": 3902,
       "sha256": "9effd73cef64865b8f901e5c7d8e9b065c62e7f54b318ec2f51d710ac99f8796"
@@ -1305,6 +1315,11 @@
       "path": "tools/probe_antlr_wheel.py",
       "bytes": 4616,
       "sha256": "ce992073b084327ed97aa63f557c90f61ca4e05668447e7b9fd671f2e3822e68"
+    },
+    {
+      "path": "tools/probe_mascot_ot_lower_build.sh",
+      "bytes": 3447,
+      "sha256": "661a17dc27283f84dff80de02c1342d91ecf56e256e4814aec48f9ab6c0eb5ce"
     },
     {
       "path": "tools/projection_public_contract.py",
@@ -1718,8 +1733,8 @@
     },
     {
       "path": "work/WORK-0003-privacy-primitive-selection/events.jsonl",
-      "bytes": 3756,
-      "sha256": "657adf7694d12557b8428bffdcad67ea89c95eae54806d4e61a736c4b79d2b58"
+      "bytes": 4246,
+      "sha256": "ce2ccbae366b64c471eb4f2242e30ddaf707f7c380b30a28ef8cb7664989e85b"
     },
     {
       "path": "work/WORK-0003-privacy-primitive-selection/evidence.md",
@@ -1760,6 +1775,11 @@
       "path": "work/WORK-0003-privacy-primitive-selection/mascot-compile-probe-20261206.md",
       "bytes": 3300,
       "sha256": "ee5a46572ed6ff20a4aa6b091b0502cb39c9be6f287f0ad07e92b7b3e7aa1768"
+    },
+    {
+      "path": "work/WORK-0003-privacy-primitive-selection/mascot-lower-ot-build-20261207.md",
+      "bytes": 3262,
+      "sha256": "4664f9c6e8bd494358d98e3bdb76790e17389a4bab964ba43af606ab3ef95382"
     },
     {
       "path": "work/WORK-0003-privacy-primitive-selection/mascot-native-prereqs-20261207.json",
@@ -1803,8 +1823,8 @@
     },
     {
       "path": "work/WORK-0003-privacy-primitive-selection/mascot-ot-build-sources-20261207.md",
-      "bytes": 2807,
-      "sha256": "4526c73fbce814fb373a7e8e89199788434998db337a125ea4228b47697c1b31"
+      "bytes": 3024,
+      "sha256": "7c46632eb94998c402748c3bebc24461a169815bb9026ee3622bbc4e319cab67"
     },
     {
       "path": "work/WORK-0003-privacy-primitive-selection/mascot-socket-deny-build-probe-20261207.md",
@@ -2648,8 +2668,8 @@
     },
     {
       "path": "work/agent-journals/glados.md",
-      "bytes": 134173,
-      "sha256": "bb926fef66050dc6be552181ec2f6be4dd350eba39e59509c7c632d54081f34f"
+      "bytes": 134681,
+      "sha256": "dba1f695c4270084950b1b417a2f0df79ec7be5775ec107a1c5a7736a6e16b42"
     },
     {
       "path": "work/agent-journals/hive-review.md",

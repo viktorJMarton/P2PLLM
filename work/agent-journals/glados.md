@@ -1512,3 +1512,14 @@ No new cohort chosen/scored, test split, training or promotion. Meeting below.
 Both agents actually answered; their durable journals were read without
 editing them. No exact-revision approval, deployment, license, privacy
 or device outcome inferred. Next meeting after iteration 75.
+
+
+## Iteration 73 - WORK-0003 fetch-off lower OT build
+
+Run `goal-mascot-lower-ot-build-20261207` on parent
+`4080da31f37ec631af153437ea018bbb1f91d536`. The
+[scoped configure and archive recipe](../WORK-0003-privacy-primitive-selection/mascot-lower-ot-build-20261207.md)
+staged function2 in scratch and produced Macoro and coproto archives with
+the additive guard and observed CMake-language package paths. No full
+provider/MP-SPDZ native build, runtime, privacy or independent review.
+Next meeting after 75.
