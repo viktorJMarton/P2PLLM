@@ -867,6 +867,11 @@
       "sha256": "3c92f160757ad0426f3142ff50794d4a43222881b4a330cf70b4691be52eca86"
     },
     {
+      "path": "tests/test_check_noise_pair_evidence.py",
+      "bytes": 3176,
+      "sha256": "15e7701f380d485fb09679b7b2d4747ba4f91215f5be05ce3816a639f3168d4d"
+    },
+    {
       "path": "tests/test_compare_quality_pilots.py",
       "bytes": 5696,
       "sha256": "9832231041c52bb2f90efd86c511d15f0672967ed739bf5acdccff3ea8eca4f0"
@@ -1195,6 +1200,11 @@
       "path": "tools/check_native_split_smoke.py",
       "bytes": 2763,
       "sha256": "491e627b4c92e9656d480c2a2a25dc7955c614e3b2ba6e270b618ba3caecbe3e"
+    },
+    {
+      "path": "tools/check_noise_pair_evidence.py",
+      "bytes": 5573,
+      "sha256": "c289958783cc941c42e46713cb2a59d322bcb37e6a1541dbcf0bb12866a2270c"
     },
     {
       "path": "tools/check_public_projection_contract.py",
@@ -1783,8 +1793,8 @@
     },
     {
       "path": "work/WORK-0004-session-conformance/events.jsonl",
-      "bytes": 969,
-      "sha256": "1dd304fe0caba87991bd916cff4f2644ac7b321c14752373aa58b09abb1bca79"
+      "bytes": 1456,
+      "sha256": "08f127aa4265d799eed051240dfef069a320364d5a86aeb2a8b4358ade3a2d3e"
     },
     {
       "path": "work/WORK-0004-session-conformance/evidence.md",
@@ -1800,6 +1810,11 @@
       "path": "work/WORK-0004-session-conformance/journal.md",
       "bytes": 7740,
       "sha256": "1edd608aed0f774d7a7d051fb4f02e6274e5f2e8f79bcfe23abd699f0341acd1"
+    },
+    {
+      "path": "work/WORK-0004-session-conformance/noise-android-pair-observation-20261207.md",
+      "bytes": 2960,
+      "sha256": "ab3aefbd6558d64a675ca4cdfd1c4fbbe590cc8203fc411700cbca39dc9897dd"
     },
     {
       "path": "work/WORK-0004-session-conformance/noise-android-pair-preflight-20261207.md",
@@ -2588,8 +2603,8 @@
     },
     {
       "path": "work/agent-journals/glados.md",
-      "bytes": 124941,
-      "sha256": "3965707f6b12a57cf02cabb91a5264a1632df68cc4b34b5f2ea7691667f7f0bd"
+      "bytes": 125586,
+      "sha256": "c7a3063ea12b7ac883a071617e3435feb642ffda6385c12087692410cd0c2da3"
     },
     {
       "path": "work/agent-journals/hive-review.md",

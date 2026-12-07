@@ -1421,3 +1421,15 @@ coverage and no optimistic handling of missing or degenerate outcomes.
 Four test cases and a CLI run used only fabricated predictions.
 No corpus selection, real scores, locked test or approval. Next meeting
 after 69.
+
+
+## Iteration 68 - WORK-0004 bounded physical-pair observation checker
+
+Run `goal-noise-pair-observation-20261207` on parent
+`5b3d10d6a80c253fa8d8bbb423bd932b793577a7`. Followed G63-Q6/G66-Q3 without
+another loopback: verified a strict observation gate for the selected builds,
+successful bookends and denial-specific negative evidence.
+[Evidence](../WORK-0004-session-conformance/noise-android-pair-observation-20261207.md).
+Five focused tests and two fabricated CLI outcomes passed. Known limit:
+the old build's silence or timeout alone does not establish explicit
+server denial. No handset, network run, ADB or acceptance. Meeting after 69.
