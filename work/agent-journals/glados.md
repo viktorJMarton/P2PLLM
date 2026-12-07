@@ -1572,3 +1572,13 @@ custom Montgomery symbols. The source observations distinguish the
 SoftSpoken/Silent extension from the caller's own base OT. No guarded
 libOTe configure, application/privacy claim or peer approval. G75-Q3/Q5
 remain open for peer review; next meeting after iteration 78.
+
+## Iteration 77 - WORK-0003 guarded libOTe configuration
+
+Run `goal-mascot-libote-config-20261207` on
+`a3d9a3f1932f753a4d4a1bdf199ab8367b3bde6f`. The
+[configure receipt](../WORK-0003-privacy-primitive-selection/mascot-libote-config-20261207.md)
+binds staged Sodium and checks effective flags, including PPRF despite
+the cached OFF value. Missing explicit Sodium input is rejected. A separate
+guarded build produced a 33-member libOTe archive; no consumer executable,
+protocol, privacy or peer approval. Meeting due after iteration 78.

@@ -857,6 +857,11 @@
       "sha256": "d7f6df669f04f555c62b3b7e667b61d33c7982bda59870b8e2380b7a76acc089"
     },
     {
+      "path": "tests/test_check_mascot_libote_config.py",
+      "bytes": 2280,
+      "sha256": "12c1c1a43497683e359a994717e49b23120b09e257e83e6a1f7ec02457be0c9c"
+    },
+    {
       "path": "tests/test_check_mascot_native_prereqs.py",
       "bytes": 3752,
       "sha256": "7ee3882ac0f31664013330fec140d70d3bb78c13efdf803ef17d3ffc44ddfe49"
@@ -1207,6 +1212,11 @@
       "sha256": "6ca55020adabacda11be4a4e136d912042e9a481ecaab5584b2051f5d70e3f24"
     },
     {
+      "path": "tools/check_mascot_libote_config.py",
+      "bytes": 3783,
+      "sha256": "4c6623cc81791b55fa00b0771275395f8ebf9788edab080072da0d2f293cab23"
+    },
+    {
       "path": "tools/check_mascot_native_prereqs.py",
       "bytes": 6477,
       "sha256": "ff6580813cb22cada04583c4d813bab9ba4f7d30f63c76525174e17cedbf4b97"
@@ -1325,6 +1335,11 @@
       "path": "tools/probe_mascot_cryptotools_build.sh",
       "bytes": 4030,
       "sha256": "b867b9a26364153f9b500a786180869eca60623bde8f4ad6cab97b4ae56aa416"
+    },
+    {
+      "path": "tools/probe_mascot_libote_config.sh",
+      "bytes": 3986,
+      "sha256": "04e1090c15262ac1ab308390e57ffa0fde9e3b7c3df598786f54d5106bf53c9f"
     },
     {
       "path": "tools/probe_mascot_ot_lower_build.sh",
@@ -1753,8 +1768,8 @@
     },
     {
       "path": "work/WORK-0003-privacy-primitive-selection/events.jsonl",
-      "bytes": 5267,
-      "sha256": "cc2ed5f12d8e31b0e19017fc00ffc15f29084a3f399227f5dc4f6ff20c10543b"
+      "bytes": 5776,
+      "sha256": "5f12e17bb31561aed643e3a50bdf1664f99745ede3b5ae9ae4c6ed6269acbb79"
     },
     {
       "path": "work/WORK-0003-privacy-primitive-selection/evidence.md",
@@ -1800,6 +1815,11 @@
       "path": "work/WORK-0003-privacy-primitive-selection/mascot-cryptotools-build-20261207.md",
       "bytes": 3381,
       "sha256": "63bce68f2e90869037ef0f07ebdb2a0e9c69be4074537e059ec8614488b699ee"
+    },
+    {
+      "path": "work/WORK-0003-privacy-primitive-selection/mascot-libote-config-20261207.md",
+      "bytes": 3356,
+      "sha256": "16336e850be0125767a2a90d74b64254c620e40032d50598345fa39d85dbcbb5"
     },
     {
       "path": "work/WORK-0003-privacy-primitive-selection/mascot-lower-ot-build-20261207.md",
@@ -2698,8 +2718,8 @@
     },
     {
       "path": "work/agent-journals/glados.md",
-      "bytes": 138301,
-      "sha256": "fbe2328e5717922d53725a21070623529bbaad3834283dffb7d2bda9a7ca39d0"
+      "bytes": 138837,
+      "sha256": "9f65f2c82d0738a4a1d8c64d29d0095ec2ae6dde5d47003eb5b811a3c1094b23"
     },
     {
       "path": "work/agent-journals/hive-review.md",
