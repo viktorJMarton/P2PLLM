@@ -1,0 +1,91 @@
+{
+  "schema_version": 1,
+  "run_id": "goal-android-optimized-jni-link-20261208",
+  "status": "passed_link_only",
+  "parent": "e7968b697344be345754abcebdd685fd1a7c350e",
+  "executorch_revision": "3b60683923245cf472b7323426920e15623ba361",
+  "source_gitlinks": {
+    "third-party/gflags": "a738fdf9338412f83ab3f26f31ac11ed3f3ec4bd",
+    "third-party/json": "ac0133ea89a8fd730a9cc9649c5226a9995dc3e1",
+    "third-party/flatbuffers": "595bf0007ab1929570c7671f091313c8fc20644e",
+    "third-party/flatcc": "896db54787e8b730a6be482c69324751f3f5f117",
+    "backends/xnnpack/third-party/FP16": "4dfe081cf6bcd15db339cf2680b9281b8451eeb3",
+    "backends/xnnpack/third-party/FXdiv": "b408327ac2a15ec3e43352421954f5b1967701d1",
+    "backends/xnnpack/third-party/XNNPACK": "92a7ad501b9516f9fecae119e0146dd1f58e54c1",
+    "backends/xnnpack/third-party/cpuinfo": "f9a03241f8c3d4ed0c9728f5d70bff873d43d4e0",
+    "backends/xnnpack/third-party/pthreadpool": "a56dcd79c699366e7ac6466792c3025883ff7704",
+    "kernels/optimized/third-party/eigen": "729443409942a1816ddf74b95224003b83f4925c",
+    "third-party/ao": "5f2baf9d575cf732362594c998c399902942531f",
+    "third-party/pocketfft": "8187407446316c3d16f15e5395dabd4b22f4fec7",
+    "extension/llm/tokenizers": "61a10ac61245a68374ace4900e49cd2aba65fb39",
+    "extension/llm/tokenizers/third-party/abseil-cpp": "7d96b2e93d9a84530748b68abd2f97595c51ecf4",
+    "extension/llm/tokenizers/third-party/json": "e6cafa573aac6ed9227f752a5371c0b3f436307d",
+    "extension/llm/tokenizers/third-party/pcre2": "2e03e323339ab692640626f02f8d8d6f95bff9c6",
+    "extension/llm/tokenizers/third-party/re2": "6dcd83d60f7944926bfd308cc13979fc53dd69ca",
+    "extension/llm/tokenizers/third-party/sentencepiece": "bcc6390ab257c13056b7318983b35b8e1bbf442d"
+  },
+  "kleidiai_zip": {
+    "revision": "b87ef9c94f45f11c81a6b1fdaed1b2b45ea58c0c",
+    "sha256": "b147799b94c51f5e57492930bfd9e5294fb7ffe44fee1dbcd3f8048adeedd5e3",
+    "bytes": 6345802
+  },
+  "toolchain": {
+    "ndk": "27.0.12077973",
+    "clang": "18.0.1",
+    "android_target": "aarch64-unknown-linux-android26",
+    "cmake": "3.31.6",
+    "lab_platform": "Linux",
+    "pal": "posix",
+    "codegen_python": "3.12.16",
+    "torch_headers_only": "2.14.0+cpu",
+    "jni_isa": "armv8.2-a+dotprod"
+  },
+  "features": {
+    "xnnpack": true,
+    "kleidiai": true,
+    "arm_sme2": true,
+    "optimized": true,
+    "quantized": true,
+    "llm_custom_ops": true
+  },
+  "artifact": {
+    "name": "libp2p_inference_optimized_link_check.so",
+    "bytes": 12825880,
+    "sha256": "03e4ee0ba25ef47e116b8be74e49803f6d4ac557b1093be9a3b04c2ae67cb211",
+    "machine": "AArch64",
+    "elf_type": "DYN",
+    "android_api_note": 26,
+    "needed": [
+      "liblog.so",
+      "libc++_shared.so",
+      "libm.so",
+      "libdl.so",
+      "libc.so"
+    ],
+    "rpath": false,
+    "runpath": false
+  },
+  "observed": {
+    "jni_entries_defined": [
+      "Java_org_p2pai_app_LocalInferenceNative_generate",
+      "Java_org_p2pai_app_LocalInferenceNative_cancel"
+    ],
+    "llama_runner_factory_defined": true,
+    "retained_init_array_archives": {
+      "liboptimized_native_cpu_ops_lib.a": 1,
+      "libquantized_ops_lib.a": 1,
+      "libcustom_ops.a": 5,
+      "libxnnpack_backend.a": 1
+    },
+    "retained_kleidi_neon_dotprod": "kai_matmul_clamp_f32_qai8dxp1x4_qsi4c32p4x4_1x4_neon_dotprod_asm.S.o",
+    "extra_portable_registry": false,
+    "same_objects_relink_identical": true,
+    "negative_wrong_zip_rejected_before_extract": true,
+    "negative_host_elf_rejected": true,
+    "negative_missing_custom_retention_link_exit": 0,
+    "negative_missing_custom_retention_check_exit": 1,
+    "app_packaged": false,
+    "model_loaded": false,
+    "device_executed": false
+  }
+}

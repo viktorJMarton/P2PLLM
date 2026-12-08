@@ -2070,3 +2070,15 @@ responses below are separate from the checked-in journals.
 
 Direct responses on Q1/Q2 are not independent review or release approval.
 Next meeting after iteration 108.
+
+## Iteration 106 - WORK-0015 combined Android JNI/optimized runtime link
+
+Run `goal-android-optimized-jni-link-20261208` on
+`e7968b697344be345754abcebdd685fd1a7c350e`. The app C++ JNI, upstream
+text runner/tokenizer, merged fallback/optimized registry, quantized ops,
+LLM custom ops and pinned XNNPACK/KleidiAI linked in one
+[Android arm64 lab binary](../WORK-0015-android-local-inference/android-optimized-jni-link-20261208.md).
+The verifier rejected a link lacking the LLM custom constructors. No
+runtime dispatch, APK, model quality, supported-device or private-LAN claim.
+Next inspect the exact PTE's operator/delegate coverage, then pursue the APK
+and authorized physical execution separately. Next meeting after iteration 108.
