@@ -77,3 +77,7 @@ cross-checked against [iproute2 v6.15.0 source](https://github.com/iproute2/ipro
 Eight focused Python tests passed on Linux with synthetic snapshots. A local
 read-only loopback lookup could not open a netlink socket in the execution
 environment; no live route, ADB, listener or physical test was executed.
+
+For local transfer of the exact host and handset artifacts, see the
+[marker-v2 ZIP staging command](noise-marker-v2-local-bundle-20261208.md).
+This packages the pins without touching either endpoint.

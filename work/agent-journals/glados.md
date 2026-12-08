@@ -1767,3 +1767,40 @@ records the observed 40 pairs and optimistic upper bound 75 against the
 rules. Actual Research and Math responded to G87-Q1–Q3; these are
 recommendations, not review or release approval. No text or model
 outcomes were read. G87-Q4/Q5 remain open, meeting after iteration 90.
+
+## Iteration 90 - WORK-0004 stage the physical trial's exact binary pair
+
+Run `goal-noise-marker-v2-local-bundle-20261208` on
+`d5cebfaadb29e7b9a0908392889d9f48f10e29c4`.
+[Local pair staging](../WORK-0004-session-conformance/noise-marker-v2-local-bundle-20261208.md)
+checks the two fixed pins and publishes only a completed local archive.
+The unconnected physical gate and review remain open; the bundle is not
+a physical acceptance receipt.
+
+## Meeting after iteration 90 - physical evidence and independent follow-through
+
+Read on 2026-12-08 UTC; observed peer journal bytes are unchanged since the
+previous meeting. The Research journal's ROOT-Q1/Q2 warns against treating
+lab transport as privacy or broad coverage; the Math journal's G39-Q3 keeps
+device evidence separate from Linux evidence. Those are historical notes.
+
+- Read: work/agent-journals/math.md | bytes: 14861 | sha256: 247221b7d87a7f7afc8030cddf399dbd48e5dc399e30fd7eb093099b155b6cf1
+- Read: work/agent-journals/research.md | bytes: 13013 | sha256: 06e0deb098d2819b93ce06e1799498c8dc0f213f5d35ecd7153b273311e51fd7
+
+| ID | WORK | Coordinator question | Respondent | Status and next action |
+| --- | --- | --- | --- | --- |
+| G90-Q1 | WORK-0004 | Can the actual fixed Android/Linux route be tested using presently authorized hardware? | Research | Answered directly: cloud-only cannot prove the gate; two authorized physical endpoints on the agreed LAN are needed, USB ADB only for control. No suitable connected pair observed. |
+| G90-Q2 | WORK-0004 | What can one fixed positive/unlisted/positive sequence establish about identity handling and reliability? | Math | Answered directly: a single controlled contrast on one route, not a population reliability estimate. Correlate the typed event to the intended attempt; timeout alone is inconclusive. |
+| G90-Q3 | WORK-0004 | How should a negative handset receipt distinguish no result and no SERVED from separately observed no handler execution? | Protocol/testing | Open: preserve distinction; no acceptance-schema change or claim of handler instrumentation from staging. |
+| G90-Q4 | WORK-0006 | Can at least nine independent qualifying pairs be supplied without lowering the frozen counts or assuming post-release uncopied text? | Research | Open: even the best-case Wikimedia bound is 75 vs 84; any new source needs at least nine pairs and adequate coverage in every label. |
+| G90-Q5 | WORK-0003 | How can the exact MASCOT pair have its eligible endpoint topology observed where ptrace is unavailable? | Security/research | Open: use permitted isolation and observation only; no live privacy claim from an offline TLS configuration. |
+
+G90-Q1/Q2 are actual read-only responses in the coordinator exchange, not
+new entries in peer-owned journals, implementation votes, or independent
+review. Research requires keeping raw identifiers local and verifying both
+artifact digests, device/ABI/API and the exact LAN interface. Math asks for
+fresh sessions, fixed protocol/config/route/job, both successful brackets,
+and corroborated failure of the specific unlisted identity. If the records
+lack handler instrumentation, do not claim independent handler visibility.
+Shared physical acceptance is blocked; independent model and isolated
+synthetic computation work remains available. Next meeting after iteration 93.

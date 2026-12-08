@@ -1202,6 +1202,11 @@
       "sha256": "dbebbd1a280b747e84b7fe26be8981bf6e43ad0260fac913e56baecad5c68221"
     },
     {
+      "path": "tests/test_stage_noise_marker_v2_pair.py",
+      "bytes": 3298,
+      "sha256": "188a6f0b8894d5a3e66286d08becefb69cf3c76b769c1da4322e3005ece019ca"
+    },
+    {
       "path": "tests/test_stage_qwen_reference_inputs.py",
       "bytes": 2459,
       "sha256": "d56f8bd8a24545fb9bb4b6d5b2ca0957ccdd249c29fe482434c5cfb78f359e80"
@@ -1712,6 +1717,11 @@
       "sha256": "56d3183774e414440a8bc328c584c65cace696bb1a826b0d2e177536ced3e93f"
     },
     {
+      "path": "tools/stage_noise_marker_v2_pair.py",
+      "bytes": 3498,
+      "sha256": "fc808982f113b79bc327bba30ab134da1a51bbb45b251623941c755dd56002b8"
+    },
+    {
       "path": "tools/stage_qwen_reference_inputs.py",
       "bytes": 3950,
       "sha256": "4fa4bef2a2273b7baf7ca7d2c8e01903fcf00d5b44e67b180f752f52e89ef27c"
@@ -2063,8 +2073,8 @@
     },
     {
       "path": "work/WORK-0004-session-conformance/events.jsonl",
-      "bytes": 2955,
-      "sha256": "9b123dff89944d5dcd4ffbe1bfd62c8a82c8679f904511965c35eba6a52579c4"
+      "bytes": 3526,
+      "sha256": "c540e746225a2f914ca0f8e18eddc0f632fc6229a71d0191304f7e72db6f7399"
     },
     {
       "path": "work/WORK-0004-session-conformance/evidence.md",
@@ -2097,9 +2107,14 @@
       "sha256": "4b98ac3d80a6200555e878d82caa7d02fe73b8b6ea672ae49c58d5e58d822065"
     },
     {
+      "path": "work/WORK-0004-session-conformance/noise-marker-v2-local-bundle-20261208.md",
+      "bytes": 2659,
+      "sha256": "13bf34c119bb43863e607ffc74ee7a4cc45033979cac8119c43332c554b40208"
+    },
+    {
       "path": "work/WORK-0004-session-conformance/noise-marker-v2-pair-20261207.md",
-      "bytes": 4743,
-      "sha256": "958efed995097640c0c94fb9fc71f9c538052c9b6ef22c91736215eb857d5718"
+      "bytes": 4944,
+      "sha256": "408269057c99b3dc75a5cd6f2fa7f5b1d64c663b5bb849b3aeb41dae144c754b"
     },
     {
       "path": "work/WORK-0005-private-shared-compute/brief.md",
@@ -2903,8 +2918,8 @@
     },
     {
       "path": "work/agent-journals/glados.md",
-      "bytes": 152496,
-      "sha256": "c016bc7f2c681abccc16d629efe78cf0ae8fba63d5c8127cf8aecec4d7b108d7"
+      "bytes": 155827,
+      "sha256": "10672e49591e609029447a80fbfcf18511426875cf4c90f7bea275dbc25398f5"
     },
     {
       "path": "work/agent-journals/hive-review.md",
