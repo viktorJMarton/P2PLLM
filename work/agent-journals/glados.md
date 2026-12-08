@@ -2259,3 +2259,16 @@ project still stops at the unstaged Kotlin 2.0.21 marker. Next resolve
 the pinned product Kotlin/Compose graph on this route, then real
 native/model staging and product packaging. [Evidence](../WORK-0015-android-local-inference/android-linux-gradle-offline-20261208.md).
 No device, P2P, privacy, release, or independent review claim.
+
+## Iteration 116 - WORK-0015 real Android debug compilation offline
+
+Restored the 687 measured Maven canary files with the new bounded replay
+tool and verified that a repeat used only the verified local copies.
+Staged the product's exact pinned Kotlin and Compose graph and JNA AAR
+without changing Android sources or dependency locks. The actual app
+Kotlin and generated Java compiled in the normal and separate fresh-cache
+checks from the recorded snapshots. The actual packaging guard refused
+the missing model payload. [Evidence](../WORK-0015-android-local-inference/android-linux-maven-restore-20261208.md).
+Next rehydrate native/source assets and Rust separately from the space-heavy
+Gradle cache, then run real APK assembly and verify it. No APK, device,
+LAN, privacy or release result. Next meeting after iteration 117.
