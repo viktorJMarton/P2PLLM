@@ -23,6 +23,7 @@ BUILD_TOOLS = "35.0.0"
 ARCHIVE = "build-tools_r35_linux.zip"
 BYTES = 61_958_799
 SHA1 = "2cfaa0bbb2336e9ec18ed3ecea84fa2e2af607bc"
+SHA256 = "bd3a4966912eb8b30ed0d00b0cda6b6543b949d5ffe00bea54c04c81e1561d88"
 ANDROID_JAR_BYTES = 27_092_450
 ANDROID_JAR_SHA256 = "4566663c3876e022b4fa4ced8c8697c4ab1688267f090114fd92d027b32e619b"
 
@@ -67,6 +68,12 @@ def preflight(root):
     if override.exists():
         raise CheckError("Managed Linux build requires android/local.properties to be absent; use the pinned SDK root")
     sdk = safe_path(root, SDK_RELATIVE)
+    check_sdk_packages(root, sdk)
+    return sdk
+
+
+def check_sdk_packages(root, sdk):
+    """Check package layout in the installed or as-yet-unpublished SDK prefix."""
     build_tools = safe_path(root, sdk / "build-tools" / BUILD_TOOLS)
     require_properties(root, build_tools, {"Pkg.Revision": BUILD_TOOLS},
                        f"Linux Android SDK Build Tools {BUILD_TOOLS}")
@@ -79,7 +86,6 @@ def preflight(root):
     if (not jar.is_file() or jar.stat().st_size != ANDROID_JAR_BYTES
             or digest(jar) != ANDROID_JAR_SHA256):
         raise CheckError("Android SDK Platform 35 android.jar hash mismatch")
-    return sdk
 
 
 def main():

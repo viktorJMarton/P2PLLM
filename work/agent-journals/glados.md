@@ -2216,3 +2216,33 @@ pin. Actual missing-package exit 2 and local fixture checks passed.
 No Linux Build Tools archive was used and no APK or phone run occurred.
 Await only the narrowly scoped Build Tools decision for that setup;
 independent WORK-0006 work can continue. Next meeting after iteration 114.
+
+## Iteration 114 - WORK-0015 approved Linux SDK staging and real tool canary
+
+User approved the exact Linux Build Tools archive, not broader SDK scope.
+Verified and staged it alongside the exact existing approved Platform 35
+archive. The two clean preflights and direct AAPT2/D8/alignment/signature
+checks passed for an isolated synthetic canary. The actual APK entry point
+now reaches native setup; the earlier NDK staging is ephemeral and needs
+rehydration. [Evidence](../WORK-0015-android-local-inference/android-linux-sdk-staged-20261208.md).
+No Gradle product APK, on-device, LAN, model, privacy or review result.
+
+## Meeting after iteration 114 - APK prerequisites and exact learning control
+
+Read the two peer journal files on 2026-12-08 and obtained distinct new
+read-only Research and Math responses. The checked-in files below are
+unchanged; direct responses do not replace their histories.
+
+- Read: work/agent-journals/math.md | bytes: 14861 | sha256: 247221b7d87a7f7afc8030cddf399dbd48e5dc399e30fd7eb093099b155b6cf1
+- Read: work/agent-journals/research.md | bytes: 13013 | sha256: 06e0deb098d2819b93ce06e1799498c8dc0f213f5d35ecd7153b273311e51fd7
+
+| ID | WORK | Coordinator question | Respondent | Status and next action |
+| --- | --- | --- | --- | --- |
+| G114-Q1 | WORK-0015 | Will the pinned AGP recognize the raw local SDK layout without sdkmanager or fabricated metadata? | Research | Historical AOSP tests show source.properties discovery and package.xml generation, not behavior for the exact AGP pin and archives. Test in disposable managed SDK and compare paths/files before and after. |
+| G114-Q2 | WORK-0015 | What minimum Gradle proof distinguishes dependency discovery from product packaging? | Research | Use a one-class app, exact pre-staged Gradle/AGP and SDK, disable SDK auto-download and run offline. Require actual assembleDebug with inspectable dex/resources/signature and distinguish Maven AAPT2 from direct SDK AAPT2. No product claim from a canary. |
+| G114-Q3 | WORK-0006 | What normalization and negative controls make the unequal-worker LoRA test discriminating? | Math | Count non-ignored targets after shifting. One +4 target and three mean -4 from common B0 with SGD 1/4 yield worker B=-1,+1 and pooled/weighted B=1/2; equal weighting gives zero. Run both orders, reject known false counts and all-masked worker, perturb only ignored labels. Exact for this fixture, not arbitrary floating-point updates or privacy/quality. |
+| G114-Q4 | WORK-0015 | Does the newly authorized package work beyond being present? | Android/native | G114 ran actual AAPT2, D8, alignment and verified v2/v3 signing for the synthetic package. Product entry reached NDK check; rehydrate existing authorized pins, then verify actual Gradle/APK. |
+| G114-Q5 | WORK-0004 | Can a packaging canary stand in for the authenticated physical LAN pair? | Protocol/testing | No. Keep the separately staged arm64/known-peer synthetic LAN test pending an authorized physical Android and Linux pair; no ADB forwarding or emulator result treated as the gate. |
+
+No independent review or release approval was requested or inferred. Next
+meeting after iteration 117.

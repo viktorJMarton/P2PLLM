@@ -1257,6 +1257,11 @@
       "sha256": "53c1cd1405a62ccf1a001cc056db73e92ebd8bfa22556a98082e5379fe991f41"
     },
     {
+      "path": "tests/test_stage_linux_apk_sdk.py",
+      "bytes": 3445,
+      "sha256": "92c82621aa7e1da3d7052392fe2a8324a8e1635b97b9eacf6c50a8c2b992d9d9"
+    },
+    {
       "path": "tests/test_stage_mascot_lab_tls.py",
       "bytes": 2300,
       "sha256": "62f8fb3a8188974d1a5c19f32d86af7e72f2f31d28c5f7a6efaa1050cee7dd1a"
@@ -1488,8 +1493,8 @@
     },
     {
       "path": "tools/linux_android_sdk.py",
-      "bytes": 5384,
-      "sha256": "cd1bc34761716756fa4acb496b1be3e40bad0ffaae153dd205d458924a743e71"
+      "bytes": 5613,
+      "sha256": "90a6173af2fb24cbabe2b98fb2a784f815312c361f1f0f7cf4e4fdbeb836a8b7"
     },
     {
       "path": "tools/mascot_compile_probe.py",
@@ -1830,6 +1835,11 @@
       "path": "tools/stage_android_split_smoke.py",
       "bytes": 2340,
       "sha256": "c415de6cd2aad32a1fe6a70e77bdbaab0e955d06aff08bc1cc25b0099bf2c085"
+    },
+    {
+      "path": "tools/stage_linux_apk_sdk.py",
+      "bytes": 6469,
+      "sha256": "64a7b04358db72a22f0a404b9c9d17d6e6d4cabefeac8d15bc6157e73a36b160"
     },
     {
       "path": "tools/stage_mascot_lab_tls.py",
@@ -3077,6 +3087,11 @@
       "sha256": "e139b9e981370b0234ff0271ec0f178a826f763a02926bd05fe4b5db92aa4a12"
     },
     {
+      "path": "work/WORK-0015-android-local-inference/android-linux-sdk-staged-20261208.md",
+      "bytes": 3845,
+      "sha256": "9434abf3a489002461b527440ff6b5bb9bc9722cab5172ff610b1a3e9aa097b9"
+    },
+    {
       "path": "work/WORK-0015-android-local-inference/android-linux-static-runtime-20261208.md",
       "bytes": 5464,
       "sha256": "b5d1fcdeeeea084ed7df87519cd4d7642d0d81360c41f8869d000826a0d3f28c"
@@ -3158,8 +3173,8 @@
     },
     {
       "path": "work/WORK-0015-android-local-inference/events.jsonl",
-      "bytes": 8353,
-      "sha256": "07dd51c6b62fc49f11561c0e92ba7172035aebeae1bf01d933679851968104c8"
+      "bytes": 9017,
+      "sha256": "33062dcf722429aff55f7fa804024a49fbb5931199525a57213af39c57e86d91"
     },
     {
       "path": "work/WORK-0015-android-local-inference/evidence.md",
@@ -3213,8 +3228,8 @@
     },
     {
       "path": "work/agent-journals/glados.md",
-      "bytes": 189346,
-      "sha256": "1d2d116f6a49b1a6e090b4cd4aafa8de960011b81f091944541e0321a5bdee6a"
+      "bytes": 192514,
+      "sha256": "c563c135eb9dd6b8fff8a2309ff90b9e11c3657786df62ee7fd73fe9b39dd7a5"
     },
     {
       "path": "work/agent-journals/hive-review.md",
