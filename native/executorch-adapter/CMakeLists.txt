@@ -2,8 +2,10 @@ cmake_minimum_required(VERSION 3.24)
 project(p2p_inference LANGUAGES CXX)
 set(CMAKE_CXX_STANDARD 17)
 option(P2P_REQUIRE_ANDROID_TOOLCHAIN "Reject a host-only build during APK preparation" OFF)
+# The official NDK legacy toolchain sets CMAKE_SYSTEM_VERSION to 1;
+# ANDROID_PLATFORM_LEVEL reflects the resolved API in both NDK modes.
 if(P2P_REQUIRE_ANDROID_TOOLCHAIN AND
-   (NOT ANDROID OR NOT ANDROID_ABI STREQUAL "arm64-v8a" OR NOT CMAKE_SYSTEM_VERSION STREQUAL "26"))
+   (NOT ANDROID OR NOT ANDROID_ABI STREQUAL "arm64-v8a" OR NOT ANDROID_PLATFORM_LEVEL STREQUAL "26"))
   message(FATAL_ERROR "APK preparation requires an Android arm64-v8a/API 26 toolchain")
 endif()
 if(NOT ANDROID)

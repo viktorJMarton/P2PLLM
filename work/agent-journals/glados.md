@@ -2141,3 +2141,18 @@ the prior Windows license text hash by CRLF encoding. This is not
 assent for a new Linux archive. [Observed details and next step](../WORK-0015-android-local-inference/android-linux-ndk-metadata-20261208.md).
 No install, APK, device or network trial. Prepare approved independent
 static package prerequisites. Next meeting after iteration 111.
+
+## Iteration 110 - WORK-0015 official Linux NDK cross-compile and guard correction
+
+Run `goal-android-linux-ndk-api26-20261208` on
+`5d7faa839a53e3914cf72faf0bddb2b53811a808`. Owner approved the exact Linux
+r27 archive with the previously checked license text. Verified actual
+archive bytes, audited members, then extracted and compiled a real
+Android arm64/API 26 shared test library. The official legacy toolchain's
+CMake system version is 1, so fixed the production guard to check resolved
+API level; arm64/API 24 and x86_64/API 26 were still refused. The corrected
+API26 product configure stopped at missing ExecuTorch input, not the guard.
+The [bounded smoke](../WORK-0015-android-local-inference/android-linux-ndk-api26-20261208.md)
+rebuilds byte-identically after path normalization. Main build entry now
+stops on missing Ninja after NDK/CMake checks; no full JNI, APK or device.
+Next meeting after iteration 111.
