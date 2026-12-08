@@ -2303,3 +2303,15 @@ G114; the new read-only responses came directly from Research and Math.
 
 No independent security or release review was inferred. Next meeting
 after iteration 120.
+
+## Iteration 118 - WORK-0006 masked FP32 local update weighting
+
+Executed the fixed G117 Math fixture with real pinned CPU Torch and the
+same reducer as the public Qwen worker merge. One weighted step equals
+the pooled step; two local steps before merging (5/16) differ from two
+pooled/synchronized steps (19/32) at equal valid-target evaluations.
+Ignored-label, all-masked, trusted wrong-count and order controls behaved
+as specified. The actual historical public Qwen child-pipe regression
+again matched its fixed digest. [Evidence](../WORK-0006-private-shared-learning/freeze-a-masked-fp32-20261208.md).
+No remote count validation, privacy, held-out quality, model activation
+or device claim. Next meeting after iteration 120.

@@ -27,7 +27,7 @@ WORK-0014 visible local diagnostic. Privacy preparation is not experimental feas
 - [WORK-0004: Authenticated session and independent peer](WORK-0004-session-conformance/brief.md) — in_progress; bounded host loopback lab and independent synthetic TCP tests observed; real authentication, protobuf and Android/desktop interoperability open
 - [WORK-0005: Useful private cooperative AI operation](WORK-0005-private-shared-compute/brief.md) — dependencies: WORK-0002, WORK-0003, WORK-0004
 
-- [WORK-0006: Private adapter round and local activation](WORK-0006-private-shared-learning/brief.md) — dependencies: WORK-0002, WORK-0003, WORK-0004
+- [WORK-0006: Private adapter round and local activation](WORK-0006-private-shared-learning/brief.md) — dependencies: WORK-0002, WORK-0003, WORK-0004. [Masked local FP32 weighting](WORK-0006-private-shared-learning/freeze-a-masked-fp32-20261208.md) verifies a control, not private aggregation or model quality.
 - [WORK-0007: Android operator UI and contribution lifecycle](WORK-0007-android-operator-mode/brief.md) — dependencies: WORK-0001, WORK-0004
 - [WORK-0008: MVP integration and release decision](WORK-0008-release-integration/brief.md) — dependencies: WORK-0005, WORK-0006, WORK-0007
 
@@ -48,4 +48,4 @@ Use briefs for scope, journals/events for observed execution, evidence for repro
 - [WORK-0013: Full Markdown audit and agent coordination](WORK-0013-agent-flow-audit/brief.md) — in_progress; personas, memory,3-iteration meetings and5-question peer feedback
 - [WORK-0014: Observable persistent Android diagnostic](WORK-0014-android-persistent-diagnostic/brief.md) — completed bounded diagnostic; reviewed source05768cc pushed/remotely verified; A72 action/persistence passed; versioned0.2.0 APK plus checks delivered to Drive. AI/privacy capabilities remain open
 
-- [WORK-0015: Usable offline Android question and answer](WORK-0015-android-local-inference/brief.md) — operational A72/lifecycle checks passed; same0.3.0 single APK now uploaded to Drive with size/MD5 verification. Owner-reported greeting repetition reproduced on A72 CLI; usefulness/quality remains open under WORK-0002, no fix yet. Numerical/backend/privacy gates remain open.
+- [WORK-0015: Usable offline Android question and answer](WORK-0015-android-local-inference/brief.md) — a historical A72 slice passed bounded lifecycle checks. The [new Linux arm64 debug APK](WORK-0015-android-local-inference/android-linux-debug-product-20261208.md) passed artifact checks, not a phone run. Owner-reported greeting repetition and the usefulness, backend, and privacy gates remain open.

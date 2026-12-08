@@ -18,6 +18,7 @@ from tools import qwen_freeze_a_one_step as one
 from tools import qwen_linux_reference as linux
 from tools import quality_reference as ref
 from tools import sib200_pilot as pilot
+from tools.freeze_a_tensor_mean import mean_by_valid_targets
 
 ROLES = ("worker-1", "worker-2", "reference")
 SHARD_DIGESTS = (
@@ -109,7 +110,7 @@ def measure(data_root, model_root, report):
             }
             updates.append((b, exposure))
         if report["role"] == "reference":
-            merged = sum(value * count for value, count in updates) / sum(count for _, count in updates)
+            merged = mean_by_valid_targets(updates)
             report["merged_b_sha256"] = one.tensor_hash(merged)
             if report["merged_b_sha256"] != HISTORICAL_MERGE:
                 raise ref.CheckError("historical_merge_digest_changed")
@@ -146,7 +147,7 @@ def merge_worker_bytes(workers, reference, frames, torch):
         if not torch.isfinite(b).all().item():
             raise ValueError("nonfinite worker update")
         updates.append((b, expected["target_exposures"]))
-    merged = sum(value * count for value, count in updates) / sum(count for _, count in updates)
+    merged = mean_by_valid_targets(updates)
     digest = one.tensor_hash(merged)
     if digest != HISTORICAL_MERGE:
         raise ValueError("worker byte merge differed from historical reference")

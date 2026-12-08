@@ -1042,6 +1042,11 @@
       "sha256": "684a13eaceaaee62591c7d22f52ed757ba3f29cb0e1195768228de18b5acb61f"
     },
     {
+      "path": "tests/test_freeze_a_tensor_mean.py",
+      "bytes": 1352,
+      "sha256": "4b71f0044cd290b3985c4a125ea3a6854fecc07dbec8eaa9733ae149c59c78c7"
+    },
+    {
       "path": "tests/test_inspect_android_debug_apk.py",
       "bytes": 4394,
       "sha256": "d6a76069f5bbed79609900652b40d43d4fe0e4000b0da9a921312895873d780d"
@@ -1417,6 +1422,11 @@
       "sha256": "ebd0dc2241e70b7f8a907006403a2eeb18e6a01f893cb2a8ef5649306545c2bc"
     },
     {
+      "path": "tools/check_freeze_a_torch_masked.py",
+      "bytes": 6250,
+      "sha256": "3e5123f6d63cd9c24dc3e363cb9c437acb0652f69bdb4f4eead7b0ac2d0c5694"
+    },
+    {
       "path": "tools/check_interop_lab.py",
       "bytes": 1246,
       "sha256": "6ca55020adabacda11be4a4e136d912042e9a481ecaab5584b2051f5d70e3f24"
@@ -1530,6 +1540,11 @@
       "path": "tools/export_qwen.py",
       "bytes": 33918,
       "sha256": "77eb6db40e3df5c10c82bb2bbcb0b0941ccc9a0e50aa4444534c10481e9f81ab"
+    },
+    {
+      "path": "tools/freeze_a_tensor_mean.py",
+      "bytes": 1109,
+      "sha256": "677a8f6ee49723bbd0ad26f924e3b46a072b2c66a606cd1ec83ed738fc7d35c1"
     },
     {
       "path": "tools/inspect_android_debug_apk.py",
@@ -1688,8 +1703,8 @@
     },
     {
       "path": "tools/qwen_freeze_a_process_check.py",
-      "bytes": 12232,
-      "sha256": "8b92be00b06f58ac9805ec4f22e754771ded40c183df1bc4e5ef929737c751b7"
+      "bytes": 12187,
+      "sha256": "92e4e927cf938475ad5aa0052017a3b713c5b6b5ddcaf63117a3ac85da32a6c3"
     },
     {
       "path": "tools/qwen_full_block_scale_control.py",
@@ -1948,8 +1963,8 @@
     },
     {
       "path": "work/INDEX.md",
-      "bytes": 5164,
-      "sha256": "a65bcd3ddc5bf46c8a1992ff6c7ac0989d92d8a2b20d3563fbf66a7d928e8abd"
+      "bytes": 5348,
+      "sha256": "860795507ad9daffa31d74579ca886c1f4206edfefed5e13ea413ff1a8ed2ba3"
     },
     {
       "path": "work/PACKAGE-BUILD.md",
@@ -2463,13 +2478,23 @@
     },
     {
       "path": "work/WORK-0006-private-shared-learning/events.jsonl",
-      "bytes": 32615,
-      "sha256": "7f55eb178d2c6cd16e6cc92afafadeaeefd537e55e691dae3cee838a7fddbad5"
+      "bytes": 33345,
+      "sha256": "36a6a0d065020bd438db628037e5dd975578657c6d8ef1299075620cffc09259"
     },
     {
       "path": "work/WORK-0006-private-shared-learning/evidence.md",
       "bytes": 40482,
       "sha256": "b213927eb061c027f4d553cd70a495034935e303140e3df583d79b8244ed5587"
+    },
+    {
+      "path": "work/WORK-0006-private-shared-learning/freeze-a-masked-fp32-20261208.json",
+      "bytes": 1635,
+      "sha256": "c3227a98e3e672a0af7772a72a046b641c0a68bd180d547b14a3a1ca981f5b67"
+    },
+    {
+      "path": "work/WORK-0006-private-shared-learning/freeze-a-masked-fp32-20261208.md",
+      "bytes": 3723,
+      "sha256": "95c464b7e5d3e0762c4417d4cf7f966c137f78c2d723430cae6e2ebb6aefffc7"
     },
     {
       "path": "work/WORK-0006-private-shared-learning/freeze-a-pooled-control-20261206.json",
@@ -3318,8 +3343,8 @@
     },
     {
       "path": "work/agent-journals/glados.md",
-      "bytes": 197365,
-      "sha256": "2033f286e25642adf15189573d9362085106c2a565f7b3a0c1d6f433ee9ed33f"
+      "bytes": 198096,
+      "sha256": "84c061bb50746db26317261defa8b4f40c3beec311f25c36eda205e487be334f"
     },
     {
       "path": "work/agent-journals/hive-review.md",
