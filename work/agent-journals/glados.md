@@ -2315,3 +2315,13 @@ as specified. The actual historical public Qwen child-pipe regression
 again matched its fixed digest. [Evidence](../WORK-0006-private-shared-learning/freeze-a-masked-fp32-20261208.md).
 No remote count validation, privacy, held-out quality, model activation
 or device claim. Next meeting after iteration 120.
+
+## Iteration 119 - WORK-0006 batched Qwen public one-step equivalence
+
+The real pinned Linux CPU Qwen worker batches had 4 and 6 valid targets.
+Two right-padding widths and both weighted worker orders stayed within
+the fixed gradient and one-step update bounds against independent
+unpadded references; equal-worker averaging failed both bounds.
+[Evidence](../WORK-0006-private-shared-learning/qwen-padded-one-step-20261208.md).
+No device, quality, activation or privacy proof. Physical offline APK
+execution and real LAN evidence remain independent. Next meeting after 120.

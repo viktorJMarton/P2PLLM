@@ -1702,6 +1702,11 @@
       "sha256": "295e0d4b29662af2cc810d307c46087bc5d94a4df9945a356d2a03c8681e3970"
     },
     {
+      "path": "tools/qwen_freeze_a_padded_one_step.py",
+      "bytes": 7934,
+      "sha256": "39f14435b19d94c9fd5ae831be1453cb6ed8f0e9814a46d943686e4825f340f6"
+    },
+    {
       "path": "tools/qwen_freeze_a_process_check.py",
       "bytes": 12187,
       "sha256": "92e4e927cf938475ad5aa0052017a3b713c5b6b5ddcaf63117a3ac85da32a6c3"
@@ -1963,8 +1968,8 @@
     },
     {
       "path": "work/INDEX.md",
-      "bytes": 5348,
-      "sha256": "860795507ad9daffa31d74579ca886c1f4206edfefed5e13ea413ff1a8ed2ba3"
+      "bytes": 5361,
+      "sha256": "a00dfc0b8b8e082f7e2484bddefa9d530807d267cc9d08e625b8ea93a8c86ae4"
     },
     {
       "path": "work/PACKAGE-BUILD.md",
@@ -2478,8 +2483,8 @@
     },
     {
       "path": "work/WORK-0006-private-shared-learning/events.jsonl",
-      "bytes": 33345,
-      "sha256": "36a6a0d065020bd438db628037e5dd975578657c6d8ef1299075620cffc09259"
+      "bytes": 33995,
+      "sha256": "a9245df742e69ff387d2509925e927081c5d77b642b6f07d8c25076868119056"
     },
     {
       "path": "work/WORK-0006-private-shared-learning/evidence.md",
@@ -2690,6 +2695,21 @@
       "path": "work/WORK-0006-private-shared-learning/qwen-one-step-control.md",
       "bytes": 2065,
       "sha256": "8f5ebfe3f1e7d0ecbd971fe5013abc59a66d42c09c7331442c7fd7415e98eaf4"
+    },
+    {
+      "path": "work/WORK-0006-private-shared-learning/qwen-padded-one-step-20261208.json",
+      "bytes": 5187,
+      "sha256": "212436bde2a6718404aa5ffd63161ecf89809bf2d8d5b03a4ecb391b2c03bac8"
+    },
+    {
+      "path": "work/WORK-0006-private-shared-learning/qwen-padded-one-step-20261208.md",
+      "bytes": 2465,
+      "sha256": "df8c005cce6fe5b692e821078c8aa8b30f9bb93a342ed965e089c57a1c979d72"
+    },
+    {
+      "path": "work/WORK-0006-private-shared-learning/qwen-padded-one-step-control.md",
+      "bytes": 1477,
+      "sha256": "338430dada80ded5efedde76708f43b2f8514879704a037d135cbaa67981298e"
     },
     {
       "path": "work/WORK-0006-private-shared-learning/qwen-pooled-coverage-dev-20261206.json",
@@ -3343,8 +3363,8 @@
     },
     {
       "path": "work/agent-journals/glados.md",
-      "bytes": 198096,
-      "sha256": "84c061bb50746db26317261defa8b4f40c3beec311f25c36eda205e487be334f"
+      "bytes": 198671,
+      "sha256": "e77a6d6ab187556057000e55e071a1002a826f551ec5d66af13b4e3a05ee7463"
     },
     {
       "path": "work/agent-journals/hive-review.md",
