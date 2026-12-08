@@ -1,0 +1,29 @@
+// Explicit opt-in for the P2PLLM settings and the isolated AGP SDK canary.
+// Does not fetch, populate or grant trust to any Maven artifact.
+gradle.settingsEvaluated { settings ->
+    if (!gradle.startParameter.offline) {
+        throw new GradleException("The staged Android Maven repository requires --offline.")
+    }
+    if (gradle.startParameter.projectProperties.get("android.builder.sdkDownload") != "false") {
+        throw new GradleException("Explicitly disable SDK downloads with -Pandroid.builder.sdkDownload=false.")
+    }
+    String configured = System.getProperty("p2p.android.mavenRepo")
+    if (configured == null || configured.isBlank()) {
+        throw new GradleException("Supply an absolute staged directory via -Dp2p.android.mavenRepo.")
+    }
+    File candidate = new File(configured)
+    if (!candidate.isAbsolute()) {
+        throw new GradleException("The staged Android Maven repository path must be absolute.")
+    }
+    File repo = candidate.canonicalFile
+    if (!repo.isDirectory() || !repo.canRead() || repo.toURI().authority != null) {
+        throw new GradleException("The staged Android Maven repository must be a readable local directory.")
+    }
+    [settings.pluginManagement.repositories, settings.dependencyResolutionManagement.repositories].each { repositories ->
+        repositories.clear()
+        repositories.maven { repository ->
+            repository.name = "p2pStagedLocalMaven"
+            repository.url = repo.toURI()
+        }
+    }
+}

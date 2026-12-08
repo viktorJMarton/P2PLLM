@@ -852,6 +852,36 @@
       "sha256": "10f9e8d1c97d88c7ba1fd7323f01138ccc4004792680a823de2fa63379f5472a"
     },
     {
+      "path": "tests/fixtures/android-gradle-sdk/build.gradle",
+      "bytes": 392,
+      "sha256": "7b0f03fb2ccf19cb80606b20558b759f042b9084c8fe1c5141b5d884eda84d1d"
+    },
+    {
+      "path": "tests/fixtures/android-gradle-sdk/gradle.properties",
+      "bytes": 99,
+      "sha256": "33e5a35f2d9ad93fa28288b3327b029a82d377a28756f5bc5613cf30b43f97b7"
+    },
+    {
+      "path": "tests/fixtures/android-gradle-sdk/settings.gradle",
+      "bytes": 198,
+      "sha256": "d5d89d44046a817866d72e13f6963e9e84403cae74389e53b1985ef40ab09b8a"
+    },
+    {
+      "path": "tests/fixtures/android-gradle-sdk/src/main/AndroidManifest.xml",
+      "bytes": 133,
+      "sha256": "575053f9c096c7918ad8b5bb0a56ae3b6335ddad96ac05afa46cc8d685080fea"
+    },
+    {
+      "path": "tests/fixtures/android-gradle-sdk/src/main/java/org/p2pai/sdkcanary/Probe.java",
+      "bytes": 97,
+      "sha256": "8f56b9c2f6296fa7defed12217da5664cd24223ff37603a71fd513871463090a"
+    },
+    {
+      "path": "tests/fixtures/android-gradle-sdk/src/main/res/values/strings.xml",
+      "bytes": 71,
+      "sha256": "f92ac2cb0d6e6d156c2246ddea4496bc99643d58ec05c3c3df7b23866cdbc034"
+    },
+    {
       "path": "tests/fixtures/local-inference-quality.json",
       "bytes": 1926,
       "sha256": "9cefc22fe24910748908473b6dae464e6088223ad3239112ea440b6bf7fb4588"
@@ -1290,6 +1320,11 @@
       "path": "tests/test_verify_linux_ndk_r27.py",
       "bytes": 3419,
       "sha256": "75bdd5f395310d30c84a1f54755135bd785404a907b0090ada7c41970089ccb0"
+    },
+    {
+      "path": "tools/android-offline-maven.init.gradle",
+      "bytes": 1491,
+      "sha256": "8eed10d6e578d1faf4de452093ad2ac692a47d479b764ffc31107fd5ccb16976"
     },
     {
       "path": "tools/android/bench_exec.c",
@@ -3072,6 +3107,16 @@
       "sha256": "94cdc048487c66ab515c02a5334cbf13913b63c27bfaa8996f49196c47d02e2a"
     },
     {
+      "path": "work/WORK-0015-android-local-inference/android-linux-gradle-canary-maven-20261208.json",
+      "bytes": 101372,
+      "sha256": "e2ccfbcaeb887a32bf7188f836dfe7f02c66e63e877efb856595e30cca89ce2c"
+    },
+    {
+      "path": "work/WORK-0015-android-local-inference/android-linux-gradle-offline-20261208.md",
+      "bytes": 4570,
+      "sha256": "2d489881b9794d57b1aa0cec82ddc4805d9e8befa10cab70f862a63457c9518e"
+    },
+    {
       "path": "work/WORK-0015-android-local-inference/android-linux-ndk-api26-20261208.md",
       "bytes": 3449,
       "sha256": "d9f2faee3255e507843b168f91989baba94fed4fa6128320bd7e63bf9e4497dc"
@@ -3173,8 +3218,8 @@
     },
     {
       "path": "work/WORK-0015-android-local-inference/events.jsonl",
-      "bytes": 9017,
-      "sha256": "33062dcf722429aff55f7fa804024a49fbb5931199525a57213af39c57e86d91"
+      "bytes": 9706,
+      "sha256": "f2cc2a7a072820c14a92156a3b9b4dcc4a04ebed7f50138be7350a9324b91ee9"
     },
     {
       "path": "work/WORK-0015-android-local-inference/evidence.md",
@@ -3228,8 +3273,8 @@
     },
     {
       "path": "work/agent-journals/glados.md",
-      "bytes": 192514,
-      "sha256": "c563c135eb9dd6b8fff8a2309ff90b9e11c3657786df62ee7fd73fe9b39dd7a5"
+      "bytes": 193346,
+      "sha256": "983773a596921d9c5b84e998c0f63362926adfdf0c4a8d71a6c51c739883dc70"
     },
     {
       "path": "work/agent-journals/hive-review.md",

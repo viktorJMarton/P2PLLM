@@ -2246,3 +2246,16 @@ unchanged; direct responses do not replace their histories.
 
 No independent review or release approval was requested or inferred. Next
 meeting after iteration 117.
+
+## Iteration 115 - WORK-0015 offline Gradle SDK discovery and packaging
+
+The remote Gradle proxy connection did not resolve AGP. An explicit
+file-only Maven route, requiring offline and SDK-download-disabled flags,
+let the exact AGP 8.9.0 use approved Build Tools 35.0.0 and Platform 35.
+The first real canary generated the two local package.xml files. A second
+build assembled again with a fresh Gradle cache from the recorded
+staged Maven set. Both were only the synthetic SDK fixture. The real
+project still stops at the unstaged Kotlin 2.0.21 marker. Next resolve
+the pinned product Kotlin/Compose graph on this route, then real
+native/model staging and product packaging. [Evidence](../WORK-0015-android-local-inference/android-linux-gradle-offline-20261208.md).
+No device, P2P, privacy, release, or independent review claim.
