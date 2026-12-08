@@ -1,0 +1,20 @@
+{
+  "schema_version": 1,
+  "status": "portable_jni_link_observed_not_executed",
+  "target": "aarch64-unknown-linux-android26",
+  "artifact": "libp2p_inference_portable_link_check.so",
+  "bytes": 6760760,
+  "sha256": "b5314f6aa56929dda09e42f2837104df1118155517bd0399163e106d6d3cc6f0",
+  "shared_dependencies": [
+    "liblog.so",
+    "libc++_shared.so",
+    "libm.so",
+    "libdl.so",
+    "libc.so"
+  ],
+  "rpath": false,
+  "repeat_link_identical": true,
+  "xnnpack_enabled": false,
+  "apk_built": false,
+  "executed": false
+}

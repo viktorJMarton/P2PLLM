@@ -2030,3 +2030,14 @@ needed for the tokenizer, including the lookahead backend. A separate
 ARM64 lookahead library linked with no unresolved symbols, but was not run.
 The model runtime and final JNI linkage remain separate. No phone, APK,
 quality or private-compute result. Next meeting after iteration 105.
+
+## Iteration 104 - WORK-0015 portable Android JNI link with the actual text runner
+
+Run `goal-android-portable-jni-link-20261208` on
+`861cf4b0598a1854953927f4c93c43624628eb78`. The app's unchanged C++ JNI
+source linked with the pinned Android text runner, tokenizer and threadpool.
+The [link-only control](../WORK-0015-android-local-inference/android-portable-jni-link-20261208.md)
+relinked byte-identically and exports both JNI entry points. It does not
+include XNNPACK/quantized product kernels and must never be packaged as
+the 8da4w app runtime. No APK, device, model, privacy or quality acceptance.
+Next meeting after iteration 105.

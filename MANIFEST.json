@@ -662,6 +662,11 @@
       "sha256": "4ef7ee17f7bf9d900f0ab9428e155711fb121b7034587cccbec57a351c1745e4"
     },
     {
+      "path": "native/executorch-android-link-check/CMakeLists.txt",
+      "bytes": 4471,
+      "sha256": "a8fd29c33f0ded0adb736e67b85e2fb33696b02123674313d4fec545d9b29493"
+    },
+    {
       "path": "native/executorch-split-smoke/CMakeLists.txt",
       "bytes": 4232,
       "sha256": "284253cb1390bd6f74b00144521c7300ed6e6dd80d513a22787a08180f8f2aff"
@@ -2987,6 +2992,16 @@
       "sha256": "4b4b51597114f03e5519f2331217cf039a4e8f7c8a192917019d5b9e1f8810ce"
     },
     {
+      "path": "work/WORK-0015-android-local-inference/android-portable-jni-link-20261208.json",
+      "bytes": 525,
+      "sha256": "8c5b6f3e407fc8b65d3ad35ad94d46b43010f44f51f08f30267477c8b120a037"
+    },
+    {
+      "path": "work/WORK-0015-android-local-inference/android-portable-jni-link-20261208.md",
+      "bytes": 2690,
+      "sha256": "053002fe1c3c7005da27c2ef9df2ae5a91216837e7d31db4b79c9f0afd67a5c5"
+    },
+    {
       "path": "work/WORK-0015-android-local-inference/android-tokenizer-archives-20261208.json",
       "bytes": 1401,
       "sha256": "c8f97696ab4a5ca3f8b7c24d3f831da97f451535993c1690332a6dcc09a67597"
@@ -3023,8 +3038,8 @@
     },
     {
       "path": "work/WORK-0015-android-local-inference/events.jsonl",
-      "bytes": 2241,
-      "sha256": "bd39305bd3b4e1e32cb8d9a415d5787f6bc803463db67f75baa1dedd79f4c4eb"
+      "bytes": 2848,
+      "sha256": "88af62fb1cf2299db964c1ad96a9298cb8115514d3a872fb1702f4fc3d37c6bc"
     },
     {
       "path": "work/WORK-0015-android-local-inference/evidence.md",
@@ -3078,8 +3093,8 @@
     },
     {
       "path": "work/agent-journals/glados.md",
-      "bytes": 173683,
-      "sha256": "6df7cfadc179f82fdbc7eac517c4a4bd8fda34080c0222f3a9c62f9d3d4be45b"
+      "bytes": 174322,
+      "sha256": "6d10d5c26769a40d3ed49e11552c43435d704bd10339f09e5be167b23a2130c8"
     },
     {
       "path": "work/agent-journals/hive-review.md",
