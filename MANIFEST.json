@@ -663,8 +663,18 @@
     },
     {
       "path": "native/executorch-android-link-check/CMakeLists.txt",
-      "bytes": 4471,
-      "sha256": "a8fd29c33f0ded0adb736e67b85e2fb33696b02123674313d4fec545d9b29493"
+      "bytes": 6539,
+      "sha256": "3972c23e92d50fa7e94b0e0bcaaeccea2ec4658ce83e8eba403ba78c00faf753"
+    },
+    {
+      "path": "native/executorch-android-link-check/verify-xnnpack-symbols.cmake",
+      "bytes": 804,
+      "sha256": "81b8b237633e1b4d0f709c46bb8ed23c0bc9e25d259c8b2361cc6154be6346d8"
+    },
+    {
+      "path": "native/executorch-android-link-check/xnnpack_delegate_probe.cpp",
+      "bytes": 367,
+      "sha256": "e7c97bb557d461c747c88fa3764f8d8b3a32a6cf7e6533c66800db10c4095c7d"
     },
     {
       "path": "native/executorch-split-smoke/CMakeLists.txt",
@@ -3012,6 +3022,16 @@
       "sha256": "fecf8310f76c7008099f5e9f26f64fce0fa2d640941bd711cc065c1aa006f50c"
     },
     {
+      "path": "work/WORK-0015-android-local-inference/android-xnnpack-delegate-link-20261208.json",
+      "bytes": 1746,
+      "sha256": "4df6d11fa0c06a44ad334346fab7173e6d3904e5a324f20facdb053b798d09ba"
+    },
+    {
+      "path": "work/WORK-0015-android-local-inference/android-xnnpack-delegate-link-20261208.md",
+      "bytes": 2995,
+      "sha256": "2b66e202eb639eba96045150a1bceae7b46dbc03fd48178914a78fe39ec885d2"
+    },
+    {
       "path": "work/WORK-0015-android-local-inference/archived-model-input-recovery-20261208.json",
       "bytes": 440,
       "sha256": "4b3fadd0def65f5a850fa1ffae9e77c2af3ca04511842d63ab269133bc434ffd"
@@ -3038,8 +3058,8 @@
     },
     {
       "path": "work/WORK-0015-android-local-inference/events.jsonl",
-      "bytes": 2848,
-      "sha256": "88af62fb1cf2299db964c1ad96a9298cb8115514d3a872fb1702f4fc3d37c6bc"
+      "bytes": 3483,
+      "sha256": "b89bc1659fd47fac07ead8b289017388e2949d0b3f87cacecfcc82c46b5d1a68"
     },
     {
       "path": "work/WORK-0015-android-local-inference/evidence.md",
@@ -3093,8 +3113,8 @@
     },
     {
       "path": "work/agent-journals/glados.md",
-      "bytes": 174322,
-      "sha256": "6d10d5c26769a40d3ed49e11552c43435d704bd10339f09e5be167b23a2130c8"
+      "bytes": 177166,
+      "sha256": "cf628dcd356e6f28246648c00f4f95edd6b3f3f59a708c592115bdae585370f6"
     },
     {
       "path": "work/agent-journals/hive-review.md",

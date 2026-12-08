@@ -1,0 +1,57 @@
+{
+  "schema_version": 1,
+  "run_id": "goal-android-xnnpack-delegate-link-20261208",
+  "status": "passed_link_only",
+  "parent": "a712786dac1068f0bff7351c4cce9064cb7e593e",
+  "executorch_revision": "3b60683923245cf472b7323426920e15623ba361",
+  "gitlinks": {
+    "XNNPACK": "92a7ad501b9516f9fecae119e0146dd1f58e54c1",
+    "FP16": "4dfe081cf6bcd15db339cf2680b9281b8451eeb3",
+    "FXdiv": "b408327ac2a15ec3e43352421954f5b1967701d1",
+    "cpuinfo": "f9a03241f8c3d4ed0c9728f5d70bff873d43d4e0",
+    "pthreadpool": "a56dcd79c699366e7ac6466792c3025883ff7704"
+  },
+  "toolchain": {
+    "ndk": "27.0.12077973",
+    "clang": "18.0.1",
+    "target": "aarch64-unknown-linux-android26",
+    "cmake": "3.31.6"
+  },
+  "features": {
+    "xnnpack": true,
+    "kleidiai": false,
+    "arm_sme2": false,
+    "arm_dotprod": true,
+    "arm_bf16": true,
+    "executorch_optimized_quantized_llm_ops": false
+  },
+  "artifact": {
+    "name": "libp2p_xnnpack_delegate_link_check.so",
+    "bytes": 2023040,
+    "sha256": "76694fb6d08790458f97b5b4c9f72e3dec2964e64f204389e95a6c96deead91b",
+    "elf_type": "DYN",
+    "machine": "AArch64",
+    "android_api_note": 26,
+    "needed": [
+      "liblog.so",
+      "libc++_shared.so",
+      "libm.so",
+      "libdl.so",
+      "libc.so"
+    ],
+    "rpath": false,
+    "runpath": false
+  },
+  "observed": {
+    "same_objects_relink_identical": true,
+    "wrong_checkout_exit": 1,
+    "no_retention_link_exit": 0,
+    "no_retention_symbol_check_exit": 1,
+    "registration_object_in_init_array": "XNNPACKBackend.cpp.o",
+    "dynamic_export": "p2p_check_xnnpack_registry",
+    "retained_kernel": "xnn_qd8_f32_qb4w_gemm_minmax_ukernel_1x16c4__neondot",
+    "device_executed": false,
+    "model_loaded": false,
+    "apk_built": false
+  }
+}

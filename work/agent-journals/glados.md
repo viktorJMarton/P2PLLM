@@ -2041,3 +2041,32 @@ relinked byte-identically and exports both JNI entry points. It does not
 include XNNPACK/quantized product kernels and must never be packaged as
 the 8da4w app runtime. No APK, device, model, privacy or quality acceptance.
 Next meeting after iteration 105.
+
+## Iteration 105 - WORK-0015 Android XNNPACK delegate link and retention check
+
+The [link-only test](../WORK-0015-android-local-inference/android-xnnpack-delegate-link-20261208.md)
+retained the actual pinned XNNPACK registration constructor and one qd8/qb4w
+ARM64 kernel. The linker alone allowed a build without constructor retention;
+the negative control proved the symbol check distinguishes that build. This
+probe excludes KleidiAI, SME2, complete app JNI and product operator closure.
+No model/Android/P2P/privacy test ran.
+
+## Meeting after iteration 105 - delegate link, device parity and independent gates
+
+Read both checked-in peer journals on 2026-12-08 UTC. They are unchanged from
+G102. Their recorded cache and personal-data cautions still apply; direct
+responses below are separate from the checked-in journals.
+
+- Read: work/agent-journals/math.md | bytes: 14861 | sha256: 247221b7d87a7f7afc8030cddf399dbd48e5dc399e30fd7eb093099b155b6cf1
+- Read: work/agent-journals/research.md | bytes: 13013 | sha256: 06e0deb098d2819b93ce06e1799498c8dc0f213f5d35ecd7153b273311e51fd7
+
+| ID | WORK | Coordinator question | Respondent | Status and next action |
+| --- | --- | --- | --- | --- |
+| G105-Q1 | WORK-0015 | Which native link evidence differentiates a retained XNNPACK delegate from a passive archive on disk? | Research | Answered directly: verify the registration TU, microkernels and dependency closure in the real link map. G105 checks the first two in a bounded probe; production closure remains open. |
+| G105-Q2 | WORK-0015 | How do we keep Android app parity separate from quantization drift or matching greedy answers? | Math | Answered directly: same-artifact/same-quantization host reference, separate FP32 comparison, fixed forced tokens and reset cases, calibrated absolute/scale tolerances with every miss reported; assess stable top-1 only outside twice the max-logit tolerance. Only a physical exact-build run can address it. |
+| G105-Q3 | WORK-0015 | Do all methods in the exact recovered PTE have registered nondelegate ops and a compatible Android delegate payload? | Android/native | Open: reconcile actual PTE op/overload/dtype and groupwise metadata with final registered libraries; never infer execution from symbol presence. |
+| G105-Q4 | WORK-0004 | Can we run the approved real Android/Linux private-LAN pair with unchanged synthetic request and allowlist control? | Protocol/testing | Open: no new eligible handset and peer receipt. Loopback and Android link evidence do not replace the pair. |
+| G105-Q5 | WORK-0003 | Is the isolated host approved and observable for both parties across the full trial? | Security/research | Open: no eligible host or observability receipt, neither party started. |
+
+Direct responses on Q1/Q2 are not independent review or release approval.
+Next meeting after iteration 108.
