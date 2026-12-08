@@ -1043,8 +1043,8 @@
     },
     {
       "path": "tests/test_qwen_linux_reference.py",
-      "bytes": 2643,
-      "sha256": "5d03559c389a837adfbbb023b3f3979fe75d79223aa1cccae7c093535a2a4442"
+      "bytes": 3847,
+      "sha256": "fb6cd8ab443da61c069160f9e7e6b518a46fa6aa6c81409a163458e834f7d940"
     },
     {
       "path": "tests/test_qwen_pooled_coverage_dev.py",
@@ -1548,8 +1548,8 @@
     },
     {
       "path": "tools/qwen_linux_reference.py",
-      "bytes": 8651,
-      "sha256": "d0ba8fe01d80fcfd3d64f44a22d72c8e0410715522120386bb55b7b4d1554696"
+      "bytes": 10580,
+      "sha256": "a36ed6dab6417fd1e8ac3e1610f6717d0e6bdf346eb2b7920b2b1d668b341bc0"
     },
     {
       "path": "tools/qwen_pooled_coverage_dev.py",
@@ -1783,13 +1783,13 @@
     },
     {
       "path": "work/WORK-0002-model-accelerator-baseline/events.jsonl",
-      "bytes": 1330,
-      "sha256": "e8f6a7e2fa69c851933ea5d4e28fd3f1803770a0fbc40094ccaec44b26d5eac4"
+      "bytes": 1959,
+      "sha256": "203e68b3df64084988f07c6a21b0e886cb5fcaadc8270dcadbc3a9e0ebf6c945"
     },
     {
       "path": "work/WORK-0002-model-accelerator-baseline/evidence.md",
-      "bytes": 21647,
-      "sha256": "a41bf7d829ae4c84f6eb1b940b7c3d3575e517a516b8680f03cf82220cf297cb"
+      "bytes": 21945,
+      "sha256": "8d102b28db92c604b84531b38f09cb6f2dc5c72028f9e2afc58950c5070e2ee5"
     },
     {
       "path": "work/WORK-0002-model-accelerator-baseline/greeting-observation.json",
@@ -1850,6 +1850,16 @@
       "path": "work/WORK-0002-model-accelerator-baseline/linux-greedy-pilot-20261205.json",
       "bytes": 14427,
       "sha256": "d032b365a31e044f4c48e976d6cbb70868689edcec8557b4bca36f21ddd7fffd"
+    },
+    {
+      "path": "work/WORK-0002-model-accelerator-baseline/linux-greedy-ttft-20261208.json",
+      "bytes": 17269,
+      "sha256": "0cf532a6e1699eb133552972eeef1dd9b40843bd59f0fe3a0ad1e91ae907bd04"
+    },
+    {
+      "path": "work/WORK-0002-model-accelerator-baseline/linux-greedy-ttft-20261208.md",
+      "bytes": 3580,
+      "sha256": "f8049585876ee6c415414811697e05865d17569ed5bc74d3cf518788f3617eaf"
     },
     {
       "path": "work/WORK-0002-model-accelerator-baseline/linux-reference-pilot-20261205.json",
@@ -2918,8 +2928,8 @@
     },
     {
       "path": "work/agent-journals/glados.md",
-      "bytes": 155827,
-      "sha256": "10672e49591e609029447a80fbfcf18511426875cf4c90f7bea275dbc25398f5"
+      "bytes": 156651,
+      "sha256": "f7d1ef41987f356eb014755cc798e78e9b420eaf97575cdc6d095d5b2266b58b"
     },
     {
       "path": "work/agent-journals/hive-review.md",

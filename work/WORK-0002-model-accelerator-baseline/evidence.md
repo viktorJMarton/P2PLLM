@@ -340,3 +340,10 @@ Four targeted regressions added (effective-mode acceptance and denial,
 bounded fixture prefix and flags); docs and workflow profiles were run.
 Independent review of this exact change, Windows execution, device
 validation, and held-out adapter controls remain open. No merge or release.
+
+## Host reference first-token timing
+
+The [opt-in measurement](linux-greedy-ttft-20261208.md) distinguishes first
+generated token, subsequent decode, load and process RSS on the same pinned
+Linux CPU reference. It is not the phone's TTFT, a model-quality change, or a
+different runtime's speedup.

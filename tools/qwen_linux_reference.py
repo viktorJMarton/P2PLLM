@@ -102,14 +102,44 @@ def load_pinned_cpu(directory, seed, threads, deterministic_algorithms, receipt)
     return torch, model
 
 
-def measure(directory, seed, scope, threads, deterministic_algorithms, receipt):
+class FirstTokenObservation:
+    """Observe the first appended token without asking generation to stop."""
+
+    def __init__(self, prefix_length, clock=time.monotonic):
+        self.prefix_length = prefix_length
+        self.clock = clock
+        self.first = None
+
+    def __call__(self, input_ids, scores, **kwargs):
+        if self.first is None:
+            if input_ids.shape[-1] != self.prefix_length + 1:
+                raise ref.CheckError("first_token_callback_not_at_single_append")
+            self.first = self.clock()
+        return False
+
+    def summary(self, started, finished, generated_tokens):
+        if self.first is None or not started <= self.first <= finished or generated_tokens < 1:
+            raise ref.CheckError("missing_or_invalid_first_token_observation")
+        first_seconds = self.first - started
+        decode_seconds = finished - self.first
+        return {
+            "first_token_observed_seconds": round(first_seconds, 6),
+            "seconds_after_first_token": round(decode_seconds, 6),
+            "tokens_per_second_after_first": (
+                round((generated_tokens - 1) / decode_seconds, 3)
+                if generated_tokens > 1 and decode_seconds > 0 else None
+            ),
+        }
+
+
+def measure(directory, seed, scope, threads, deterministic_algorithms, receipt, measure_ttft=False):
     import resource
 
     cases = reference_cases(scope)
     receipt.update(case_scope=scope, corpus_sha256=pilot.CORPUS_SHA256,
                    max_new_tokens=ref.MAX_NEW_TOKENS, eos_token_ids=[ref.EOS_ID])
     torch, model = load_pinned_cpu(directory, seed, threads, deterministic_algorithms, receipt)
-    from transformers import AutoTokenizer, GenerationConfig
+    from transformers import AutoTokenizer, GenerationConfig, StoppingCriteriaList
 
     receipt["phase"] = "tokenizer"
     tokenizer = AutoTokenizer.from_pretrained(str(directory), local_files_only=True,
@@ -117,25 +147,32 @@ def measure(directory, seed, scope, threads, deterministic_algorithms, receipt):
     receipt["phase"] = "generation_settings"
     kwargs = ref.greedy_generation(model, GenerationConfig, receipt)
     receipt["phase"] = "generate"
+    if measure_ttft:
+        receipt["first_token_observation"] = "host_monotonic_after_first_token_append"
     for case in cases:
         prompt = pilot.render_case(case)
         ids = tokenizer.encode(prompt, add_special_tokens=False)
         inputs = torch.tensor([ids], dtype=torch.long, device="cpu")
-        started = time.monotonic()
+        mask = torch.ones_like(inputs)
+        observer = FirstTokenObservation(len(ids)) if measure_ttft else None
+        call_kwargs = (dict(kwargs, stopping_criteria=StoppingCriteriaList([observer]))
+                       if observer is not None else kwargs)
         with torch.inference_mode():
-            output = model.generate(input_ids=inputs, attention_mask=torch.ones_like(inputs),
-                                    **kwargs)
-        elapsed = time.monotonic() - started
+            started = time.monotonic()
+            output = model.generate(input_ids=inputs, attention_mask=mask, **call_kwargs)
+            finished = time.monotonic()
+        elapsed = finished - started
         tokens = output[0, len(ids):].tolist()
         if not 0 < len(tokens) <= ref.MAX_NEW_TOKENS:
             raise ref.CheckError("invalid_reference_generation_length")
+        timing = observer.summary(started, finished, len(tokens)) if observer is not None else {}
         decoded = tokenizer.decode(tokens, skip_special_tokens=False, clean_up_tokenization_spaces=False)
         answer = re.split(r"<\|(?:im_end|endoftext)\|>", decoded, maxsplit=1)[0]
         receipt["cases"].append({"id": case["id"], "fixture_sha256": ref.text_digest(prompt),
                                  "input_token_ids_sha256": ref.token_digest(ids),
                                  "generation_seconds": round(elapsed, 3),
                                  "deterministic_match": pilot.deterministic_check(case, answer),
-                                 **ref.summarize_answer(decoded, tokens)})
+                                 **timing, **ref.summarize_answer(decoded, tokens)})
     receipt.update(phase="complete", status="observed",
                    process_peak_rss_kib=resource.getrusage(resource.RUSAGE_SELF).ru_maxrss)
 
@@ -151,6 +188,8 @@ def main():
     parser.set_defaults(scope="pilot")
     parser.add_argument("--threads", type=int, choices=(1, 4), default=4)
     parser.add_argument("--deterministic-algorithms", action="store_true")
+    parser.add_argument("--measure-ttft", action="store_true",
+                        help="record host-side first-token timing without printing output")
     args = parser.parse_args()
     receipt = {"schema_version": 1, "status": "failed", "phase": "preconditions",
                "run_kind": "pinned_linux_cpu_public_reference", "raw_answer_saved": False, "cases": []}
@@ -161,7 +200,7 @@ def main():
             os.dup2(null.fileno(), 2)
         try:
             measure(args.model_directory, args.seed, args.scope, args.threads,
-                    args.deterministic_algorithms, receipt)
+                    args.deterministic_algorithms, receipt, args.measure_ttft)
         except Exception as error:
             receipt["error_details"] = ref.guards.exception_details(error)
         finally:

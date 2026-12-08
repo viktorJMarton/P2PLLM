@@ -1804,3 +1804,17 @@ and corroborated failure of the specific unlisted identity. If the records
 lack handler instrumentation, do not claim independent handler visibility.
 Shared physical acceptance is blocked; independent model and isolated
 synthetic computation work remains available. Next meeting after iteration 93.
+
+## Iteration 91 - WORK-0002 separate first-token time from steady decode
+
+Run `goal-linux-greedy-ttft-20261208` on
+`6e06a1d1626aa01df8428c3025f06a5d8d497ca3`. The opt-in Linux reference
+records the first append without stopping generation. All five real runs
+on the complete fixed 13-case suite preserved output digests against the
+previous corrected reference and the current uninstrumented control.
+[Evidence](../WORK-0002-model-accelerator-baseline/linux-greedy-ttft-20261208.md)
+retains recurring one- and four-thread timing and peak process RSS.
+This measures host latency, not mobile/backend quality or a quality fix;
+2/7 automatic matches remain. No test split, hardware, privacy or
+independent review gate closes. The next physical trial still needs the
+authorized endpoints; independent lab analysis may continue.

@@ -4,6 +4,7 @@ import subprocess
 import sys
 import tempfile
 import unittest
+from types import SimpleNamespace
 
 from tools import qwen_linux_reference as linux
 from tools.run_checks import CheckError
@@ -33,6 +34,28 @@ class LinuxReferenceTests(unittest.TestCase):
         self.assertEqual(linux.reference_cases("greeting"), full[:1])
         with self.assertRaises(CheckError):
             linux.reference_cases("arbitrary-user-prompt")
+
+    def test_token_observer_records_once_and_never_stops_generation(self):
+        ticks = iter([1.25])
+        observer = linux.FirstTokenObservation(3, lambda: next(ticks))
+        self.assertIs(observer(SimpleNamespace(shape=(1, 4)), None), False)
+        self.assertIs(observer(SimpleNamespace(shape=(1, 5)), None), False)
+        self.assertEqual(observer.summary(1, 2, 4), {
+            "first_token_observed_seconds": 0.25,
+            "seconds_after_first_token": 0.75,
+            "tokens_per_second_after_first": 4.0,
+        })
+        self.assertIsNone(observer.summary(1, 2, 1)["tokens_per_second_after_first"])
+
+    def test_token_observer_rejects_missing_late_and_invalid_clock(self):
+        observer = linux.FirstTokenObservation(3, lambda: 1.25)
+        with self.assertRaisesRegex(CheckError, "missing_or_invalid"):
+            observer.summary(1, 2, 4)
+        with self.assertRaisesRegex(CheckError, "not_at_single_append"):
+            observer(SimpleNamespace(shape=(1, 5)), None)
+        observer(SimpleNamespace(shape=(1, 4)), None)
+        with self.assertRaisesRegex(CheckError, "missing_or_invalid"):
+            observer.summary(1.5, 2, 4)
 
     def test_bad_thread_choice_leaves_no_receipt(self):
         with tempfile.TemporaryDirectory() as tmp:
