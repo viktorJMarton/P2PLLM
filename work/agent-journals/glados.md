@@ -2128,3 +2128,16 @@ were received separately in this run.
 No independent review or release approval. The Linux static-install work
 does not depend on the Android numerical outcome. Device and LAN gates stay
 open independently. Next meeting after iteration 111.
+
+## Iteration 109 - WORK-0015 Linux NDK archive and license-text provenance
+
+Run `goal-android-linux-ndk-metadata-20261208` on
+`678b75477b321968faf30babc2d0038f17b8a013`. Vendor r27 release and two
+actual Google XML feeds agree on archive name, Linux size and SHA-1.
+An immutable independent project record supplied matching SHA-1 and an
+expected SHA-256; no detached signature or actual ZIP verified. The
+read-only verifier passed both real metadata snapshots and recovered
+the prior Windows license text hash by CRLF encoding. This is not
+assent for a new Linux archive. [Observed details and next step](../WORK-0015-android-local-inference/android-linux-ndk-metadata-20261208.md).
+No install, APK, device or network trial. Prepare approved independent
+static package prerequisites. Next meeting after iteration 111.

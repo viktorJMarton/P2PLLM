@@ -1267,6 +1267,11 @@
       "sha256": "d56f8bd8a24545fb9bb4b6d5b2ca0957ccdd249c29fe482434c5cfb78f359e80"
     },
     {
+      "path": "tests/test_verify_linux_ndk_r27.py",
+      "bytes": 3419,
+      "sha256": "75bdd5f395310d30c84a1f54755135bd785404a907b0090ada7c41970089ccb0"
+    },
+    {
       "path": "tools/android/bench_exec.c",
       "bytes": 2655,
       "sha256": "7adbf204556b15d60fa1a2c0b440403e0f545aa1fc8d0430d1c4d2dfc633c76d"
@@ -1840,6 +1845,11 @@
       "path": "tools/validate_package.py",
       "bytes": 8186,
       "sha256": "99af8dedd518f8340e276c2ca8a4abe508773d622193d2cca5b6818c20495197"
+    },
+    {
+      "path": "tools/verify_linux_ndk_r27.py",
+      "bytes": 5859,
+      "sha256": "50204d35f63da214ddd36a9e6550afaf827d134466f02401b986d2d5c1d5fb15"
     },
     {
       "path": "work/GOAL-MVP.md",
@@ -3027,6 +3037,11 @@
       "sha256": "94cdc048487c66ab515c02a5334cbf13913b63c27bfaa8996f49196c47d02e2a"
     },
     {
+      "path": "work/WORK-0015-android-local-inference/android-linux-ndk-metadata-20261208.md",
+      "bytes": 3114,
+      "sha256": "56d8148c99221159dffabb777708698e162f06e133c82a4dbe59768b6a69f6c5"
+    },
+    {
       "path": "work/WORK-0015-android-local-inference/android-native-jni-object-20261208.md",
       "bytes": 2610,
       "sha256": "4b4b51597114f03e5519f2331217cf039a4e8f7c8a192917019d5b9e1f8810ce"
@@ -3098,8 +3113,8 @@
     },
     {
       "path": "work/WORK-0015-android-local-inference/events.jsonl",
-      "bytes": 5331,
-      "sha256": "1e07192e6faca4880d5d1b909fb6d194c4d7c6d75fe8762d282c5d569cdfaa2d"
+      "bytes": 5929,
+      "sha256": "3a3d9e6aa8854a5163bcf684dc28309deceeee6fa8fd65f03bf1ff162d24aca0"
     },
     {
       "path": "work/WORK-0015-android-local-inference/evidence.md",
@@ -3153,8 +3168,8 @@
     },
     {
       "path": "work/agent-journals/glados.md",
-      "bytes": 182278,
-      "sha256": "5b75c2c5564cb5684881f2c6ac0066fc3970ded695ac7e80a31c775ca7db3175"
+      "bytes": 183097,
+      "sha256": "3100bd682065672a8c78ea8ca7a77ec7b6bc1a2ab16d359f44b3c65e49ec9f31"
     },
     {
       "path": "work/agent-journals/hive-review.md",
