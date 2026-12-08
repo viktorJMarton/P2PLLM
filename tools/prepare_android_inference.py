@@ -89,6 +89,20 @@ def resolve_build_tools(root, source, ndk, baseline, host):
     return cmake, ninja, python, flatc, flatcc, toolchain, cxx
 
 
+def linux_package_flags(root, install):
+    """Select the staged CMake packages from the Android static build."""
+    specs = (("executorch", "lib/cmake/ExecuTorch", "executorch-config.cmake"),
+             ("tokenizers", "lib/cmake/tokenizers", "tokenizers-config.cmake"),
+             ("gflags", "third-party/gflags", "gflags-config.cmake"))
+    flags = ["-DANDROID_STL=c++_shared"]
+    for package, subdirectory, config_name in specs:
+        config = safe_path(root, install / subdirectory / config_name)
+        if not config.is_file() or config.stat().st_size == 0:
+            raise CheckError("Pinned Android static package config missing: " + package)
+        flags.append(f"-D{package}_DIR={config.parent.as_posix()}")
+    return flags
+
+
 def load_model_manifest(root):
     def unique_fields(pairs):
         result = {}
@@ -195,6 +209,12 @@ def stage_notices(source, install, ndk, assets):
         else:
             record["ndk_version"] = NDK_VERSION
         for path in paths:
+            # The pinned RE2 Python notice aliases its root license on Linux.
+            # Do not dereference it or duplicate it; the regular root file is in paths.
+            if name == "re2" and path == component / "python/LICENSE" and path.is_symlink():
+                canonical = safe_path(ROOT, component / "LICENSE")
+                if os.readlink(path) == "../LICENSE" and canonical in paths and canonical.is_file():
+                    continue
             path = safe_path(ROOT, path)
             relative = Path(name) / path.relative_to(component)
             expected = (path.stat().st_size, digest(path))
@@ -234,6 +254,12 @@ def run(output, jobs):
         if host == LINUX_HOST:
             # Expose an incomplete NDK or host setup without reading model bytes.
             build_tools = resolve_build_tools(ROOT, source, ndk, baseline, host)
+            package_flags = linux_package_flags(ROOT, install)
+        else:
+            package_flags = [
+                f"-Dexecutorch_DIR={(install / 'lib/cmake/ExecuTorch').as_posix()}",
+                f"-Dgflags_DIR={(install / 'third-party/gflags').as_posix()}",
+            ]
         if baseline["runtime"]["revision"] != RUNTIME_REVISION or git(source, "rev-parse", "HEAD") != RUNTIME_REVISION:
             raise CheckError("Native runtime revision mismatch")
         if git(source, "status", "--porcelain", "--untracked-files=normal"):
@@ -255,9 +281,9 @@ def run(output, jobs):
         verify_candidate_provenance(ROOT, model, manifest)
         for path, expected in ((model, model_expected), (tokenizer, tokenizer_expected), (model_dir / "LICENSE", LICENSE)):
             verify_file(path, expected)
-        if not (install / "lib/cmake/ExecuTorch/executorch-config.cmake").is_file():
-            raise CheckError("Pinned Android static runtime install missing")
         if host != LINUX_HOST:
+            if not (install / "lib/cmake/ExecuTorch/executorch-config.cmake").is_file():
+                raise CheckError("Pinned Android static runtime install missing")
             build_tools = resolve_build_tools(ROOT, source, ndk, baseline, host)
         cmake, ninja, python, flatc, flatcc, toolchain, cxx = build_tools
         os.environ["PATH"] = os.pathsep.join((str(ninja.parent), str(cmake.parent), previous_path))
@@ -275,12 +301,13 @@ def run(output, jobs):
                  f"-DCMAKE_INSTALL_PREFIX={install.as_posix()}", f"-DEXECUTORCH_INSTALL={install.as_posix()}",
                  f"-DEXECUTORCH_SOURCE={source.as_posix()}", f"-DPYTHON_EXECUTABLE={python.as_posix()}",
                  f"-DFLATC_EXECUTABLE={flatc.as_posix()}", f"-DFLATCC_EXECUTABLE={flatcc.as_posix()}",
-                 f"-Dexecutorch_DIR={(install / 'lib/cmake/ExecuTorch').as_posix()}",
-                 f"-Dgflags_DIR={(install / 'third-party/gflags').as_posix()}",
+                 *package_flags,
                  "-DEXECUTORCH_BUILD_KERNELS_OPTIMIZED=ON", "-DSUPPORT_REGEX_LOOKAHEAD=ON"]
         phase("jni-configure", [cmake, "-S", ROOT / "native/executorch-adapter", "-B", build, *flags])
         phase("jni-build", [cmake, "--build", build, "--target", "p2p_inference", "--parallel", jobs], 1200)
         binary = safe_path(ROOT, build / "libp2p_inference.so")
+        if host == LINUX_HOST:
+            require_elf(binary, 183, "Built JNI library")
         native_dir = safe_path(ROOT, "android/app/src/main/jniLibs/arm64-v8a")
         assets = safe_path(ROOT, "android/app/build/generated/localModelAssets/local-model")
         verified_copy(model, assets / "model.pte", model_expected)

@@ -1043,8 +1043,8 @@
     },
     {
       "path": "tests/test_prepare_android_inference.py",
-      "bytes": 13646,
-      "sha256": "5e8d0684f1f8c23d4d24c1558c2c5cab6bcfdb29afedfca7005be2cee2c2f4b3"
+      "bytes": 17012,
+      "sha256": "e5f14bf11d9156a54e3c07a70e585639c350e82432656873815e23be2c9d02ea"
     },
     {
       "path": "tests/test_probe_antlr_wheel.py",
@@ -1328,8 +1328,8 @@
     },
     {
       "path": "tools/build_linux_android_static_runtime.sh",
-      "bytes": 4908,
-      "sha256": "640fa8a53b26c1da699d2352198480dd4c7e11b611d744724445cb1d5643d7d3"
+      "bytes": 5021,
+      "sha256": "d9f66e4218ef4b24d045d9454534a3ca63941944376cc1e4ff119efa3809a0a0"
     },
     {
       "path": "tools/build_phone_runner.py",
@@ -1518,8 +1518,8 @@
     },
     {
       "path": "tools/prepare_android_inference.py",
-      "bytes": 18414,
-      "sha256": "7d867b12bdc473b681e35f4c17317a0aa351f08a578aed2b32a7338494a1c05b"
+      "bytes": 19867,
+      "sha256": "27310d4f822b1275a3a229a7a832112873bc591f57f1b5f11213d471a7679767"
     },
     {
       "path": "tools/probe_antlr_wheel.py",
@@ -3067,6 +3067,11 @@
       "sha256": "b5d1fcdeeeea084ed7df87519cd4d7642d0d81360c41f8869d000826a0d3f28c"
     },
     {
+      "path": "work/WORK-0015-android-local-inference/android-linux-wrapper-20261208.md",
+      "bytes": 4853,
+      "sha256": "5c16ec171a68e571d00a8e4e29201fcacf4e83da6cd7c1f988630f1243f1215a"
+    },
+    {
       "path": "work/WORK-0015-android-local-inference/android-native-jni-object-20261208.md",
       "bytes": 2610,
       "sha256": "4b4b51597114f03e5519f2331217cf039a4e8f7c8a192917019d5b9e1f8810ce"
@@ -3138,8 +3143,8 @@
     },
     {
       "path": "work/WORK-0015-android-local-inference/events.jsonl",
-      "bytes": 7119,
-      "sha256": "3fbd0b4a9eb72363533221bde5fb54930b10eeaee7a7f29d793c0ffca1655f4f"
+      "bytes": 7722,
+      "sha256": "bbbcbe68225f4dea0a0bbd311f32b2ba26dc34e7ec4457393ca40b2a17b97025"
     },
     {
       "path": "work/WORK-0015-android-local-inference/evidence.md",
@@ -3193,8 +3198,8 @@
     },
     {
       "path": "work/agent-journals/glados.md",
-      "bytes": 187706,
-      "sha256": "9841f347de7139912246c8044b8cc45ba2b644f12260bf62b180c3739abbf02c"
+      "bytes": 188470,
+      "sha256": "c6bd7ef83cee77eb9fdb6dd70619b553c410e8bde280d67ca41c6bb932435009"
     },
     {
       "path": "work/agent-journals/hive-review.md",

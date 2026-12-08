@@ -2190,3 +2190,15 @@ The new direct responses below are separate from those journals.
 These answers are technical handoffs, not independent review or release
 approval. The package/link and local arithmetic checks may proceed while
 the physical device/LAN work waits. Next meeting after iteration 114.
+
+## Iteration 112 - WORK-0015 Linux production JNI and model staging
+
+Run `goal-android-linux-wrapper-20261208` from parent
+`6df71adba2b315e9ff504a21248a034d9b619a06`. The real staging entry point now
+selects shared libc++ and the three pinned CMake packages on Linux. It
+rejects missing configs before model access and keeps the canonical RE2
+notice without following its Python alias. Rebuilt and staged the product
+JNI plus exact archived Qwen inputs and runtime notices; verified arm64
+ELF, Android JNI exports and native dependencies. [Evidence](../WORK-0015-android-local-inference/android-linux-wrapper-20261208.md).
+APK still requires the separate Linux SDK Build Tools decision and
+verified Rust/Gradle packaging. No runtime, device, LAN or review claim.

@@ -140,6 +140,7 @@ class VerifiedStagingTests(unittest.TestCase):
             component.mkdir(parents=True, exist_ok=True)
             (component / "LICENSE").write_bytes(b"sanitized notice")
         assets = self.root / "assets"
+        re2 = source / "extension/llm/tokenizers/third-party/re2"
         with patch.object(staging, "git", return_value=staging.RUNTIME_REVISION):
             first = staging.stage_notices(source, install, ndk, assets)
             original = (self.root / first["path"]).read_bytes()
@@ -148,6 +149,18 @@ class VerifiedStagingTests(unittest.TestCase):
         self.assertEqual(first["components"], 18)
         self.assertEqual(original, (self.root / second["path"]).read_bytes())
         self.assertFalse((assets / "runtime-notices/inventory.json.partial").exists())
+        if os.name != "nt":
+            alias = re2 / "python/LICENSE"
+            alias.parent.mkdir()
+            alias.symlink_to("../LICENSE")
+            with patch.object(staging, "git", return_value=staging.RUNTIME_REVISION):
+                self.assertEqual(staging.stage_notices(source, install, ndk, assets), first)
+                self.assertFalse((assets / "runtime-notices/re2/python/LICENSE").exists())
+                alias.unlink()
+                (alias.parent / "NOTICE").write_bytes(b"not the canonical license")
+                alias.symlink_to("NOTICE")
+                with self.assertRaisesRegex(staging.CheckError, "Symlink and junction"):
+                    staging.stage_notices(source, install, ndk, assets)
 
 
 class LinuxBuildToolsTests(unittest.TestCase):
@@ -194,6 +207,47 @@ class LinuxBuildToolsTests(unittest.TestCase):
         for system, machine in (("linux", "aarch64"), ("darwin", "x86_64"), ("win32", "ARM64")):
             with self.subTest(system=system, machine=machine), self.assertRaises(staging.CheckError):
                 staging.build_host(system, machine)
+
+    def test_uses_shared_cpp_and_only_the_target_package_configs(self):
+        install = self.root / ".artifacts/native/android-1.5.1-linux-x86_64"
+        exc = install / "lib/cmake/ExecuTorch/executorch-config.cmake"
+        tok = install / "lib/cmake/tokenizers/tokenizers-config.cmake"
+        gflags = install / "third-party/gflags/gflags-config.cmake"
+        for path in (exc, tok, gflags):
+            self.write(path, b"# fixture")
+        self.assertEqual(staging.linux_package_flags(self.root, install), [
+            "-DANDROID_STL=c++_shared",
+            f"-Dexecutorch_DIR={exc.parent.as_posix()}",
+            f"-Dtokenizers_DIR={tok.parent.as_posix()}",
+            f"-Dgflags_DIR={gflags.parent.as_posix()}",
+        ])
+        for name, path in (("executorch", exc), ("tokenizers", tok), ("gflags", gflags)):
+            path.unlink()
+            with self.subTest(package=name), self.assertRaisesRegex(staging.CheckError, f"config missing: {name}"):
+                staging.linux_package_flags(self.root, install)
+            path.touch()
+            with self.assertRaisesRegex(staging.CheckError, f"config missing: {name}"):
+                staging.linux_package_flags(self.root, install)
+            path.write_bytes(b"# fixture")
+
+    def test_missing_target_package_stops_before_model_and_cmake(self):
+        for name, data in (("model-baselines.json", {}),
+                           ("development-windows.json", {"android": [f"ndk;{staging.NDK_VERSION}"]})):
+            self.write(self.root / "config" / name, json.dumps(data).encode())
+        install = self.root / ".artifacts/native/android-1.5.1-linux-x86_64"
+        self.write(install / "lib/cmake/ExecuTorch/executorch-config.cmake", b"# fixture")
+        self.write(install / "third-party/gflags/gflags-config.cmake", b"# fixture")
+        with patch.object(staging, "ROOT", self.root), \
+                patch.object(staging, "build_host", return_value=staging.LINUX_HOST), \
+                patch.object(staging, "execute") as execute, \
+                patch.object(staging, "load_model_manifest") as load:
+            self.assertEqual(staging.run(".artifacts/checks/no-tokenizers", 1), 1)
+            execute.assert_not_called()
+            load.assert_not_called()
+        report = json.loads((self.root / ".artifacts/checks/no-tokenizers/report.json").read_text())
+        self.assertEqual(report["reason"], "Pinned Android static package config missing: tokenizers")
+        self.assertEqual(report["commands"], [])
+        self.assertFalse(report["model_execution"])
 
     def test_requires_full_ndk_and_unambiguous_revision(self):
         original = self.cmaketoolchain.read_bytes()

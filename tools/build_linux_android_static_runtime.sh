@@ -85,4 +85,5 @@ export PATH="${ninja%/*}:${cmake%/*}:$PATH"
     -DSUPPORT_REGEX_LOOKAHEAD=ON
 "$cmake" --build "$out" --target install --parallel "$jobs"
 [[ -f "$out/lib/cmake/ExecuTorch/executorch-config.cmake" ]] || reject "ExecuTorch package config missing after install"
+[[ -s "$out/lib/cmake/tokenizers/tokenizers-config.cmake" ]] || reject "Target tokenizer package config missing"
 [[ -f "$out/third-party/gflags/gflags-config.cmake" ]] || reject "Target gflags package config missing"
