@@ -1992,3 +1992,31 @@ SHA-256 and [recovered only the two pinned build inputs](../WORK-0015-android-lo
 Both recovered file hashes matched. No code pulled from the APK, no new
 package or phone run, and no model quality change. Next: port/verify fresh
 native and Android build prerequisites. Next meeting after iteration 102.
+
+## Iteration 102 - WORK-0015 cross-compile production JNI source as an Android object
+
+Run `goal-android-jni-object-20261208` on
+`2225153f2d24054af7dae34e79e7c1bbefc8126d`. The real
+[JNI translation-unit check](../WORK-0015-android-local-inference/android-native-jni-object-20261208.md)
+uses the pinned NDK and header closure. This is separate from the toy Android
+split probe, final native linkage, APK packaging, or execution on a phone.
+
+## Meeting after iteration 102 - production Android build and shared-learning acceptance
+
+Read on 2026-12-08 UTC. Both checked-in peer journals are unchanged since the
+previous meeting. Math's G39-Q3 separates device cache acceptance from Linux
+controls. Research's ROOT-Q2 requires protection before personal-derived work.
+
+- Read: work/agent-journals/math.md | bytes: 14861 | sha256: 247221b7d87a7f7afc8030cddf399dbd48e5dc399e30fd7eb093099b155b6cf1
+- Read: work/agent-journals/research.md | bytes: 13013 | sha256: 06e0deb098d2819b93ce06e1799498c8dc0f213f5d35ecd7153b273311e51fd7
+
+| ID | WORK | Coordinator question | Respondent | Status and next action |
+| --- | --- | --- | --- | --- |
+| G102-Q1 | WORK-0015 | What native dependency closure must a Linux-host product JNI build prove beyond the split fixture? | Research | Answered directly: use the exact Android text runner, tokenizer and registrations with r27 and pinned source, inspect ARM64/API/exports/NEEDED; no host library substitution, new terms or runtime inference from a link. |
+| G102-Q2 | WORK-0006 | What controls are required to claim that the exact G100 merge improves answers? | Math | Answered directly: freeze the eligible paired HU/EN cohort, unchanged and all declared single/local/pooled/merged arms, origins and scoring before outcomes; apply existing primary gate and separate comparison against exposure-matched local-only. Pooled is not a ceiling. No eligible data or measured gain inferred. |
+| G102-Q3 | WORK-0015 | Can the current APK be reproduced with the approved SDK and exact restored inputs in one build workspace? | Android/testing | Open: recovered inputs did not survive the fresh snapshot, restage via the verified archive; final native link and SDK packaging tests still needed. |
+| G102-Q4 | WORK-0004 | Can a physical Android and separate Linux peer be reached on the same approved LAN? | Android/protocol | Open: no new eligible pair or LAN evidence. Retain the synthetic fixture and do not substitute local loopback. |
+| G102-Q5 | WORK-0003 | Is an approved isolated environment available to observe both parties for the full private-compute trial? | Security/research | Open: no evidence of new eligible isolation or observability, no parties launched. |
+
+Q1 and Q2 are direct responses, not qualification or approval of this work.
+Next meeting after iteration 105.
