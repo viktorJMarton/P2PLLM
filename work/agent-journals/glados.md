@@ -1745,3 +1745,14 @@ no original final test, adaptation or product gate is exercised.
 The earlier real Research and Math G84-Q1–Q4 handoff still applies.
 No fresh responses to G87 questions or qualified review are inferred.
 Next meeting after iteration 90.
+
+## Iteration 88 - WORK-0006 scope a real source without collecting passages
+
+Run `goal-dev-confirm-cx-metadata-20261208` on
+`2b123e969de44eb5b1edc19cc7c7836f19c161e2`. The
+[inventory](../WORK-0006-private-shared-learning/dev-confirm-cx-metadata-20261208.md)
+read only published translation metadata. Bounded Hungarian-source
+pages contained 301 distinct source titles with recorded revisions and
+published translations from 2022 onward, not a validated independent
+cohort. G87-Q1 can next examine origin coverage/rights, without drawing a
+decision from eligibility counts. No scores or qualified review.
