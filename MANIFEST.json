@@ -1722,6 +1722,11 @@
       "sha256": "92e4e927cf938475ad5aa0052017a3b713c5b6b5ddcaf63117a3ac85da32a6c3"
     },
     {
+      "path": "tools/qwen_freeze_a_two_step.py",
+      "bytes": 7664,
+      "sha256": "8681ab492702382d8a863a247c94d1942468e489688b553cd4b42a125787b01f"
+    },
+    {
       "path": "tools/qwen_full_block_scale_control.py",
       "bytes": 16088,
       "sha256": "8dd295f5d4d168ab3e7f15fca7ef750a86ac66dc57b19413a056bef1ed407087"
@@ -1978,8 +1983,8 @@
     },
     {
       "path": "work/INDEX.md",
-      "bytes": 5488,
-      "sha256": "19fbd0b8a8d16f0ec28d76a82318c3c7677d6bf4418e16a614cab7f9213eb50f"
+      "bytes": 5528,
+      "sha256": "ee741cfd39322d1e4592177979e29c8b3370774d7b05c982b7eef90a33413335"
     },
     {
       "path": "work/PACKAGE-BUILD.md",
@@ -2493,8 +2498,8 @@
     },
     {
       "path": "work/WORK-0006-private-shared-learning/events.jsonl",
-      "bytes": 33995,
-      "sha256": "a9245df742e69ff387d2509925e927081c5d77b642b6f07d8c25076868119056"
+      "bytes": 34643,
+      "sha256": "9be82c5e1dc2b7b91834b2fea5373d45ae0f003b5eb20a8d9c4c62f2e6b1ab0f"
     },
     {
       "path": "work/WORK-0006-private-shared-learning/evidence.md",
@@ -2830,6 +2835,21 @@
       "path": "work/WORK-0006-private-shared-learning/qwen-s-boundaries-20261206.md",
       "bytes": 2883,
       "sha256": "904beed78b8cd9080723efafb58cd0416dd7de224015b61493c43860e9b9874e"
+    },
+    {
+      "path": "work/WORK-0006-private-shared-learning/qwen-two-step-20261208.json",
+      "bytes": 2779,
+      "sha256": "9b888d93cb8c3acf0a8abf2248a69bdf82d70008d71f9e32ea23f0d997d59f9b"
+    },
+    {
+      "path": "work/WORK-0006-private-shared-learning/qwen-two-step-20261208.md",
+      "bytes": 2975,
+      "sha256": "64d89db3ff95dce8525c8506f0ffb843ba6cf76e47db5ceab4d3dc0c5181dc0e"
+    },
+    {
+      "path": "work/WORK-0006-private-shared-learning/qwen-two-step-control.md",
+      "bytes": 1656,
+      "sha256": "3f1d18b53d2f2d533a314731ca25cd6a5ec86882eda3eea029a9d20972c8cab8"
     },
     {
       "path": "work/WORK-0006-private-shared-learning/qwen-uncached-attention-taps-20261206.json",
@@ -3383,8 +3403,8 @@
     },
     {
       "path": "work/agent-journals/glados.md",
-      "bytes": 201664,
-      "sha256": "88af812890ecd18df7257bb62bf260bee1c4d1c4c3e49ffb9fc053adbaff4e95"
+      "bytes": 202206,
+      "sha256": "d0b7bdd2e52b400cc36bd1fad62045c722cb77a7c2af8d9b17d19b5db70514d7"
     },
     {
       "path": "work/agent-journals/hive-review.md",

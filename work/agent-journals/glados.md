@@ -2355,3 +2355,13 @@ and Math and are summarized below.
 
 Method suggestions are not owner authorization or an independent security
 or release review. Next meeting after iteration 123.
+
+## Iteration 121 - WORK-0006 actual public Qwen two-step controls
+
+Compared per-step synchronization and delayed merge against separate
+unpadded references with 20 valid targets evaluated per arm. Both
+references matched; the delayed-versus-synchronized final B crossed
+the absolute separation floor but missed the relative floor.
+[Evidence](../WORK-0006-private-shared-learning/qwen-two-step-20261208.md).
+Retain inconclusive status and fixed thresholds. No public utility,
+privacy, Android or activation inference. Next meeting after 123.
