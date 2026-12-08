@@ -812,6 +812,11 @@
       "sha256": "2906c6137dca28a4ce068698dacc776915ea00da2050354a43f0285e43879f25"
     },
     {
+      "path": "tests/dev_confirm_train_only_integration_smoke.py",
+      "bytes": 1686,
+      "sha256": "10f9e8d1c97d88c7ba1fd7323f01138ccc4004792680a823de2fa63379f5472a"
+    },
+    {
       "path": "tests/fixtures/local-inference-quality.json",
       "bytes": 1926,
       "sha256": "9cefc22fe24910748908473b6dae464e6088223ad3239112ea440b6bf7fb4588"
@@ -1100,6 +1105,11 @@
       "path": "tests/test_run_checks.py",
       "bytes": 11615,
       "sha256": "f88ddca4c12560e50e993e25ad1c11f2e4d3f34e1f1e50645a97646577efc525"
+    },
+    {
+      "path": "tests/test_run_dev_confirm_cohort.py",
+      "bytes": 3711,
+      "sha256": "e13d7e93ed687cfcdbb35e5e2cf967851f7e014fb8fc885c8fc1b2ff0c9eabf2"
     },
     {
       "path": "tests/test_score_dev_confirm_paired.py",
@@ -1595,6 +1605,11 @@
       "path": "tools/run_checks.py",
       "bytes": 15943,
       "sha256": "585bf4d71705aafe0d347c290092bd9227d3562dc4b01dd2d4a60b4217958429"
+    },
+    {
+      "path": "tools/run_dev_confirm_cohort.py",
+      "bytes": 4736,
+      "sha256": "bcf87449ade63b48bf010174a5279f6e87da6bebd49af71405baefb5ead950f5"
     },
     {
       "path": "tools/runtime_artifacts.py",
@@ -2152,6 +2167,11 @@
       "sha256": "3926af5a37820efbb47ebd0b390fdb2a3adfa471b72d95f831c53bbf41621269"
     },
     {
+      "path": "work/WORK-0006-private-shared-learning/dev-confirm-cohort-runner-20261208.md",
+      "bytes": 2667,
+      "sha256": "68edb7b76ff933ad5f052a1e52afe43bef0176f87de6d8b0dc4e847914e4f98a"
+    },
+    {
       "path": "work/WORK-0006-private-shared-learning/dev-confirm-isolation-20261207.md",
       "bytes": 3317,
       "sha256": "78459d0bd84341edd51d66ff5d6901ec032cab1e5568e48cfc09f0ce7a9e016e"
@@ -2168,8 +2188,8 @@
     },
     {
       "path": "work/WORK-0006-private-shared-learning/events.jsonl",
-      "bytes": 28943,
-      "sha256": "bfcf40e68de8d66d8eac2c8383dd90672ad0a34ea607db0892b1accd8d176bcc"
+      "bytes": 29566,
+      "sha256": "883b7bb93e56c43f750953f5dfa57453b67668a4087847849a9997370911b754"
     },
     {
       "path": "work/WORK-0006-private-shared-learning/evidence.md",
@@ -2853,8 +2873,8 @@
     },
     {
       "path": "work/agent-journals/glados.md",
-      "bytes": 148939,
-      "sha256": "5d0393335b0ae72e33f508732e0013d5a481198b10fa282248acb90522fb8c1a"
+      "bytes": 151258,
+      "sha256": "ea08117d7b981877c0de4ff54626247fe1a07dc9eb7c27b645437a8d96cb83ae"
     },
     {
       "path": "work/agent-journals/hive-review.md",

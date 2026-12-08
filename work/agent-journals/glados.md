@@ -1719,3 +1719,29 @@ Research G84-Q2 recommendation but does not establish handshake,
 party isolation or required integrity checks. Default execution
 environment refused ptrace; no party was launched. Next meeting
 after iteration 87.
+
+## Iteration 87 - WORK-0006 join frozen bilingual dev-confirm arms
+
+Run `goal-dev-confirm-cohort-runner-20261208` on
+`a7d457a1eaeeef3148e39f79d883afd1212708c9`. The
+[runner record](../WORK-0006-private-shared-learning/dev-confirm-cohort-runner-20261208.md)
+connects the overlap preflight, exact Qwen route, train-only comparators
+and paired aggregate. A real independent cohort remains unavailable;
+no original final test, adaptation or product gate is exercised.
+
+## Meeting after iteration 87 - bind the next runnable evidence
+
+- Read: work/agent-journals/math.md | bytes: 14861 | sha256: 247221b7d87a7f7afc8030cddf399dbd48e5dc399e30fd7eb093099b155b6cf1
+- Read: work/agent-journals/research.md | bytes: 13013 | sha256: 06e0deb098d2819b93ce06e1799498c8dc0f213f5d35ecd7153b273311e51fd7
+
+| ID | WORK | Coordinator question | Respondent | Status and next action |
+| --- | --- | --- | --- | --- |
+| G87-Q1 | WORK-0006 | Which origin and translation provenance can qualify an independent HU/EN cohort under the fixed seven-label mapping? | Research | Open: validate source metadata and rights without selecting a licence or reading scored outcomes. |
+| G87-Q2 | WORK-0006 | What support deficit, distribution shift or dependence makes the paired interval inconclusive even with fixed outcomes? | Math | Open: retain all strata and thresholds and review source grouping before scoring. |
+| G87-Q3 | WORK-0006 | What minimal exact source and runtime receipt is needed before interpreting the aggregate as a candidate decision? | Math | Open: bind corpus and whole recipe hashes and verify same unchanged baseline across all arms. |
+| G87-Q4 | WORK-0004 | Which actual device can run the exact Android/Linux pair without emulation being reported as device evidence? | Research | Open: check authorized physical-device availability and keep the pure synthetic probe separate. |
+| G87-Q5 | WORK-0003 | What supported laboratory environment can observe the complete MASCOT process topology while retaining TLS identity and endpoint isolation? | Research | Open: do not retry denied ptrace or claim the existing offline key stage attests live topology. |
+
+The earlier real Research and Math G84-Q1–Q4 handoff still applies.
+No fresh responses to G87 questions or qualified review are inferred.
+Next meeting after iteration 90.
