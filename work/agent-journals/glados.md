@@ -1670,3 +1670,28 @@ verified two identical compiler outputs and pinned the signed P0 oracle.
 Upstream listeners bind to all IPv4 interfaces; a loopback destination
 is not sufficient. No runtime, peer approval or privacy evidence.
 Meeting after iteration 84.
+
+## Iteration 84 - WORK-0003 source-pinned local lab networking
+
+Run `goal-mascot-loopback-lab-20261208` on
+`975499f6b53d0eb33d7eca61634a604a4a926a26`. The
+[lab evidence](../WORK-0003-privacy-primitive-selection/mascot-loopback-lab-20261208.md)
+uses the two compiled network objects for a standalone loopback socket check.
+The actual patched party executable and protocol remain untested.
+
+## Meeting after iteration 84 - contain the Stage B run
+
+- Read: work/agent-journals/math.md | bytes: 14861 | sha256: 247221b7d87a7f7afc8030cddf399dbd48e5dc399e30fd7eb093099b155b6cf1
+- Read: work/agent-journals/research.md | bytes: 13013 | sha256: 06e0deb098d2819b93ce06e1799498c8dc0f213f5d35ecd7153b273311e51fd7
+
+| ID | WORK | Coordinator question | Respondent | Status and next action |
+| --- | --- | --- | --- | --- |
+| G84-Q1 | WORK-0003 | Is there another socket path linked and exercised by the exact MASCOT flags? | Research | Open: audit the full target and its dynamic dependencies; the two-object probe covers only two paths. |
+| G84-Q2 | WORK-0003 | What isolation evidence distinguishes mere loopback binding from safe lab co-residency? | Research | Open: preflight process isolation and capture actual endpoints separately from synthetic fixture integrity. |
+| G84-Q3 | WORK-0003 | What direct evidence ties the private P0 result to the successful integrity check and bounds rather than just a print? | Math | Open: require matching signed fixture, joint exits, and observed semantics; no protocol claim at this stage. |
+| G84-Q4 | WORK-0003/0005 | How should fresh setup, preprocessing and online costs be reported without double counting or calling a partial trial feasible? | Math | Open: treat shared elapsed time and per-party resource observations separately. |
+| G84-Q5 | WORK-0004 | Which actual device run can be performed without conflating the loopback lab with Android–Linux interop? | Research | Open: keep the exact prebuilt pair and physical-machine proof separate. |
+
+Prior journal findings constrain the synthetic scope and independent interop
+gate. There are no fresh peer answers to these questions and no independent
+approval. Open questions from G81 remain open. Next meeting after iteration 87.

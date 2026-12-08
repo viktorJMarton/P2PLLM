@@ -822,6 +822,11 @@
       "sha256": "c29dfda30457de8e09dba787ce7f6444aed4c280cf06313c420ad1df5719086f"
     },
     {
+      "path": "tests/mascot_loopback_socket_probe.cpp",
+      "bytes": 3208,
+      "sha256": "2352597c5c417d811f6790754d26c4144bcc8a153becdba10eb7b8f2c30b6568"
+    },
+    {
       "path": "tests/test_agent_flow.py",
       "bytes": 4568,
       "sha256": "f2200af533f441259c938739685f51c60235ed5a800b85bde74a79ee4f214cd5"
@@ -1165,6 +1170,11 @@
       "path": "tests/test_stage_mascot_libdivide.py",
       "bytes": 1986,
       "sha256": "53e27d794703dfaeeb76f31aa3184b9ca193daa82a738f217253df2bf3864e83"
+    },
+    {
+      "path": "tests/test_stage_mascot_loopback_lab.py",
+      "bytes": 2690,
+      "sha256": "dbebbd1a280b747e84b7fe26be8981bf6e43ad0260fac913e56baecad5c68221"
     },
     {
       "path": "tests/test_stage_qwen_reference_inputs.py",
@@ -1647,6 +1657,11 @@
       "sha256": "eefe4d4ce32cd64c812898bef2eaa2686e7a967cdcde3d6998756603ba0bf68d"
     },
     {
+      "path": "tools/stage_mascot_loopback_lab.py",
+      "bytes": 2906,
+      "sha256": "56d3183774e414440a8bc328c584c65cace696bb1a826b0d2e177536ced3e93f"
+    },
+    {
       "path": "tools/stage_qwen_reference_inputs.py",
       "bytes": 3950,
       "sha256": "4fa4bef2a2273b7baf7ca7d2c8e01903fcf00d5b44e67b180f752f52e89ef27c"
@@ -1818,8 +1833,8 @@
     },
     {
       "path": "work/WORK-0003-privacy-primitive-selection/events.jsonl",
-      "bytes": 8981,
-      "sha256": "4e0ffc8ad5cb0365101d9b07677912ed77abcb378408fada15ddf54d8cb9f9fd"
+      "bytes": 9576,
+      "sha256": "05b5fad0ab54219f9c67ef2c10f904104de8ef85c2c8c08e8e66d19ccf621094"
     },
     {
       "path": "work/WORK-0003-privacy-primitive-selection/evidence.md",
@@ -1885,6 +1900,11 @@
       "path": "work/WORK-0003-privacy-primitive-selection/mascot-loader-host-20261208.json",
       "bytes": 1995,
       "sha256": "61d70d2e09a327cd0804f7ede909d87aa931bca57cb8c941ca70d6b470668253"
+    },
+    {
+      "path": "work/WORK-0003-privacy-primitive-selection/mascot-loopback-lab-20261208.md",
+      "bytes": 3769,
+      "sha256": "6dc4bf046a373bfce611175333e0ab3290bc664b1c28221a53b5573ae1b76e64"
     },
     {
       "path": "work/WORK-0003-privacy-primitive-selection/mascot-lower-ot-build-20261207.md",
@@ -2803,8 +2823,8 @@
     },
     {
       "path": "work/agent-journals/glados.md",
-      "bytes": 145432,
-      "sha256": "039dfb2b65aa12c5a0978cbf6675c54f7484322059d0b5a840bb2f058ed00702"
+      "bytes": 147654,
+      "sha256": "81196d8024b27dfc7a1697ccfa6c2188217eb14cc7dfb36dafd61025a1fae9a6"
     },
     {
       "path": "work/agent-journals/hive-review.md",
