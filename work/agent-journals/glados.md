@@ -1930,3 +1930,14 @@ data or scheduling anything. Targeted binary tests and direct socket-denied
 invocations returned the expected exit status and response. No capability
 was approved or enabled. Backend, handset, and independent review remain
 open. Next meeting after iteration 99.
+
+## Iteration 98 - WORK-0007 share the capabilities decision across desktop and Android
+
+Run `goal-android-privacy-status-parity-20261208` on
+`7b6ff15f0159b7512e9eb854e539d34b416c8358`. The bridge
+[parity check](../WORK-0007-android-operator-mode/privacy-status-core-parity-20261208.md)
+now derives both private availability flags from the same pure core decision
+as the desktop preflight. The host tests passed, regeneration produced
+identical Kotlin bindings and the Android ABI shared library linked.
+No new capability, APK, device result, approval or independent review.
+Next meeting after iteration 99.

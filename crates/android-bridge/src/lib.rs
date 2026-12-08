@@ -1,4 +1,4 @@
-use p2p_node_core::{Capability, NodeStatus};
+use p2p_node_core::{NodeStatus, PrivateOperation};
 
 mod diagnostics;
 pub use diagnostics::{
@@ -22,8 +22,12 @@ pub fn node_status() -> BridgeStatus {
     BridgeStatus {
         schema_version: status.schema_version,
         network_enabled: status.network_enabled,
-        private_compute_available: status.private_compute != Capability::Unavailable,
-        private_learning_available: status.private_learning != Capability::Unavailable,
+        private_compute_available: status
+            .check_private_capability(PrivateOperation::Compute)
+            .is_ok(),
+        private_learning_available: status
+            .check_private_capability(PrivateOperation::Learning)
+            .is_ok(),
     }
 }
 
@@ -38,5 +42,25 @@ mod tests {
         assert!(!status.network_enabled);
         assert!(!status.private_compute_available);
         assert!(!status.private_learning_available);
+    }
+
+    #[test]
+    fn bridge_uses_the_same_refusal_as_desktop_preflight() {
+        let node = NodeStatus::default();
+        let bridge = node_status();
+        for (operation, available) in [
+            (PrivateOperation::Compute, bridge.private_compute_available),
+            (
+                PrivateOperation::Learning,
+                bridge.private_learning_available,
+            ),
+        ] {
+            let readiness = node.check_private_capability(operation);
+            assert_eq!(
+                readiness,
+                Err(p2p_node_core::NodeError::PrivacyBackendUnavailable)
+            );
+            assert_eq!(available, readiness.is_ok());
+        }
     }
 }

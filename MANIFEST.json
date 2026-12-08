@@ -293,8 +293,8 @@
     },
     {
       "path": "crates/android-bridge/src/lib.rs",
-      "bytes": 1182,
-      "sha256": "2540597029c2847d4b2ba909fe5b3cad100f2123bf2546b1c549c1668ad098c1"
+      "bytes": 1956,
+      "sha256": "ef5507c15d98370a099450fa6d30c773880f92abba79e9bcb59ea2bd44e460ff"
     },
     {
       "path": "crates/android-bridge/uniffi.toml",
@@ -2753,18 +2753,23 @@
     },
     {
       "path": "work/WORK-0007-android-operator-mode/events.jsonl",
-      "bytes": 1,
-      "sha256": "01ba4719c80b6fe911b091a7c05124b64eeece964e09c058ef8f9805daca546b"
+      "bytes": 506,
+      "sha256": "b2af6cfea82280af8e1293115df76e99d2ab7450078dbbddc157de0da201a65a"
     },
     {
       "path": "work/WORK-0007-android-operator-mode/evidence.md",
-      "bytes": 132,
-      "sha256": "5caa188aa15291f894daab3d1b3b86158c05d8a9f32ff05c2e4c7313f99e21b9"
+      "bytes": 331,
+      "sha256": "991e0e02a2ca9944f5045e3f767b9a4bc5cac4661e4b7aa3835e75604fb5ad2b"
     },
     {
       "path": "work/WORK-0007-android-operator-mode/journal.md",
       "bytes": 91,
       "sha256": "80cc2e099000ac95a8ac4ae91de1613687c11049fad5277e2d11f05d0e64264e"
+    },
+    {
+      "path": "work/WORK-0007-android-operator-mode/privacy-status-core-parity-20261208.md",
+      "bytes": 2419,
+      "sha256": "daa594e9389f34421b93b2575b0f2ddbecb42c9d56c90d8cbe856101336f428e"
     },
     {
       "path": "work/WORK-0008-release-integration/brief.md",
@@ -3013,8 +3018,8 @@
     },
     {
       "path": "work/agent-journals/glados.md",
-      "bytes": 165645,
-      "sha256": "35475870760b7a97fd5b81fa6e5e6ee19fbbc0601074f35cb07bb6910e43ae9a"
+      "bytes": 166253,
+      "sha256": "176b972c5e62e92b8f84d6d6bd21113c4e4c566da6cbb614140bc07bf408ed1d"
     },
     {
       "path": "work/agent-journals/hive-review.md",
