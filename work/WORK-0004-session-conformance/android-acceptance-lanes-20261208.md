@@ -36,7 +36,9 @@ prove that both describe the same handset, authorize an action, or
 assert app networking, privacy, independent review or release approval.
 Exit 1 is an in-scope observed failure (or unexpected accepted negative),
 2 is a malformed input, and 3 is missing/incomplete/synthetic evidence
-without a stronger result. No acceptance gate is closed by this wrapper.
+without a stronger result. No acceptance gate is closed by this wrapper. The optional
+canonical G01 rating is shown independently as `offline_greeting_g01`;
+it does not change the wrapper's lifecycle/LAN exit codes.
 Its seven host unit tests use constructed inputs only.
 
 No device, sockets, install, hosted test service, app accounts or

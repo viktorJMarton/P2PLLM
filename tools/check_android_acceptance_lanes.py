@@ -30,10 +30,6 @@ def outcome(path, decode, classify):
         return "invalid_receipt"
 
 
-def local_status(obj):
-    return offline.classify(obj)["status"]
-
-
 def lan_status(obj):
     result = pair.observe(obj)
     if result["fixture"]:
@@ -45,7 +41,11 @@ def lan_status(obj):
 
 
 def summarize(offline_path=None, lan_path=None):
-    local = outcome(offline_path, offline.unique_object, local_status)
+    app = outcome(offline_path, offline.unique_object, offline.classify)
+    if isinstance(app, dict):
+        local, greeting = app["status"], app["greeting_g01_status"]
+    else:
+        local = greeting = app
     lan = outcome(lan_path, pair.unique_object, lan_status)
     if "invalid_receipt" in (local, lan):
         code = 2
@@ -55,7 +55,7 @@ def summarize(offline_path=None, lan_path=None):
         code = 0
     else:
         code = 3
-    return {"offline_app": local, "standalone_lan_lab": lan,
+    return {"offline_app": local, "offline_greeting_g01": greeting, "standalone_lan_lab": lan,
             "both_operator_reports_match": code == 0,
             "device_attested": False, "app_network_integration_tested": False,
             "privacy_verified": False, "release_approved": False}, code

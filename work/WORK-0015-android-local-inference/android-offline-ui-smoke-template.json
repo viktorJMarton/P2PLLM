@@ -14,5 +14,12 @@
     "retry_answer": "not_run",
     "force_stop_empty": "not_run",
     "restart_answer": "not_run"
+  },
+  "greeting_g01": {
+    "fixture_id": "G01",
+    "completion": "not_run",
+    "short_coherent_hungarian": null,
+    "max_repeated_word_trigram": null,
+    "directive_or_protocol_fragment": null
   }
 }

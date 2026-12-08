@@ -2417,3 +2417,13 @@ floors. G121 remains inconclusive; the two experiments changed both
 samples and step count, not one factor in isolation.
 [Evidence](../WORK-0006-private-shared-learning/qwen-four-step-synthetic-20261208.md).
 No utility, deployment, privacy or device proof. Next meeting after 126.
+
+## Iteration 125 - WORK-0015 restore the separate G01 phone quality observation
+
+The December exact-APK lifecycle smoke now records the original
+`Hogy vagy?` regression separately, using local coherence, repetition
+and fragment observations with no raw answer. Older lifecycle receipts
+still work but cannot certify greeting quality or LAN. No December
+physical result, diagnosis or fix inferred from the prior A72 CLI.
+[Procedure](../WORK-0015-android-local-inference/android-offline-ui-smoke-20261208.md).
+Next meeting after iteration 126.

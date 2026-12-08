@@ -12,6 +12,36 @@ KEYS = {"schema_version", "apk_sha256", "certificate_sha256", "install_binding",
         "device_kind", "device_family", "api_level", "offline_throughout", "cancel_phase", "steps"}
 BINDINGS = ("fresh_install_verified_apk", "installed_apk_bytes_verified", "unverified", "conflict")
 PHASES = ("preparing", "running", "not_observed")
+GREETING_FIELDS = {"fixture_id", "completion", "short_coherent_hungarian",
+                   "max_repeated_word_trigram", "directive_or_protocol_fragment"}
+GREETING_OUTCOMES = ("completed", "timed_out", "error", "not_run")
+
+
+def classify_greeting(greeting, scope_reasons):
+    """Classify a manual G01 report separately from the lifecycle verdict."""
+    if type(greeting) is not dict or set(greeting) != GREETING_FIELDS:
+        raise ValueError("invalid_greeting_fields")
+    completion = greeting["completion"]
+    if greeting["fixture_id"] != "G01" or completion not in GREETING_OUTCOMES:
+        raise ValueError("invalid_greeting_fixture_or_completion")
+    coherent = greeting["short_coherent_hungarian"]
+    repeated = greeting["max_repeated_word_trigram"]
+    leak = greeting["directive_or_protocol_fragment"]
+    if any(v is not None and type(v) is not bool for v in (coherent, leak)):
+        raise ValueError("invalid_greeting_flags")
+    if repeated is not None and (type(repeated) is not int or not 0 <= repeated <= 16384):
+        raise ValueError("invalid_greeting_trigram_count")
+    if completion != "completed" and any(v is not None for v in (coherent, repeated, leak)):
+        raise ValueError("greeting_metrics_without_completion")
+    if completion == "not_run":
+        return "not_run"
+    if scope_reasons:
+        return "inconclusive"
+    if completion != "completed" or coherent is False or leak is True or (repeated is not None and repeated >= 3):
+        return "failed"
+    if any(v is None for v in (coherent, repeated, leak)):
+        return "inconclusive"
+    return "operator_reported_pass"
 
 
 def unique_object(pairs):
@@ -25,7 +55,7 @@ def unique_object(pairs):
 
 def classify(observation):
     """Report observed coverage, never authenticate an operator or device."""
-    if type(observation) is not dict or set(observation) != KEYS:
+    if type(observation) is not dict or set(observation) not in (KEYS, KEYS | {"greeting_g01"}):
         raise ValueError("invalid_fields")
     if type(observation["schema_version"]) is not int or observation["schema_version"] != 1:
         raise ValueError("unsupported_schema")
@@ -71,7 +101,9 @@ def classify(observation):
         status = "inconclusive"
     else:
         status = "operator_reported_pass"
-    return {"status": status, "reasons": reasons, "failed_steps": failed,
+    greeting_status = (classify_greeting(observation["greeting_g01"], reasons)
+                       if "greeting_g01" in observation else "not_provided")
+    return {"status": status, "greeting_g01_status": greeting_status, "reasons": reasons, "failed_steps": failed,
             "missing_steps": missing, "cancel_phase": phase,
             "scope": "exact APK manual offline UI smoke; not independent device attestation"}
 
@@ -79,6 +111,8 @@ def classify(observation):
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("observation", type=Path)
+    parser.add_argument("--require-greeting", action="store_true",
+                        help="also require an independent passing G01 operator report")
     args = parser.parse_args()
     try:
         with args.observation.open("rb") as source:
@@ -91,7 +125,15 @@ def main():
         print(json.dumps({"status": "invalid_observation"}))
         return 2
     print(json.dumps(result, sort_keys=True))
-    return {"operator_reported_pass": 0, "failed": 1, "inconclusive": 3}[result["status"]]
+    lifecycle = result["status"]
+    if args.require_greeting:
+        greeting = result["greeting_g01_status"]
+        if "failed" in (lifecycle, greeting):
+            return 1
+        if lifecycle == greeting == "operator_reported_pass":
+            return 0
+        return 3
+    return {"operator_reported_pass": 0, "failed": 1, "inconclusive": 3}[lifecycle]
 
 
 if __name__ == "__main__":

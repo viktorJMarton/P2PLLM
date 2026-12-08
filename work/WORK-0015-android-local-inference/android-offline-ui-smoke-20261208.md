@@ -52,6 +52,30 @@ The AI tab is already local; no provider toggle is needed.
    Pass if a new nonblank answer completes within 180 seconds without
    prior output reappearing.
 
+## Separate G01 greeting verdict
+
+After offline relaunch, run the fixed prompt **Hogy vagy?** once on the same
+verified install. Do not retry until it passes. On a completed response within
+180 seconds, locally decide whether it is a short, coherent Hungarian reply
+to the greeting: a natural brief answer or greeting back, in at most two short
+sentences, without unrelated content. Also note whether it exposes
+`/no`, `/no_think`, protocol or thought delimiters. Count the largest
+number of times any three consecutive normalized words recur (lowercase,
+punctuation ignored, overlapping windows counted). Zero is valid for fewer
+than three words; count three or greater fails the existing repetition
+criterion. If a rating or count is uncertain, use null rather than guessing.
+Do not copy the displayed answer into the report.
+
+Record only the template's `greeting_g01` fields. On timeout, crash or runtime
+error use `timed_out` or `error` with null answer fields. If not attempted,
+use `not_run`, not failure. A pass requires the verified physical/offline
+artifact scope and all three passing observations. A successful lifecycle
+can coexist with failed G01 and vice versa. Older receipts without this
+block remain valid for lifecycle only. This is the one
+[original blocking greeting](../WORK-0002-model-accelerator-baseline/quality-review-20261024.md),
+not a bilingual quality score. October's result and December's unchanged
+model/tokenizer do not establish December behavior.
+
 Record a witnessed crash, error or timeout on a started applicable step
 as failed; never fill unobserved steps with guessed outcomes. If exact
 installed provenance, supported hardware or offline controls are
@@ -70,4 +94,10 @@ python3 tools/check_android_offline_ui_smoke.py observation.json
 Exit 0 means the supplied fields describe an operator-reported pass,
 1 a failed in-scope step, 2 malformed input, and 3 inconclusive. The
 checker does not communicate with a device or authenticate reports.
+The JSON always keeps `status` (lifecycle) and `greeting_g01_status`
+separate. Use the same command with `--require-greeting` when you need
+both: exit 0 only for both reported passes, 1 for an observed failure,
+2 malformed, and 3 incomplete. The separate LAN summary does not
+promote or replace either result; its existing exit codes still cover
+only the lifecycle and standalone LAN reports.
 Nothing in the template is evidence that a phone was tested.
