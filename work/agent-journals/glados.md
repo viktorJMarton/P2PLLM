@@ -1707,3 +1707,15 @@ Actual read-only Research and Math responses to G84-Q1–Q4 are
 summarized in the [handoff](../WORK-0003-privacy-primitive-selection/mascot-stage-b-agent-handoff-20261208.md)
 with implications for the first run. G84-Q5 and qualified review
 remain open. Next meeting after iteration 87.
+
+## Iteration 86 - WORK-0003 stage fresh offline TLS role state
+
+Run `goal-mascot-lab-tls-state-20261208` on
+`87e1cf88110b36cb26ffa812350e0aac85992188`. The
+[TLS staging evidence](../WORK-0003-privacy-primitive-selection/mascot-lab-tls-state-20261208.md)
+verified two independent offline local identities and exact per-role
+trust/key arrangements under the socket guard. This advances the
+Research G84-Q2 recommendation but does not establish handshake,
+party isolation or required integrity checks. Default execution
+environment refused ptrace; no party was launched. Next meeting
+after iteration 87.
