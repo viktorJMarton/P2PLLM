@@ -947,6 +947,11 @@
       "sha256": "c4390b1af65d92d739923f6e0b557edfd87c90633d6b09daf984442ef83e9c3d"
     },
     {
+      "path": "tests/test_archived_qwen_pilot_linux.py",
+      "bytes": 3578,
+      "sha256": "0208780150b53f13f3c049aad5b6fd458d0218959c0a1890f1bf5f186aaf122d"
+    },
+    {
       "path": "tests/test_audit_archived_qwen_operator_coverage.py",
       "bytes": 1569,
       "sha256": "54bdf0354be7b2eb863fc0dcad6ff6a11dd3c65ba0240d473e3e2d2a511ca18e"
@@ -1458,8 +1463,8 @@
     },
     {
       "path": "tools/check_archived_qwen_greeting_linux.py",
-      "bytes": 10446,
-      "sha256": "2b474852cc95b62ec7e8e87b30d666d2f86e7f1b13d1c17bf48e08286329ba26"
+      "bytes": 11043,
+      "sha256": "f979d3d779318a82e6a4e0ae4c3c187a14766c6dc8a913f44d2b4160b6fc96fc"
     },
     {
       "path": "tools/check_dev_confirm_blind_review.py",
@@ -1907,6 +1912,11 @@
       "sha256": "7cf4107733862a8071a6a3127e1f4d17a551018265338844ffbdfe3cccc6cbb4"
     },
     {
+      "path": "tools/run_archived_qwen_pilot_linux.py",
+      "bytes": 6028,
+      "sha256": "032376a015322109b07aeddccf8e663a5e7efd6ce700f2e86eb702baa8d3a45f"
+    },
+    {
       "path": "tools/run_checks.py",
       "bytes": 15943,
       "sha256": "585bf4d71705aafe0d347c290092bd9227d3562dc4b01dd2d4a60b4217958429"
@@ -2077,14 +2087,24 @@
       "sha256": "b9bf831cdee8984a3d8afc99c6131e982e9b3158b46cbd286c77f5b3021de0c5"
     },
     {
+      "path": "work/WORK-0002-model-accelerator-baseline/archived-qwen-pilot-linux-20261208.json",
+      "bytes": 23808,
+      "sha256": "9a2e71d7da2868fc3a93610852937e190b6cde9ef1f18b4214efd1430e1a49dc"
+    },
+    {
+      "path": "work/WORK-0002-model-accelerator-baseline/archived-qwen-pilot-linux-20261208.md",
+      "bytes": 3491,
+      "sha256": "ff41b6f87da8ef109dbc7d33cfea0babd92a30387e157205eb2e45711527078e"
+    },
+    {
       "path": "work/WORK-0002-model-accelerator-baseline/brief.md",
-      "bytes": 3924,
-      "sha256": "3451b1d182c561dfcf09ba4a6cc19f75701a29a0f0b3bc9403506f841b279b70"
+      "bytes": 4084,
+      "sha256": "d056db433063e63fdc7fb551176d7f4c7111a932c56a63517c7beccdb61c5dfc"
     },
     {
       "path": "work/WORK-0002-model-accelerator-baseline/events.jsonl",
-      "bytes": 3177,
-      "sha256": "fe12ee36477a9641175d2dca446ac3d6c5ad0253672b9e5c79f4a0a03a20b0ea"
+      "bytes": 3916,
+      "sha256": "353a6c1f6eb74ee0e3d43430c0995dc670873630a5529693cbe2d280bf69b89c"
     },
     {
       "path": "work/WORK-0002-model-accelerator-baseline/evidence.md",
@@ -3503,8 +3523,8 @@
     },
     {
       "path": "work/agent-journals/glados.md",
-      "bytes": 211008,
-      "sha256": "a605c914e737e3681ce9f308c189c8d7a906ec4da9a30c31a7ba63e7a3a09a31"
+      "bytes": 211802,
+      "sha256": "325ae11f173ac0cce6196dc4d86831544a935b02efeaf1bea3d823ac6b577745"
     },
     {
       "path": "work/agent-journals/hive-review.md",

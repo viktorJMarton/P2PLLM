@@ -1,4 +1,4 @@
-"""Run only the public G01 greeting with the exact archived Android model on Linux."""
+"""Run one frozen public pilot case with the exact archived Android model on Linux."""
 
 import argparse
 from collections import Counter
@@ -20,6 +20,7 @@ import zipfile
 
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT))
+from tools import quality_pilot as pilot
 from tools.quality_reference import rendered_greeting, text_digest
 from tools.recover_archived_android_assets import ARCHIVED_INPUTS, digest_sized
 
@@ -114,11 +115,11 @@ def quiet_native(missing):
             thread.join()
 
 
-def summarize(pieces):
+def summarize(pieces, case=None):
     decoded = "".join(pieces)
     marker = MARKER.search(decoded)
     text = (decoded[:marker.start()] if marker else decoded).strip()
-    if not text:
+    if not text and (case is None or case["id"] == "G01"):
         raise CheckError("empty_decoded_answer")
     words = re.findall(r"\w+", text.casefold())
     counts = Counter(zip(words, words[1:], words[2:]))
@@ -131,18 +132,24 @@ def summarize(pieces):
         "directive_or_protocol_fragment": bool(re.search(r"/no(?:_think)?\b|<\||\|>|</?think>", text, re.I)),
         "decoded_marker_seen": marker is not None,
         "coherence": "not_rated",
+        **({"deterministic_match": pilot.deterministic_check(case, text)} if case is not None else {}),
     }
 
 
-def observe(model_dir, wheel, result, profile, missing):
+def observe(model_dir, wheel, result, profile, missing, case_id="G01"):
     if model_dir.is_symlink() or not model_dir.is_dir():
         raise CheckError("expected_pinned_model_directory")
     result["phase"] = "validate_assets"
     result["input_sha256"] = {name: checked_file(model_dir / name, pin) for name, pin in ARCHIVED_INPUTS.items()}
-    prompt = rendered_greeting(ROOT)
-    if text_digest(prompt) != PROMPT_HASH:
+    cases = {case["id"]: case for case in pilot.load_cases(ROOT)}
+    if case_id not in cases:
+        raise CheckError("unknown_fixture")
+    case = cases[case_id]
+    prompt = pilot.render_case(case)
+    fixture_hash = text_digest(prompt)
+    if case_id == "G01" and (fixture_hash != PROMPT_HASH or prompt != rendered_greeting(ROOT)):
         raise CheckError("fixture_digest_mismatch")
-    result.update(phase="validate_runtime", fixture_id="G01", fixture_sha256=PROMPT_HASH)
+    result.update(phase="validate_runtime", fixture_id=case_id, fixture_sha256=fixture_hash)
     size, digest, member_count = verified_runtime(wheel)
     result.update(wheel_sha256=WHEEL[1], native_binding_sha256=digest, native_binding_bytes=size,
                   verified_wheel_members=member_count, python=platform.python_version(),
@@ -194,7 +201,7 @@ def observe(model_dir, wheel, result, profile, missing):
         elapsed = time.monotonic() - start
     if len(stats) != 2 or not pieces:
         raise CheckError("missing_or_invalid_stats")
-    result.update(summarize(pieces))
+    result.update(summarize(pieces, case))
     result.update(phase="complete", status="observed", elapsed_seconds=round(elapsed, 6),
                   runner_prompt_tokens=stats[0], runner_generated_stat=stats[1], callback_chunks=len(pieces))
     # Neither a marker nor this runner's counters establish Android's stop
@@ -205,15 +212,16 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--model-dir", required=True, type=Path)
     parser.add_argument("--wheel", required=True, type=Path)
+    parser.add_argument("--case-id", default="G01", choices=pilot.CASE_IDS)
     parser.add_argument("--profile", default="stock_wheel", choices=(
         "stock_wheel", "wheel_with_quantized_registration", "wheel_with_quantized_and_custom_registration"))
     args = parser.parse_args()
     missing = set()
     result = {"schema_version": 1, "scope": "linux_x86_64_wheel_runner_not_android_or_quality_acceptance",
               "status": "failed", "phase": "preflight", "raw_answer_saved": False,
-              "profile": args.profile}
+              "profile": args.profile, "fixture_id": args.case_id}
     try:
-        observe(args.model_dir, args.wheel, result, args.profile, missing)
+        observe(args.model_dir, args.wheel, result, args.profile, missing, args.case_id)
     except CheckError as error:
         result["error"] = str(error)
     except UnicodeError:

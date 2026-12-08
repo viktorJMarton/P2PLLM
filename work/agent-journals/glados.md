@@ -2471,3 +2471,15 @@ answer bytes (258 bytes, count 38). See the [bounded observations and
 receipts](../WORK-0002-model-accelerator-baseline/archived-qwen-greeting-linux-20261208.md).
 No APK or phone ran. Keep the current G01 phone gate and candidate quality
 comparison separate. Next meeting after 129.
+
+## Iteration 128 - WORK-0002 measure the full fixed pilot on the exact packaged Qwen
+
+Used the G127 host path and exact same assets for the existing G01/HU01–HU12
+pilot, two sequential runs with a fresh process per case. Both finished all
+13 cases with byte-identical sanitized outputs: 0/7 exact/JSON checks passed,
+six cases repeated, no directive/protocol flag. The other six require human
+review; the earlier FP32 2/7 is a distinct reference, not a causal quantization
+comparison. G01 matches the G127 host digest; no test of the December APK or
+Android hardware was inferred. The [full pilot receipt](../WORK-0002-model-accelerator-baseline/archived-qwen-pilot-linux-20261208.md)
+is the unchanged-model host baseline for a separately pinned candidate.
+Next meeting after iteration 129.
