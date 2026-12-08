@@ -183,8 +183,13 @@
     },
     {
       "path": "android/app/src/main/java/org/p2pai/app/LocalInference.kt",
-      "bytes": 8600,
-      "sha256": "103361832358f99aeff2c2e78dc932281b987e367493c14cbca2647a52825907"
+      "bytes": 8098,
+      "sha256": "f40368ca87a017c94cadc2bfb7f05eb543d63023b811458f9176cf0feefbe0c8"
+    },
+    {
+      "path": "android/app/src/main/java/org/p2pai/app/LocalInferencePrompt.kt",
+      "bytes": 1214,
+      "sha256": "8345ae90e36664d87932b89645a785364f9bf254388aa207c0942b89db99797a"
     },
     {
       "path": "android/app/src/main/java/org/p2pai/app/MainActivity.kt",
@@ -193,8 +198,8 @@
     },
     {
       "path": "android/app/src/main/java/org/p2pai/app/OperatorShell.kt",
-      "bytes": 15400,
-      "sha256": "73f846c7dc5df0ec91ec3427cf8e6e6bca324c628e2c36cf64485b0b49cc6525"
+      "bytes": 15792,
+      "sha256": "a49d39765ca9b717b9699f5fa46033762e0a9ef7efbdb77044cf2ea28a00f973"
     },
     {
       "path": "android/app/src/main/java/uniffi/p2p_android_bridge/p2p_android_bridge.kt",
@@ -837,6 +842,11 @@
       "sha256": "50bfd7440cbbe68a74fb00d5f67a80bd3db13a8b6bacfa5f923015733a59f0ac"
     },
     {
+      "path": "tests/android-host/LocalInferencePromptHostCheck.kt",
+      "bytes": 1638,
+      "sha256": "c42a5878d955dc2ca81f1a529419fe626e300262733cd3a1de029315f51f07ee"
+    },
+    {
       "path": "tests/conformance-matrix.md",
       "bytes": 3938,
       "sha256": "f81bfa9491defc4d89882520cc3136c80c7ee8e5e570993b5e09d2a3010dba9f"
@@ -1442,6 +1452,11 @@
       "sha256": "6ca55020adabacda11be4a4e136d912042e9a481ecaab5584b2051f5d70e3f24"
     },
     {
+      "path": "tools/check_local_inference_prompt_host.sh",
+      "bytes": 1667,
+      "sha256": "38d3454528a89b50f2f045400bfa2ee0060fb8b8cb4e44f972f42fb02df386f2"
+    },
+    {
       "path": "tools/check_mascot_libote_config.py",
       "bytes": 3783,
       "sha256": "4c6623cc81791b55fa00b0771275395f8ebf9788edab080072da0d2f293cab23"
@@ -1983,8 +1998,8 @@
     },
     {
       "path": "work/INDEX.md",
-      "bytes": 5528,
-      "sha256": "ee741cfd39322d1e4592177979e29c8b3370774d7b05c982b7eef90a33413335"
+      "bytes": 5684,
+      "sha256": "26294484250985b99443b8bdbe3d076f2ed258aa21ceed50c0a5345302af076c"
     },
     {
       "path": "work/PACKAGE-BUILD.md",
@@ -3267,6 +3282,11 @@
       "sha256": "5c16ec171a68e571d00a8e4e29201fcacf4e83da6cd7c1f988630f1243f1215a"
     },
     {
+      "path": "work/WORK-0015-android-local-inference/android-local-prompt-limit-20261208.md",
+      "bytes": 2619,
+      "sha256": "d1a21965ba8825182827f3856ca75dfec80646a8a96cae1645a39ee02dc9d93e"
+    },
+    {
       "path": "work/WORK-0015-android-local-inference/android-native-jni-object-20261208.md",
       "bytes": 2610,
       "sha256": "4b4b51597114f03e5519f2331217cf039a4e8f7c8a192917019d5b9e1f8810ce"
@@ -3348,8 +3368,8 @@
     },
     {
       "path": "work/WORK-0015-android-local-inference/events.jsonl",
-      "bytes": 11649,
-      "sha256": "e30bc00963d1eca7f932e26dfea49356144afca135b765de052a9c84fd560bbc"
+      "bytes": 12312,
+      "sha256": "2f593f17d342694f4bd8264325927220170a4efaf6241fcab884418edc5d114d"
     },
     {
       "path": "work/WORK-0015-android-local-inference/evidence.md",
@@ -3403,8 +3423,8 @@
     },
     {
       "path": "work/agent-journals/glados.md",
-      "bytes": 202206,
-      "sha256": "d0b7bdd2e52b400cc36bd1fad62045c722cb77a7c2af8d9b17d19b5db70514d7"
+      "bytes": 202793,
+      "sha256": "4e5f05d361786fa045c98466712c08bea6d1f5f7cca2ffd436f70ce26658891f"
     },
     {
       "path": "work/agent-journals/hive-review.md",

@@ -18,19 +18,6 @@ internal object LocalInferenceNative {
     external fun cancel(requestId: Long)
 }
 
-internal enum class InferencePhase { IDLE, PREPARING, RUNNING, COMPLETED, CANCELLED, ERROR }
-
-internal data class InferenceState(
-    val prompt: String = "",
-    val answer: String = "",
-    val phase: InferencePhase = InferencePhase.IDLE,
-    val progress: Int = 0,
-    val error: String? = null,
-    val stopping: Boolean = false,
-) {
-    val busy: Boolean get() = phase == InferencePhase.PREPARING || phase == InferencePhase.RUNNING
-}
-
 // Process ownership prevents Activity recreation from opening or recovering live work.
 // State contains chat only in memory; no SavedStateHandle, file or diagnostic logging.
 internal object LocalInferenceController {
@@ -44,17 +31,15 @@ internal object LocalInferenceController {
         private set
 
     fun editPrompt(value: String) {
-        if (!active && value.length <= 1024 && value.toByteArray(Charsets.UTF_8).size <= 1024) {
-            state = state.copy(prompt = value, error = null)
-        }
+        if (!active) state = state.withPromptEdit(value)
     }
 
     fun generate(context: Context) {
-        if (active) return
+        if (active || !state.canSubmitPrompt) return
         val prompt = state.prompt
         if (prompt.isBlank() || prompt.indexOf('\u0000') >= 0 || prompt.contains("<|") ||
             prompt.contains("|>") || prompt.contains("<think>") || prompt.contains("</think>") ||
-            prompt.toByteArray(Charsets.UTF_8).size > 1024
+            prompt.toByteArray(Charsets.UTF_8).size > LOCAL_PROMPT_MAX_UTF8_BYTES
         ) {
             state = state.copy(phase = InferencePhase.ERROR,
                 error = "Adj meg legfeljebb 1024 UTF-8 bájtnyi kérdést, vezérlőjelölők nélkül.")

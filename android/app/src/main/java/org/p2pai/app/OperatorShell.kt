@@ -168,12 +168,21 @@ private fun LocalInferencePanel(
             onValueChange = onEditPrompt,
             enabled = !state.busy,
             label = { Text("Kérdés") },
-            supportingText = { Text("${state.prompt.toByteArray(Charsets.UTF_8).size} / 1024 UTF-8 bájt") },
+            isError = state.rejectedOversizeEdit,
+            supportingText = {
+                if (state.rejectedOversizeEdit) {
+                    Text("A szöveg túl hosszú. A kérdés változatlan maradt. " +
+                        "A küldéshez szerkeszd vagy cseréld le a mezőben lévő szöveget.")
+                } else {
+                    Text("${state.prompt.toByteArray(Charsets.UTF_8).size} / " +
+                        "$LOCAL_PROMPT_MAX_UTF8_BYTES UTF-8 bájt")
+                }
+            },
             minLines = 3,
             maxLines = 6,
             modifier = Modifier.fillMaxWidth(),
         )
-        Button(onClick = onGenerate, enabled = !state.busy && state.prompt.isNotBlank(),
+        Button(onClick = onGenerate, enabled = state.canSubmitPrompt,
             modifier = Modifier.fillMaxWidth().heightIn(min = 48.dp)) {
             Text("Válasz kérése")
         }

@@ -2365,3 +2365,13 @@ the absolute separation floor but missed the relative floor.
 [Evidence](../WORK-0006-private-shared-learning/qwen-two-step-20261208.md).
 Retain inconclusive status and fixed thresholds. No public utility,
 privacy, Android or activation inference. Next meeting after 123.
+
+## Iteration 122 - WORK-0015 prevent stale local AI request on oversize paste
+
+The known bounded-input UX problem now has a specific field error and
+blocks both the ask button and the controller from submitting the old
+prompt after a rejected edit. Valid edits clear the flag. The byte limit,
+native boundary, model and data handling are unchanged. This addresses
+input submission only, not the owner-reported Qwen greeting repetition.
+[Evidence](../WORK-0015-android-local-inference/android-local-prompt-limit-20261208.md).
+No device execution or new delivery. Next meeting after 123.
