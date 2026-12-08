@@ -1864,3 +1864,15 @@ Research recommendations, not new peer-journal edits, approvals or qualified
 review. Kernel time excludes validation, allocation and end-to-end remote
 cost. Source-level and offline verification do not waive endpoint, identity,
 live OT/MAC or output provenance gates. Next meeting after iteration 96.
+
+## Iteration 94 - WORK-0006 verify worker update reproducibility across processes
+
+Run `goal-freeze-a-process-replay-20261208` on
+`fdb1ea089fbf3391574b6c52c43334472ebaf327`. Two new pinned Qwen processes
+each ran a distinct fixed public training shard. A third independently
+replayed the two fits and produced the historical merge hash. Worker B
+hashes matched the reference; individual B bytes did not leave the
+processes. See [evidence](../WORK-0006-private-shared-learning/qwen-freeze-a-process-replay-20261208.md).
+This was not actual device federation, a fresh quality result, privacy proof
+or qualified review. Meeting after iteration 96. Preserve G93 hardware and
+source-provenance gates.

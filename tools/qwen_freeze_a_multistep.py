@@ -51,6 +51,30 @@ def comparisons(truth, predictions):
     return outputs
 
 
+def fit_adapter(torch, model, adapter, b0, rows):
+    if not rows:
+        raise ref.CheckError("no_valid_supervised_tokens")
+    def assign(b):
+        with torch.no_grad():
+            adapter.b.copy_(b)
+
+    assign(b0)
+    exposure = 0
+    for _ in range(STEPS):
+        grad_sum = torch.zeros_like(b0)
+        for _, _, prefix, target in rows:
+            logits = one.final_prefix_logits(torch, model, prefix).unsqueeze(0)
+            label = torch.tensor([target], dtype=torch.long, device="cpu")
+            loss = torch.nn.functional.cross_entropy(logits, label, reduction="sum")
+            (grad,) = torch.autograd.grad(loss, adapter.b)
+            if not torch.isfinite(grad).all().item() or not torch.isfinite(loss).item():
+                raise ref.CheckError("nonfinite_public_loss_or_gradient")
+            grad_sum += grad
+            exposure += 1
+        assign(adapter.b.detach() - RATE * (grad_sum / len(rows)))
+    return adapter.b.detach().clone(), exposure
+
+
 def measure(data_root, model_root, report):
     import resource
 
@@ -90,23 +114,7 @@ def measure(data_root, model_root, report):
             return dev.predict_dev(truth, dev_rows, predict)
 
     def fit(rows):
-        if not rows:
-            raise ref.CheckError("no_valid_supervised_tokens")
-        assign(b0)
-        exposure = 0
-        for _ in range(STEPS):
-            grad_sum = torch.zeros_like(b0)
-            for _, _, prefix, target in rows:
-                logits = one.final_prefix_logits(torch, model, prefix).unsqueeze(0)
-                label = torch.tensor([target], dtype=torch.long, device="cpu")
-                loss = torch.nn.functional.cross_entropy(logits, label, reduction="sum")
-                (grad,) = torch.autograd.grad(loss, adapter.b)
-                if not torch.isfinite(grad).all().item() or not torch.isfinite(loss).item():
-                    raise ref.CheckError("nonfinite_public_loss_or_gradient")
-                grad_sum += grad
-                exposure += 1
-            assign(adapter.b.detach() - RATE * (grad_sum / len(rows)))
-        return adapter.b.detach().clone(), exposure
+        return fit_adapter(torch, model, adapter, b0, rows)
 
     start = time.monotonic()
     report["phase"] = "unchanged_dev"
