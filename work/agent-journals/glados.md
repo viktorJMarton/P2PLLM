@@ -1982,3 +1982,13 @@ recreated the earlier in-process digest, with no adapter on disk or peer
 transport. This does not establish privacy, model improvements, app
 activation, or device acceptance. Next: measure held-out utility only with
 eligible frozen inputs, keep physical gates separate. Next meeting after 102.
+
+## Iteration 101 - WORK-0015 recover the exact current Android model inputs
+
+Run `goal-android-archive-input-recovery-20261208` on
+`f9dca07baed25eead01513cdf79e4c1e4227f642`. Reconstructed the historical APK
+from six Drive parts after the whole-file transfer cap, verified its exact
+SHA-256 and [recovered only the two pinned build inputs](../WORK-0015-android-local-inference/archived-model-input-recovery-20261208.md).
+Both recovered file hashes matched. No code pulled from the APK, no new
+package or phone run, and no model quality change. Next: port/verify fresh
+native and Android build prerequisites. Next meeting after iteration 102.
