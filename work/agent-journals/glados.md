@@ -1941,3 +1941,32 @@ as the desktop preflight. The host tests passed, regeneration produced
 identical Kotlin bindings and the Android ABI shared library linked.
 No new capability, APK, device result, approval or independent review.
 Next meeting after iteration 99.
+
+## Iteration 99 - WORK-0002 recalculate the archived phone benchmark offline
+
+Run `goal-a72-receipt-summary-20261208` on
+`996dcce3b168fd9ff10d4a8c2f5e423dd66f5be1`. The
+[summary](../WORK-0002-model-accelerator-baseline/evidence.md#archived-a72-measurement-summary-2026-12-08-utc)
+derives separate load, first-token, count and decode measures from the
+original receipt, not from a new phone run. The separate October APK
+smoke, current APK, target speed and private LAN are not interchangeable.
+
+## Meeting after iteration 99 - handset observations and independent gates
+
+Read on 2026-12-08 UTC. Math's G39-Q3 requires physical cache acceptance;
+Research's ROOT-Q2 bars promoting a synthetic protocol result to private use.
+Both checked-in peer journals are unchanged since the previous meeting.
+
+- Read: work/agent-journals/math.md | bytes: 14861 | sha256: 247221b7d87a7f7afc8030cddf399dbd48e5dc399e30fd7eb093099b155b6cf1
+- Read: work/agent-journals/research.md | bytes: 13013 | sha256: 06e0deb098d2819b93ce06e1799498c8dc0f213f5d35ecd7153b273311e51fd7
+
+| ID | WORK | Coordinator question | Respondent | Status and next action |
+| --- | --- | --- | --- | --- |
+| G99-Q1 | WORK-0002 | Which statistics are supportable from the three short A72 trials? | Math | Answered directly: median 21.679 and range 21.642–21.860 tok/s, three observations rather than 189 independent tokens; keep load, first token, decode window, conditions and failures separate. No significance or thermal claim. |
+| G99-Q2 | WORK-0015/WORK-0004 | How should current APK smoke, the A72 benchmark and LAN acceptance be separated? | Research | Answered directly: current APK hash/signer and synthetic task on an authorized phone; separately verified A72 and fixed benchmark pins; LAN requires two independent hosts and route evidence, with ADB only for launch. |
+| G99-Q3 | WORK-0002 | Which authorized A72 and exact archived artifacts are currently reachable for a repeat? | Android/testing | Open: no new attached handset or verified artifacts; retain the archived observations without a current run. |
+| G99-Q4 | WORK-0007 | Can an authorized generic ARM64 handset verify the current native status bridge with an actual APK? | Android/testing | Open: build/link is not app/device acceptance; use a fixed synthetic fixture and never treat generic hardware as A72. |
+| G99-Q5 | WORK-0004 | Which lab owner can supply separate Android and Linux endpoints on the same agreed private LAN? | Android/protocol | Open: no new authorized pair identified, do not substitute lab streaming. |
+
+Q1 and Q2 are direct responses, not product approval or independent review
+of the change. Next meeting after iteration 102.

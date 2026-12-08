@@ -993,8 +993,8 @@
     },
     {
       "path": "tests/test_phone_benchmark.py",
-      "bytes": 18989,
-      "sha256": "5d85ca9264967ddd4be9ae6371874dd4fb1a8d98480393442638588b8a2e0c64"
+      "bytes": 21249,
+      "sha256": "debece0fdbca2b7b058d1f406189b3e7bb9978d93209e1f64184e409591ee5e0"
     },
     {
       "path": "tests/test_plan_noise_android_pair.py",
@@ -1438,8 +1438,8 @@
     },
     {
       "path": "tools/phone_benchmark.py",
-      "bytes": 22919,
-      "sha256": "a36fb2a3d96a1daeaf3c65f26768bb0fa3ac88f03249472c9d4df9c7bdb9968a"
+      "bytes": 25967,
+      "sha256": "3e63a2ddf82ab510ce7f0d9a72584d10cf0affa3f1e0077bcecaa8943f5812a7"
     },
     {
       "path": "tools/plan_noise_android_pair.py",
@@ -1828,13 +1828,13 @@
     },
     {
       "path": "work/WORK-0002-model-accelerator-baseline/events.jsonl",
-      "bytes": 1959,
-      "sha256": "203e68b3df64084988f07c6a21b0e886cb5fcaadc8270dcadbc3a9e0ebf6c945"
+      "bytes": 2443,
+      "sha256": "f2442f807f9241f1eb3b91a03ef3eaafabc06023e9a6e7232d808cbd79ab6e08"
     },
     {
       "path": "work/WORK-0002-model-accelerator-baseline/evidence.md",
-      "bytes": 21945,
-      "sha256": "8d102b28db92c604b84531b38f09cb6f2dc5c72028f9e2afc58950c5070e2ee5"
+      "bytes": 23538,
+      "sha256": "f8d9745680bb85b00fe056844e344a345b1fc1e8c662b79ba3f007d8e6355dad"
     },
     {
       "path": "work/WORK-0002-model-accelerator-baseline/greeting-observation.json",
@@ -3018,8 +3018,8 @@
     },
     {
       "path": "work/agent-journals/glados.md",
-      "bytes": 166253,
-      "sha256": "176b972c5e62e92b8f84d6d6bd21113c4e4c566da6cbb614140bc07bf408ed1d"
+      "bytes": 168934,
+      "sha256": "9e2d48e8d81a6f17d78c916aa06567ece7e9ffe541f5cbc315518fe9183ea296"
     },
     {
       "path": "work/agent-journals/hive-review.md",

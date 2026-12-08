@@ -344,5 +344,46 @@ class PhoneMeasurements(unittest.TestCase):
         self.assertIsNotNone(children[0].poll())
 
 
+class ReceiptSummary(unittest.TestCase):
+    receipt = Path(__file__).resolve().parents[1] / "work" / (
+        "WORK-0002-model-accelerator-baseline/phone-observations.json")
+
+    def test_exact_archived_observations_without_adb(self):
+        with patch.object(bench, "Adb", side_effect=AssertionError("No device access")):
+            summary = bench.read_summary(self.receipt)
+        self.assertEqual(summary["status"], "descriptive_only")
+        self.assertEqual([x["decode_loop_tokens"] for x in summary["trials"]], [63, 63, 63])
+        self.assertEqual([x["decode_window_ms"] for x in summary["trials"]], [2911, 2882, 2906])
+        self.assertEqual([x["runner_ttft_ms_excluding_load"] for x in summary["trials"]], [567, 224, 230])
+        self.assertAlmostEqual(summary["decode_tokens_per_second"]["median"], 21.6792842395)
+
+    def test_no_partial_data_or_inconsistent_metrics_are_summarized(self):
+        mutations = (
+            lambda r: r.update(run_kind="app_smoke"),
+            lambda r: r["trials"].pop(),
+            lambda r: r["trials"][1].update(index=1),
+            lambda r: r["trials"][0].update(adb_exit_code=1),
+            lambda r: r["trials"][0]["resource"].update(timed_out=True),
+            lambda r: r["trials"][0]["metrics"].update(load_ms=2),
+            lambda r: r["trials"][0]["observer"].update(prompt_eval_end_ms=0),
+        )
+        for mutate in mutations:
+            receipt = json.loads(self.receipt.read_text(encoding="utf-8"))
+            mutate(receipt)
+            with self.assertRaises(bench.MeasurementError):
+                bench.summarize_receipt(receipt)
+
+    def test_output_is_allowlisted_and_inputs_are_bounded(self):
+        receipt = json.loads(self.receipt.read_text(encoding="utf-8"))
+        receipt.update(raw_prompt="DO NOT COPY")
+        receipt["trials"][0]["observer"].update(decoded_output="DO NOT COPY")
+        self.assertNotIn("DO NOT COPY", json.dumps(bench.summarize_receipt(receipt)))
+        with tempfile.TemporaryDirectory() as root:
+            too_large = Path(root) / "oversize.json"
+            too_large.write_bytes(b" " * (1024 * 1024 + 1))
+            with self.assertRaisesRegex(bench.MeasurementError, "size limit"):
+                bench.read_summary(too_large)
+
+
 if __name__ == "__main__":
     unittest.main()

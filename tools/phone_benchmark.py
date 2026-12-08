@@ -13,6 +13,7 @@ import os
 from pathlib import Path
 import re
 import shlex
+import statistics
 import subprocess
 import sys
 import tempfile
@@ -96,6 +97,53 @@ def derive(stats, resource):
             "ttft_endpoint": "runner first-token timestamp before tokenizer decode/callback; not host arrival",
             "peak_rss_kib": memory, "memory_method": "Android wait4 child ru_maxrss; KiB",
             "launcher_wall_ms": wall}
+
+
+def summarize_receipt(receipt):
+    """Recalculate bounded observations without ADB or acceptance inference."""
+    if (not isinstance(receipt, dict) or type(receipt.get("schema_version")) is not int
+            or receipt["schema_version"] != 1 or receipt.get("work_id") != "WORK-0002"
+            or receipt.get("run_kind") != "phone_inference"
+            or receipt.get("status") != "incomplete"):
+        raise MeasurementError("Expected incomplete phone-inference receipt")
+    recipe, trials = receipt.get("recipe"), receipt.get("trials")
+    wanted = recipe.get("trials") if isinstance(recipe, dict) else None
+    if type(wanted) is not int or not 3 <= wanted <= 10 or not isinstance(trials, list) or len(trials) != wanted:
+        raise MeasurementError("Expected all scheduled phone trials")
+    rows = []
+    for index, trial in enumerate(trials, 1):
+        if (not isinstance(trial, dict) or type(trial.get("index")) is not int
+                or trial["index"] != index or trial.get("status") != "observed"
+                or type(trial.get("adb_exit_code")) is not int or trial["adb_exit_code"] != 0):
+            raise MeasurementError("Invalid or unsuccessful phone trial")
+        observer = trial.get("observer")
+        measures = derive(observer, trial.get("resource"))
+        if trial.get("metrics") != measures:
+            raise MeasurementError("Stored metrics differ from observer records")
+        rows.append({"index": index,
+                     "decode_loop_tokens": observer["generated_tokens"],
+                     "decode_window_ms": observer["inference_end_ms"] - observer["prompt_eval_end_ms"],
+                     "decode_tokens_per_second": measures["runner_decode_tokens_per_second"],
+                     "load_ms": measures["load_ms"],
+                     "runner_ttft_ms_excluding_load": measures["ttft_ms_excluding_load"],
+                     "peak_child_rss_kib": measures["peak_rss_kib"]})
+    rates = [row["decode_tokens_per_second"] for row in rows]
+    return {"schema_version": 1, "status": "descriptive_only",
+            "source": "saved_standalone_phone_runner_receipt",
+            "trials": rows,
+            "decode_tokens_per_second": {"min": min(rates), "median": statistics.median(rates), "max": max(rates)},
+            "token_count_semantics": measures["token_count_semantics"],
+            "ttft_endpoint": measures["ttft_endpoint"],
+            "limitations": ["no new device execution", "not UI timing",
+                            "no cache, backend, quality, LAN, or sustained-performance acceptance"]}
+
+
+def read_summary(path):
+    with Path(path).open("rb") as stream:
+        raw = stream.read(1024 * 1024 + 1)
+    if len(raw) > 1024 * 1024:
+        raise MeasurementError("Receipt exceeds size limit")
+    return summarize_receipt(read_json(raw))
 
 
 class Observer:
@@ -404,6 +452,7 @@ def main():
     parser.add_argument("--adb", default=str(ROOT / ".artifacts/toolchains/android-sdk/platform-tools/adb.exe"))
     sub = parser.add_subparsers(dest="action", required=True)
     sub.add_parser("probe").add_argument("--output", required=True)
+    sub.add_parser("summarize").add_argument("--receipt", required=True)
     build = sub.add_parser("build-helper")
     build.add_argument("--output", required=True)
     for action in ("run", "stage"):
@@ -412,6 +461,9 @@ def main():
         command.add_argument("--output", required=True)
     args = parser.parse_args()
     try:
+        if args.action == "summarize":
+            print(json.dumps(read_summary(args.receipt), allow_nan=False))
+            return 0
         if args.action == "build-helper":
             build_helper(args.output)
             return 0

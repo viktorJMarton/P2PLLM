@@ -347,3 +347,28 @@ The [opt-in measurement](linux-greedy-ttft-20261208.md) distinguishes first
 generated token, subsequent decode, load and process RSS on the same pinned
 Linux CPU reference. It is not the phone's TTFT, a model-quality change, or a
 different runtime's speedup.
+
+## Archived A72 measurement summary (2026-12-08 UTC)
+
+`python3 tools/phone_benchmark.py summarize --receipt work/WORK-0002-model-accelerator-baseline/phone-observations.json`
+recalculates the three historical rows offline from observer timestamps and
+successful child records. Each input must contain all scheduled trials, in order;
+stored metrics inconsistent with the observer are rejected. Only the derived
+fields are emitted. This checks internal consistency, not authenticity.
+
+The decode windows were 2911, 2882, and 2906 ms, each with 63 decoder-loop
+tokens. The median was 21.679 tokens/s (about 1301 tokens/min as a unit
+conversion). Fresh processes did not control the OS cache; these short trials
+do not establish sustained performance. The October 24
+[APK run](../WORK-0015-android-local-inference/evidence.md) established a separate
+bounded offline app path, not app throughput or the current build.
+
+A repeat of the old rate uses the same archived A72 runner, model, tokenizer,
+fixture and settings, with exact artifact hashes, verified model/OS and
+per-run timestamps, counts, power/thermal context, failures, load and runner
+TTFT. A current APK experiment instead records its own APK and test hashes,
+device and UI/app timing; it cannot be substituted into the runner table.
+A generic remote physical handset can smoke-test installation and basic
+offline JNI behavior, but cannot verify A72 speed or the
+[separate physical Android/Linux LAN gate](../WORK-0004-session-conformance/brief.md).
+The summary command did not run ADB or an APK. Review and current gates remain open.
