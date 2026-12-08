@@ -1919,3 +1919,14 @@ private use. The discussion below separately records actual new responses.
 G96-Q1 and Q2 are actual read-only responses, not updates to peer-owned
 journals, authorization, a source/rights decision, or qualified review.
 No decision on product readiness; next meeting after iteration 99.
+
+## Iteration 97 - WORK-0005 expose the fail-closed readiness check to desktop users
+
+Run `goal-privacy-cli-preflight-20261208` on
+`a5ef5c2fbcf7280eaca58681c4c2a2cdf17609b7`. The CLI
+[preflight](../WORK-0005-private-shared-compute/evidence.md) reports
+`PRIVACY_PROFILE_UNAVAILABLE` for both compute and learning without taking
+data or scheduling anything. Targeted binary tests and direct socket-denied
+invocations returned the expected exit status and response. No capability
+was approved or enabled. Backend, handset, and independent review remain
+open. Next meeting after iteration 99.

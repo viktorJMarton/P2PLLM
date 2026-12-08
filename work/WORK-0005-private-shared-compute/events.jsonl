@@ -1,1 +1,2 @@
 
+{"schema_version":1,"time":"2026-12-08T08:14:37+00:00","work_id":"WORK-0005","run_id":"goal-privacy-cli-preflight-20261208","role":"delivery-coordinator","event":"handoff","summary":"Desktop local capability check exercised with network restricted; private compute/learning remain unavailable and no job is created. No backend, device evidence or independent review.","evidence":["work/WORK-0005-private-shared-compute/evidence.md","crates/node-cli/src/main.rs","crates/node-cli/tests/cli.rs","crates/node-core/src/lib.rs"],"commit":null}

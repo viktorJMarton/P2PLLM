@@ -313,13 +313,13 @@
     },
     {
       "path": "crates/node-cli/src/main.rs",
-      "bytes": 1793,
-      "sha256": "0dfd566e3550502000eea7a84db23daeaaf18c6ad8ec3b1aeb98b2f9b94058f2"
+      "bytes": 2955,
+      "sha256": "0fd2a88987fe26ca06d9b3d8311bd52bafe364817f4446930df45649d519898a"
     },
     {
       "path": "crates/node-cli/tests/cli.rs",
-      "bytes": 5418,
-      "sha256": "608a00508e716db08d6a71cc79da153717dd3b74f1179d4e6d251826a06d01ca"
+      "bytes": 6787,
+      "sha256": "5a743c95bff1b4cce47c40da1200535c2f21b898e875e72bae12096327044ee3"
     },
     {
       "path": "crates/node-core/Cargo.toml",
@@ -328,8 +328,8 @@
     },
     {
       "path": "crates/node-core/src/lib.rs",
-      "bytes": 1558,
-      "sha256": "0931ba049d06f4a7210a41dc5bcb781aaa39706e1ad4021678805c71ca0bf42f"
+      "bytes": 2184,
+      "sha256": "65a035dc1c88c3165a3a5879f96c44a9f0a7a1fb256191e0af50e6c718d5868d"
     },
     {
       "path": "crates/node-core/src/tasks.rs",
@@ -568,8 +568,8 @@
     },
     {
       "path": "docs/security/privacy-profile-registry.md",
-      "bytes": 980,
-      "sha256": "6de8ff49a33ec8e1f44a33dcde5b77af1aa1f47ca8856ff9287065e7a92eb921"
+      "bytes": 1242,
+      "sha256": "9a616b3fae88676396a3b667bf29f6a87ca2deb9e3b185f3e8adefa9106d3b0f"
     },
     {
       "path": "docs/security/threat-model.md",
@@ -2193,13 +2193,13 @@
     },
     {
       "path": "work/WORK-0005-private-shared-compute/events.jsonl",
-      "bytes": 1,
-      "sha256": "01ba4719c80b6fe911b091a7c05124b64eeece964e09c058ef8f9805daca546b"
+      "bytes": 540,
+      "sha256": "d1b5b54e312a37fc366da95b8a98e5f4ca11f4c48f7a84d8aac5ff5a73cb9535"
     },
     {
       "path": "work/WORK-0005-private-shared-compute/evidence.md",
-      "bytes": 132,
-      "sha256": "c9ad63cb77d09b7b2bf2ca57c68a61eaeaef4dbaa7d6176a9efb47d28cce31a2"
+      "bytes": 1869,
+      "sha256": "cda2fec4efba2984c613172b0a5b1c06e38ad937486c2f1ae33eae6c02e30a0e"
     },
     {
       "path": "work/WORK-0005-private-shared-compute/hive-feasibility-plan.md",
@@ -3013,8 +3013,8 @@
     },
     {
       "path": "work/agent-journals/glados.md",
-      "bytes": 165056,
-      "sha256": "b3d0bf5d34080b867f8144c8ec0846797af36544c58cb0758b189d73e501cdd3"
+      "bytes": 165645,
+      "sha256": "35475870760b7a97fd5b81fa6e5e6ee19fbbc0601074f35cb07bb6910e43ae9a"
     },
     {
       "path": "work/agent-journals/hive-review.md",

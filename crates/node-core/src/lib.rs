@@ -32,13 +32,30 @@ pub enum NodeError {
     PrivacyBackendUnavailable,
 }
 
+#[derive(Debug, Clone, Copy, PartialEq, Eq)]
+pub enum PrivateOperation {
+    Compute,
+    Learning,
+}
+
 impl NodeStatus {
+    /// A pure capability check. Does not accept data, choose a peer or start a job.
+    pub fn check_private_capability(&self, operation: PrivateOperation) -> Result<(), NodeError> {
+        let capability = match operation {
+            PrivateOperation::Compute => self.private_compute,
+            PrivateOperation::Learning => self.private_learning,
+        };
+        match capability {
+            Capability::Unavailable => Err(NodeError::PrivacyBackendUnavailable),
+        }
+    }
+
     pub fn request_private_compute(&self) -> Result<(), NodeError> {
-        Err(NodeError::PrivacyBackendUnavailable)
+        self.check_private_capability(PrivateOperation::Compute)
     }
 
     pub fn request_private_learning(&self) -> Result<(), NodeError> {
-        Err(NodeError::PrivacyBackendUnavailable)
+        self.check_private_capability(PrivateOperation::Learning)
     }
 }
 

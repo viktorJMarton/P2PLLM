@@ -152,3 +152,38 @@ fn status_retains_existing_machine_contract() {
     assert_eq!(String::from_utf8_lossy(&status.stdout).trim(),
         "{\"schema_version\":1,\"network_enabled\":false,\"private_compute\":\"unavailable\",\"private_learning\":\"unavailable\"}");
 }
+
+#[test]
+fn private_preflight_reports_the_same_unavailable_state_for_each_capability() {
+    let v1_failure =
+        b"{\"schema_version\":1,\"status\":\"unavailable\",\"error\":\"PRIVACY_PROFILE_UNAVAILABLE\"}";
+    for operation in ["compute", "learning"] {
+        let reply = invoke(&["privacy", "check", operation]);
+        assert_eq!(reply.status.code(), Some(3));
+        assert_eq!(
+            String::from_utf8_lossy(&reply.stdout).trim(),
+            String::from_utf8_lossy(v1_failure)
+        );
+        assert!(reply.stderr.is_empty());
+    }
+    let status = invoke(&["status"]);
+    assert!(status.status.success());
+    assert_eq!(
+        String::from_utf8_lossy(&status.stdout).trim(),
+        "{\"schema_version\":1,\"network_enabled\":false,\"private_compute\":\"unavailable\",\"private_learning\":\"unavailable\"}"
+    );
+}
+
+#[test]
+fn private_preflight_rejects_extra_arguments_or_unknown_operation_without_echo() {
+    for case in [
+        vec!["privacy", "check", "fixture-unknown"],
+        vec!["privacy", "check", "compute", "fixture-unknown"],
+        vec!["privacy", "check", "learning", "fixture-unknown"],
+    ] {
+        let reply = invoke(&case);
+        assert_eq!(reply.status.code(), Some(2));
+        assert!(reply.stdout.is_empty());
+        assert!(!String::from_utf8_lossy(&reply.stderr).contains("fixture-unknown"));
+    }
+}
