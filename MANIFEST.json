@@ -648,8 +648,8 @@
     },
     {
       "path": "native/executorch-adapter/boundary_test.cpp",
-      "bytes": 2640,
-      "sha256": "1bf4710a7abd3d98f7eb063b22480fff3a404dde9aa199f61eac2940a7c280a0"
+      "bytes": 4273,
+      "sha256": "703f89d473ed5a1006f2bd4dcaa47efeeab27e59cd071359a14426e9c1256427"
     },
     {
       "path": "native/executorch-adapter/inference.cpp",
@@ -2942,6 +2942,11 @@
       "sha256": "83c00ce35f4f031f305b30fc68e11a3ee7c7078299a014238be3d3e045fe54dd"
     },
     {
+      "path": "work/WORK-0015-android-local-inference/events.jsonl",
+      "bytes": 532,
+      "sha256": "8ca7d867da2256232790ed60fce5bdba7d6baf8558aed70d3e36066e13897547"
+    },
+    {
       "path": "work/WORK-0015-android-local-inference/evidence.md",
       "bytes": 6952,
       "sha256": "91c7327cffcfa9fadc22456b38ba360a7a8e1d76863f94a592bb43e4b250058c"
@@ -2972,6 +2977,11 @@
       "sha256": "9a25745ddbd24e2bbb7268b6480518502ffd931eea3c198e087c4e70e79af34f"
     },
     {
+      "path": "work/WORK-0015-android-local-inference/native-boundary-fragmentation-20261208.md",
+      "bytes": 2213,
+      "sha256": "634bf84373e3efb9d6b80c3e0fa6db1119afb39a30117b34aba47cff28e852cf"
+    },
+    {
       "path": "work/WORK-0015-android-local-inference/review.md",
       "bytes": 4344,
       "sha256": "04acc81aaa64a3a3d3fbbc172c316759652535ff4cc0446ea3b70252f1ce3672"
@@ -2988,8 +2998,8 @@
     },
     {
       "path": "work/agent-journals/glados.md",
-      "bytes": 161397,
-      "sha256": "02b26c9f927a12175c75a048bdab7bbfd5eb03870b49582176783c247f9467ec"
+      "bytes": 162101,
+      "sha256": "8e87c64b3e76ec998ef3c446124670a1a089da42c84940202469580c51cb1ea4"
     },
     {
       "path": "work/agent-journals/hive-review.md",

@@ -32,6 +32,39 @@ int main() {
       check(output.finish() == "answer" && output.stop_requested());
     }
   }
+  // Byte slices represent the same output whether UTF-8 and the EOS marker
+  // are fragmented independently or the whole callback is delivered at once.
+  const std::string multilingual = p2p::utf8(u"Árvíz 🐱 中文", 1024);
+  for (std::string marker : {"<|im_end|>", "<|endoftext|>"}) {
+    const std::string response = multilingual + marker + "ignored bytes";
+    for (size_t first = 0; first <= response.size(); ++first) {
+      for (size_t second = first; second <= response.size(); ++second) {
+        p2p::AnswerBuffer output;
+        output.append(response.substr(0, first));
+        output.append(response.substr(first, second - first));
+        output.append(response.substr(second));
+        check(p2p::utf16(output.finish()) == u"Árvíz 🐱 中文");
+        check(output.stop_requested());
+      }
+    }
+  }
+  // Bytes, not UTF-16 code units, are the existing 16-KiB policy boundary.
+  std::string at_limit(16384 - 4, 'x');
+  const auto emoji = p2p::utf8(u"🐱", 4);
+  for (size_t split = 0; split <= emoji.size(); ++split) {
+    p2p::AnswerBuffer exact;
+    exact.append(at_limit + emoji.substr(0, split));
+    exact.append(emoji.substr(split) + "<|endoftext|>");
+    check(exact.finish() == at_limit + emoji && exact.stop_requested());
+    check(p2p::utf16(exact.finish()).size() == 16382);
+  }
+  p2p::AnswerBuffer extra_byte;
+  extra_byte.append(at_limit + emoji + "x<|im_end|>");
+  rejects([&] { extra_byte.finish(); });
+  p2p::AnswerBuffer malformed_utf8;
+  malformed_utf8.append(at_limit + emoji.substr(0, 3));
+  malformed_utf8.append("<|im_end|>");
+  rejects([&] { p2p::utf16(malformed_utf8.finish()); });
   p2p::AnswerBuffer unknown; unknown.append("answer<|unknown|>");
   rejects([&] { unknown.finish(); });
   p2p::AnswerBuffer incomplete; incomplete.append("answer<|");

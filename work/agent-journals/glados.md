@@ -1876,3 +1876,15 @@ processes. See [evidence](../WORK-0006-private-shared-learning/qwen-freeze-a-pro
 This was not actual device federation, a fresh quality result, privacy proof
 or qualified review. Meeting after iteration 96. Preserve G93 hardware and
 source-provenance gates.
+
+## Iteration 95 - WORK-0015 test fragmented multilingual answer boundaries
+
+Run `goal-native-answer-fragments-20261208` on
+`f74404834da66e7e56016369115782d16e4d4985`. Exhausted both split positions
+for each supported EOS in a fixed multilingual answer and tested exact byte
+cap, over-cap rejection and malformed trailing UTF-8. The
+[native host regressions](../WORK-0015-android-local-inference/native-boundary-fragmentation-20261208.md)
+passed the release test and non-leak sanitizer run; the same tests linked
+for Android arm64 but were not executed there. The production JNI/Kotlin
+contract remains unchanged; no app/runtime/handset acceptance or independent
+review. Next meeting after iteration 96.
