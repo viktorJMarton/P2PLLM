@@ -27,7 +27,7 @@ WORK-0014 visible local diagnostic. Privacy preparation is not experimental feas
 - [WORK-0004: Authenticated session and independent peer](WORK-0004-session-conformance/brief.md) — in_progress; bounded host loopback lab and independent synthetic TCP tests observed; real authentication, protobuf and Android/desktop interoperability open. [Separate Android evidence lanes](WORK-0004-session-conformance/android-acceptance-lanes-20261208.md) keep offline app and standalone LAN results distinct
 - [WORK-0005: Useful private cooperative AI operation](WORK-0005-private-shared-compute/brief.md) — dependencies: WORK-0002, WORK-0003, WORK-0004
 
-- [WORK-0006: Private adapter round and local activation](WORK-0006-private-shared-learning/brief.md) — dependencies: WORK-0002, WORK-0003, WORK-0004. [The two-step Qwen reference checks](WORK-0006-private-shared-learning/qwen-two-step-20261208.md) passed, but delayed versus synchronized separation is inconclusive; no private aggregation or model quality claim.
+- [WORK-0006: Private adapter round and local activation](WORK-0006-private-shared-learning/brief.md) — dependencies: WORK-0002, WORK-0003, WORK-0004. [A fixed four-step synthetic Qwen test](WORK-0006-private-shared-learning/qwen-four-step-synthetic-20261208.md) separated local delayed vs synchronized trajectories at the preset thresholds. No private aggregation or model-quality claim.
 - [WORK-0007: Android operator UI and contribution lifecycle](WORK-0007-android-operator-mode/brief.md) — dependencies: WORK-0001, WORK-0004
 - [WORK-0008: MVP integration and release decision](WORK-0008-release-integration/brief.md) — dependencies: WORK-0005, WORK-0006, WORK-0007
 

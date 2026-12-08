@@ -2406,3 +2406,14 @@ from the older journal text.
 
 No independent security or release review or new permission was inferred.
 Next meeting after iteration 126.
+
+## Iteration 124 - WORK-0006 measured local Qwen drift on a separate fixture
+
+Used the G123 Math recommendation: four steps at the same rate on new
+pinned synthetic groups. The synchronized and delayed arms matched
+separate unpadded references across the same 40 valid target evaluations.
+The final delayed/synchronized gap cleared both unchanged separation
+floors. G121 remains inconclusive; the two experiments changed both
+samples and step count, not one factor in isolation.
+[Evidence](../WORK-0006-private-shared-learning/qwen-four-step-synthetic-20261208.md).
+No utility, deployment, privacy or device proof. Next meeting after 126.

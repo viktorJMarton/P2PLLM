@@ -1147,6 +1147,11 @@
       "sha256": "caca24ea40187691f96c88e2c3e441ab713840ed0485f6ed8d137a377826af79"
     },
     {
+      "path": "tests/test_qwen_four_step_synthetic.py",
+      "bytes": 1622,
+      "sha256": "6afe06359b9f526f51f9238bb607b538784ea4fd132238ac6b54c0221f229a4d"
+    },
+    {
       "path": "tests/test_qwen_freeze_a_multistep.py",
       "bytes": 2184,
       "sha256": "dda538d018d50a552d612c7ce0e836c70c167246b036e5d7092fab1def9eed8a"
@@ -1727,6 +1732,11 @@
       "sha256": "478bd2d79e19a44d6f22f1a406732d0bdf80b9e1b3442e4a7ee25958beae3ecc"
     },
     {
+      "path": "tools/qwen_freeze_a_four_step_synthetic.py",
+      "bytes": 3389,
+      "sha256": "d7c2fff31fc0fe05e015eadb5bdea486777faeb0c47c76098cdf7d726c8f0b15"
+    },
+    {
       "path": "tools/qwen_freeze_a_multistep.py",
       "bytes": 9008,
       "sha256": "21790512f8637312acf084f65c8414673d8feb83575afb50eaabb22bbaf7672d"
@@ -1748,8 +1758,8 @@
     },
     {
       "path": "tools/qwen_freeze_a_two_step.py",
-      "bytes": 7664,
-      "sha256": "8681ab492702382d8a863a247c94d1942468e489688b553cd4b42a125787b01f"
+      "bytes": 7862,
+      "sha256": "d93ab709ae935783968534bc35f2c9df249bae2774711513b81b010a381f369f"
     },
     {
       "path": "tools/qwen_full_block_scale_control.py",
@@ -2008,8 +2018,8 @@
     },
     {
       "path": "work/INDEX.md",
-      "bytes": 5840,
-      "sha256": "3fc7536f9f134ac61a1f3484596a1bc44387a0a3d3204c7fad4ae633c007a835"
+      "bytes": 5865,
+      "sha256": "2a844a928109e47d712785c26a73b9fe077ad5f19cd0257a83239c7e8315d9b2"
     },
     {
       "path": "work/PACKAGE-BUILD.md",
@@ -2528,8 +2538,8 @@
     },
     {
       "path": "work/WORK-0006-private-shared-learning/events.jsonl",
-      "bytes": 34643,
-      "sha256": "9be82c5e1dc2b7b91834b2fea5373d45ae0f003b5eb20a8d9c4c62f2e6b1ab0f"
+      "bytes": 35361,
+      "sha256": "e1182b58affb08a666083497d234b2ce49cac5566b3151673ff320621ccb3ad6"
     },
     {
       "path": "work/WORK-0006-private-shared-learning/evidence.md",
@@ -2630,6 +2640,26 @@
       "path": "work/WORK-0006-private-shared-learning/qwen-first-projection-20261206.md",
       "bytes": 4396,
       "sha256": "05f4df55ce243dfe17b30e8c2729efeaa02214d260604200879f5f8983eba41e"
+    },
+    {
+      "path": "work/WORK-0006-private-shared-learning/qwen-four-step-synthetic-20261208.json",
+      "bytes": 3044,
+      "sha256": "73d692b7ee6bcd5674bccb6537d230c04bc93e879d949e578a054f2eff0b569e"
+    },
+    {
+      "path": "work/WORK-0006-private-shared-learning/qwen-four-step-synthetic-20261208.md",
+      "bytes": 2453,
+      "sha256": "bfcce3ab18b71b96d0daef98ae4dd78530fe2327380bd483e92fc0bf54cfd1e0"
+    },
+    {
+      "path": "work/WORK-0006-private-shared-learning/qwen-four-step-synthetic-control.md",
+      "bytes": 1388,
+      "sha256": "5e781d149dc567fc0a37d664be4e0c48b6af2d1e34e110998c2955876e5fc2ed"
+    },
+    {
+      "path": "work/WORK-0006-private-shared-learning/qwen-four-step-synthetic-fixture.json",
+      "bytes": 956,
+      "sha256": "9424b686de0c82d93ec04cf7eae7e236476c0108e3fd99ed17fb2e302de0710e"
     },
     {
       "path": "work/WORK-0006-private-shared-learning/qwen-freeze-a-local-pipe-20261208.json",
@@ -3438,8 +3468,8 @@
     },
     {
       "path": "work/agent-journals/glados.md",
-      "bytes": 205960,
-      "sha256": "f2cc94ec31954f4362c344b715fe7cb2938325cc1aa6e21c04c4d205c8b42d39"
+      "bytes": 206600,
+      "sha256": "84e81e880f5cbb2bc07833b32c55ebb0b794d07002be5c3d4b85cabbe1115cf7"
     },
     {
       "path": "work/agent-journals/hive-review.md",

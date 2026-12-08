@@ -30,6 +30,15 @@ def measure(data_root, model_root, receipt):
     torch, model = v1.linux.load_pinned_cpu(model_root, 0, 4, True, receipt)
     encode, token_ids, provenance = v1.pilot.pinned_encoding(model_root)
     shards, groups = v1.prepare_shards(encode, token_ids, topics, texts)
+    receipt.update(phase="two_step", **provenance, recipe_sha256=RECIPE_SHA256,
+                   dataset_revision=v1.pilot.audit.REVISION,
+                   group_id_sha256=[
+                       v1.pilot.audit.summarize({i: topics[i] for i in g})["id_sha256"] for g in groups])
+    run_control(torch, model, shards, receipt, steps=STEPS)
+
+
+def run_control(torch, model, shards, receipt, *, steps):
+    """Run the same four numerical arms for a separately frozen local fixture."""
     pool = sorted((row for shard in shards for row in shard), key=lambda row: row[:2])
     if tuple(map(len, shards)) != padded.COUNTS or len(pool) != sum(padded.COUNTS):
         raise v1.ref.CheckError("unexpected_public_targets")
@@ -37,11 +46,7 @@ def measure(data_root, model_root, receipt):
     zero = adapter.b.detach().clone()
     with torch.no_grad():
         original_logits = v1.final_prefix_logits(torch, model, pool[0][2])
-    receipt.update(phase="two_step", **provenance, recipe_sha256=RECIPE_SHA256,
-                   dataset_revision=v1.pilot.audit.REVISION,
-                   group_id_sha256=[
-                       v1.pilot.audit.summarize({i: topics[i] for i in g})["id_sha256"] for g in groups],
-                   fixed_worker_target_counts=list(padded.COUNTS), rate=RATE, extra_pad_columns=PADDING,
+    receipt.update(fixed_worker_target_counts=list(padded.COUNTS), rate=RATE, extra_pad_columns=PADDING,
                    equivalence_abs_limit=v1.ABS_LIMIT, equivalence_relative_l2_limit=v1.REL_LIMIT,
                    separation_abs_floor=v1.ABS_LIMIT, separation_relative_l2_floor=SEPARATION_RELATIVE)
     started = time.monotonic()
@@ -69,7 +74,7 @@ def measure(data_root, model_root, receipt):
 
     def repeat(value, examples, batched):
         states, exposures = [], 0
-        for _ in range(STEPS):
+        for _ in range(steps):
             value, count = advance(value, examples, batched)
             if count != len(examples):
                 raise v1.ref.CheckError("unexpected_count_at_step")
@@ -87,24 +92,24 @@ def measure(data_root, model_root, receipt):
         pooled, pooled_n = repeat(zero, pool, False)
         sync, sync_n = [], 0
         b = zero
-        for _ in range(STEPS):
+        for _ in range(steps):
             locals_ = [advance(b, shard, True) for shard in shards]
             sync_n += sum(n for _, n in locals_)
             b = aggregate(locals_)
             sync.append(b)
         separate_padded = [repeat(zero, shard, True) for shard in shards]
         separate_reference = [repeat(zero, shard, False) for shard in shards]
-        late = aggregate([(states[-1], n // STEPS) for states, n in separate_padded])
+        late = aggregate([(states[-1], n // steps) for states, n in separate_padded])
         r0, r1 = [states[-1].to(torch.float64) for states, _ in separate_reference]
         late_reference = (0.4 * r0 + 0.6 * r1).to(torch.float32)
         exposures = dict(pooled=pooled_n, synchronized=sync_n,
                          delayed=sum(n for _, n in separate_padded),
                          delayed_reference=sum(n for _, n in separate_reference))
-        if set(exposures.values()) != {STEPS * len(pool)}:
+        if set(exposures.values()) != {steps * len(pool)}:
             raise v1.ref.CheckError("unequal_exposure_budget")
-        comparisons = dict(sync_step_1=v1.difference(torch, sync[0], pooled[0]),
-                           sync_step_2=v1.difference(torch, sync[1], pooled[1]),
-                           delayed_step_2=v1.difference(torch, late, late_reference))
+        comparisons = {f"sync_step_{i}": v1.difference(torch, s, p)
+                       for i, (s, p) in enumerate(zip(sync, pooled, strict=True), 1)}
+        comparisons[f"delayed_step_{steps}"] = v1.difference(torch, late, late_reference)
         separation = v1.difference(torch, late, sync[-1])
         receipt.update(valid_target_evaluations=exposures, reference_errors=comparisons,
                        delayed_vs_synchronized=separation)

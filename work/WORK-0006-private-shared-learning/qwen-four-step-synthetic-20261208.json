@@ -1,0 +1,101 @@
+{
+  "schema_version": 1,
+  "run_kind": "synthetic-qwen-four-step",
+  "status": "observed",
+  "phase": "complete",
+  "split": "synthetic_train_only",
+  "dev_or_test_scored": false,
+  "network_exercised": false,
+  "data_payload_saved": false,
+  "weights_saved": false,
+  "seed": 0,
+  "python": "3.12.16",
+  "platform": "linux-x86_64",
+  "device": "cpu",
+  "dtype": "float32",
+  "cpu_threads": 4,
+  "deterministic_algorithms": true,
+  "model_revision": "c1899de289a04d12100db370d81485cdf75e47ca",
+  "packages": {
+    "torch": "2.14.0+cpu",
+    "transformers": "5.0.0rc1"
+  },
+  "lock_sha256": "5c21d62378cad52e9774facb626970fa495f3926376c205d47989e73c2c194d6",
+  "checkpoint_sha256": "f47f71177f32bcd101b7573ec9171e6a57f4f4d31148d38e382306f42996874b",
+  "loading_counts": {
+    "missing_keys": 0,
+    "unexpected_keys": 0,
+    "mismatched_keys": 0,
+    "error_msgs": 0
+  },
+  "load_seconds": 3.596,
+  "model_state": {
+    "format": "named-parameters-and-all-buffers-v1",
+    "sha256": "e168c86e5bfb4cef1c4dbc2591fd192f4bfdc21b2832ed8c39ce0c0fe68bcb4c",
+    "tensor_count": 312,
+    "tensor_bytes": 3006529792
+  },
+  "tokenizer_sha256": "aeb13307a71acd8fe81861d94ad54ab689df773318809eed3cbe794b4492dae4",
+  "label_token_ids_sha256": "9e63e8c6ecde3d36f44e5d73c67bfc5889569405fa2da38d751f281809021fa8",
+  "recipe_sha256": "5e781d149dc567fc0a37d664be4e0c48b6af2d1e34e110998c2955876e5fc2ed",
+  "fixture_sha256": "9424b686de0c82d93ec04cf7eae7e236476c0108e3fd99ed17fb2e302de0710e",
+  "external_cohort_opened": false,
+  "synthetic_groups": [
+    2,
+    3
+  ],
+  "steps": 4,
+  "fixed_worker_target_counts": [
+    4,
+    6
+  ],
+  "rate": 0.125,
+  "extra_pad_columns": 7,
+  "equivalence_abs_limit": 1e-05,
+  "equivalence_relative_l2_limit": 0.0001,
+  "separation_abs_floor": 1e-05,
+  "separation_relative_l2_floor": 0.001,
+  "valid_target_evaluations": {
+    "pooled": 40,
+    "synchronized": 40,
+    "delayed": 40,
+    "delayed_reference": 40
+  },
+  "reference_errors": {
+    "sync_step_1": {
+      "max_abs": 2.8405338525772095e-08,
+      "relative_l2": 3.7231631918317632e-06,
+      "reference_l2": 0.029221028331890973
+    },
+    "sync_step_2": {
+      "max_abs": 5.122274160385132e-08,
+      "relative_l2": 3.625281272285685e-06,
+      "reference_l2": 0.05824911222154821
+    },
+    "sync_step_3": {
+      "max_abs": 6.984919309616089e-08,
+      "relative_l2": 3.5271537965346065e-06,
+      "reference_l2": 0.08708621603339656
+    },
+    "sync_step_4": {
+      "max_abs": 1.0058283805847168e-07,
+      "relative_l2": 3.435070457519322e-06,
+      "reference_l2": 0.11573433356589649
+    },
+    "delayed_step_4": {
+      "max_abs": 9.918585419654846e-08,
+      "relative_l2": 4.295201312699007e-06,
+      "reference_l2": 0.11570010376129161
+    }
+  },
+  "delayed_vs_synchronized": {
+    "max_abs": 0.00012444565072655678,
+    "relative_l2": 0.001471831901488413,
+    "reference_l2": 0.11573423239069208
+  },
+  "separated": true,
+  "frozen_base_unchanged": true,
+  "frozen_a_unchanged": true,
+  "transient_b0_restored": true,
+  "elapsed_seconds": 94.907
+}
