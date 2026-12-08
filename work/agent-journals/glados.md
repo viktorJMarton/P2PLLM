@@ -1756,3 +1756,14 @@ pages contained 301 distinct source titles with recorded revisions and
 published translations from 2022 onward, not a validated independent
 cohort. G87-Q1 can next examine origin coverage/rights, without drawing a
 decision from eligibility counts. No scores or qualified review.
+
+## Iteration 89 - WORK-0006 rule out a single-source confirmation shortcut
+
+Run `goal-dev-confirm-cx-revision-bound-20261208` on
+`851db2bd254c72bc26e8f0c987134b6d2be247cc`. The
+[revision audit and handoff](../WORK-0006-private-shared-learning/dev-confirm-cx-revision-bound-20261208.md)
+records the observed 40 pairs and optimistic upper bound 75 against the
+84 minimum for the exact snapshot and strict date/namespace/no-reuse
+rules. Actual Research and Math responded to G87-Q1–Q3; these are
+recommendations, not review or release approval. No text or model
+outcomes were read. G87-Q4/Q5 remain open, meeting after iteration 90.
