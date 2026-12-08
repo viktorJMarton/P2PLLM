@@ -24,7 +24,7 @@ WORK-0014 visible local diagnostic. Privacy preparation is not experimental feas
 - [WORK-0001: Buildable repository and CI foundation](WORK-0001-project-bootstrap/brief.md) — dependencies: none
 - [WORK-0002: Pinned Qwen and accelerator inventory](WORK-0002-model-accelerator-baseline/brief.md) — dependencies: WORK-0001
 - [WORK-0003: Privacy threat model and primitive feasibility](WORK-0003-privacy-primitive-selection/brief.md) — dependencies: WORK-0001
-- [WORK-0004: Authenticated session and independent peer](WORK-0004-session-conformance/brief.md) — in_progress; bounded host loopback lab and independent synthetic TCP tests observed; real authentication, protobuf and Android/desktop interoperability open
+- [WORK-0004: Authenticated session and independent peer](WORK-0004-session-conformance/brief.md) — in_progress; bounded host loopback lab and independent synthetic TCP tests observed; real authentication, protobuf and Android/desktop interoperability open. [Separate Android evidence lanes](WORK-0004-session-conformance/android-acceptance-lanes-20261208.md) keep offline app and standalone LAN results distinct
 - [WORK-0005: Useful private cooperative AI operation](WORK-0005-private-shared-compute/brief.md) — dependencies: WORK-0002, WORK-0003, WORK-0004
 
 - [WORK-0006: Private adapter round and local activation](WORK-0006-private-shared-learning/brief.md) — dependencies: WORK-0002, WORK-0003, WORK-0004. [The two-step Qwen reference checks](WORK-0006-private-shared-learning/qwen-two-step-20261208.md) passed, but delayed versus synchronized separation is inconclusive; no private aggregation or model quality claim.

@@ -2375,3 +2375,34 @@ native boundary, model and data handling are unchanged. This addresses
 input submission only, not the owner-reported Qwen greeting repetition.
 [Evidence](../WORK-0015-android-local-inference/android-local-prompt-limit-20261208.md).
 No device execution or new delivery. Next meeting after 123.
+
+## Iteration 123 - WORK-0004 separate offline-app and paired-LAN observations
+
+The two exact artifact lanes now have a single handoff and a read-only
+summary that cannot substitute one report for the other. The APK lacks
+network permission, and the standalone lab proves neither application
+integration nor privacy. The summary distinguishes fixture, absent and
+bad inputs even when the other lane reports a match.
+[Evidence](../WORK-0004-session-conformance/android-acceptance-lanes-20261208.md).
+Executed only host checks; no device work or topology evidence.
+
+## Meeting after iteration 123 - Physical evidence boundaries and numerical separation
+
+Read the checked-in journals on 2026-12-08. Files are unchanged from G120;
+fresh answers were received directly from Research and Math, not inferred
+from the older journal text.
+
+- Read: work/agent-journals/math.md | bytes: 14861 | sha256: 247221b7d87a7f7afc8030cddf399dbd48e5dc399e30fd7eb093099b155b6cf1
+- Read: work/agent-journals/research.md | bytes: 13013 | sha256: 06e0deb098d2819b93ce06e1799498c8dc0f213f5d35ecd7153b273311e51fd7
+
+| ID | WORK | Coordinator question | Respondent | Status and next action |
+| --- | --- | --- | --- | --- |
+| G123-Q1 | WORK-0004 | Can emulator or hosted device execution prove the agreed physical handset/Linux LAN path? | Research | No. Hosted hardware can support its own scoped execution only; an independent peer and actual selected route require separate authorization and evidence. ADB or browser control is not the peer route. |
+| G123-Q2 | WORK-0015 | Can the G117 APK or an offline operator report establish product P2P networking? | Research | No. It has no INTERNET permission and is distinct from G90 marker-v2. Keep the signer/conflict stop on the app lane and the known/unlisted/known pinned evidence on the standalone pair lane. |
+| G123-Q3 | WORK-0006 | Do the G121 two-step results clear the fixed numerical separation gate? | Math | Inconclusive: absolute difference crossed the floor, relative difference did not. Keep both; matching independent references are not equivalence between the two procedures. |
+| G123-Q4 | WORK-0006 | Which different diagnostic can be preregistered without selecting for the result? | Math | Four steps at the same rate on new fixed public synthetic shards, no screening for large effects, matched exposures; compare pooled, synchronized and delayed against their own oracles and retain both floors. A second miss remains inconclusive. |
+| G123-Q5 | WORK-0006 | What remains even if that numerical diagnostic separates the methods? | Math | Real device exchange needs authenticated independent observations; privacy separate protocol tests; utility an untouched bilingual check with unchanged Qwen and matched local-only/pooled controls. |
+| G123-Q6 | WORK-0015 | Does the confirmed oversized-edit fix change the APK already supplied to the owner? | Coordinator | No; G122 verified actual Android compilation and host state only. It needs a newly assembled artifact and a separate device test; retain G117's exact pin. |
+
+No independent security or release review or new permission was inferred.
+Next meeting after iteration 126.

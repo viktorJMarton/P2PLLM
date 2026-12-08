@@ -912,6 +912,11 @@
       "sha256": "f2200af533f441259c938739685f51c60235ed5a800b85bde74a79ee4f214cd5"
     },
     {
+      "path": "tests/test_android_acceptance_lanes.py",
+      "bytes": 4098,
+      "sha256": "613655711621eb3a4ddef846a6d9906fadd2d6630348e0dbcc819d41db9e0056"
+    },
+    {
       "path": "tests/test_android_offline_ui_smoke.py",
       "bytes": 3391,
       "sha256": "3490903c4e71d66ae7261d69b72e42fe3c3ca63dd1853daf88733fe7606f436f"
@@ -1415,6 +1420,11 @@
       "path": "tools/build_split_android_apks.py",
       "bytes": 7529,
       "sha256": "aeae16d641ecf4f82213e31aa8bf32b8abc516fb9bdfe3003e73429c84fc3175"
+    },
+    {
+      "path": "tools/check_android_acceptance_lanes.py",
+      "bytes": 2461,
+      "sha256": "c66e26decba3e19ca30e2c76a2470b47e62cc482d51c89bec82ae7f01c1be4d6"
     },
     {
       "path": "tools/check_android_offline_ui_smoke.py",
@@ -1998,8 +2008,8 @@
     },
     {
       "path": "work/INDEX.md",
-      "bytes": 5684,
-      "sha256": "26294484250985b99443b8bdbe3d076f2ed258aa21ceed50c0a5345302af076c"
+      "bytes": 5840,
+      "sha256": "3fc7536f9f134ac61a1f3484596a1bc44387a0a3d3204c7fad4ae633c007a835"
     },
     {
       "path": "work/PACKAGE-BUILD.md",
@@ -2342,14 +2352,19 @@
       "sha256": "d2bc030bccafc2d3a80a0f118732f040a6ffab400bfc1362f8f64b64468d6b39"
     },
     {
+      "path": "work/WORK-0004-session-conformance/android-acceptance-lanes-20261208.md",
+      "bytes": 3119,
+      "sha256": "98a94af3fef505780eed1cf5507f9445ef8ffb4f1a1b52a3a1617cfb52be797e"
+    },
+    {
       "path": "work/WORK-0004-session-conformance/brief.md",
       "bytes": 1732,
       "sha256": "846f16b2de55d5e3c304ec31a77fbceedd4a5ba55cdeb582a209b310a7cc90e2"
     },
     {
       "path": "work/WORK-0004-session-conformance/events.jsonl",
-      "bytes": 3526,
-      "sha256": "c540e746225a2f914ca0f8e18eddc0f632fc6229a71d0191304f7e72db6f7399"
+      "bytes": 4174,
+      "sha256": "39cc547e5e7daf1ebe4a181c887b9fdc546c921d1b86a5854a7a68b30cacce04"
     },
     {
       "path": "work/WORK-0004-session-conformance/evidence.md",
@@ -3423,8 +3438,8 @@
     },
     {
       "path": "work/agent-journals/glados.md",
-      "bytes": 202793,
-      "sha256": "4e5f05d361786fa045c98466712c08bea6d1f5f7cca2ffd436f70ce26658891f"
+      "bytes": 205960,
+      "sha256": "f2cc94ec31954f4362c344b715fe7cb2938325cc1aa6e21c04c4d205c8b42d39"
     },
     {
       "path": "work/agent-journals/hive-review.md",
