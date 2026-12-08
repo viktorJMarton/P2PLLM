@@ -2456,3 +2456,18 @@ notes or treating a peer calculation as independent commit approval.
 
 Next meeting after iteration 129. Physical offline UI, G01 and authenticated
 Android/Linux pair gates remain separate; no owner cache or handset touched.
+
+## Iteration 127 - WORK-0002 run the exact archived Android Qwen on Linux
+
+Recovered the pinned PTE and tokenizer from the verified old APK and used
+only the exact Linux ExecuTorch 1.5.1 wheel. Stock fails with three observed
+missing operator names; adding its verified quantized library removes the
+embedding error, while custom SDPA and cache update remain missing. Adding
+the same wheel's verified custom-ops library enables actual G01 generation.
+Two fresh processes agreed outside elapsed time: 267 trimmed bytes and
+trigram repetition 11, above the failure threshold of 3. This materially
+reproduces the symptom outside Android without reproducing the old phone
+answer bytes (258 bytes, count 38). See the [bounded observations and
+receipts](../WORK-0002-model-accelerator-baseline/archived-qwen-greeting-linux-20261208.md).
+No APK or phone ran. Keep the current G01 phone gate and candidate quality
+comparison separate. Next meeting after 129.

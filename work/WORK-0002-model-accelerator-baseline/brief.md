@@ -13,6 +13,7 @@ from the HF reference. It is not packaged as a replacement APK. Strict seed0/1
 historical checks agreed on G01; they did not verify effective decoding mode.
 The [Linux reference correction](evidence.md#effective-greedy-decoding) confirms
 inherited sampling in the previous call; the corrected repeat is host-only.
+The [exact archived PTE Linux probe](archived-qwen-greeting-linux-20261208.md) also repeats G01 after explicit wheel kernel registration; it does not exercise Android.
 No accepted answer-quality fix exists. See quality-checkpoint-20261025.json,
 the dated continuation in quality-review-20261024.md and the primary journal.
 Requirements: REQ-001, REQ-010
