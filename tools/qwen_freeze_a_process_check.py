@@ -5,6 +5,8 @@ import hashlib
 import json
 import os
 import re
+import stat
+import subprocess
 from pathlib import Path
 import sys
 import time
@@ -23,6 +25,8 @@ SHARD_DIGESTS = (
     "4e29e11359bd5c132788e08c3047ef81c1255fe74ac959d132ba9b3e5ebe5aca",
 )
 DIGEST = re.compile(r"[0-9a-f]{64}")
+UPDATE_SHAPE = (1024, 2)
+UPDATE_BYTES = 8192
 HISTORICAL_MERGE = "ff17d3ab570475e20ae8928a1010c75cc21835ef098e6220baee8fc8223e7fdf"
 
 
@@ -117,6 +121,64 @@ def measure(data_root, model_root, report):
         raise ref.CheckError("base_or_frozen_a_changed")
     report.update(status="observed", phase="complete", frozen_base_unchanged=True,
                   process_peak_rss_kib=resource.getrusage(resource.RUSAGE_SELF).ru_maxrss)
+    return updates[0][0] if report["role"] != "reference" else None
+
+
+def read_receipt(path):
+    with path.open("rb") as stream:
+        raw = stream.read(16385)
+    if len(raw) > 16384:
+        raise ValueError("oversized local receipt")
+    return json.loads(raw)
+
+
+def merge_worker_bytes(workers, reference, frames, torch):
+    checks = validate_workers(*workers, reference)
+    if not isinstance(frames, (list, tuple)) or len(frames) != 2 or sys.byteorder != "little":
+        raise ValueError("expected two local little-endian frames")
+    updates = []
+    for index, frame in enumerate(frames):
+        expected = workers[index]["shards"][str(index)]
+        if (type(frame) is not bytes or len(frame) != UPDATE_BYTES or
+                hashlib.sha256(frame).hexdigest() != expected["b_digest"]):
+            raise ValueError("worker byte length or digest mismatch")
+        b = torch.frombuffer(bytearray(frame), dtype=torch.float32).reshape(UPDATE_SHAPE)
+        if not torch.isfinite(b).all().item():
+            raise ValueError("nonfinite worker update")
+        updates.append((b, expected["target_exposures"]))
+    merged = sum(value * count for value, count in updates) / sum(count for _, count in updates)
+    digest = one.tensor_hash(merged)
+    if digest != HISTORICAL_MERGE:
+        raise ValueError("worker byte merge differed from historical reference")
+    return {**checks, "scope": "public_train_only_host_pipe_merge",
+            "worker_updates_transferred": True, "transport": "local_child_stdout_pipe_only",
+            "frame_size_bytes": UPDATE_BYTES, "merged_b_sha256": digest,
+            "network_exercised": False, "dev_or_test_evaluated": False, "weights_saved": False}
+
+
+def fit_through_pipe(data_root, model_root, out, role):
+    result = subprocess.run(
+        [sys.executable, "-I", "-B", __file__, "fit", str(data_root), str(model_root),
+         str(out), "--role", role, "--public-update-pipe"],
+        stdin=subprocess.DEVNULL, stdout=subprocess.PIPE, stderr=subprocess.DEVNULL,
+        timeout=300, check=True,
+        env={**os.environ, "HF_HUB_OFFLINE": "1", "TRANSFORMERS_OFFLINE": "1"})
+    return result.stdout
+
+
+def merge_local(data_root, model_root, out_dir, reference_path):
+    if sys.platform != "linux" or sys.byteorder != "little":
+        raise ValueError("expected pinned Linux host")
+    reference = read_receipt(reference_path)
+    out_dir.mkdir(mode=0o700, parents=False, exist_ok=False)
+    paths = [out_dir / f"{role}.json" for role in ROLES[:2]]
+    frames = [fit_through_pipe(data_root, model_root, path, role)
+              for path, role in zip(paths, ROLES[:2], strict=True)]
+    import torch
+
+    if torch.__version__ != "2.14.0+cpu":
+        raise ValueError("expected pinned CPU Torch")
+    return merge_worker_bytes([read_receipt(p) for p in paths], reference, frames, torch)
 
 
 def main():
@@ -126,23 +188,32 @@ def main():
     for name in ("data_root", "model_root", "receipt"):
         fit.add_argument(name, type=Path)
     fit.add_argument("--role", required=True, choices=ROLES)
+    fit.add_argument("--public-update-pipe", action="store_true", help=argparse.SUPPRESS)
+    merge = sub.add_parser("merge-local")
+    for name in ("data_root", "model_root", "out_dir", "reference_receipt"):
+        merge.add_argument(name, type=Path)
     compare = sub.add_parser("compare")
     compare.add_argument("receipts", type=Path, nargs=3)
     args = parser.parse_args()
+    if args.action == "merge-local":
+        try:
+            result = merge_local(args.data_root, args.model_root, args.out_dir, args.reference_receipt)
+        except (OSError, ValueError, KeyError, TypeError, ImportError, RuntimeError, subprocess.SubprocessError):
+            parser.exit(2, "Public local worker merge rejected.\n")
+        print(json.dumps(result, sort_keys=True))
+        return 0
     if args.action == "compare":
         try:
-            records = []
-            for path in args.receipts:
-                with path.open("rb") as stream:
-                    raw = stream.read(16385)
-                if len(raw) > 16384:
-                    raise ValueError("oversized local receipt")
-                records.append(json.loads(raw))
-            result = validate_workers(*records)
+            result = validate_workers(*(read_receipt(path) for path in args.receipts))
         except (OSError, ValueError, KeyError, TypeError):
             parser.exit(2, "Public worker receipt comparison rejected.\n")
         print(json.dumps(result, sort_keys=True))
         return 0
+    if args.public_update_pipe and (
+        args.role == "reference" or sys.byteorder != "little" or not stat.S_ISFIFO(os.fstat(1).st_mode)
+    ):
+        parser.exit(2, "Public worker bytes require a local pipe and a worker role.\n")
+    pipe = os.dup(1) if args.public_update_pipe else None
     report = {"schema_version": 1, "role": args.role, "status": "failed", "phase": "preconditions",
               "network_exercised": False, "dev_or_test_evaluated": False, "weights_saved": False}
     with args.receipt.open("x", encoding="utf-8") as destination:
@@ -150,8 +221,15 @@ def main():
             os.dup2(null.fileno(), 1)
             os.dup2(null.fileno(), 2)
         try:
-            measure(args.data_root, args.model_root, report)
+            update = measure(args.data_root, args.model_root, report)
+            if pipe is not None:
+                frame = update.detach().contiguous().numpy().tobytes()
+                if len(frame) != UPDATE_BYTES:
+                    raise ValueError("wrong worker frame size")
+                with os.fdopen(pipe, "wb") as stream:
+                    stream.write(frame)
         except Exception as error:
+            report["status"] = "failed"
             report["error_details"] = ref.guards.exception_details(error)
         finally:
             json.dump(report, destination, indent=2)

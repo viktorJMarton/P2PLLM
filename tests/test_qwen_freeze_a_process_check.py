@@ -1,4 +1,9 @@
 from copy import deepcopy
+import hashlib
+from pathlib import Path
+import subprocess
+import sys
+import tempfile
 import unittest
 
 from tools import qwen_freeze_a_process_check as process
@@ -56,3 +61,39 @@ class FreezeAProcessTests(unittest.TestCase):
             entries[idx][key] = bad
             with self.subTest(key=key), self.assertRaises(ValueError):
                 process.validate_workers(*entries)
+
+    def test_pipe_rejects_missing_partial_or_replaced_bytes_before_tensor_load(self):
+        class NoTorch:
+            def __getattribute__(self, _name):
+                raise AssertionError("Unexpected tensor load")
+
+        for frames in ([], [b""], [b"", b""],
+                       [b"A" * process.UPDATE_BYTES, b"B" * process.UPDATE_BYTES],
+                       [b"A" * (process.UPDATE_BYTES + 1), b""]):
+            first, second, reference = self.records()
+            with self.subTest(lengths=list(map(len, frames))), self.assertRaises(ValueError):
+                process.merge_worker_bytes((first, second), reference, frames, NoTorch())
+
+    def test_first_frame_hash_is_bound_to_named_worker_not_only_length(self):
+        frames = [b"a" * process.UPDATE_BYTES, b"b" * process.UPDATE_BYTES]
+        first, second, reference = self.records()
+        for index, record in enumerate((first, second)):
+            value = hashlib.sha256(frames[index]).hexdigest()
+            record["shards"][str(index)]["b_digest"] = value
+            reference["shards"][str(index)]["b_digest"] = value
+        with self.assertRaisesRegex(ValueError, "length or digest"):
+            process.merge_worker_bytes((first, second), reference, frames[::-1], None)
+
+    def test_worker_refuses_to_write_adapter_to_a_regular_file(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            report = root / "report.json"
+            output = root / "output"
+            with output.open("wb") as stream:
+                result = subprocess.run(
+                    [sys.executable, process.__file__, "fit", "missing", "missing", str(report),
+                     "--role", "worker-1", "--public-update-pipe"],
+                    stdout=stream, stderr=subprocess.PIPE, timeout=10)
+            self.assertEqual(result.returncode, 2)
+            self.assertFalse(report.exists())
+            self.assertEqual(output.stat().st_size, 0)

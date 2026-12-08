@@ -1970,3 +1970,15 @@ Both checked-in peer journals are unchanged since the previous meeting.
 
 Q1 and Q2 are direct responses, not product approval or independent review
 of the change. Next meeting after iteration 102.
+
+## Iteration 100 - WORK-0006 merge two real worker updates over local IPC
+
+Run `goal-freeze-a-local-pipe-20261208` on
+`4d6cfb21f58574cb63872daf982d7bbfe99dca7c`. Two independent Linux CPU child
+processes fitted the fixed public Qwen shards and passed one 8192-byte frame
+each to the same-host coordinator. The
+[observed merge](../WORK-0006-private-shared-learning/qwen-freeze-a-local-pipe-20261208.md)
+recreated the earlier in-process digest, with no adapter on disk or peer
+transport. This does not establish privacy, model improvements, app
+activation, or device acceptance. Next: measure held-out utility only with
+eligible frozen inputs, keep physical gates separate. Next meeting after 102.
