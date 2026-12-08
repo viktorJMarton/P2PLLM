@@ -5,6 +5,8 @@ import os
 from pathlib import Path
 import tempfile
 import subprocess
+import runpy
+import sys
 import unittest
 from unittest.mock import patch
 from tools import prepare_android_inference as staging
@@ -117,9 +119,12 @@ class VerifiedStagingTests(unittest.TestCase):
         outside = self.base / "outside-dir"
         outside.mkdir()
         self.directory_link(install / "examples", outside)
-        with patch.object(staging, "execute") as execute:
+        with patch.object(staging, "build_host", return_value="windows-x86_64"), \
+                patch.object(staging, "execute") as execute:
             self.assertEqual(staging.run(".artifacts/checks/negative", 1), 1)
             execute.assert_not_called()
+        report = json.loads((self.root / ".artifacts/checks/negative/report.json").read_text())
+        self.assertIn("Symlink and junction", report["reason"])
         self.assertEqual(list(outside.iterdir()), [])
 
     def test_notice_inventory_repeated_staging_is_identical(self):
@@ -143,6 +148,104 @@ class VerifiedStagingTests(unittest.TestCase):
         self.assertEqual(first["components"], 18)
         self.assertEqual(original, (self.root / second["path"]).read_bytes())
         self.assertFalse((assets / "runtime-notices/inventory.json.partial").exists())
+
+
+class LinuxBuildToolsTests(unittest.TestCase):
+    def setUp(self):
+        temporary = tempfile.TemporaryDirectory()
+        self.addCleanup(temporary.cleanup)
+        self.root = Path(temporary.name).resolve()
+        self.ndk = self.root / staging.NDK_RELATIVE
+        self.source = self.root / ".artifacts/native/executorch"
+        self.host = self.root / ".artifacts/toolchains/linux-x86_64"
+        self.venv = self.root / ".artifacts/venvs/qwen-export-linux-x86_64"
+        self.cmaketoolchain = self.ndk / "build/cmake/android.toolchain.cmake"
+        self.cxx = self.ndk / "toolchains/llvm/prebuilt/linux-x86_64/sysroot/usr/lib/aarch64-linux-android/libc++_shared.so"
+        self.tools = (self.host / "cmake/bin/cmake", self.host / "ninja/ninja",
+                      self.venv / "bin/python",
+                      self.venv / "lib/python3.12/site-packages/executorch/data/bin/flatc",
+                      self.source / "third-party/flatcc/bin/flatcc")
+        self.properties = self.ndk / "source.properties"
+        self.write(self.cmaketoolchain, b"fixture, not an actual toolchain")
+        self.write(self.properties, b"Pkg.Revision = 27.0.12077973\n")
+        self.elf(self.cxx, 183)
+        for tool in self.tools:
+            self.elf(tool, 62)
+        patcher = patch.object(staging, "LINUX_FLATC_SHA256", staging.digest(self.tools[3]))
+        patcher.start()
+        self.addCleanup(patcher.stop)
+
+    def write(self, path, raw):
+        path.parent.mkdir(parents=True, exist_ok=True)
+        path.write_bytes(raw)
+
+    def elf(self, path, machine):
+        # Header-only classification fixture; never run it.
+        self.write(path, b"\x7fELF\x02\x01\x01" + bytes(11) + machine.to_bytes(2, "little"))
+        path.chmod(0o755)
+
+    def resolve(self):
+        return staging.resolve_build_tools(self.root, self.source, self.ndk, {}, staging.LINUX_HOST)
+
+    def test_selects_explicit_linux_tools_and_target_libcxx(self):
+        self.assertEqual(self.resolve(), (*self.tools, self.cmaketoolchain, self.cxx))
+        self.assertEqual(staging.build_host("win32", "AMD64"), "windows-x86_64")
+        self.assertEqual(staging.build_host("linux", "x86_64"), staging.LINUX_HOST)
+        for system, machine in (("linux", "aarch64"), ("darwin", "x86_64"), ("win32", "ARM64")):
+            with self.subTest(system=system, machine=machine), self.assertRaises(staging.CheckError):
+                staging.build_host(system, machine)
+
+    def test_requires_full_ndk_and_unambiguous_revision(self):
+        original = self.cmaketoolchain.read_bytes()
+        self.cmaketoolchain.unlink()
+        with self.assertRaisesRegex(staging.CheckError, "Full pinned Android NDK"):
+            self.resolve()
+        self.cmaketoolchain.write_bytes(original)
+        self.properties.write_bytes(b"Pkg.Revision=27.0.12077973\nPkg.Revision=27.1.12297006\n")
+        with self.assertRaisesRegex(staging.CheckError, "revision mismatch"):
+            self.resolve()
+        self.properties.write_bytes(b"Pkg.Revision=27.0.12077973\nPkg.Revision=invalid value\n")
+        with self.assertRaisesRegex(staging.CheckError, "revision mismatch"):
+            self.resolve()
+
+    def test_rejects_host_target_mix_and_altered_flatc(self):
+        self.elf(self.cxx, 62)
+        with self.assertRaisesRegex(staging.CheckError, r"C\+\+ runtime ELF architecture mismatch"):
+            self.resolve()
+        self.elf(self.cxx, 183)
+        flatcc = self.tools[-1]
+        self.elf(flatcc, 183)
+        with self.assertRaisesRegex(staging.CheckError, "Linux flatcc ELF architecture mismatch"):
+            self.resolve()
+        self.elf(flatcc, 62)
+        flatc = self.tools[-2]
+        flatc.write_bytes(flatc.read_bytes() + b"changed hash")
+        with self.assertRaisesRegex(staging.CheckError, "FlatBuffers compiler hash mismatch"):
+            self.resolve()
+
+    @unittest.skipIf(os.name == "nt", "POSIX build entry test")
+    def test_requires_prepare_success_and_uses_same_ndk_for_rust(self):
+        script = Path(__file__).resolve().parents[1] / "tools/build_android.py"
+        with patch.dict(sys.modules, {"prepare_android_inference": staging}), \
+                patch.dict(os.environ, {"ANDROID_NDK_HOME": "/other/ndk", "ANDROID_NDK_ROOT": "/other/root"}):
+            with patch("subprocess.run", return_value=subprocess.CompletedProcess([], 1)) as run:
+                with self.assertRaises(SystemExit) as result:
+                    runpy.run_path(str(script), run_name="__main__")
+                self.assertEqual(result.exception.code, 1)
+                self.assertEqual(run.call_count, 1)
+                self.assertTrue(run.call_args.args[0][1].endswith("prepare_android_inference.py"))
+            with patch("subprocess.run", return_value=subprocess.CompletedProcess([], 0)) as run:
+                with self.assertRaises(SystemExit) as result:
+                    runpy.run_path(str(script), run_name="__main__")
+                self.assertEqual(result.exception.code, 0)
+                self.assertEqual(run.call_count, 2)
+                command, = run.call_args.args
+                self.assertEqual(command, ["bash", str(script.parent / "build-android.sh")])
+                self.assertEqual(run.call_args.kwargs["env"]["ANDROID_NDK_HOME"],
+                                 str(script.parents[1] / staging.NDK_RELATIVE))
+                self.assertEqual(run.call_args.kwargs["env"]["ANDROID_NDK_ROOT"],
+                                 run.call_args.kwargs["env"]["ANDROID_NDK_HOME"])
+                self.assertEqual(os.environ["ANDROID_NDK_HOME"], "/other/ndk")
 
 
 if __name__ == "__main__":

@@ -6,6 +6,7 @@ downloads, loads or executes a model. Build output contains no inference data.
 import argparse
 import json
 import os
+import platform
 from pathlib import Path
 import re
 import shutil
@@ -23,6 +24,69 @@ except ModuleNotFoundError:
 
 RUNTIME_REVISION = "3b60683923245cf472b7323426920e15623ba361"
 LICENSE = (11343, "832dd9e00a68dd83b3c3fb9f5588dad7dcf337a0db50f7d9483f310cd292e92e")
+NDK_VERSION = "27.0.12077973"
+NDK_RELATIVE = Path(".artifacts/toolchains/android-sdk/ndk") / NDK_VERSION
+LINUX_HOST = "linux-x86_64"
+LINUX_FLATC_SHA256 = "e4bbd573da16ee5dd5ba35f352f26af517457bab8ce7fe4a0880980143d081a2"
+
+
+def build_host(system, machine):
+    if system == "win32" and machine.lower() in ("amd64", "x86_64"):
+        return "windows-x86_64"
+    if system == "linux" and machine.lower() == "x86_64":
+        return LINUX_HOST
+    raise CheckError("Unsupported Android inference build host")
+
+
+def require_elf(path, machine, label, *, executable=False):
+    """Check host/target class and machine, not integrity of an installed tool."""
+    if not path.is_file() or (executable and not os.access(path, os.X_OK)):
+        raise CheckError(label + " missing or not executable")
+    with path.open("rb") as stream:
+        header = stream.read(20)
+    if (len(header) != 20 or header[:7] != b"\x7fELF\x02\x01\x01"
+            or int.from_bytes(header[18:20], "little") != machine):
+        raise CheckError(label + " ELF architecture mismatch")
+
+
+def resolve_build_tools(root, source, ndk, baseline, host):
+    """Select explicit local tools; never discover tools by PATH or download."""
+    toolchain = safe_path(root, ndk / "build/cmake/android.toolchain.cmake")
+    if not toolchain.is_file() or toolchain.stat().st_size == 0:
+        raise CheckError("Full pinned Android NDK CMake toolchain missing")
+    cxx = safe_path(root, ndk / "toolchains/llvm/prebuilt" / host /
+                    "sysroot/usr/lib/aarch64-linux-android/libc++_shared.so")
+    if host == LINUX_HOST:
+        props = safe_path(root, ndk / "source.properties")
+        if not props.is_file() or props.stat().st_size > 8192:
+            raise CheckError("Linux Android NDK revision metadata missing or oversized")
+        revisions = re.findall(r"^[ \t]*Pkg\.Revision[ \t]*=[ \t]*(.*)$",
+                               props.read_text(encoding="utf-8"), flags=re.MULTILINE)
+        if [revision.strip() for revision in revisions] != [NDK_VERSION]:
+            raise CheckError("Linux Android NDK revision mismatch")
+        require_elf(cxx, 183, "NDK arm64 C++ runtime")
+        host_dir = Path(".artifacts/toolchains") / LINUX_HOST
+        venv = Path(".artifacts/venvs/qwen-export-linux-x86_64")
+        cmake = safe_path(root, host_dir / "cmake/bin/cmake")
+        ninja = safe_path(root, host_dir / "ninja/ninja")
+        python = safe_path(root, venv / "bin/python")
+        flatc = safe_path(root, venv / "lib/python3.12/site-packages/executorch/data/bin/flatc")
+        flatcc = safe_path(root, source / "third-party/flatcc/bin/flatcc")
+        for label, path in (("Linux CMake", cmake), ("Linux Ninja", ninja), ("Linux export Python", python),
+                            ("Linux FlatBuffers compiler", flatc), ("Linux flatcc", flatcc)):
+            require_elf(path, 62, label, executable=True)
+        if digest(flatc) != LINUX_FLATC_SHA256:
+            raise CheckError("Linux FlatBuffers compiler hash mismatch")
+    elif host == "windows-x86_64":
+        python = safe_path(root, ".artifacts/venvs/qwen-export/Scripts/python.exe")
+        flatc = safe_path(root, verified_flatc(root, baseline, python)["executable"])
+        flatcc = safe_path(root, source / "third-party/flatcc/bin/Release/flatcc.exe")
+        if not flatcc.is_file():
+            raise CheckError("Existing host flatcc missing")
+        cmake, ninja = VS / "CMake/bin/cmake.exe", VS / "Ninja/ninja.exe"
+    else:
+        raise CheckError("Unsupported Android inference build host")
+    return cmake, ninja, python, flatc, flatcc, toolchain, cxx
 
 
 def load_model_manifest(root):
@@ -129,7 +193,7 @@ def stage_notices(source, install, ndk, assets):
         elif name == "KleidiAI":
             record["archive_sha256"] = "b147799b94c51f5e57492930bfd9e5294fb7ffe44fee1dbcd3f8048adeedd5e3"
         else:
-            record["ndk_version"] = "27.0.12077973"
+            record["ndk_version"] = NDK_VERSION
         for path in paths:
             path = safe_path(ROOT, path)
             relative = Path(name) / path.relative_to(component)
@@ -156,10 +220,20 @@ def run(output, jobs):
     previous_path = os.environ.get("PATH", "")
     try:
         source = safe_path(ROOT, ".artifacts/native/executorch")
-        install = safe_path(ROOT, ".artifacts/native/android-1.5.1")
-        build = safe_path(ROOT, ".artifacts/native/p2p-inference-1")
+        host = build_host(sys.platform, platform.machine())
+        report["build_host"] = host
+        host_suffix = "-linux-x86_64" if host == LINUX_HOST else ""
+        install = safe_path(ROOT, ".artifacts/native/android-1.5.1" + host_suffix)
+        build = safe_path(ROOT, ".artifacts/native/p2p-inference-1" + host_suffix)
         safe_path(ROOT, install / "examples/models/p2p-llama")
         baseline = json.loads((ROOT / "config/model-baselines.json").read_text())
+        ndk = safe_path(ROOT, NDK_RELATIVE)
+        lock = json.loads((ROOT / "config/development-windows.json").read_text())
+        if f"ndk;{NDK_VERSION}" not in lock["android"]:
+            raise CheckError("NDK lock mismatch")
+        if host == LINUX_HOST:
+            # Expose an incomplete NDK or host setup without reading model bytes.
+            build_tools = resolve_build_tools(ROOT, source, ndk, baseline, host)
         if baseline["runtime"]["revision"] != RUNTIME_REVISION or git(source, "rev-parse", "HEAD") != RUNTIME_REVISION:
             raise CheckError("Native runtime revision mismatch")
         if git(source, "status", "--porcelain", "--untracked-files=normal"):
@@ -183,16 +257,9 @@ def run(output, jobs):
             verify_file(path, expected)
         if not (install / "lib/cmake/ExecuTorch/executorch-config.cmake").is_file():
             raise CheckError("Pinned Android static runtime install missing")
-        python = safe_path(ROOT, ".artifacts/venvs/qwen-export/Scripts/python.exe")
-        flatc = safe_path(ROOT, verified_flatc(ROOT, baseline, python)["executable"])
-        flatcc = safe_path(ROOT, source / "third-party/flatcc/bin/Release/flatcc.exe")
-        if not flatcc.is_file():
-            raise CheckError("Existing host flatcc missing")
-        ndk = safe_path(ROOT, ".artifacts/toolchains/android-sdk/ndk/27.0.12077973")
-        lock = json.loads((ROOT / "config/development-windows.json").read_text())
-        if "ndk;27.0.12077973" not in lock["android"]:
-            raise CheckError("NDK lock mismatch")
-        cmake, ninja = VS / "CMake/bin/cmake.exe", VS / "Ninja/ninja.exe"
+        if host != LINUX_HOST:
+            build_tools = resolve_build_tools(ROOT, source, ndk, baseline, host)
+        cmake, ninja, python, flatc, flatcc, toolchain, cxx = build_tools
         os.environ["PATH"] = os.pathsep.join((str(ninja.parent), str(cmake.parent), previous_path))
 
         def phase(name, argv, timeout=300):
@@ -203,7 +270,7 @@ def run(output, jobs):
                 raise CheckError("Build phase failed: " + name)
 
         flags = ["-G", "Ninja", f"-DCMAKE_MAKE_PROGRAM={ninja.as_posix()}",
-                 f"-DCMAKE_TOOLCHAIN_FILE={(ndk / 'build/cmake/android.toolchain.cmake').as_posix()}",
+                 f"-DCMAKE_TOOLCHAIN_FILE={toolchain.as_posix()}", "-DP2P_REQUIRE_ANDROID_TOOLCHAIN=ON",
                  "-DANDROID_ABI=arm64-v8a", "-DANDROID_PLATFORM=android-26", "-DCMAKE_BUILD_TYPE=Release",
                  f"-DCMAKE_INSTALL_PREFIX={install.as_posix()}", f"-DEXECUTORCH_INSTALL={install.as_posix()}",
                  f"-DEXECUTORCH_SOURCE={source.as_posix()}", f"-DPYTHON_EXECUTABLE={python.as_posix()}",
@@ -223,7 +290,6 @@ def run(output, jobs):
         binary_expected = (binary.stat().st_size, digest(binary))
         verified_copy(binary, native_dir / binary.name, binary_expected)
         # ExecuTorch links the approved NDK shared C++ runtime.
-        cxx = safe_path(ROOT, ndk / "toolchains/llvm/prebuilt/windows-x86_64/sysroot/usr/lib/aarch64-linux-android/libc++_shared.so")
         verified_copy(cxx, native_dir / cxx.name, (cxx.stat().st_size, digest(cxx)))
         report.update(status="passed", library={"path": (native_dir / binary.name).relative_to(ROOT).as_posix(),
                       "bytes": binary_expected[0], "sha256": binary_expected[1]},

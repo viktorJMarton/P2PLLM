@@ -6,6 +6,8 @@ import subprocess
 import sys
 from datetime import datetime, timezone
 
+from prepare_android_inference import NDK_RELATIVE
+
 root = Path(__file__).resolve().parents[1]
 # The offline AI APK must contain the verified runtime and public model. Missing
 # local prerequisites are a build blocker, never an apparently usable empty APK.
@@ -19,4 +21,9 @@ if prepared.returncode:
     sys.exit(prepared.returncode)
 command = ([sys.executable, str(root / "tools/dev_env.py"), "android-build"]
            if os.name == "nt" else ["bash", str(root / "tools/build-android.sh")])
-sys.exit(subprocess.run(command, cwd=root, check=False).returncode)
+env = None
+if os.name != "nt":
+    # The Rust bridge and JNI adapter in this APK must use the same local NDK.
+    ndk = str(root / NDK_RELATIVE)
+    env = {**os.environ, "ANDROID_NDK_HOME": ndk, "ANDROID_NDK_ROOT": ndk}
+sys.exit(subprocess.run(command, cwd=root, env=env, check=False).returncode)

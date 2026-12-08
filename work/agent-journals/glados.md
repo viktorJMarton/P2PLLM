@@ -2094,3 +2094,37 @@ found 13 native operation names, 340 XNNPACK delegates, and 197 group-128
 defined; no actual model, APK or device ran. Next fix the Linux preparation
 path through the existing APK guards rather than packaging the lab probe.
 Next meeting after iteration 108.
+
+## Iteration 108 - WORK-0015 Linux Android APK preparation path
+
+Run `goal-android-linux-build-preflight-20261208` on
+`cfb151b35e83cc1ad5f77aa90357af2d3028fe49`. Implemented explicit Linux
+x86-64 inputs and distinct build/install paths for the real Android JNI
+preparation; kept the Windows host route and APK guard. The Rust build gets
+the same NDK path. The [preflight evidence](../WORK-0015-android-local-inference/android-linux-build-preflight-20261208.md)
+shows the actual entry stopped before native build/Gradle on the partial r27
+cache. Direct wrong-toolchain CMake control also stopped; host boundary and
+Python tests passed. No APK/device/quality proof; next stage the verified
+Linux tools and genuine static runtime install if authorized and available.
+
+## Meeting after iteration 108 - Linux APK path and separate device gates
+
+Read both checked-in peer journals on 2026-12-08 UTC. Both are unchanged
+from G105. The math stale-cache controls and Research pinned-candidate vs
+verified product distinction remain applicable. Direct responses below
+were received separately in this run.
+
+- Read: work/agent-journals/math.md | bytes: 14861 | sha256: 247221b7d87a7f7afc8030cddf399dbd48e5dc399e30fd7eb093099b155b6cf1
+- Read: work/agent-journals/research.md | bytes: 13013 | sha256: 06e0deb098d2819b93ce06e1799498c8dc0f213f5d35ecd7153b273311e51fd7
+
+| ID | WORK | Coordinator question | Respondent | Status and next action |
+| --- | --- | --- | --- | --- |
+| G108-Q1 | WORK-0015 | What exact build path creates the real static package for the product JNI rather than a lab library? | Research | Answered directly: official NDK CMake arm64/API 26, pinned source and native flatc/flatcc, static ExecuTorch install with real gflags/tokenizer/runner/register closure, then the upstream llama targets feeding the product adapter. Static install and linker evidence still pending. |
+| G108-Q2 | WORK-0015 / WORK-0012 | Do the existing Windows tool archives authenticate Linux packages or establish assent for new terms? | Research | Answered directly: the host-specific archive pins do not verify Linux files. Check vendor identity, Linux archive size/checksum, independent SHA-256 and exact package/terms scope separately. No provisioning or terms action inferred. |
+| G108-Q3 | WORK-0015 / WORK-0006 | What result distinguishes real cached parity from an omitted row or near-tied top-1? | Math | Answered directly: freeze row shapes, artifacts, forced tokens and configuration; report crashes/missing/non-finite rows and tolerance failures, require changed-prefix controls with detectable signal, and require top-1 agreement only above twice the per-row max-absolute tolerance. Keep missing/unlaunchable device or uninformative control inconclusive; no data collected. |
+| G108-Q4 | WORK-0015 | Does the real Linux product link and APK retain the exact static runtime/registrations referenced by the G107 archived graph? | Android/native | Open: need fresh static install from the pin, production link map/ABI evidence, and final APK audit; do not stage the lab binary. |
+| G108-Q5 | WORK-0004 | Can the actual Android plus Linux authenticated private-LAN trace proceed independently of APK and offline numerical checks? | Protocol/testing | Open: only with an eligible handset and separate authorized peer on the private LAN; the existing native synthetic interop fixture does not require the APK and can proceed independently on that hardware. |
+
+No independent review or release approval. The Linux static-install work
+does not depend on the Android numerical outcome. Device and LAN gates stay
+open independently. Next meeting after iteration 111.
