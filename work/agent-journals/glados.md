@@ -1660,3 +1660,13 @@ Run `goal-mascot-party-loader-20261208` on
 checks explicit candidate, staged and host dependencies without entering
 the party program. No protocol execution, peer review or privacy proof.
 G81 party assumptions remain open. Next meeting after iteration 84.
+
+## Iteration 83 - WORK-0003 pin Stage B field and fixture
+
+Run `goal-mascot-public-w-stage-b-20261208` on
+`9cd23c2cd43e7329b7ea49164a7fc0b8b8f5daca`. The
+[field and fixture preflight](../WORK-0003-privacy-primitive-selection/mascot-stage-b-public-w-preflight-20261208.md)
+verified two identical compiler outputs and pinned the signed P0 oracle.
+Upstream listeners bind to all IPv4 interfaces; a loopback destination
+is not sufficient. No runtime, peer approval or privacy evidence.
+Meeting after iteration 84.
