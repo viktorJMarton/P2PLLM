@@ -1831,3 +1831,36 @@ output bytes and clean supplied statuses. It explicitly does not observe
 actual exits or integrity. The CLI passed on fabricated local captures;
 the real runtime and qualified review remain open. No peer was launched.
 Next meeting after iteration 93; G90-Q5 remains unresolved.
+
+## Iteration 93 - WORK-0003 benchmark the native clear arithmetic comparator
+
+Run `goal-projection-native-reference-20261208` on
+`b6bd6402ac03d05b258d15102748c5c1e48846a4`. Built and measured the native
+signed int8-to-int32 projection on both fixed public synthetic shapes.
+All 70 fixtures per process matched the independent wide oracle, including
+the final output of each timed batch. See
+[boundary and evidence](../WORK-0003-privacy-primitive-selection/native-projection-reference-20261208.md).
+No live MASCOT, transport, product, or independent review result.
+
+## Meeting after iteration 93 - separate clear cost, isolation and real-device gates
+
+Read on 2026-12-08 UTC. Both checked-in peer journals are unchanged since the
+last sync. The Math journal's G39-Q3 keeps physical-device evidence separate;
+Research's ROOT-Q2/3 limits ordinary transport and plaintext comparisons.
+
+- Read: work/agent-journals/math.md | bytes: 14861 | sha256: 247221b7d87a7f7afc8030cddf399dbd48e5dc399e30fd7eb093099b155b6cf1
+- Read: work/agent-journals/research.md | bytes: 13013 | sha256: 06e0deb098d2819b93ce06e1799498c8dc0f213f5d35ecd7153b273311e51fd7
+
+| ID | WORK | Coordinator question | Respondent | Status and next action |
+| --- | --- | --- | --- | --- |
+| G93-Q1 | WORK-0003 | Do both fixed widths preserve exact signed int32 accumulation and what can resident-buffer timing compare? | Math | Answered directly: per-depth bounds are 1,032,256 and 4,129,024, with no width dependence. Reject -128 at the fixture boundary, compare every value, and compare the timing only to an equally scoped arithmetic slice. |
+| G93-Q2 | WORK-0003 | What supported host and evidence can close the full-lifetime two-party isolation and peer identity gaps without ptrace in the current environment? | Research | Answered directly: use a dedicated authorized Linux lab with controlled loopback and full-lifecycle process-to-endpoint evidence; verify certificate identity separately. No available host or actual runtime evidence established. |
+| G93-Q3 | WORK-0002 | Which app-native time boundary can expose the first generated token without counting Java/UI rendering as inference latency? | Android/testing | Open: compare on the actual device with separate UI timing and pinned runtime; do not transfer the Linux thread result. |
+| G93-Q4 | WORK-0004 | Can the actual fixed Android/Linux pair become available on an authorized shared LAN without treating USB transport as the peer route? | Protocol/testing | Blocked: only cloud environment is available; preserve the pinned package and do not claim device evidence. |
+| G93-Q5 | WORK-0006 | What fresh traceable sample could cover the seven frozen strata with human translation and label review, without reopening the scored splits? | Research/Math | Open: retain thresholds and provenance controls; independent measurements not requiring that sample can continue. |
+
+Actual direct G93-Q1/Q2 responses were received. These are bounded Math and
+Research recommendations, not new peer-journal edits, approvals or qualified
+review. Kernel time excludes validation, allocation and end-to-end remote
+cost. Source-level and offline verification do not waive endpoint, identity,
+live OT/MAC or output provenance gates. Next meeting after iteration 96.

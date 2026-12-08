@@ -1,0 +1,103 @@
+{
+  "schema_version": 1,
+  "run_id": "goal-projection-native-reference-20261208",
+  "host_cpu": "INTEL(R) XEON(R) PLATINUM 8573C",
+  "compiler": "gcc (Debian 14.2.0-19) 14.2.0",
+  "library_sha256": "89f7668a35a312b94876d2aa2a74f44ea0528d7d46b328dfd4a797e9b7355c54",
+  "scoped_to_steady_native_cleartext": true,
+  "fresh_processes": [
+    {
+      "scope": "synthetic_local_plaintext_only",
+      "generator": "xorshift32-13-17-5-v1",
+      "platform": "Linux-6.18.64-x86_64-with-glibc2.41",
+      "python_harness_process_peak_rss_kib": 20432,
+      "privacy_verified": false,
+      "shapes": [
+        {
+          "depth": 64,
+          "width": 128,
+          "fixtures": 35,
+          "repetitions_per_fixture": 512,
+          "input_weight_output_buffer_bytes": 8768,
+          "max_integer_error": 0,
+          "steady_loop_per_projection_median_ns": 1152.4,
+          "steady_loop_per_projection_min_ns": 1076.7,
+          "steady_loop_per_projection_max_ns": 1611.2
+        },
+        {
+          "depth": 256,
+          "width": 512,
+          "fixtures": 35,
+          "repetitions_per_fixture": 512,
+          "input_weight_output_buffer_bytes": 133376,
+          "max_integer_error": 0,
+          "steady_loop_per_projection_median_ns": 17348.0,
+          "steady_loop_per_projection_min_ns": 16150.1,
+          "steady_loop_per_projection_max_ns": 23791.6
+        }
+      ]
+    },
+    {
+      "scope": "synthetic_local_plaintext_only",
+      "generator": "xorshift32-13-17-5-v1",
+      "platform": "Linux-6.18.64-x86_64-with-glibc2.41",
+      "python_harness_process_peak_rss_kib": 20404,
+      "privacy_verified": false,
+      "shapes": [
+        {
+          "depth": 64,
+          "width": 128,
+          "fixtures": 35,
+          "repetitions_per_fixture": 512,
+          "input_weight_output_buffer_bytes": 8768,
+          "max_integer_error": 0,
+          "steady_loop_per_projection_median_ns": 1116.2,
+          "steady_loop_per_projection_min_ns": 1076.5,
+          "steady_loop_per_projection_max_ns": 1342.5
+        },
+        {
+          "depth": 256,
+          "width": 512,
+          "fixtures": 35,
+          "repetitions_per_fixture": 512,
+          "input_weight_output_buffer_bytes": 133376,
+          "max_integer_error": 0,
+          "steady_loop_per_projection_median_ns": 16332.1,
+          "steady_loop_per_projection_min_ns": 15915.0,
+          "steady_loop_per_projection_max_ns": 20185.1
+        }
+      ]
+    },
+    {
+      "scope": "synthetic_local_plaintext_only",
+      "generator": "xorshift32-13-17-5-v1",
+      "platform": "Linux-6.18.64-x86_64-with-glibc2.41",
+      "python_harness_process_peak_rss_kib": 20392,
+      "privacy_verified": false,
+      "shapes": [
+        {
+          "depth": 64,
+          "width": 128,
+          "fixtures": 35,
+          "repetitions_per_fixture": 512,
+          "input_weight_output_buffer_bytes": 8768,
+          "max_integer_error": 0,
+          "steady_loop_per_projection_median_ns": 1151.0,
+          "steady_loop_per_projection_min_ns": 1076.5,
+          "steady_loop_per_projection_max_ns": 3910.1
+        },
+        {
+          "depth": 256,
+          "width": 512,
+          "fixtures": 35,
+          "repetitions_per_fixture": 512,
+          "input_weight_output_buffer_bytes": 133376,
+          "max_integer_error": 0,
+          "steady_loop_per_projection_median_ns": 16974.3,
+          "steady_loop_per_projection_min_ns": 16010.1,
+          "steady_loop_per_projection_max_ns": 25779.3
+        }
+      ]
+    }
+  ]
+}

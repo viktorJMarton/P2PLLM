@@ -977,6 +977,11 @@
       "sha256": "1f07fb4f261cd04f788cbd234b584f51c3d13e94f86932783fbdf8c581b0f48e"
     },
     {
+      "path": "tests/test_measure_native_projection_reference.py",
+      "bytes": 2276,
+      "sha256": "1cf010e9fef8eb30d07e0084c9e6ac54772b7d5b15e81e27f83872f186bf7803"
+    },
+    {
       "path": "tests/test_measure_projection_reference.py",
       "bytes": 652,
       "sha256": "a0f025eac8513afb0f5fc7109e0904071fc87e9ac59a5b5c3fe733b262037adc"
@@ -1402,9 +1407,19 @@
       "sha256": "1cdec5a671040b6eedce07e2b2236b09a6c54e2860eb12670c73aff9130ccac3"
     },
     {
+      "path": "tools/measure_native_projection_reference.py",
+      "bytes": 3568,
+      "sha256": "853201a4d79aa780fb960b0a1a0efa5cd3f821137bf191fe1faf332cdb6dfc14"
+    },
+    {
       "path": "tools/measure_projection_reference.py",
       "bytes": 3057,
       "sha256": "df17c6ee2f8a36a5e0861a26d71086d8e1cd1e9456415930d2c1321233a7e81b"
+    },
+    {
+      "path": "tools/native_projection_reference.c",
+      "bytes": 2204,
+      "sha256": "6c8822be339e1118fca0cb04c3b9f7dfef1da3ad84eae3a67f9d7071496eb993"
     },
     {
       "path": "tools/phone_benchmark.py",
@@ -1913,13 +1928,13 @@
     },
     {
       "path": "work/WORK-0003-privacy-primitive-selection/events.jsonl",
-      "bytes": 11410,
-      "sha256": "c2e496914fcc516ef5d8551b6b5154d1117ca7fbd7f1aa69322556c7ad6bf459"
+      "bytes": 12122,
+      "sha256": "c287d7c84da213dd5805ac9296de72b0715434d34a37b902927287344c71dffc"
     },
     {
       "path": "work/WORK-0003-privacy-primitive-selection/evidence.md",
-      "bytes": 3312,
-      "sha256": "c9c5a780b6ab714990fe38d985e0238f49f8fb5b391b26dba60526d62464d33e"
+      "bytes": 3594,
+      "sha256": "695f35d03d6a532751323554cdcfff8cc0475c66092423f1cca9eaed8dbbe2a7"
     },
     {
       "path": "work/WORK-0003-privacy-primitive-selection/experiment-plan.md",
@@ -2085,6 +2100,16 @@
       "path": "work/WORK-0003-privacy-primitive-selection/mascot-stage-b-public-w-preflight-20261208.md",
       "bytes": 4984,
       "sha256": "88cbdac0beae8cf1587bc1ba7dc640227d954dedb6cd52d15e81e780815bc4f5"
+    },
+    {
+      "path": "work/WORK-0003-privacy-primitive-selection/native-projection-reference-20261208.json",
+      "bytes": 3510,
+      "sha256": "de0e4dda39ad93dce6cc517522961a33b79904a9a02dcb738f824c8e7c7ca6f8"
+    },
+    {
+      "path": "work/WORK-0003-privacy-primitive-selection/native-projection-reference-20261208.md",
+      "bytes": 2903,
+      "sha256": "9314c13ee9fcd8656d79461374f7fee53dc11440a62e6b931bb9386a033c94a9"
     },
     {
       "path": "work/WORK-0003-privacy-primitive-selection/public-projection-contract-20261206.json",
@@ -2943,8 +2968,8 @@
     },
     {
       "path": "work/agent-journals/glados.md",
-      "bytes": 157427,
-      "sha256": "f9897eb108bd4a76ccd042b6aa40d39e562988497d28b25bb175964bb408aacc"
+      "bytes": 160700,
+      "sha256": "af3413fa1a21a53c9e514a2718acd8b083020e8592ff3510dff7738c6c8fab3e"
     },
     {
       "path": "work/agent-journals/hive-review.md",

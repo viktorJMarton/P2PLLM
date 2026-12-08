@@ -59,3 +59,9 @@ and owner-only cryptographic output. No approved profile changed.
 MP-SPDZ source and the 64×128 public-W program's designated output, check and
 conditional print order. No native execution, private result or profile was
 verified. Stage B remains unpassed.
+
+### Stage A native resident-buffer comparison (2026-12-08)
+
+The [native cleartext comparison](native-projection-reference-20261208.md)
+checks the same 70 fixtures and separately measures resident-buffer
+arithmetic. It is not complete local-task time or protected-compute evidence.
