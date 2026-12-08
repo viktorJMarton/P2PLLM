@@ -2082,3 +2082,15 @@ The verifier rejected a link lacking the LLM custom constructors. No
 runtime dispatch, APK, model quality, supported-device or private-LAN claim.
 Next inspect the exact PTE's operator/delegate coverage, then pursue the APK
 and authorized physical execution separately. Next meeting after iteration 108.
+
+## Iteration 107 - WORK-0015 exact archived Qwen static operator inventory
+
+Run `goal-android-archived-qwen-ops-20261208` on
+`5ed41865813502c2e8fbd955c70aca30140433b0`. Recovered the exact old APK's
+pinned PTE/tokenizer only and independently rebuilt an identical G106 lab
+JNI library. The [static audit](../WORK-0015-android-local-inference/android-archived-qwen-operator-inventory-20261208.md)
+found 13 native operation names, 340 XNNPACK delegates, and 197 group-128
+8-bit/4-bit fully connected nodes. All five mapped delegate APIs were
+defined; no actual model, APK or device ran. Next fix the Linux preparation
+path through the existing APK guards rather than packaging the lab probe.
+Next meeting after iteration 108.

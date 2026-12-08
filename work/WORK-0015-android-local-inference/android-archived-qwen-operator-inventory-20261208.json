@@ -1,0 +1,190 @@
+{
+  "schema_version": 1,
+  "status": "static_names_present",
+  "model": {
+    "bytes": 468633472,
+    "sha256": "07786b553d9661d36431426d06c268f385d453314f6722ca79f66c7e79653b48"
+  },
+  "tokenizer": {
+    "bytes": 11422654,
+    "sha256": "aeb13307a71acd8fe81861d94ad54ab689df773318809eed3cbe794b4492dae4"
+  },
+  "native": {
+    "bytes": 12825880,
+    "sha256": "03e4ee0ba25ef47e116b8be74e49803f6d4ac557b1093be9a3b04c2ae67cb211"
+  },
+  "program_identifier": "ET12",
+  "delegate_identifier": "XH00/XN01",
+  "program_metadata_bytes": 296128,
+  "segments": 735,
+  "named_pte_entries": 394,
+  "named_weight_or_scale_entries_checked": 394,
+  "methods": {
+    "forward": {
+      "chains": 1,
+      "kernel_calls": 709,
+      "delegate_calls": 340
+    },
+    "get_max_seq_len": {
+      "chains": 1
+    },
+    "get_max_context_len": {
+      "chains": 1
+    },
+    "get_n_layers": {
+      "chains": 1
+    },
+    "get_vocab_size": {
+      "chains": 1
+    },
+    "use_kv_cache": {
+      "chains": 1
+    },
+    "use_sdpa_with_kv_cache": {
+      "chains": 1
+    },
+    "enable_dynamic_shape": {
+      "chains": 1
+    },
+    "get_bos_id": {
+      "chains": 1
+    },
+    "get_eos_ids": {
+      "chains": 1
+    }
+  },
+  "operators": {
+    "aten::_local_scalar_dense": {
+      "calls": 57,
+      "argument_metadata": {
+        "LONG[] Int": 57
+      }
+    },
+    "aten::alias_copy.out": {
+      "calls": 56,
+      "argument_metadata": {
+        "FLOAT[0,1,2,3] FLOAT[0,1,2,3] FLOAT[0,1,2,3]": 56
+      }
+    },
+    "aten::cat.out": {
+      "calls": 56,
+      "argument_metadata": {
+        "TensorList(FLOAT[0,1,2,3]) Int FLOAT[0,1,2,3] FLOAT[0,1,2,3]": 56
+      }
+    },
+    "aten::mean.out": {
+      "calls": 113,
+      "argument_metadata": {
+        "FLOAT[0,1,2,3] IntList Bool Null FLOAT[0,1,2,3] FLOAT[0,1,2,3]": 56,
+        "FLOAT[0,1,2] IntList Bool Null FLOAT[0,1,2] FLOAT[0,1,2]": 56,
+        "FLOAT[0,1] IntList Bool Null FLOAT[0,1] FLOAT[0,1]": 1
+      }
+    },
+    "aten::select_copy.int_out": {
+      "calls": 58,
+      "argument_metadata": {
+        "FLOAT[0,1,2] Int Int FLOAT[0,1] FLOAT[0,1]": 1,
+        "LONG[0] Int Int LONG[] LONG[]": 57
+      }
+    },
+    "aten::slice_copy.Tensor_out": {
+      "calls": 114,
+      "argument_metadata": {
+        "FLOAT[0,1,2,3] Int Int Int Int FLOAT[0,1,2,3] FLOAT[0,1,2,3]": 112,
+        "FLOAT[0,1] Int Int Int Int FLOAT[0,1] FLOAT[0,1]": 2
+      }
+    },
+    "aten::sym_size.int": {
+      "calls": 1,
+      "argument_metadata": {
+        "LONG[0,1] Int Int": 1
+      }
+    },
+    "aten::unsqueeze_copy.out": {
+      "calls": 56,
+      "argument_metadata": {
+        "FLOAT[0,1] Int FLOAT[0,1,2] FLOAT[0,1,2]": 56
+      }
+    },
+    "executorch_prim::add.Scalar": {
+      "calls": 1,
+      "argument_metadata": {
+        "Int Int Int": 1
+      }
+    },
+    "executorch_prim::et_view.default": {
+      "calls": 112,
+      "argument_metadata": {
+        "FLOAT[0,1,2,3] IntList FLOAT[0,1,2]": 28,
+        "FLOAT[0,1,2] IntList FLOAT[0,1,2,3]": 84
+      }
+    },
+    "llama::custom_sdpa.out": {
+      "calls": 28,
+      "argument_metadata": {
+        "FLOAT[0,1,2,3] FLOAT[0,1,2,3] FLOAT[0,1,2,3] Int Null Double Bool Null FLOAT[0,1,2,3] FLOAT[0,1,2,3]": 28
+      }
+    },
+    "llama::update_cache.out": {
+      "calls": 56,
+      "argument_metadata": {
+        "FLOAT[0,1,2,3] FLOAT[0,1,2,3] Int FLOAT[0] FLOAT[0]": 56
+      }
+    },
+    "quantized_decomposed::embedding_byte.dtype_out": {
+      "calls": 1,
+      "argument_metadata": {
+        "CHAR[0,1] FLOAT[0] Null Int Int LONG[0,1] Int FLOAT[0,1,2] FLOAT[0,1,2]": 1
+      }
+    }
+  },
+  "delegate_nodes": {
+    "XNNAdd": 225,
+    "XNNConcatenate2": 56,
+    "XNNConvert": 197,
+    "XNNFullyConnected": 197,
+    "XNNMultiply": 507,
+    "XNNNegate": 56,
+    "XNNReciprocalSquareRoot": 113,
+    "XNNSigmoid": 28
+  },
+  "delegate_value_types": {
+    "xnn_datatype_fp32": 2197,
+    "xnn_datatype_qbint4": 197,
+    "xnn_datatype_qdint8": 197
+  },
+  "linear_signatures": [
+    {
+      "activation": "xnn_datatype_qdint8",
+      "weight": "xnn_datatype_qbint4",
+      "group": 128,
+      "output": "xnn_datatype_fp32",
+      "calls": 197
+    }
+  ],
+  "native_comparison": {
+    "expected_operator_names_in_elf": {
+      "aten::_local_scalar_dense": true,
+      "aten::alias_copy.out": true,
+      "aten::cat.out": true,
+      "aten::mean.out": true,
+      "aten::select_copy.int_out": true,
+      "aten::slice_copy.Tensor_out": true,
+      "aten::sym_size.int": true,
+      "aten::unsqueeze_copy.out": true,
+      "executorch_prim::add.Scalar": true,
+      "executorch_prim::et_view.default": true,
+      "llama::custom_sdpa.out": true,
+      "llama::update_cache.out": true,
+      "quantized_decomposed::embedding_byte.dtype_out": true
+    },
+    "xnnpack_node_apis_defined": {
+      "xnn_define_binary": true,
+      "xnn_define_concatenate2": true,
+      "xnn_define_convert": true,
+      "xnn_define_fully_connected": true,
+      "xnn_define_unary": true
+    }
+  },
+  "model_executed": false
+}

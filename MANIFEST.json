@@ -872,6 +872,11 @@
       "sha256": "220134a357ca9cd6e3925c85e24d25d00b663e50054731f38fa197d62a55b906"
     },
     {
+      "path": "tests/test_audit_archived_qwen_operator_coverage.py",
+      "bytes": 1569,
+      "sha256": "54bdf0354be7b2eb863fc0dcad6ff6a11dd3c65ba0240d473e3e2d2a511ca18e"
+    },
+    {
       "path": "tests/test_audit_dev_confirm_cx_metadata.py",
       "bytes": 2131,
       "sha256": "c820353e061dc383ada4555189b4d215d11c70e8da40e73a0c0d43febe561a01"
@@ -1265,6 +1270,11 @@
       "path": "tools/android/bench_exec.c",
       "bytes": 2655,
       "sha256": "7adbf204556b15d60fa1a2c0b440403e0f545aa1fc8d0430d1c4d2dfc633c76d"
+    },
+    {
+      "path": "tools/audit_archived_qwen_operator_coverage.py",
+      "bytes": 15558,
+      "sha256": "39302af1e3f452854c0bd72ad307fbf1122b7487956807f98a9fcb1505dd8f19"
     },
     {
       "path": "tools/audit_dev_confirm_cx_metadata.py",
@@ -3002,6 +3012,16 @@
       "sha256": "805dd38103609ede25490bca5314ac2b6d4d8547816163826a30e75f8025c927"
     },
     {
+      "path": "work/WORK-0015-android-local-inference/android-archived-qwen-operator-inventory-20261208.json",
+      "bytes": 4981,
+      "sha256": "ab9e924dde1fee9ce313028b0cd6db59cfed7e6dc954843c097a550f9500b459"
+    },
+    {
+      "path": "work/WORK-0015-android-local-inference/android-archived-qwen-operator-inventory-20261208.md",
+      "bytes": 3752,
+      "sha256": "f9eabbde4a4eb4ad25dfd130714a90133166b754d4c8fece5c43142f4e417db6"
+    },
+    {
       "path": "work/WORK-0015-android-local-inference/android-native-jni-object-20261208.md",
       "bytes": 2610,
       "sha256": "4b4b51597114f03e5519f2331217cf039a4e8f7c8a192917019d5b9e1f8810ce"
@@ -3073,8 +3093,8 @@
     },
     {
       "path": "work/WORK-0015-android-local-inference/events.jsonl",
-      "bytes": 4093,
-      "sha256": "d395a5e474ab1ae0bc7003be971964543acad1cf9382fd606de55fba6bd1c33e"
+      "bytes": 4745,
+      "sha256": "2a837ab9fdc7dcafe6ff056f149d6e1f5b5bafa8be0365dab2a0968640f602fb"
     },
     {
       "path": "work/WORK-0015-android-local-inference/evidence.md",
@@ -3128,8 +3148,8 @@
     },
     {
       "path": "work/agent-journals/glados.md",
-      "bytes": 177900,
-      "sha256": "d7a145929a9b131261f0d1af4497e7637d19960c49de6212187cbe878e9f418e"
+      "bytes": 178625,
+      "sha256": "1b39c3c4365725726cb15f6b36eed6ffe181a77d16baca52140379c5b054d78f"
     },
     {
       "path": "work/agent-journals/hive-review.md",
