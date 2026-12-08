@@ -40,7 +40,7 @@ export ANDROID_SDK_ROOT="$ANDROID_HOME"
 /absolute/gradle-8.11.1/bin/gradle --no-daemon --offline \
   -Pandroid.builder.sdkDownload=false \
   -Dp2p.android.mavenRepo=/absolute/staged-maven \
-  -I tools/android-offline-maven.init.gradle \
+  -I "$PWD/tools/android-offline-maven.init.gradle" \
   -p tests/fixtures/android-gradle-sdk assembleDebug
 ```
 

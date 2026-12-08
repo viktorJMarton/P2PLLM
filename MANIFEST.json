@@ -1042,14 +1042,19 @@
       "sha256": "684a13eaceaaee62591c7d22f52ed757ba3f29cb0e1195768228de18b5acb61f"
     },
     {
+      "path": "tests/test_inspect_android_debug_apk.py",
+      "bytes": 4394,
+      "sha256": "d6a76069f5bbed79609900652b40d43d4fe0e4000b0da9a921312895873d780d"
+    },
+    {
       "path": "tests/test_int8_linear_pass.py",
       "bytes": 4778,
       "sha256": "6c6c9f7bf27481045c4e004a07c8405616e7bd35f2f4a5e8fc357f331b1272f1"
     },
     {
       "path": "tests/test_linux_android_sdk.py",
-      "bytes": 6777,
-      "sha256": "a07a3f82434eb1012bde054567e95216e8c596815f16e0c3c65d42f2c1fd6c4f"
+      "bytes": 7706,
+      "sha256": "fb7540759f3e17331f8b3668c260962985c4160852297a865654d5124477b0e2"
     },
     {
       "path": "tests/test_mascot_compile_probe.py",
@@ -1363,8 +1368,8 @@
     },
     {
       "path": "tools/build-android.sh",
-      "bytes": 890,
-      "sha256": "44c0f30f0a40a06d166d8e02a1aff10ac3cb74f3ac56148bf82e290a7b361fc9"
+      "bytes": 1374,
+      "sha256": "54b8c76386db7fb703fbe175ca96daef30eb51288e07aeb59f80a4a66e2f9c9d"
     },
     {
       "path": "tools/build_android.py",
@@ -1525,6 +1530,11 @@
       "path": "tools/export_qwen.py",
       "bytes": 33918,
       "sha256": "77eb6db40e3df5c10c82bb2bbcb0b0941ccc9a0e50aa4444534c10481e9f81ab"
+    },
+    {
+      "path": "tools/inspect_android_debug_apk.py",
+      "bytes": 6493,
+      "sha256": "0416f8b5b8c26880c182f9cffb7daa8d553b2dfef1970f34fd7e4b2d8b1ca4a2"
     },
     {
       "path": "tools/int8_linear_pass.py",
@@ -3117,14 +3127,29 @@
       "sha256": "94cdc048487c66ab515c02a5334cbf13913b63c27bfaa8996f49196c47d02e2a"
     },
     {
+      "path": "work/WORK-0015-android-local-inference/android-linux-debug-product-20261208.md",
+      "bytes": 6534,
+      "sha256": "cc1755a648bcd65203ccd6bc21aecd659c54d87fea37d4fdde4de665710ced02"
+    },
+    {
+      "path": "work/WORK-0015-android-local-inference/android-linux-debug-product-receipt-20261208.json",
+      "bytes": 2108,
+      "sha256": "33dd933828a25c322f4e87335b8b6eb0faa949aa57706ccc87e08ffa3d0943be"
+    },
+    {
       "path": "work/WORK-0015-android-local-inference/android-linux-gradle-canary-maven-20261208.json",
       "bytes": 101372,
       "sha256": "e2ccfbcaeb887a32bf7188f836dfe7f02c66e63e877efb856595e30cca89ce2c"
     },
     {
+      "path": "work/WORK-0015-android-local-inference/android-linux-gradle-debug-package-maven-20261208.json",
+      "bytes": 1119,
+      "sha256": "e8923c22e092379f8d26b3e927c5d0e7501731386643b3215cf270b37c4c4a1f"
+    },
+    {
       "path": "work/WORK-0015-android-local-inference/android-linux-gradle-offline-20261208.md",
-      "bytes": 4570,
-      "sha256": "2d489881b9794d57b1aa0cec82ddc4805d9e8befa10cab70f862a63457c9518e"
+      "bytes": 4577,
+      "sha256": "d96ede0764bac7a3acd0cf6686ed4254f8e1c9d6a51f49ce2ea8972a64bcce28"
     },
     {
       "path": "work/WORK-0015-android-local-inference/android-linux-gradle-product-compile-maven-20261208.json",
@@ -3133,8 +3158,8 @@
     },
     {
       "path": "work/WORK-0015-android-local-inference/android-linux-maven-restore-20261208.md",
-      "bytes": 4091,
-      "sha256": "5ab88b5799c3acc5e4de15c5e4975fefbffef5c4f5f211c05845c529d12fb14a"
+      "bytes": 4098,
+      "sha256": "5920ac66ca413c0987a67ac1940e108d6f016a06ad8058f80558f35403106938"
     },
     {
       "path": "work/WORK-0015-android-local-inference/android-linux-ndk-api26-20261208.md",
@@ -3238,8 +3263,8 @@
     },
     {
       "path": "work/WORK-0015-android-local-inference/events.jsonl",
-      "bytes": 10381,
-      "sha256": "ea96b10074aa33685df38cb826312143f0ef9e7b8a1c2a64c72b377ad61079a7"
+      "bytes": 11053,
+      "sha256": "c7ab95ac4039fd90fb479743f954f349981d6a2e3463a26c184a6942a39862f3"
     },
     {
       "path": "work/WORK-0015-android-local-inference/evidence.md",
@@ -3293,8 +3318,8 @@
     },
     {
       "path": "work/agent-journals/glados.md",
-      "bytes": 194175,
-      "sha256": "8364a84cc09a0f0ad003878f14eae9a176af1314be6155bcd10823938e8ef993"
+      "bytes": 197365,
+      "sha256": "2033f286e25642adf15189573d9362085106c2a565f7b3a0c1d6f433ee9ed33f"
     },
     {
       "path": "work/agent-journals/hive-review.md",

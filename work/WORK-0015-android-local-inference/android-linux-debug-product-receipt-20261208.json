@@ -1,0 +1,65 @@
+{
+  "apk_contents": {
+    "apk_bytes": 501491449,
+    "apk_sha256": "10f0ef9217b5386e8c682ce19447fc90ca4422c9f245afeebd7de20d010e3dbf",
+    "asset_count": 50,
+    "installed_or_executed": false,
+    "libraries": {
+      "libandroidx.graphics.path.so": {
+        "bytes": 10096,
+        "sha256": "41e9a793c43a0f4fddb19e33f346bace464f30f888ba7b9eaf96294ea115bfb6"
+      },
+      "libc++_shared.so": {
+        "bytes": 1794776,
+        "sha256": "46b51d661454b9cfaf42c1dc90893b5ad601b7a7ffc2e09d44bb3cc9d20e7ae2"
+      },
+      "libjnidispatch.so": {
+        "bytes": 168176,
+        "sha256": "95fd6129757ceae73472b014c0c7e23a27a193adc4c355693706998aa4757be8"
+      },
+      "libp2p_android_bridge.so": {
+        "bytes": 2273744,
+        "sha256": "619d9c26f498c4f6761f02e9ebe81e7a7d98d67353a3ae8f426349ede1d328f5"
+      },
+      "libp2p_inference.so": {
+        "bytes": 7979624,
+        "sha256": "8b8993785e5646ff29f52a7f9e39bc2a1ec85e16dca39721b22571da38395900"
+      }
+    },
+    "model": {
+      "bytes": 468633472,
+      "sha256": "07786b553d9661d36431426d06c268f385d453314f6722ca79f66c7e79653b48"
+    },
+    "notices_inventory": {
+      "bytes": 12512,
+      "sha256": "3d97e5aa822512054982383cb5ec6d70aecce85429d6c6d66c479df0338e2ed6"
+    },
+    "signature_checked": false,
+    "status": "verified_contents",
+    "tokenizer": {
+      "bytes": 11422654,
+      "sha256": "aeb13307a71acd8fe81861d94ad54ab689df773318809eed3cbe794b4492dae4"
+    }
+  },
+  "apk_signature": {
+    "certificate_sha256": "f290beea96a5ca09041eb97110a47c028001767d76fc0441f96fbb92c0b2b41d",
+    "scheme": "v2",
+    "signer": "Android Debug",
+    "verified": true
+  },
+  "debuggable": true,
+  "internet_permission_present": false,
+  "min_sdk": 26,
+  "package": "org.p2pai.app",
+  "packaged_abis": [
+    "arm64-v8a"
+  ],
+  "run_id": "goal-android-linux-debug-product-20261208",
+  "schema_version": 1,
+  "scope": "debug artifact; not installed, executed or released",
+  "source_parent": "e855b74a7bbad6535a3535554eeef62f6c3afc17",
+  "target_sdk": 35,
+  "version_code": 3,
+  "version_name": "0.3.0",
+  "zipalign_4_verified": true
+}

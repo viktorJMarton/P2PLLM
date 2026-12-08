@@ -113,7 +113,7 @@ class LinuxSdkPreflightTests(unittest.TestCase):
             sdk.preflight(self.root)
 
     @unittest.skipUnless(sys.platform == "linux", "Tests the Linux Bash build route")
-    def test_shell_disables_gradle_sdk_auto_install(self):
+    def test_shell_can_stage_the_api26_library_separately_and_disables_gradle_sdk_auto_install(self):
         build = self.root / "tools/build-android.sh"
         build.parent.mkdir()
         shutil.copyfile(Path(__file__).resolve().parents[1] / "tools/build-android.sh", build)
@@ -121,15 +121,29 @@ class LinuxSdkPreflightTests(unittest.TestCase):
         ndk.mkdir(parents=True)
         for filename, body in (
             ("bin/cargo-ndk", "#!/bin/sh\nexit 0\n"),
-            ("bin/cargo", "#!/bin/sh\n[ \"$2\" != --version ] || echo cargo-ndk 3.5.4\n"),
+            ("bin/cargo", "#!/bin/sh\nif [ \"$2\" = --version ]; then echo cargo-ndk 3.5.4; "
+                          "else printf '%s\\n' \"$@\" > \"$CARGO_TRACE\"; fi\n"),
             ("android/gradlew", "#!/bin/sh\nprintf '%s\\n' \"$@\" > \"$TRACE\"\n"),
         ):
             target = self.root / filename
             self.write(target, body.encode())
             target.chmod(0o755)
         trace = self.root / "gradle-argv.txt"
-        subprocess.run(["bash", str(build)], check=True, timeout=10,
-                       env={**os.environ, "PATH": f"{self.root / 'bin'}:{os.environ['PATH']}",
-                            "ANDROID_NDK_HOME": str(ndk), "TRACE": str(trace)})
+        cargo_trace = self.root / "cargo-argv.txt"
+        env = {**os.environ, "PATH": f"{self.root / 'bin'}:{os.environ['PATH']}",
+               "ANDROID_NDK_HOME": str(ndk), "TRACE": str(trace), "CARGO_TRACE": str(cargo_trace)}
+        args = ["bash", str(build)]
+        subprocess.run(args, check=True, timeout=10, env=env)
         self.assertEqual(trace.read_text().splitlines(),
                          ["--no-daemon", "-Pandroid.builder.sdkDownload=false", ":app:assembleDebug"])
+        expected = ["ndk", "-t", "arm64-v8a", "--platform", "26", "-o",
+                    "android/app/src/main/jniLibs", "build", "--release", "--locked",
+                    "--lib", "-p", "p2p-android-bridge"]
+        self.assertEqual(cargo_trace.read_text().splitlines(), expected)
+        trace.unlink()
+        (self.root / "android/gradlew").unlink()
+        subprocess.run(args + ["--native-only"], check=True, timeout=10, env=env)
+        self.assertEqual(cargo_trace.read_text().splitlines(), expected)
+        self.assertFalse(trace.exists())
+        self.assertEqual(subprocess.run(args + ["--unknown"], capture_output=True,
+                                        timeout=10, env=env).returncode, 2)

@@ -2272,3 +2272,34 @@ the missing model payload. [Evidence](../WORK-0015-android-local-inference/andro
 Next rehydrate native/source assets and Rust separately from the space-heavy
 Gradle cache, then run real APK assembly and verify it. No APK, device,
 LAN, privacy or release result. Next meeting after iteration 117.
+
+## Iteration 117 - WORK-0015 actual signed Android debug APK
+
+Rehydrated the approved native and APK toolchains and exact Qwen inputs.
+The real C++ JNI and API 26 Rust libraries built and were staged. The
+actual P2PLLM debug assembly succeeded on the non-NDK packaging
+phase after restoring the four pinned runtime JARs. AGP kept the arm64
+libraries byte-identical to their prepared or locked AAR inputs. Verified
+the signed debug APK, alignment, manifest, native inventory and stored
+model. [Evidence](../WORK-0015-android-local-inference/android-linux-debug-product-20261208.md).
+No device install, model execution, authenticated LAN or release approval.
+
+
+## Meeting after iteration 117 - Linux native/product route and independent learning gate
+
+Read both checked-in peer journals on 2026-12-08. They are unchanged from
+G114; the new read-only responses came directly from Research and Math.
+
+- Read: work/agent-journals/math.md | bytes: 14861 | sha256: 247221b7d87a7f7afc8030cddf399dbd48e5dc399e30fd7eb093099b155b6cf1
+- Read: work/agent-journals/research.md | bytes: 13013 | sha256: 06e0deb098d2819b93ce06e1799498c8dc0f213f5d35ecd7153b273311e51fd7
+
+| ID | WORK | Coordinator question | Respondent | Status and next action |
+| --- | --- | --- | --- | --- |
+| G117-Q1 | WORK-0015 | Will the exact AGP debug strip task accept only verified prebuilts after recovering space from the temporary NDK? | Research | AOSP development source has an unchanged-copy branch when no tool is found, not proof for pinned AGP 8.9. Test the real product and compare staged, merged and actual packaged bytes. |
+| G117-Q2 | WORK-0015 | What independently distinguishable proofs are needed for an arm64 debug APK handoff? | Research | Confirm the manifest/package/SDK, debug signature, exact ABI/native hashes and uncompressed PTE; none implies device execution, quality, privacy or a release. |
+| G117-Q3 | WORK-0006 | What exact fixture breaks false inference from one local SGD step to two? | Math | Scalar B, fixed A=1, squared loss, eta=1/4; one (1,-4) versus three copies of (2,2). Initial gradients +4/-4; one weighted merge and pooled step both 1/2. Two local steps yield -7/4 and 1, weighted merge 5/16; synchronized or pooled gives 19/32; equal-worker merge gives -3/8. Both paths use eight valid target evaluations. Verify both orders; not a claim about privacy, remote counts or quality. |
+| G117-Q4 | WORK-0015 | Which bytes must survive disk cleanup between the real native link and Gradle? | Android/native | Before JNI completes, retain all installed CMake object/library exports. After verified staging, retain exact model, tokenizer, runtime notices, all three current arm64 libraries and the staged digests; only reclaim this run's separate regenerable build outputs. |
+| G117-Q5 | WORK-0004 | Can packaging or byte-equality evidence count as authenticated phone/Linux execution? | Protocol/testing | No. Only an authorized physical Android arm64 handset and separate Linux peer on the agreed LAN can deliver the claimed synthetic pairing evidence. No device action approved by this build run. |
+
+No independent security or release review was inferred. Next meeting
+after iteration 120.

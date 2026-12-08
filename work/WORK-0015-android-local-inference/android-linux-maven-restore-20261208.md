@@ -55,7 +55,7 @@ compilation snapshot, not an exhaustive dependency or license review.
 With the explicit local Maven init script, the real build command is
 `gradle --offline -Pandroid.builder.sdkDownload=false -Pkotlin.compiler.execution.strategy=in-process -p android :app:compileDebugKotlin :app:compileDebugJavaWithJavac`
 with `JAVA_HOME`, managed `ANDROID_HOME` and `ANDROID_SDK_ROOT`,
-`-I tools/android-offline-maven.init.gradle` and
+`-I "$PWD/tools/android-offline-maven.init.gradle"` and
 `-Dp2p.android.mavenRepo=/absolute/staged-maven` set as in G115.
 
 A second build of the exact source exported into a separate directory,
