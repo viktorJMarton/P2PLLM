@@ -2156,3 +2156,37 @@ The [bounded smoke](../WORK-0015-android-local-inference/android-linux-ndk-api26
 rebuilds byte-identically after path normalization. Main build entry now
 stops on missing Ninja after NDK/CMake checks; no full JNI, APK or device.
 Next meeting after iteration 111.
+
+## Iteration 111 - WORK-0015 Android static install and actual product JNI link
+
+Run `goal-android-linux-static-runtime-20261208` on
+`46540797e27eabbc28d8bdd439d655fc8f0bad5d`. Built native Ninja and host
+flatcc, then the official NDK arm64/API 26 [static package](../WORK-0015-android-local-inference/android-linux-static-runtime-20261208.md).
+The real product CMake adapter linked unchanged app JNI from those installed
+archives, and its map retained the required registrars and all five mapped
+XNNPACK APIs. All 13 archived PTE names appear in the stripped library.
+Direct JNI configure was not the main APK wrapper: next align explicit
+shared STL/tokenizer package and do verified APK staging, then physical
+execution. No runtime, APK, model answer or LAN proof.
+
+## Meeting after iteration 111 - Android runtime package and independent model/LAN gates
+
+Read both checked-in peer journals on 2026-12-08 UTC. They are unchanged
+from G108: the Math stale-prefix controls and the Research distinction
+between pinned candidates and measured product behavior still apply.
+The new direct responses below are separate from those journals.
+
+- Read: work/agent-journals/math.md | bytes: 14861 | sha256: 247221b7d87a7f7afc8030cddf399dbd48e5dc399e30fd7eb093099b155b6cf1
+- Read: work/agent-journals/research.md | bytes: 13013 | sha256: 06e0deb098d2819b93ce06e1799498c8dc0f213f5d35ecd7153b273311e51fd7
+
+| ID | WORK | Coordinator question | Respondent | Status and next action |
+| --- | --- | --- | --- | --- |
+| G111-Q1 | WORK-0015 | Which dependencies run on Linux during codegen, and which archives must be Android-native? | Research | Answered directly: provide gitlink-consistent host flatc/flatcc separately; cross-build target schema/runtime, kernels, tokenizers and runner with the Android toolchain. Verify installed targets, not a standalone host or lab binary. |
+| G111-Q2 | WORK-0015 | What could cause the app to consume ambient gflags, tokenizer or stale exports? | Research | Answered directly: upstream llama derives gflags from the consumer path; configure the existing target prefix and inspect imported locations/link map. Confirm actual retention and notice sources; no dispatch conclusion from enabled flags. |
+| G111-Q3 | WORK-0006 | What arithmetic counterexample can distinguish target-weighting from simple worker averaging? | Math | Answered directly: one valid target with gradient +4 versus three with mean −4, common frozen A and B zero, one SGD step at 1/4. The exact pooled/weighted B is 1/2, but equal-worker weighting gives zero. Run both orders against an independent oracle; a knowingly false count in the fixture must reject if counts are consumed. This does not certify remote counts, privacy, or utility. |
+| G111-Q4 | WORK-0015 | Can the actual production JNI inherit the real static exports while retaining all registry constructors and matching the archived PTE schema? | Android/native | Partly answered by G111: actual JNI link, package paths, init arrays and static name closure observed. APK staging and physical runtime still open; do not copy the G106 lab library to the app. |
+| G111-Q5 | WORK-0004 | Can the authorized synthetic LAN triplet be run without depending on the new APK build? | Protocol/testing | Open: yes in principle with the pinned standalone interop artifacts, but still requires a genuine authorized Android handset and separate authorized Linux peer on the agreed LAN. Toolchain evidence is not a substitute. |
+
+These answers are technical handoffs, not independent review or release
+approval. The package/link and local arithmetic checks may proceed while
+the physical device/LAN work waits. Next meeting after iteration 114.

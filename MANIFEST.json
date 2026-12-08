@@ -1327,6 +1327,11 @@
       "sha256": "d0f72c449a1f0d26f72033c5be2978cf2793837d062bd07413b7109358bccb81"
     },
     {
+      "path": "tools/build_linux_android_static_runtime.sh",
+      "bytes": 4908,
+      "sha256": "640fa8a53b26c1da699d2352198480dd4c7e11b611d744724445cb1d5643d7d3"
+    },
+    {
       "path": "tools/build_phone_runner.py",
       "bytes": 8030,
       "sha256": "3329d84dd31efbad4b9e6e0070478e74ef444dcf20d2b97808d0d49c29f91f10"
@@ -3057,6 +3062,11 @@
       "sha256": "56d8148c99221159dffabb777708698e162f06e133c82a4dbe59768b6a69f6c5"
     },
     {
+      "path": "work/WORK-0015-android-local-inference/android-linux-static-runtime-20261208.md",
+      "bytes": 5464,
+      "sha256": "b5d1fcdeeeea084ed7df87519cd4d7642d0d81360c41f8869d000826a0d3f28c"
+    },
+    {
       "path": "work/WORK-0015-android-local-inference/android-native-jni-object-20261208.md",
       "bytes": 2610,
       "sha256": "4b4b51597114f03e5519f2331217cf039a4e8f7c8a192917019d5b9e1f8810ce"
@@ -3128,8 +3138,8 @@
     },
     {
       "path": "work/WORK-0015-android-local-inference/events.jsonl",
-      "bytes": 6533,
-      "sha256": "bf8b6c6b07bc09573ba140363865fac18f757161acb4a8864de02936895085b0"
+      "bytes": 7119,
+      "sha256": "3fbd0b4a9eb72363533221bde5fb54930b10eeaee7a7f29d793c0ffca1655f4f"
     },
     {
       "path": "work/WORK-0015-android-local-inference/evidence.md",
@@ -3183,8 +3193,8 @@
     },
     {
       "path": "work/agent-journals/glados.md",
-      "bytes": 184018,
-      "sha256": "9885c00ae2476d4258206329a1625bc9c40e853cf160a2ceb976ee945f7db2f1"
+      "bytes": 187706,
+      "sha256": "9841f347de7139912246c8044b8cc45ba2b644f12260bf62b180c3739abbf02c"
     },
     {
       "path": "work/agent-journals/hive-review.md",
