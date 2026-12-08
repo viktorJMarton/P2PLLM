@@ -1626,3 +1626,28 @@ Run `goal-mascot-baseot-ref10-20261208` on
 resolved all six expected symbols in a partial object; omitting the archive
 left them unresolved. No final executable, party or privacy. Outstanding
 G78 questions remain open; meeting after iteration 81.
+
+## Iteration 81 - WORK-0003 guarded MP-SPDZ Make build
+
+Run `goal-mascot-party-build-20261208` on
+`bc066e23b382434f63f24c5f9b5da7d87f2c150d`. The
+[party build record](../WORK-0003-privacy-primitive-selection/mascot-party-build-20261208.md)
+distinguishes upstream compiler/link recipes observed under the additive
+guard from any protocol or portability result.
+
+## Meeting after iteration 81 - from native build to an authorized lab
+
+- Read: work/agent-journals/math.md | bytes: 14861 | sha256: 247221b7d87a7f7afc8030cddf399dbd48e5dc399e30fd7eb093099b155b6cf1
+- Read: work/agent-journals/research.md | bytes: 13013 | sha256: 06e0deb098d2819b93ce06e1799498c8dc0f213f5d35ecd7153b273311e51fd7
+
+| ID | WORK | Coordinator question | Respondent | Status and next action |
+| --- | --- | --- | --- | --- |
+| G81-Q1 | WORK-0003 | Which direct and indirect shared-object versions must be frozen to make a repeatable isolated MASCOT execution? | Research | Open: reconcile ELF dependencies with the exact staged versus host inputs; do not assume the Make trace observes loading. |
+| G81-Q2 | WORK-0003 | With C ref10 base OT selected, which measurement distinguishes verified protocol correctness from one successful output? | Math | Open: bind expected authenticated output, input roles and failure conditions to the existing synthetic experiment. |
+| G81-Q3 | WORK-0003 | What command-level evidence rejects implicit fetch, promotion of relaxed flags, or an accidental older libOTe branch in the next build? | Research | Open: audit the exact recipe and binary/loader receipts separately; no substitution. |
+| G81-Q4 | WORK-0003 | Which results would falsify the experimental value once exact installed party executables and topology are available? | Math | Open: record fallback criteria, expected outputs and measurement scope before actual protocol access. |
+| G81-Q5 | WORK-0004 | Which operator-ready path can capture the missing real Android accepted/denied/accepted sequence without broadening the experiment? | Research | Open: preserve two independent authorized devices, exact paired binaries, no public exposure or real data. |
+
+Only prior peer journals were available; no answer, decision or qualified
+approval is inferred. Independent local build/debug work may continue.
+Runtime/physical acceptance and privacy claims remain separately gated.
