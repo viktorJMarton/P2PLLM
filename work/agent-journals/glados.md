@@ -1695,3 +1695,15 @@ The actual patched party executable and protocol remain untested.
 Prior journal findings constrain the synthetic scope and independent interop
 gate. There are no fresh peer answers to these questions and no independent
 approval. Open questions from G81 remain open. Next meeting after iteration 87.
+
+## Iteration 85 - WORK-0003 link the exact loopback lab candidate
+
+Run `goal-mascot-loopback-party-build-20261208` on
+`8f4f572fa4d1fd1afc68b7274b0be2913ffc5677`.
+The [native build](../WORK-0003-privacy-primitive-selection/mascot-loopback-party-build-20261208.md)
+linked both patched translation units into the wired candidate, and
+its pinned loader list passed on the same pair. No party launch.
+Actual read-only Research and Math responses to G84-Q1–Q4 are
+summarized in the [handoff](../WORK-0003-privacy-primitive-selection/mascot-stage-b-agent-handoff-20261208.md)
+with implications for the first run. G84-Q5 and qualified review
+remain open. Next meeting after iteration 87.
