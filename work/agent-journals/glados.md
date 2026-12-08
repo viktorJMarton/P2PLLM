@@ -2202,3 +2202,17 @@ JNI plus exact archived Qwen inputs and runtime notices; verified arm64
 ELF, Android JNI exports and native dependencies. [Evidence](../WORK-0015-android-local-inference/android-linux-wrapper-20261208.md).
 APK still requires the separate Linux SDK Build Tools decision and
 verified Rust/Gradle packaging. No runtime, device, LAN or review claim.
+
+## Iteration 113 - WORK-0015 Linux SDK scope and APK preflight
+
+Run `goal-android-linux-sdk-preflight-20261208`. Verified exact Linux Build
+Tools 35.0.0 metadata and the unchanged SDK license text from both Google
+feeds; the earlier Windows and Linux NDK approvals do not cover that
+archive. The managed APK entry point now rejects missing or mismatched
+packages before JNI work and the Bash route disables Gradle SDK downloads.
+Verified the already approved Platform 35 revision 2 archive and the JAR
+pin. Actual missing-package exit 2 and local fixture checks passed.
+[Evidence](../WORK-0015-android-local-inference/android-linux-sdk-preflight-20261208.md).
+No Linux Build Tools archive was used and no APK or phone run occurred.
+Await only the narrowly scoped Build Tools decision for that setup;
+independent WORK-0006 work can continue. Next meeting after iteration 114.

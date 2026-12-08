@@ -23,4 +23,5 @@ fi
 
 cargo ndk -t arm64-v8a -o android/app/src/main/jniLibs build --release --locked -p p2p-android-bridge
 cd android
-./gradlew --no-daemon :app:assembleDebug
+# The SDK must be provisioned explicitly; Gradle must not install missing SDK packages.
+./gradlew --no-daemon -Pandroid.builder.sdkDownload=false :app:assembleDebug

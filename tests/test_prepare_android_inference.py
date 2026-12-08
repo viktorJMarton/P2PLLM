@@ -9,6 +9,7 @@ import runpy
 import sys
 import unittest
 from unittest.mock import patch
+from tools import linux_android_sdk as sdk
 from tools import prepare_android_inference as staging
 
 
@@ -277,11 +278,20 @@ class LinuxBuildToolsTests(unittest.TestCase):
         with self.assertRaisesRegex(staging.CheckError, "FlatBuffers compiler hash mismatch"):
             self.resolve()
 
-    @unittest.skipIf(os.name == "nt", "POSIX build entry test")
+    @unittest.skipUnless(sys.platform == "linux", "Linux build entry test")
     def test_requires_prepare_success_and_uses_same_ndk_for_rust(self):
         script = Path(__file__).resolve().parents[1] / "tools/build_android.py"
-        with patch.dict(sys.modules, {"prepare_android_inference": staging}), \
-                patch.dict(os.environ, {"ANDROID_NDK_HOME": "/other/ndk", "ANDROID_NDK_ROOT": "/other/root"}):
+        with patch.dict(sys.modules, {"prepare_android_inference": staging, "linux_android_sdk": sdk}), \
+                patch.dict(os.environ, {"ANDROID_NDK_HOME": "/other/ndk", "ANDROID_NDK_ROOT": "/other/root",
+                                        "ANDROID_HOME": "/other/sdk", "ANDROID_SDK_ROOT": "/other/sdk2"}), \
+                patch.object(sdk, "preflight", return_value=script.parents[1] / sdk.SDK_RELATIVE) as preflight:
+            with patch("subprocess.run") as run, patch("sys.stderr"):
+                preflight.side_effect = staging.CheckError("Test: SDK missing")
+                with self.assertRaises(SystemExit) as result:
+                    runpy.run_path(str(script), run_name="__main__")
+                self.assertEqual(result.exception.code, 2)
+                run.assert_not_called()
+            preflight.side_effect = None
             with patch("subprocess.run", return_value=subprocess.CompletedProcess([], 1)) as run:
                 with self.assertRaises(SystemExit) as result:
                     runpy.run_path(str(script), run_name="__main__")
@@ -299,6 +309,10 @@ class LinuxBuildToolsTests(unittest.TestCase):
                                  str(script.parents[1] / staging.NDK_RELATIVE))
                 self.assertEqual(run.call_args.kwargs["env"]["ANDROID_NDK_ROOT"],
                                  run.call_args.kwargs["env"]["ANDROID_NDK_HOME"])
+                self.assertEqual(run.call_args.kwargs["env"]["ANDROID_HOME"],
+                                 str(script.parents[1] / sdk.SDK_RELATIVE))
+                self.assertEqual(run.call_args.kwargs["env"]["ANDROID_SDK_ROOT"],
+                                 run.call_args.kwargs["env"]["ANDROID_HOME"])
                 self.assertEqual(os.environ["ANDROID_NDK_HOME"], "/other/ndk")
 
 

@@ -1017,6 +1017,11 @@
       "sha256": "6c6c9f7bf27481045c4e004a07c8405616e7bd35f2f4a5e8fc357f331b1272f1"
     },
     {
+      "path": "tests/test_linux_android_sdk.py",
+      "bytes": 6777,
+      "sha256": "a07a3f82434eb1012bde054567e95216e8c596815f16e0c3c65d42f2c1fd6c4f"
+    },
+    {
       "path": "tests/test_mascot_compile_probe.py",
       "bytes": 2139,
       "sha256": "1f07fb4f261cd04f788cbd234b584f51c3d13e94f86932783fbdf8c581b0f48e"
@@ -1043,8 +1048,8 @@
     },
     {
       "path": "tests/test_prepare_android_inference.py",
-      "bytes": 17012,
-      "sha256": "e5f14bf11d9156a54e3c07a70e585639c350e82432656873815e23be2c9d02ea"
+      "bytes": 18047,
+      "sha256": "c424e83d1bea73b5bb772f78c6e76994a6ffc46e36a51bf948c1aba7f40a130f"
     },
     {
       "path": "tests/test_probe_antlr_wheel.py",
@@ -1313,13 +1318,13 @@
     },
     {
       "path": "tools/build-android.sh",
-      "bytes": 766,
-      "sha256": "795768f2580d69300c9113df86b5905d903dffb20130ea06694648efd2f5357d"
+      "bytes": 890,
+      "sha256": "44c0f30f0a40a06d166d8e02a1aff10ac3cb74f3ac56148bf82e290a7b361fc9"
     },
     {
       "path": "tools/build_android.py",
-      "bytes": 1223,
-      "sha256": "79a7050a9f2437e61e3e827b6448e565e911addac527c4b8ccbe3226f5e09808"
+      "bytes": 1730,
+      "sha256": "1a8078cae440dcb9e8e2f9a7990f753c2898b50163e683808c44b42ecfa7912e"
     },
     {
       "path": "tools/build_android_tokenizer_archives.sh",
@@ -1480,6 +1485,11 @@
       "path": "tools/int8_linear_pass.py",
       "bytes": 3574,
       "sha256": "e9ff9ccceee9c91b6c8aa6b2ff15e82a7b36adb68f932732356a9f871cb6df0b"
+    },
+    {
+      "path": "tools/linux_android_sdk.py",
+      "bytes": 5384,
+      "sha256": "cd1bc34761716756fa4acb496b1be3e40bad0ffaae153dd205d458924a743e71"
     },
     {
       "path": "tools/mascot_compile_probe.py",
@@ -1863,8 +1873,8 @@
     },
     {
       "path": "tools/verify_linux_ndk_r27.py",
-      "bytes": 5859,
-      "sha256": "50204d35f63da214ddd36a9e6550afaf827d134466f02401b986d2d5c1d5fb15"
+      "bytes": 6045,
+      "sha256": "b1da8d87331e90fd2abc9dc3f0a2af975f47990e497a999627557684dcf77d65"
     },
     {
       "path": "work/GOAL-MVP.md",
@@ -3062,6 +3072,11 @@
       "sha256": "56d8148c99221159dffabb777708698e162f06e133c82a4dbe59768b6a69f6c5"
     },
     {
+      "path": "work/WORK-0015-android-local-inference/android-linux-sdk-preflight-20261208.md",
+      "bytes": 3757,
+      "sha256": "e139b9e981370b0234ff0271ec0f178a826f763a02926bd05fe4b5db92aa4a12"
+    },
+    {
       "path": "work/WORK-0015-android-local-inference/android-linux-static-runtime-20261208.md",
       "bytes": 5464,
       "sha256": "b5d1fcdeeeea084ed7df87519cd4d7642d0d81360c41f8869d000826a0d3f28c"
@@ -3143,8 +3158,8 @@
     },
     {
       "path": "work/WORK-0015-android-local-inference/events.jsonl",
-      "bytes": 7722,
-      "sha256": "bbbcbe68225f4dea0a0bbd311f32b2ba26dc34e7ec4457393ca40b2a17b97025"
+      "bytes": 8353,
+      "sha256": "07dd51c6b62fc49f11561c0e92ba7172035aebeae1bf01d933679851968104c8"
     },
     {
       "path": "work/WORK-0015-android-local-inference/evidence.md",
@@ -3198,8 +3213,8 @@
     },
     {
       "path": "work/agent-journals/glados.md",
-      "bytes": 188470,
-      "sha256": "c6bd7ef83cee77eb9fdb6dd70619b553c410e8bde280d67ca41c6bb932435009"
+      "bytes": 189346,
+      "sha256": "1d2d116f6a49b1a6e090b4cd4aafa8de960011b81f091944541e0321a5bdee6a"
     },
     {
       "path": "work/agent-journals/hive-review.md",
