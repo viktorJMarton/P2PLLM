@@ -2325,3 +2325,33 @@ unpadded references; equal-worker averaging failed both bounds.
 [Evidence](../WORK-0006-private-shared-learning/qwen-padded-one-step-20261208.md).
 No device, quality, activation or privacy proof. Physical offline APK
 execution and real LAN evidence remain independent. Next meeting after 120.
+
+## Iteration 120 - WORK-0015 exact APK manual offline smoke preparation
+
+Prepared an operator-only runbook and a host-tested observation checker
+for the December artifact. The empty template is inconclusive; an apparent
+pass without artifact binding, device or offline controls is inconclusive.
+A missed Cancel tap is neither pass nor failure. No APK installed, no
+physical test and no expansion of privacy or product claims.
+[Runbook](../WORK-0015-android-local-inference/android-offline-ui-smoke-20261208.md).
+
+## Meeting after iteration 120 - Exact-product phone observations and Qwen controls
+
+Read the checked-in journals on 2026-12-08. Files are unchanged from G117.
+Fresh, read-only answers were separately received directly from Research
+and Math and are summarized below.
+
+- Read: work/agent-journals/math.md | bytes: 14861 | sha256: 247221b7d87a7f7afc8030cddf399dbd48e5dc399e30fd7eb093099b155b6cf1
+- Read: work/agent-journals/research.md | bytes: 13013 | sha256: 06e0deb098d2819b93ce06e1799498c8dc0f213f5d35ecd7153b273311e51fd7
+
+| ID | WORK | Coordinator question | Respondent | Status and next action |
+| --- | --- | --- | --- | --- |
+| G120-Q1 | WORK-0015 | Where is offline inference, and can October's phone test stand in for the new package? | Research | The AI tab uses the bundled model; no separate provider toggle was verified. October's SM-A725F/API 34 run is a different APK and cannot prove December execution. |
+| G120-Q2 | WORK-0015 | Can a same-version debug installation be replaced without checking provenance? | Research | No. First verify the APK hash and cert; check existing package without modifying it. On conflict, do not uninstall, clear data, force downgrade or assume isolation from another profile. |
+| G120-Q3 | WORK-0015 | How do we avoid overstating a missed cancellation or relaunch? | Math | Missing artifact/device, missed cancel window or unverified control is inconclusive. A started crash, timeout or failed cancel is failure. Force-stop, check empty in-memory chat, then use a distinct prompt. |
+| G120-Q4 | WORK-0006 | What does the actual padded 4:6 Qwen comparison establish? | Math | Local one-step gradient and B match the pooled reference within tolerance for this fixture. Equal weighting fails. No remote count truth, privacy or model-quality claim. |
+| G120-Q5 | WORK-0006 | What useful next numerical control can distinguish synchronized from delayed updates? | Math | Freeze public shards and equal valid-target exposures; compare two synchronized steps with two pooled steps and two local steps followed by one merge. Freeze tolerances and report an unseparated case as inconclusive. |
+| G120-Q6 | WORK-0004 | Can this AI-tab result close the authenticated phone-to-Linux gate? | Coordinator | No; independent authorized endpoints and exact LAN pairing/observation still required. Keep this gate open. |
+
+Method suggestions are not owner authorization or an independent security
+or release review. Next meeting after iteration 123.

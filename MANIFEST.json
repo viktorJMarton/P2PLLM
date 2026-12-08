@@ -902,6 +902,11 @@
       "sha256": "f2200af533f441259c938739685f51c60235ed5a800b85bde74a79ee4f214cd5"
     },
     {
+      "path": "tests/test_android_offline_ui_smoke.py",
+      "bytes": 3391,
+      "sha256": "3490903c4e71d66ae7261d69b72e42fe3c3ca63dd1853daf88733fe7606f436f"
+    },
+    {
       "path": "tests/test_android_split_device.py",
       "bytes": 9348,
       "sha256": "a2a033c4ef8d2e9d132c58934b9bb6083e96b011674a873f11e913b8ea26d62e"
@@ -1400,6 +1405,11 @@
       "path": "tools/build_split_android_apks.py",
       "bytes": 7529,
       "sha256": "aeae16d641ecf4f82213e31aa8bf32b8abc516fb9bdfe3003e73429c84fc3175"
+    },
+    {
+      "path": "tools/check_android_offline_ui_smoke.py",
+      "bytes": 4520,
+      "sha256": "6550b6ab84ecc857ac046b34af41e6243779a107dd3da4b251d054cc4428de56"
     },
     {
       "path": "tools/check_android_split_device.py",
@@ -1968,8 +1978,8 @@
     },
     {
       "path": "work/INDEX.md",
-      "bytes": 5361,
-      "sha256": "a00dfc0b8b8e082f7e2484bddefa9d530807d267cc9d08e625b8ea93a8c86ae4"
+      "bytes": 5488,
+      "sha256": "19fbd0b8a8d16f0ec28d76a82318c3c7677d6bf4418e16a614cab7f9213eb50f"
     },
     {
       "path": "work/PACKAGE-BUILD.md",
@@ -3242,6 +3252,16 @@
       "sha256": "4b4b51597114f03e5519f2331217cf039a4e8f7c8a192917019d5b9e1f8810ce"
     },
     {
+      "path": "work/WORK-0015-android-local-inference/android-offline-ui-smoke-20261208.md",
+      "bytes": 4211,
+      "sha256": "1f313bb05449cb7d5b36cea311989f30f740f40f027cc6affd1e2985ef6825dc"
+    },
+    {
+      "path": "work/WORK-0015-android-local-inference/android-offline-ui-smoke-template.json",
+      "bytes": 440,
+      "sha256": "126c208767101859c5a2a1d9377eafd8d32a054f9e35a0f436828d21258bd765"
+    },
+    {
       "path": "work/WORK-0015-android-local-inference/android-optimized-jni-link-20261208.json",
       "bytes": 3721,
       "sha256": "242633c465a14118cd3ca0bc250e4da536a9dda30638848bab65b85e0133b3e2"
@@ -3308,8 +3328,8 @@
     },
     {
       "path": "work/WORK-0015-android-local-inference/events.jsonl",
-      "bytes": 11053,
-      "sha256": "c7ab95ac4039fd90fb479743f954f349981d6a2e3463a26c184a6942a39862f3"
+      "bytes": 11649,
+      "sha256": "e30bc00963d1eca7f932e26dfea49356144afca135b765de052a9c84fd560bbc"
     },
     {
       "path": "work/WORK-0015-android-local-inference/evidence.md",
@@ -3363,8 +3383,8 @@
     },
     {
       "path": "work/agent-journals/glados.md",
-      "bytes": 198671,
-      "sha256": "e77a6d6ab187556057000e55e071a1002a826f551ec5d66af13b4e3a05ee7463"
+      "bytes": 201664,
+      "sha256": "88af812890ecd18df7257bb62bf260bee1c4d1c4c3e49ffb9fc053adbaff4e95"
     },
     {
       "path": "work/agent-journals/hive-review.md",
