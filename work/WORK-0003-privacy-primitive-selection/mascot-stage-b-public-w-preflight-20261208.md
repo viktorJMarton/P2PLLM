@@ -74,3 +74,8 @@ original passed. Three focused tests passed. No sockets or keys were
 created in this iteration, and no MASCOT main, MAC check, secure output
 or phone operation was executed. No raw fixture vectors, backend logs
 or compiled output are committed.
+
+The [quarantined Stage B output check](mascot-stage-b-output-gate-20261208.md)
+now compares one centered 128-value owner frame and verifies the helper file
+is empty. It is an offline byte check, not a way to attest party execution,
+process exit, MAC checks or privacy.

@@ -907,6 +907,11 @@
       "sha256": "e4681fba3849bbd0ad2ae66aa450f91fdc7015ea294648989b6f712ac2243c22"
     },
     {
+      "path": "tests/test_check_mascot_public_w_output.py",
+      "bytes": 3418,
+      "sha256": "46b51d56126fac9bf1bbaeb3baa42cbddadf68e1af173f78ed71aac9b85f15e8"
+    },
+    {
       "path": "tests/test_check_mascot_public_w_stage_b.py",
       "bytes": 2140,
       "sha256": "3d0b947eaecf2e8ed1f60661d58eeb04f8b4ed3baff9264aa78d6f4a7fed2e9e"
@@ -1305,6 +1310,11 @@
       "path": "tools/check_mascot_party_make_trace.py",
       "bytes": 3179,
       "sha256": "01a8e2b8c31540931edfdd8b8b6b249fdbd9381f6727cef3307f6782fc895fa5"
+    },
+    {
+      "path": "tools/check_mascot_public_w_output.py",
+      "bytes": 3643,
+      "sha256": "7e26ead48263fbee0ffb3e137c9b72720c9141ff8ae85cf88fd0d6f85742e45b"
     },
     {
       "path": "tools/check_mascot_public_w_stage_b.py",
@@ -1903,8 +1913,8 @@
     },
     {
       "path": "work/WORK-0003-privacy-primitive-selection/events.jsonl",
-      "bytes": 10856,
-      "sha256": "b15ec5df83ad110152e1d5f0168d8a18362ccb299b3d0ab86b05bd8b948473e3"
+      "bytes": 11410,
+      "sha256": "c2e496914fcc516ef5d8551b6b5154d1117ca7fbd7f1aa69322556c7ad6bf459"
     },
     {
       "path": "work/WORK-0003-privacy-primitive-selection/evidence.md",
@@ -2067,9 +2077,14 @@
       "sha256": "f7bd089b1f6d92809b6d975bd7fb450c62d5cd68e5c43b1b877ad7fdfefb18c8"
     },
     {
+      "path": "work/WORK-0003-privacy-primitive-selection/mascot-stage-b-output-gate-20261208.md",
+      "bytes": 3401,
+      "sha256": "64f8c98e7217e33ace3c56c7a975fe560646e4350559cbfd5278214eb163b9fb"
+    },
+    {
       "path": "work/WORK-0003-privacy-primitive-selection/mascot-stage-b-public-w-preflight-20261208.md",
-      "bytes": 4714,
-      "sha256": "24d7348fde9d1e09f9641f964aabaa41dfb07a379c626b88fe3c9d21e55a3fd3"
+      "bytes": 4984,
+      "sha256": "88cbdac0beae8cf1587bc1ba7dc640227d954dedb6cd52d15e81e780815bc4f5"
     },
     {
       "path": "work/WORK-0003-privacy-primitive-selection/public-projection-contract-20261206.json",
@@ -2928,8 +2943,8 @@
     },
     {
       "path": "work/agent-journals/glados.md",
-      "bytes": 156651,
-      "sha256": "f7d1ef41987f356eb014755cc798e78e9b420eaf97575cdc6d095d5b2266b58b"
+      "bytes": 157427,
+      "sha256": "f9897eb108bd4a76ccd042b6aa40d39e562988497d28b25bb175964bb408aacc"
     },
     {
       "path": "work/agent-journals/hive-review.md",
