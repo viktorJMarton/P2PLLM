@@ -2427,3 +2427,32 @@ still work but cannot certify greeting quality or LAN. No December
 physical result, diagnosis or fix inferred from the prior A72 CLI.
 [Procedure](../WORK-0015-android-local-inference/android-offline-ui-smoke-20261208.md).
 Next meeting after iteration 126.
+
+## Iteration 126 - WORK-0015 make Android local model preparation progress monotonic
+
+Kept the pinned hash/size, fsync, atomic same-directory rename and cancellation
+checks, including full staged-file readback. The app now budgets warm-cache
+verification, copying and readback separately, emitting only increasing
+percentages. Neither the APK already supplied nor its device evidence has changed.
+[Evidence](../WORK-0015-android-local-inference/android-preparation-progress-20261208.md).
+
+## Meeting after iteration 126 - Android asset preparation
+
+Read the peer journals on 2026-12-08. Recorded fresh direct Research and
+Math replies separately from the checked-in journals, without editing their
+notes or treating a peer calculation as independent commit approval.
+
+- Read: work/agent-journals/math.md | bytes: 14861 | sha256: 247221b7d87a7f7afc8030cddf399dbd48e5dc399e30fd7eb093099b155b6cf1
+- Read: work/agent-journals/research.md | bytes: 13013 | sha256: 06e0deb098d2819b93ce06e1799498c8dc0f213f5d35ecd7153b273311e51fd7
+
+| ID | WORK | Coordinator question | Respondent | Status and next action |
+| --- | --- | --- | --- | --- |
+| G126-Q1 | WORK-0015 | Where does current Android preparation regress or finish prematurely? | Research | Each copy and verification previously reused the full band; a corrupt same-size cache adds a third pass, while tokenizer verification can report 100 before its digest and rename. Assign separate slots. |
+| G126-Q2 | WORK-0015 | Can integer byte arithmetic overflow at the pinned size? | Math | The pins total 480,056,126 bytes and percentage products exceed Int. Use Long until the bounded result is converted. |
+| G126-Q3 | WORK-0015 | When can preparation show 100? | Math and Research | Only after both exact assets are ready. Keep preparation below 100 and reserve 100 for the next phase; no claim that inference has completed. |
+| G126-Q4 | WORK-0015 | What keeps cache repair honest without disabling revalidation? | Research | Reserve a separate initial cache-check slot, budget recopy and staged readback separately, and skip remaining slots after a valid cache hit. Do not mask the error with a high-water clamp on the old algorithm. |
+| G126-Q5 | WORK-0015 | Does hashing during copy substitute for the existing readback? | Coordinator | Not for this change. Preserve the staged on-disk readback and sync-before-rename; keep it in the third slot. Test corrupt cache, bad length/digest, and cancellation on disposable fixtures. |
+| G126-Q6 | WORK-0015 | Does cancellation or this review prove current APK behavior? | Research | No. Cancellation remains cooperative and terminal only after worker completion. UI behavior still requires a newly built artifact and a phone; no release or independent approval. |
+
+Next meeting after iteration 129. Physical offline UI, G01 and authenticated
+Android/Linux pair gates remain separate; no owner cache or handset touched.

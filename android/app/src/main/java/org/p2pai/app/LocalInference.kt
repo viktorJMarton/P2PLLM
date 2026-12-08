@@ -8,7 +8,6 @@ import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.setValue
 import java.io.File
 import java.io.IOException
-import java.security.MessageDigest
 import java.util.concurrent.Executors
 import java.util.concurrent.atomic.AtomicBoolean
 
@@ -58,10 +57,17 @@ internal object LocalInferenceController {
             try {
                 val directory = File(app.noBackupFilesDir, "local-inference")
                 if (!directory.isDirectory && !directory.mkdirs()) throw IOException()
-                val model = prepare(app, directory, "model.pte", BuildConfig.LOCAL_MODEL_BYTES,
-                    BuildConfig.LOCAL_MODEL_SHA256, 0, 97)
-                val tokenizer = prepare(app, directory, "tokenizer.json", BuildConfig.LOCAL_TOKENIZER_BYTES,
-                    BuildConfig.LOCAL_TOKENIZER_SHA256, 97, 3)
+                val progress = LocalModelPreparationProgress { percent ->
+                    publish { if (cancelled.get()) it else it.copy(progress = percent) }
+                }
+                val model = prepareLocalModelAsset(directory, "model.pte", BuildConfig.LOCAL_MODEL_BYTES,
+                    BuildConfig.LOCAL_MODEL_SHA256, 0, 96, progress, ::checkCancelled) {
+                    app.assets.open("local-model/model.pte")
+                }
+                val tokenizer = prepareLocalModelAsset(directory, "tokenizer.json", BuildConfig.LOCAL_TOKENIZER_BYTES,
+                    BuildConfig.LOCAL_TOKENIZER_SHA256, 96, 3, progress, ::checkCancelled) {
+                    app.assets.open("local-model/tokenizer.json")
+                }
                 checkCancelled()
                 publish { it.copy(phase = InferencePhase.RUNNING, progress = 100) }
                 checkCancelled()
@@ -120,62 +126,5 @@ internal object LocalInferenceController {
 
     private fun publish(update: (InferenceState) -> InferenceState) {
         main.post { if (active) state = update(state) }
-    }
-
-    private fun prepare(context: Context, directory: File, name: String, size: Long,
-        sha256: String, base: Int, weight: Int): File {
-        checkCancelled()
-        val destination = File(directory, name)
-        val partial = File(directory, "$name.partial")
-        if (partial.exists() && !partial.delete()) throw IOException()
-        if (destination.isFile && destination.length() == size &&
-            digest(destination, size, base, weight) == sha256) return destination
-        if (destination.exists() && !destination.delete()) throw IOException()
-        try {
-            context.assets.open("local-model/$name").use { input ->
-                partial.outputStream().use { output ->
-                    val buffer = ByteArray(1024 * 1024)
-                    var copied = 0L
-                    while (true) {
-                        checkCancelled()
-                        val count = input.read(buffer)
-                        if (count < 0) break
-                        copied += count
-                        if (copied > size) throw IOException()
-                        output.write(buffer, 0, count)
-                        val progress = base + (copied * weight / size).toInt()
-                        publish { it.copy(progress = progress) }
-                    }
-                    if (copied != size) throw IOException()
-                    output.fd.sync()
-                }
-            }
-            if (digest(partial, size, base, weight) != sha256) throw IOException()
-            checkCancelled()
-            if (!partial.renameTo(destination)) throw IOException()
-            return destination
-        } finally {
-            if (partial.exists()) partial.delete()
-        }
-    }
-
-    private fun digest(file: File, size: Long, base: Int, weight: Int): String {
-        val hash = MessageDigest.getInstance("SHA-256")
-        file.inputStream().use { input ->
-            val buffer = ByteArray(1024 * 1024)
-            var read = 0L
-            while (true) {
-                checkCancelled()
-                val count = input.read(buffer)
-                if (count < 0) break
-                read += count
-                if (read > size) throw IOException()
-                hash.update(buffer, 0, count)
-                val progress = base + (read * weight / size).toInt()
-                publish { it.copy(progress = progress) }
-            }
-            if (read != size) throw IOException()
-        }
-        return hash.digest().joinToString("") { "%02x".format(it) }
     }
 }

@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# Compile and execute the real pure-Kotlin Android prompt state on the host.
+# Compile and execute the real Kotlin prompt state and local asset preparation on the host.
 set -euo pipefail
 
 if [[ $# -ne 2 ]]; then
@@ -32,5 +32,6 @@ stdlib="$maven/${jars[1]}"
   -no-stdlib -no-reflect -jvm-target 17 -classpath "$stdlib:$maven/${jars[7]}" \
   -d "$scratch/prompt.jar" \
   "$root/android/app/src/main/java/org/p2pai/app/LocalInferencePrompt.kt" \
+  "$root/android/app/src/main/java/org/p2pai/app/LocalModelPreparation.kt" \
   "$root/tests/android-host/LocalInferencePromptHostCheck.kt"
 "$java" -cp "$scratch/prompt.jar:$stdlib" org.p2pai.app.LocalInferencePromptHostCheckKt
