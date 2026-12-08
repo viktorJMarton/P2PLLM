@@ -1888,3 +1888,34 @@ passed the release test and non-leak sanitizer run; the same tests linked
 for Android arm64 but were not executed there. The production JNI/Kotlin
 contract remains unchanged; no app/runtime/handset acceptance or independent
 review. Next meeting after iteration 96.
+
+## Iteration 96 - WORK-0006 preflight the blinded bilingual review records
+
+Run `goal-dev-confirm-blind-review-20261208` on
+`b8d03237f2d904704b5aadd0a57e1ed0099167ef`. The
+[metadata check](../WORK-0006-private-shared-learning/dev-confirm-blind-review-20261208.md)
+binds both inputs and rejects hidden exclusions or deficient fixed support.
+CLI and tests used fabricated records only. Research leads are not an
+eligible cohort and no score was accessed.
+
+## Meeting after iteration 96 - blinded review, worker parity and actual device gates
+
+Read on 2026-12-08 UTC. Both checked-in peer journals are unchanged since the
+previous meeting. The Math journal's G39-Q3 keeps physical-device evidence
+separate. Research's ROOT-Q2 bars promoting a synthetic protocol result to
+private use. The discussion below separately records actual new responses.
+
+- Read: work/agent-journals/math.md | bytes: 14861 | sha256: 247221b7d87a7f7afc8030cddf399dbd48e5dc399e30fd7eb093099b155b6cf1
+- Read: work/agent-journals/research.md | bytes: 13013 | sha256: 06e0deb098d2819b93ce06e1799498c8dc0f213f5d35ecd7153b273311e51fd7
+
+| ID | WORK | Coordinator question | Respondent | Status and next action |
+| --- | --- | --- | --- | --- |
+| G96-Q1 | WORK-0006 | Which authoritative post-cutoff sources might supply science, entertainment and sports pairs? | Research | Answered directly: Commission thematic/Press Corner leads and World Athletics dated event facts; verify exact language, provenance and rights, no selected excerpts or measured support. |
+| G96-Q2 | WORK-0006 | How can reviewers blind topic and translation decisions while retaining one paired origin and the fixed support? | Math | Answered directly: independently label both languages, adjudicate only under a frozen blind rubric, exclude unresolved whole origins before scoring; do not lower or outcome-tune support. |
+| G96-Q3 | WORK-0006 | What matched local, pooled and multi-worker test is necessary beyond bytewise replay before asserting learning utility? | Math/learning | Open: prior separate process hashes establish repeatability only. Keep the candidate scoring and private activation gates separate. |
+| G96-Q4 | WORK-0015 | On an approved handset, how should exact UTF-8/byte-cap boundary behavior be verified through actual JNI without exposing fixture text or real prompts? | Android/testing | Blocked on the device; host assertions and Android linkage cannot substitute for an instrumentation run. |
+| G96-Q5 | WORK-0003 | Which isolated operator environment can collect process-to-endpoint and certificate evidence before the first two-party run? | Security/research | Open: no new eligible environment, preserve G93-Q2 observation conditions; continue independent reversible work. |
+
+G96-Q1 and Q2 are actual read-only responses, not updates to peer-owned
+journals, authorization, a source/rights decision, or qualified review.
+No decision on product readiness; next meeting after iteration 99.

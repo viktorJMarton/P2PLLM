@@ -872,6 +872,11 @@
       "sha256": "296e9b17cc5fb87d8b4a20f47d9270c7fcfb0fc0d99b3e6ab0a98d5d86ddefbe"
     },
     {
+      "path": "tests/test_check_dev_confirm_blind_review.py",
+      "bytes": 3301,
+      "sha256": "bda9c1b868c75fa07f612fa828911f633ebbaa3661926e89a18c929e1ed63062"
+    },
+    {
       "path": "tests/test_check_interop_lab.py",
       "bytes": 1804,
       "sha256": "d7f6df669f04f555c62b3b7e667b61d33c7982bda59870b8e2380b7a76acc089"
@@ -1275,6 +1280,11 @@
       "path": "tools/check_android_split_device.py",
       "bytes": 7644,
       "sha256": "fe3fb5590483312d92585e8923bc7670c4c592aad05fb77bfc5c3976978611bd"
+    },
+    {
+      "path": "tools/check_dev_confirm_blind_review.py",
+      "bytes": 5318,
+      "sha256": "902934e0fa5b2187e4496c79f9924b73b4a9f34d4cc2960b746b1e3d16f43455"
     },
     {
       "path": "tools/check_freeze_a_pooled.py",
@@ -2262,6 +2272,11 @@
       "sha256": "3926af5a37820efbb47ebd0b390fdb2a3adfa471b72d95f831c53bbf41621269"
     },
     {
+      "path": "work/WORK-0006-private-shared-learning/dev-confirm-blind-review-20261208.md",
+      "bytes": 4193,
+      "sha256": "ddfe128ba109545441410375761967bb70a8d85a49dbeeaa9598b925ff9dec92"
+    },
+    {
       "path": "work/WORK-0006-private-shared-learning/dev-confirm-cohort-runner-20261208.md",
       "bytes": 2667,
       "sha256": "68edb7b76ff933ad5f052a1e52afe43bef0176f87de6d8b0dc4e847914e4f98a"
@@ -2293,8 +2308,8 @@
     },
     {
       "path": "work/WORK-0006-private-shared-learning/events.jsonl",
-      "bytes": 31409,
-      "sha256": "36347177253abf5bdcac4c1fab2ec5fb44519cd48ee3d9fdf738a532e2d83f5e"
+      "bytes": 31981,
+      "sha256": "622a7c3fba631dad59a5361c6ff64f876efc3412ab0a6b11e5238605c6ac5b72"
     },
     {
       "path": "work/WORK-0006-private-shared-learning/evidence.md",
@@ -2998,8 +3013,8 @@
     },
     {
       "path": "work/agent-journals/glados.md",
-      "bytes": 162101,
-      "sha256": "8e87c64b3e76ec998ef3c446124670a1a089da42c84940202469580c51cb1ea4"
+      "bytes": 165056,
+      "sha256": "b3d0bf5d34080b867f8144c8ec0846797af36544c58cb0758b189d73e501cdd3"
     },
     {
       "path": "work/agent-journals/hive-review.md",
