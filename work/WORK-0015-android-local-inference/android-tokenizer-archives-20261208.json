@@ -1,0 +1,46 @@
+{
+  "schema_version": 1,
+  "status": "archives_built_and_scoped_linked_not_run",
+  "target": "aarch64-unknown-linux-android26",
+  "tokenizers_revision": "61a10ac61245a68374ace4900e49cd2aba65fb39",
+  "ndk_revision": "27.0.12077973",
+  "archives": [
+    {
+      "archive": "libtokenizers.a",
+      "bytes": 2662792,
+      "sha256": "d7b1051a7a10383a4b0e14258d98d7945a250085f0c5a786cad3630dabbbc18b",
+      "aarch64_elf_members": 14
+    },
+    {
+      "archive": "libregex_lookahead.a",
+      "bytes": 258716,
+      "sha256": "0863899fe0bb557c7af469fc545a616734dff106abd64b9da66dbeaa16b1885c",
+      "aarch64_elf_members": 3
+    },
+    {
+      "archive": "libpcre2-8.a",
+      "bytes": 490650,
+      "sha256": "2c4cac147552636630c456f9c33ac470ccec498455fe8c9ca564f129bd626b4e",
+      "aarch64_elf_members": 31
+    },
+    {
+      "archive": "libre2.a",
+      "bytes": 906022,
+      "sha256": "9c7c181f23a9f920945e14081c9663804d7b70546feaf91aeb29d22c799fd8dd",
+      "aarch64_elf_members": 22
+    },
+    {
+      "archive": "libsentencepiece.a",
+      "bytes": 2490970,
+      "sha256": "86fa07ddeb11f53eb0d4689cc1ce237db774a4ca2055af98146c62e64aebcf58",
+      "aarch64_elf_members": 40
+    }
+  ],
+  "link_probe": {
+    "bytes": 386568,
+    "sha256": "d1587e6a74d5fb31d31abbdb49ca9f849ab41681e48b23b7acd1e82eaf95eeb5",
+    "runtime_executed": false
+  },
+  "apk_built": false,
+  "product_jni_linked": false
+}

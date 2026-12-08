@@ -657,6 +657,11 @@
       "sha256": "176005f9b747b51d9ec37a581d7a5d79a203520e2f789facf5e0b780b9d4afa3"
     },
     {
+      "path": "native/executorch-adapter/tokenizer_lookahead_link_probe.cpp",
+      "bytes": 414,
+      "sha256": "4ef7ee17f7bf9d900f0ab9428e155711fb121b7034587cccbec57a351c1745e4"
+    },
+    {
       "path": "native/executorch-split-smoke/CMakeLists.txt",
       "bytes": 4232,
       "sha256": "284253cb1390bd6f74b00144521c7300ed6e6dd80d513a22787a08180f8f2aff"
@@ -1270,6 +1275,11 @@
       "path": "tools/build_android.py",
       "bytes": 942,
       "sha256": "a768dd965a7c19baf12e26740e82674e05f5a3e8241499101eb1ee888205bd5a"
+    },
+    {
+      "path": "tools/build_android_tokenizer_archives.sh",
+      "bytes": 3271,
+      "sha256": "d0f72c449a1f0d26f72033c5be2978cf2793837d062bd07413b7109358bccb81"
     },
     {
       "path": "tools/build_phone_runner.py",
@@ -2977,6 +2987,16 @@
       "sha256": "4b4b51597114f03e5519f2331217cf039a4e8f7c8a192917019d5b9e1f8810ce"
     },
     {
+      "path": "work/WORK-0015-android-local-inference/android-tokenizer-archives-20261208.json",
+      "bytes": 1401,
+      "sha256": "c8f97696ab4a5ca3f8b7c24d3f831da97f451535993c1690332a6dcc09a67597"
+    },
+    {
+      "path": "work/WORK-0015-android-local-inference/android-tokenizer-archives-20261208.md",
+      "bytes": 3044,
+      "sha256": "fecf8310f76c7008099f5e9f26f64fce0fa2d640941bd711cc065c1aa006f50c"
+    },
+    {
       "path": "work/WORK-0015-android-local-inference/archived-model-input-recovery-20261208.json",
       "bytes": 440,
       "sha256": "4b3fadd0def65f5a850fa1ffae9e77c2af3ca04511842d63ab269133bc434ffd"
@@ -3003,8 +3023,8 @@
     },
     {
       "path": "work/WORK-0015-android-local-inference/events.jsonl",
-      "bytes": 1623,
-      "sha256": "33b429ef31022d404b0eccbe42af26c2a48e0f2c98da5f50edddaa8855364b4e"
+      "bytes": 2241,
+      "sha256": "bd39305bd3b4e1e32cb8d9a415d5787f6bc803463db67f75baa1dedd79f4c4eb"
     },
     {
       "path": "work/WORK-0015-android-local-inference/evidence.md",
@@ -3058,8 +3078,8 @@
     },
     {
       "path": "work/agent-journals/glados.md",
-      "bytes": 173082,
-      "sha256": "6452135f0448b7bde08e7c81fbc1413014f10611676b0c55f8c37595ece14237"
+      "bytes": 173683,
+      "sha256": "6df7cfadc179f82fdbc7eac517c4a4bd8fda34080c0222f3a9c62f9d3d4be45b"
     },
     {
       "path": "work/agent-journals/hive-review.md",
