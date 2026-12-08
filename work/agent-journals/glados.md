@@ -1651,3 +1651,12 @@ guard from any protocol or portability result.
 Only prior peer journals were available; no answer, decision or qualified
 approval is inferred. Independent local build/debug work may continue.
 Runtime/physical acceptance and privacy claims remain separately gated.
+
+## Iteration 82 - WORK-0003 pin the exact Linux loader result
+
+Run `goal-mascot-party-loader-20261208` on
+`cd832eb2c2f25a574def597baacb40b2821d988a`. The
+[loader check](../WORK-0003-privacy-primitive-selection/mascot-party-loader-20261208.md)
+checks explicit candidate, staged and host dependencies without entering
+the party program. No protocol execution, peer review or privacy proof.
+G81 party assumptions remain open. Next meeting after iteration 84.

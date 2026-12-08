@@ -1,0 +1,58 @@
+{
+  "schema_version": 1,
+  "scope": "observed Debian 13.7 x86-64 glibc loader inputs only",
+  "objects": {
+    "ld-linux-x86-64.so.2": {
+      "file": "ld-linux-x86-64.so.2",
+      "sha256": "8642358c60bdf4579911381070c69cc7b1a447809b73d483ce799c4421609d21"
+    },
+    "libbz2.so.1.0": {
+      "file": "libbz2.so.1.0.4",
+      "sha256": "c630f057efedc12f848710d71f40283895591e5b4608539f387895c64e0553da"
+    },
+    "libc.so.6": {
+      "file": "libc.so.6",
+      "sha256": "cc7377e8816cefadbb4ee083f5387f67a4a883d90bc273160842a6ac075af662"
+    },
+    "libcrypto.so.3": {
+      "file": "libcrypto.so.3",
+      "sha256": "a4e00ad0bb09d820ba5c41672567e965d4ca03153f7842751ef243355a569805"
+    },
+    "libgcc_s.so.1": {
+      "file": "libgcc_s.so.1",
+      "sha256": "30c61ab012a4241bed033725a09b61f5fdd3bb7df95ee852d0b096520524c7af"
+    },
+    "libgmp.so.10": {
+      "file": "libgmp.so.10.5.0",
+      "sha256": "d15e1585c6c267296459570c8ac217ca9123044bcd4e896d2f686b32333445d2"
+    },
+    "libgmpxx.so.4": {
+      "file": "libgmpxx.so.4.7.0",
+      "sha256": "b00baca634cc83c58e2b80b2abe171d3983f8925e75089f17d0f4fa169a1dd8a"
+    },
+    "liblzma.so.5": {
+      "file": "liblzma.so.5.8.1",
+      "sha256": "7ca392e92ebb94b6f8ee094cbd5243185e4452377b94acc657f7ba8c8f9dda2c"
+    },
+    "libm.so.6": {
+      "file": "libm.so.6",
+      "sha256": "6d567d53e895273ca14a1f9dc164fc6c8d39aed2f60aa46a733c2784228915f3"
+    },
+    "libssl.so.3": {
+      "file": "libssl.so.3",
+      "sha256": "a890bcf10b78b752135a035809a10792330ff9b9c2ae3bb2239d7a08a5a6610b"
+    },
+    "libstdc++.so.6": {
+      "file": "libstdc++.so.6.0.33",
+      "sha256": "972bb2a18b71140dab0240f8a1f68ab3fb1d56bcd4c4f824a91b70888faf5a00"
+    },
+    "libz.so.1": {
+      "file": "libz.so.1.3.1",
+      "sha256": "6c13931760210e8b391b63a337dfe4071346c4ad6e3827694edb7b6989bb16dd"
+    },
+    "libzstd.so.1": {
+      "file": "libzstd.so.1.5.7",
+      "sha256": "2b6086dc619ad12d716a5a6a6cec162b7ff9a71bd772b1d07b51751c503afefd"
+    }
+  }
+}

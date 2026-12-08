@@ -877,6 +877,11 @@
       "sha256": "40da4af81c333167e4931f950bac92e037e3d0953a98cd40ea4fb571131fa7cf"
     },
     {
+      "path": "tests/test_check_mascot_party_loader.py",
+      "bytes": 1975,
+      "sha256": "3720d44c75d34364da5e5dbe41f0e92486ce760af8b2c6dd080f956f629c8f12"
+    },
+    {
       "path": "tests/test_check_mascot_party_make_trace.py",
       "bytes": 1849,
       "sha256": "e4681fba3849bbd0ad2ae66aa450f91fdc7015ea294648989b6f712ac2243c22"
@@ -1235,6 +1240,11 @@
       "path": "tools/check_mascot_ot_trace.py",
       "bytes": 5548,
       "sha256": "352ba712bbe20667c2b17c6fcc3e0a3872b1138817c6fbbc5ceb1d095a2009ec"
+    },
+    {
+      "path": "tools/check_mascot_party_loader.py",
+      "bytes": 6478,
+      "sha256": "568362daeb33954c8ec23595f6299eaa527a690ba456f450498d78207eb02e24"
     },
     {
       "path": "tools/check_mascot_party_make_trace.py",
@@ -1798,8 +1808,8 @@
     },
     {
       "path": "work/WORK-0003-privacy-primitive-selection/events.jsonl",
-      "bytes": 7874,
-      "sha256": "fe53d4b46fafaccd4670570dd3bc684cfe700404165e35faa42de1b1d43f2eb4"
+      "bytes": 8415,
+      "sha256": "e42add8bec83e68b3b1fddd4da53c77250cfb19d0dd266266c95d8f275cc338c"
     },
     {
       "path": "work/WORK-0003-privacy-primitive-selection/evidence.md",
@@ -1862,6 +1872,11 @@
       "sha256": "3b494f5d0b45f5d73c3372b1ce6609240fc2cc0fbcf54a47154ec8965f42a685"
     },
     {
+      "path": "work/WORK-0003-privacy-primitive-selection/mascot-loader-host-20261208.json",
+      "bytes": 1995,
+      "sha256": "61d70d2e09a327cd0804f7ede909d87aa931bca57cb8c941ca70d6b470668253"
+    },
+    {
       "path": "work/WORK-0003-privacy-primitive-selection/mascot-lower-ot-build-20261207.md",
       "bytes": 3424,
       "sha256": "e349b06cc05c3025a9ade4cd310497742dc5489be93823ee924f855ed3216886"
@@ -1920,6 +1935,11 @@
       "path": "work/WORK-0003-privacy-primitive-selection/mascot-party-build-20261208.md",
       "bytes": 4817,
       "sha256": "3d3a82e57bd2367f97dbe1a0747b5d0e1a0169d67fc4efcf1ad1bdf4baf7a082"
+    },
+    {
+      "path": "work/WORK-0003-privacy-primitive-selection/mascot-party-loader-20261208.md",
+      "bytes": 3030,
+      "sha256": "5cf81ea801324b75c8591a310fded28dc555e7590ef01bb4fe8d9060a743382b"
     },
     {
       "path": "work/WORK-0003-privacy-primitive-selection/mascot-socket-deny-build-probe-20261207.md",
@@ -2768,8 +2788,8 @@
     },
     {
       "path": "work/agent-journals/glados.md",
-      "bytes": 144464,
-      "sha256": "37e74ab844f25594532452ef5c4be909082e4359a2947d91c2988ca376035cf9"
+      "bytes": 144921,
+      "sha256": "50781d5d9d3a87aebe7749f6f5019235d7a01eaf5eebbfa4da04e915d9e54230"
     },
     {
       "path": "work/agent-journals/hive-review.md",
