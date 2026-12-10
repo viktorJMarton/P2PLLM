@@ -39,6 +39,10 @@ never force-push, merge into the default branch, or publish a release under this
 authorization. Sprint closure does not complete capabilities with missing gates.
 
 ## Department workflow
+Read [DEP-001](docs/operations/DELIVERY-EXECUTION-PLAN.md) when coordinating
+delivery. It sequences work under the existing product, ADR, privacy and
+release requirements.
+
 Use docs/operations/department-workflow.md and config/check-profiles.json for
 common local/CI checks and bounded evidence packaging. Run applicable profiles
 through tools/run_checks.py; use templates/department-handoff.md for parallel

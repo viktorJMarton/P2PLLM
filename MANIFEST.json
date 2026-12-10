@@ -28,8 +28,8 @@
     },
     {
       "path": "AGENTS.md",
-      "bytes": 6505,
-      "sha256": "26bede5f83ab7c28fc628190f29d05ae5b6aafcad84cee481937d50281187977"
+      "bytes": 6678,
+      "sha256": "04283ea13942192922b75dc7216c901e0fb6862fe990ed03d8f4806583147b10"
     },
     {
       "path": "BUILD.md",
@@ -515,6 +515,11 @@
       "path": "docs/models/update-lifecycle.md",
       "bytes": 1494,
       "sha256": "8b53387000610dc63cd51539c2c0fda551ca8d54e62ccbc475855f733d1c3790"
+    },
+    {
+      "path": "docs/operations/DELIVERY-EXECUTION-PLAN.md",
+      "bytes": 21722,
+      "sha256": "b73012266f184b315d3558bc4d153d6f1cc556615933fb00fa1dcac944fd153b"
     },
     {
       "path": "docs/operations/agent-meetings.md",
@@ -1128,8 +1133,8 @@
     },
     {
       "path": "tests/test_prepare_android_inference.py",
-      "bytes": 18047,
-      "sha256": "c424e83d1bea73b5bb772f78c6e76994a6ffc46e36a51bf948c1aba7f40a130f"
+      "bytes": 18193,
+      "sha256": "1cc6b0a27e0a452ebb9bd075f08ba18025c60b305c76c44d6c9fa4cb1b928287"
     },
     {
       "path": "tests/test_probe_antlr_wheel.py",
@@ -3163,8 +3168,8 @@
     },
     {
       "path": "work/WORK-0009-department-workflows/journal.md",
-      "bytes": 4794,
-      "sha256": "8293c5acc76b06ee0dcd5d5ad6fafa47a3dac521a48848432846ade9206467e3"
+      "bytes": 11376,
+      "sha256": "2567fb65b1e4a800a86a41a724021cbae23a3d6563024ef345521a5debe4946f"
     },
     {
       "path": "work/WORK-0009-department-workflows/review.md",
@@ -3520,6 +3525,11 @@
       "path": "work/agent-journals/delivery-review.md",
       "bytes": 25097,
       "sha256": "00b9d57e5168ea2a06d4bfb08741d3b2b0c26f0dc3858b1f6c2e8df8b95a1bb5"
+    },
+    {
+      "path": "work/agent-journals/dep-coordinator.md",
+      "bytes": 5142,
+      "sha256": "f224d6ed8744d909dc083b189c1726ea972bfcb843cb2512456b57d075b3b693"
     },
     {
       "path": "work/agent-journals/glados.md",
