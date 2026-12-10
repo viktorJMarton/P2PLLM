@@ -281,7 +281,9 @@ class LinuxBuildToolsTests(unittest.TestCase):
     @unittest.skipUnless(sys.platform == "linux", "Linux build entry test")
     def test_requires_prepare_success_and_uses_same_ndk_for_rust(self):
         script = Path(__file__).resolve().parents[1] / "tools/build_android.py"
+        # Exercise the x86-64 SDK preflight even when the tests run on arm64.
         with patch.dict(sys.modules, {"prepare_android_inference": staging, "linux_android_sdk": sdk}), \
+                patch("platform.machine", return_value="x86_64"), \
                 patch.dict(os.environ, {"ANDROID_NDK_HOME": "/other/ndk", "ANDROID_NDK_ROOT": "/other/root",
                                         "ANDROID_HOME": "/other/sdk", "ANDROID_SDK_ROOT": "/other/sdk2"}), \
                 patch.object(sdk, "preflight", return_value=script.parents[1] / sdk.SDK_RELATIVE) as preflight:
